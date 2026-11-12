@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-13",
+  "file": "runs\\iteration-lab\\round-01\\rendered\\one-minute-final.mp4",
+  "sha256": "3d1bf6c99e07c2a2642ccd9e760086907bbf8cda13c6de5fbaf226882f0ad8ce",
+  "status": "visual_and_signal_pass",
+  "visual_findings": [
+    "Both source windows use full-frame original footage, small original-audio label and source credit only",
+    "Our narration subtitles, large headings and chapter progress are absent inside both windows",
+    "Riley complete daylight-to-night lighting transition retained",
+    "Meng wireframe appearance and restoration retained across original editorial sequence",
+    "All eleven narration claim transitions visually reviewed; source screenshot excerpts remain readable"
+  ],
+  "signal_checks": [
+    {
+      "asset": "riley",
+      "final_vs_original_audio_correlation": 0.9996277787294612,
+      "source_alignment_verified": true,
+      "stem_peaks": {
+        "narration-bed.wav": 0.0,
+        "music-bed.wav": 0.0
+      },
+      "stems_silent": true
+    },
+    {
+      "asset": "meng",
+      "final_vs_original_audio_correlation": 0.9998757246307076,
+      "source_alignment_verified": true,
+      "stem_peaks": {
+        "narration-bed.wav": 0.0,
+        "music-bed.wav": 0.0
+      },
+      "stems_silent": true
+    }
+  ],
+  "upward_change": "12.1 seconds of source-bound uninterrupted original audio and clean footage, compared with zero dedicated source-audio windows in prior60-second film",
+  "remaining_review": [
+    "Audio tracks are correlated and mix stems checked, but subjective listening is not available",
+    "Round2 could improve narrative lead-in to explicitly invite observation before the silent window"
+  ],
+  "subjective_listening_verified": false,
+  "final_hash_binding_verified": true
+}

@@ -1,0 +1,137 @@
+import copy
+import json
+
+import pytest
+
+from real_video_agent.download_support import digest,write_json
+from real_video_agent.editorial_timeline import original_shots,section_windows
+from real_video_agent.episode import match
+from real_video_agent.minute_pipeline import validate_ranges
+
+
+def fixture(root):
+    (root/'research').mkdir();(root/'voice').mkdir()
+    media=root/'media.bin';media.write_bytes(b'not a codec test; source reservation fixture')
+    frame=root/'frame.jpg';frame.write_bytes(b'review fixture')
+    sha=digest(media)
+    asset=dict(status='downloaded_and_decode_verified',file=str(media),sha256=sha,duration_seconds=30,page_url='https://example.org/source')
+    scenes=[dict(id='all',asset='a',source_id='s',source_sha256=sha,start=0,end=30,tags=['scene'],review_note='reviewed',frame_evidence=['frame.jpg'],credit='creator'),
+            dict(id='moment',asset='a',source_id='s',source_sha256=sha,start=5,end=8,tags=['moment'],review_note='reviewed key moment',frame_evidence=['frame.jpg'],credit='creator')]
+    bank=dict(assets={'a':'attempt.json'},scenes=scenes)
+    beat=dict(text='Narration',phase='evidence',headline='Reviewed',source_ids=['s'],visual_source_ids=['s'],tags=['scene'])
+    brief=dict(label='fixture',search_name='scene',beats=[copy.deepcopy(beat),copy.deepcopy(beat)])
+    brief['beats'][0]['original_after']=dict(scene_id='moment',source_start=5,duration=3,mode='immersive',purpose='Observe complete reviewed action')
+    timing=dict(total_duration_seconds=12,clauses=[dict(start=.35,end=1.8),dict(start=5.1,end=11.5)],
+                pause_windows=[dict(clause_index=0,start=2,end=5,duration=3,start_frame=60,end_frame=150)])
+    write_json(root/'attempt.json',asset)
+    write_json(root/'episode.json',dict(max_shot_seconds=2.2,max_card_seconds=2.4,max_source_seconds=30))
+    write_json(root/'brief.json',brief);write_json(root/'shot-bank.json',bank);write_json(root/'voice/timing.json',timing)
+    write_json(root/'research/evidence.json',dict(sources=[dict(id='s',url=asset['page_url'],author='creator',title='test',kind='primary',summary='fixture',
+        retrieved_at='2026-11-13',tool_reference='fixture',original_page_read=True)]))
+    return brief,bank,{'a':asset},timing
+
+
+def test_original_reservation_and_narration_share_exact_frame_clock(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    windows=section_windows(timing)
+    assert [(w['start_frame'],w['end_frame'],w['mode']) for w in windows]==[(0,60,'narration'),(60,150,'original'),(150,360,'narration')]
+    originals,used=original_shots(brief,bank,records,timing,root=tmp_path)
+    assert used=={records['a']['sha256']:[(5,8)]}
+    assert originals[0]['shots'][0]['duration']==3 and originals[0]['shots'][0]['weight']==90
+    match(tmp_path)
+    plan=json.loads((tmp_path/'edit-plan.json').read_text('utf-8'))
+    assert plan['duration_seconds']==12
+    shots=[]
+    for section in plan['sections']:
+        assert sum(s['weight'] for s in section['shots'])==section['end_frame']-section['start_frame']
+        for shot in section['shots']:
+            duration=shot['weight']/30;shots.append(dict(shot,duration=duration))
+            if shot.get('mode')!='immersive':
+                assert shot['source_start']+duration<=5+.001 or shot['source_start']>=8-.001
+    assert sum(s['duration'] for s in shots)==pytest.approx(12)
+    validate_ranges(shots,records)
+
+
+@pytest.mark.parametrize('mutate',[
+    lambda t:t['pause_windows'].append(copy.deepcopy(t['pause_windows'][0])),
+    lambda t:t['pause_windows'][0].update(clause_index=9),
+    lambda t:t['pause_windows'][0].update(clause_index=True),
+    lambda t:t['pause_windows'][0].update(start=1.7,duration=3.3),
+    lambda t:t['pause_windows'][0].update(end=5.2,duration=3.2,end_frame=156),
+    lambda t:t['pause_windows'][0].update(start_frame=59),
+    lambda t:t['pause_windows'][0].update(duration=3.1),
+    lambda t:t['pause_windows'][0].update(start=float('nan')),
+])
+def test_invalid_pause_identity_and_speech_overlaps_fail_early(tmp_path,mutate):
+    _,_,_,timing=fixture(tmp_path);mutate(timing)
+    with pytest.raises(ValueError):section_windows(timing)
+
+
+def test_frame_rounding_cannot_move_original_sound_into_spoken_word(tmp_path):
+    _,_,_,timing=fixture(tmp_path)
+    timing['clauses'][0]['end']=2.01
+    timing['pause_windows'][0].update(start=2.011,end=5.011,duration=3,start_frame=60,end_frame=150)
+    with pytest.raises(ValueError,match='Frame-quantized'):section_windows(timing)
+
+
+@pytest.mark.parametrize('change',[dict(scene_id='missing'),dict(duration=2.9),dict(source_start=6),dict(source_id='wrong'),dict(mode='unknown'),dict(purpose='')])
+def test_source_after_missing_or_wrong_identity_range_and_reason_rejected(tmp_path,change):
+    brief,bank,records,timing=fixture(tmp_path);brief['beats'][0]['original_after'].update(change)
+    with pytest.raises(ValueError):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+@pytest.mark.parametrize('side',['request','window'])
+def test_original_requests_cannot_silently_disappear(tmp_path,side):
+    brief,bank,records,timing=fixture(tmp_path)
+    if side=='request':brief['beats'][0].pop('original_after')
+    else:timing['pause_windows']=[]
+    with pytest.raises(ValueError,match='requests and measured'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+@pytest.mark.parametrize('relative',['missing.jpg','../private.jpg'])
+def test_original_scene_requires_existing_in_project_frame_evidence(tmp_path,relative):
+    brief,bank,records,timing=fixture(tmp_path);bank['scenes'][1]['frame_evidence']=[relative]
+    with pytest.raises(ValueError,match='evidence missing or outside'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_truncated_quote_rejected_before_rendering(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    brief['beats'][0]['original_after'].update(mode='quote',quote_evidence=dict(transcript='Full sentence.',speaker='Speaker',source_url=records['a']['page_url'],
+        source_sha256=records['a']['sha256'],source_start=5,source_end=9,boundaries_reviewed=True,
+        review_method='original_caption_and_visual_context',review_note='Complete original caption checked'))
+    with pytest.raises(ValueError,match='cut before or after'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_final_quote_is_not_extended_into_unreviewed_outro_hold(tmp_path):
+    _,_,_,timing=fixture(tmp_path)
+    timing.update(total_duration_seconds=16)
+    timing['pause_windows'].append(dict(clause_index=1,start=12,end=15,duration=3))
+    with pytest.raises(ValueError,match='trailing narration'):section_windows(timing)
+
+
+def test_duplicate_scene_id_cannot_replace_reviewed_moment(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path);bank['scenes'].append(copy.deepcopy(bank['scenes'][1]))
+    with pytest.raises(ValueError,match='unique'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_empty_timeline_is_an_actionable_validation_error():
+    with pytest.raises(ValueError,match='needs narration'):section_windows(dict(clauses=[]))
+
+
+def test_missing_requested_duration_does_not_silently_use_another_pause_length(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path);brief['beats'][0]['original_after'].pop('duration')
+    with pytest.raises(ValueError,match='requested duration'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_original_ranges_cannot_repeat_under_asset_aliases(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    records['alias']=copy.deepcopy(records['a'])
+    bank['scenes'].append(dict(bank['scenes'][1],id='alias-moment',asset='alias',end=10))
+    brief['beats'][1]['original_after']=dict(scene_id='alias-moment',source_start=7,duration=3,mode='immersive',purpose='Another moment')
+    timing['pause_windows'].append(dict(clause_index=1,start=12,end=15,duration=3));timing['total_duration_seconds']=15
+    with pytest.raises(ValueError,match='repeat source intervals'):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_narration_and_brief_mismatch_is_not_an_index_error(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path);brief['beats'].pop()
+    with pytest.raises(ValueError,match='beats and measured'):original_shots(brief,bank,records,timing,root=tmp_path)

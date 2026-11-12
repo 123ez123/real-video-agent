@@ -159,6 +159,8 @@ def compile_brief(project):
         script['voice_profile']=config['voice_profile']
         if config['voice_profile']=='expressive_natural':
             script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
+    if config.get('timing_mode')=='natural':
+        script.update(timing_mode='natural',pauses_after=[b.get('original_after',{}).get('duration',0) for b in beats],max_duration_seconds=config.get('max_duration_seconds',180),end_hold_seconds=.5)
     script.update(title=brief['title'],clauses=[b['text'] for b in beats],source_pages=[e['url'] for e in evidence.values()],
                   energetic=True,minimum_tempo_ratio=1.0,subtitle_limit=14,editorial_note=brief['editorial_note'])
     write_json(root/'script.json',script)
@@ -172,10 +174,12 @@ def match(project):
     for row in records.values():
         if row.get('status')!='downloaded_and_decode_verified' or digest(row['file'])!=row['sha256']:raise ValueError('Unverified asset')
     evidence=evidence_map(root)
-    used={};sections=[];gaps=[];last_asset=None;matches=[];document_seconds=0;scene_last_clause={}
-    bounds=[0]+[c['start']-.045 for c in timing['clauses'][1:]]+[60]
+    from .editorial_timeline import section_windows,original_shots
+    windows=section_windows(timing);narration={w['clause']:w for w in windows if w['mode']=='narration'}
+    originals,used=original_shots(brief,bank,records,timing,root=root)
+    sections=[];gaps=[];last_asset=None;matches=[];document_seconds=0;scene_last_clause={}
     for i,beat in enumerate(brief['beats']):
-        total=(round(bounds[i+1]*30)-round(bounds[i]*30))/30
+        total=(narration[i]['end_frame']-narration[i]['start_frame'])/30
         if beat.get('visual_mode')=='source_document':
             from .community_evidence import validate_capture
             sid=beat.get('community_source_id');source=evidence.get(sid,{})
@@ -268,7 +272,9 @@ def match(project):
         sections.append({'clause':i,'shots':parts})
     write_json(root/'research/gaps.json',{'gaps':gaps,'action':'Search/download/index more or revise claim; never duplicate footage' if gaps else 'covered'})
     if gaps:raise ValueError(f'{len(gaps)} visual gaps; execute research/gaps.json before rendering')
-    plan={'assets':bank['assets'],'sections':sections,'style':{'brand':'一分钟 · 真体验','label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
+    for section in sections:section.update(narration[section['clause']])
+    sections+=originals;sections.sort(key=lambda s:s['start_frame'])
+    plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, diversity preference, hash/range exclusion','automatic':True})
     return {'shots':sum(len(s['shots']) for s in sections),'matches':len(matches),'gaps':0}
 

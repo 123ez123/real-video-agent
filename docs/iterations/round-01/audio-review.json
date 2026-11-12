@@ -1,0 +1,219 @@
+{
+  "reviewed_at": "2026-11-12T17:14:10.985510+00:00",
+  "status": "technical_pass",
+  "final_path": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-01\\rendered\\one-minute-final.mp4",
+  "final_sha256": "3d1bf6c99e07c2a2642ccd9e760086907bbf8cda13c6de5fbaf226882f0ad8ce",
+  "report_bindings": {
+    "timeline.json": "452357844a0e54ed6233ec9c495019004ce725023a1a3fd222ee52b8a671ffba",
+    "source-audio.json": "83e688e3a6074402b2947dc2d25a3de721fd7a2864386b4c38ce2d8f3a7759da"
+  },
+  "stem_sha256": {
+    "source-bed.wav": "14aba38234d024cf43e089b9dbe2f0349b0034e0559eb28d281e1eee93d099b1",
+    "narration-bed.wav": "890cc7c081e21427b836e0bb7006adaf0fb8928ed52bf0bb96b7656737f36e72",
+    "music-bed.wav": "12389a38d0d6ec1a02dd3c68d28a731ab6a28cae40ce47753827af0c2af6e580",
+    "mix.wav": "7f71ea484e5b8ef0b5b9edff606d4e5dff7b4ef9da5c4083ab4841950b582b68"
+  },
+  "duration_seconds": 70.16666666666667,
+  "original_audio_seconds": 12.099999999999998,
+  "checks": {
+    "stem_hashes_current": true,
+    "source_hashes_current": true,
+    "sample_counts_match_duration": true,
+    "report_duration_matches_timeline": true,
+    "source_intervals_have_no_reuse": true,
+    "window_count_matches_timeline": true,
+    "window_total_matches_report": true,
+    "all_window_signal_checks_pass": true,
+    "final_movie_unchanged_during_review": true,
+    "reports_unchanged_during_review": true
+  },
+  "windows": [
+    {
+      "asset": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+      "timeline_start": 17.033333333333335,
+      "timeline_end": 21.833333333333336,
+      "duration_seconds": 4.8,
+      "source_start": 18.5,
+      "source_end": 23.3,
+      "window_identity_matches_timeline": true,
+      "narration_pcm_nonzero_samples": 0,
+      "added_music_pcm_nonzero_samples": 0,
+      "rebuilt_source_max_pcm_error": 0,
+      "source_peak_pcm": 21636,
+      "mix_vs_source_max_pcm_error": 0,
+      "final_aac_interior_correlation": 0.9996285108324815,
+      "final_aac_interior_normalized_rmse": 0.027376111840493,
+      "aac_boundary_excluded_seconds": 0.1,
+      "technical_pass": true
+    },
+    {
+      "asset": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "page_url": "https://x.com/MengTo/status/2120316203738829180",
+      "timeline_start": 51.06666666666667,
+      "timeline_end": 58.36666666666667,
+      "duration_seconds": 7.3,
+      "source_start": 35.58,
+      "source_end": 42.879999999999995,
+      "window_identity_matches_timeline": true,
+      "narration_pcm_nonzero_samples": 0,
+      "added_music_pcm_nonzero_samples": 0,
+      "rebuilt_source_max_pcm_error": 0,
+      "source_peak_pcm": 22936,
+      "mix_vs_source_max_pcm_error": 0,
+      "final_aac_interior_correlation": 0.9998757729073574,
+      "final_aac_interior_normalized_rmse": 0.015990774494726738,
+      "aac_boundary_excluded_seconds": 0.1,
+      "technical_pass": true
+    }
+  ],
+  "unique_source_intervals": {
+    "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699": [
+      [
+        0.12,
+        1.9866666666666668
+      ],
+      [
+        1.986667,
+        2.886667
+      ],
+      [
+        3.02,
+        4.886666666666667
+      ],
+      [
+        6.22,
+        7.12
+      ],
+      [
+        10.22,
+        12.120000000000001
+      ],
+      [
+        12.12,
+        13.42
+      ],
+      [
+        15.85,
+        18.083333333333332
+      ],
+      [
+        7.12,
+        9.620000000000001
+      ]
+    ],
+    "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257": [
+      [
+        5.05,
+        7.083333333333333
+      ],
+      [
+        7.083333,
+        8.583333
+      ],
+      [
+        28.5,
+        30.433333333333334
+      ],
+      [
+        30.433333,
+        31.033333000000002
+      ],
+      [
+        1.5,
+        4.233333333333333
+      ],
+      [
+        4.233333,
+        4.833333
+      ],
+      [
+        32.5,
+        34.6
+      ],
+      [
+        18.5,
+        23.3
+      ],
+      [
+        13.48,
+        16.38
+      ],
+      [
+        16.38,
+        18.246666666666666
+      ],
+      [
+        8.85,
+        9.85
+      ]
+    ],
+    "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609": [
+      [
+        0.8,
+        2.7333333333333334
+      ],
+      [
+        12.6,
+        14.533333333333333
+      ],
+      [
+        9.2,
+        10.7
+      ],
+      [
+        14.533333,
+        15.633333
+      ],
+      [
+        5.05,
+        7.15
+      ],
+      [
+        15.9,
+        17.433333333333334
+      ]
+    ],
+    "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772": [
+      [
+        19.58,
+        22.446666666666665
+      ],
+      [
+        22.446667,
+        23.646667
+      ],
+      [
+        23.85,
+        25.51666666666667
+      ],
+      [
+        35.58,
+        42.879999999999995
+      ],
+      [
+        1.1,
+        1.7000000000000002
+      ],
+      [
+        5.3,
+        7.966666666666667
+      ],
+      [
+        7.966667,
+        8.566667
+      ]
+    ]
+  },
+  "subjective_listening_verified": false,
+  "quote_mode_in_film": false,
+  "aac_interpretation": "PCM narration/music stems must be exactly zero in original windows. AAC is lossy: nonzero residual and edge ringing/codec priming do not themselves prove narration leakage. Correlation and normalized RMS error were checked against the encoded mix with 100 ms excluded at each edge.",
+  "limits": [
+    "Technical signal and identity review only; no actual listening occurred.",
+    "No source interval reuse was found. This does not rule out identical frames already present inside source videos.",
+    "No quotation is used in this film; real speaker complete-sentence behavior is not validated by this film.",
+    "Review is valid only for the bound movie and sidecar hashes."
+  ]
+}

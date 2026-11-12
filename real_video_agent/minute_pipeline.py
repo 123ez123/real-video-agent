@@ -63,6 +63,12 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
     palette=THEMES.get(shot.get('theme','electric_lime'))
     if palette is None:raise ValueError('Unknown editorial theme')
     BG,WHITE,MUTED,ACCENT,TEAL=(palette[k] for k in ('bg','white','muted','accent','teal'))
+    if shot.get('mode') in ('immersive','quote'):
+        im=Image.new('RGBA',(1920,1080),(0,0,0,0));d=ImageDraw.Draw(im)
+        d.rounded_rectangle((54,38,450,80),radius=8,fill=(10,14,16,165))
+        text(d,(70,44),'原片原声 · 暂停解说',23,ACCENT,True)
+        text(d,(70,1004),shot['credit'],20,WHITE)
+        im.save(path);return
     card=shot['kind']=='card'
     im=Image.new('RGBA',(1920,1080),BG if card or shot['kind']=='document' else (0,0,0,0));d=ImageDraw.Draw(im)
     if not card:
@@ -311,20 +317,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return rows
 
 
-def make_music(path,shot_starts):
+def make_music(path,shot_starts,duration=60):
     """Original quiet electronic bed, generated locally; no borrowed song."""
-    sr=48000;t=np.arange(sr*60)/sr;audio=np.zeros(len(t),dtype=np.float32)
+    sr=48000;t=np.arange(round(sr*duration))/sr;audio=np.zeros(len(t),dtype=np.float32)
     # Very soft sustained tones, sparse plucks, and chapter cues.
     for i,f in enumerate([130.8128,155.5635,195.9977]):
         audio+=(.0035*np.sin(2*np.pi*f*t)+.001*np.sin(2*np.pi*f*2*t))*(.65+.35*np.sin(2*np.pi*.06*t+i))
-    for n,start in enumerate(np.arange(.3,59,1.2)):
+    for n,start in enumerate(np.arange(.3,duration-1,1.2)):
         a=int(start*sr);length=min(int(sr*.55),len(t)-a);z=np.arange(length)/sr
         f=[261.6256,311.127,391.9954,466.1638][n%4]
         audio[a:a+length]+=.006*np.sin(2*np.pi*f*z)*np.exp(-8*z)
     for start in shot_starts:
         a=int(start*sr);length=min(int(sr*.08),len(t)-a);z=np.arange(length)/sr
         audio[a:a+length]+=.009*np.sin(2*np.pi*(950*z-900*z*z))*np.exp(-65*z)
-    audio*=np.minimum(1,t/1.2)*np.minimum(1,(60-t)/1.5)
+    audio*=np.minimum(1,t/1.2)*np.minimum(1,(duration-t)/1.5)
     write_wav(path,audio)
 
 
@@ -400,9 +406,10 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
         d=json.loads(record.read_text(encoding='utf-8'))
         if d['status']!='downloaded_and_decode_verified' or digest(d['file'])!=d['sha256']:raise ValueError('Unverified or changed media')
         assets[key]=d
-    shots=[];clauses=timing['clauses'];bounds=[0]+[c['start']-.045 for c in clauses[1:]]+[60]
+    duration=plan.get('duration_seconds',60);total_frames=round(duration*30)
+    shots=[];clauses=timing['clauses'];bounds=[0]+[c['start']-.045 for c in clauses[1:]]+[duration]
     for section in plan['sections']:
-        index=section['clause'];start=bounds[index];end=bounds[index+1]
+        index=section['clause'];start=section.get('start_frame',round(bounds[index]*30))/30;end=section.get('end_frame',round(bounds[index+1]*30))/30
         parts=section['shots'];weights=sum(s.get('weight',1) for s in parts)
         first_frame=round(start*30);last_frame=round(end*30);acc=0
         for n,shot in enumerate(parts):
@@ -411,14 +418,14 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
             begin=round(start*30) if n==0 else shots[-1]['end_frame']
             shots.append({**plan.get('style',{}),**shot,'clause':index,'start_frame':begin,'end_frame':stop,'start':begin/30,'end':stop/30,'duration':(stop-begin)/30,
                           'motion_group_frames':last_frame-first_frame,'motion_offset_frames':begin-first_frame})
-    if shots[0]['start_frame']!=0 or shots[-1]['end_frame']!=1800 or any(s['end_frame']!=shots[i+1]['start_frame'] for i,s in enumerate(shots[:-1])):
-        raise ValueError('Timeline must exactly cover 1800 continuous frames')
+    if shots[0]['start_frame']!=0 or shots[-1]['end_frame']!=total_frames or any(s['end_frame']!=shots[i+1]['start_frame'] for i,s in enumerate(shots[:-1])):
+        raise ValueError('Timeline must exactly cover the planned continuous frames')
     assign_motion_groups(shots)
     for i,shot in enumerate(shots):
         shot['headline_enter']=shot['kind']=='video' and (i==0 or shot['clause']!=shots[i-1]['clause'])
     intervals=validate_ranges(shots,assets)
     out=project/'rendered';out.mkdir(exist_ok=True)
-    write_json(out/'timeline.json',{'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
+    write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
     for i,shot in enumerate(shots):
         overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay,screenshot_layer=False,headline_layer=shot['kind']!='video')
         title_path=out/f'title-{i:03}.png'
@@ -453,19 +460,23 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     (out/'concat.txt').write_text(''.join(f"file 'shot-{i:03}.mp4'\n" for i in range(len(shots))),encoding='utf-8')
     run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','picture.mp4'],cwd=out,log=out/'concat.log')
     script=json.loads((project/'script.json').read_text(encoding='utf-8'))
-    captions=subtitles(timing,out,script.get('subtitle_limit',19));make_music(out/'music-original.wav',[s['start'] for s in shots if s['kind']=='card'])
-    narration=project/'voice/narration.wav'
-    mix='[0:a]loudnorm=I=-16:TP=-2:LRA=7,adelay=350,apad,atrim=duration=60[v];[1:a]volume=1[b];[v][b]amix=inputs=2:normalize=0,alimiter=limit=0.90:level=false[a]'
-    run(['ffmpeg','-v','error','-y','-i',narration,'-i',out/'music-original.wav','-filter_complex',mix,'-map','[a]','-ar','48000','-ac','2',out/'mix.wav'],log=out/'mix.log')
+    captions=subtitles(timing,out,script.get('subtitle_limit',19));make_music(out/'music-original.wav',[s['start'] for s in shots if s['kind']=='card'],duration)
+    from .source_audio import mix_editorial_audio
+    mix_editorial_audio(project,out,timing,shots,assets,duration)
     target=out/'one-minute-final.mp4'
-    run(['ffmpeg','-v','error','-y','-i','picture.mp4','-i','mix.wav','-map','0:v','-map','1:a','-vf','ass=subtitles.ass','-t','60','-c:v','libx264','-preset','medium','-crf','19','-threads','4','-c:a','aac','-b:a','192k','-movflags','+faststart',target.name],cwd=out,log=out/'final-render.log')
+    run(['ffmpeg','-v','error','-y','-i','picture.mp4','-i','mix.wav','-map','0:v','-map','1:a','-vf','ass=subtitles.ass','-t',str(duration),'-c:v','libx264','-preset','medium','-crf','19','-threads','4','-c:a','aac','-b:a','192k','-movflags','+faststart',target.name],cwd=out,log=out/'final-render.log')
     return audit(project)
+
+
+def captions_avoid_windows(captions,windows):
+    # Sub-microsecond arithmetic noise is not a rendered caption overlap.
+    return all(max(c['start'],w['start'])>=min(c['end'],w['end'])-1e-6 for c in captions for w in windows)
 
 
 def audit(project):
     """Recheck an existing film without re-encoding or assuming topic identity."""
     project=Path(project).resolve();out=project/'rendered';target=out/'one-minute-final.mp4'
-    timeline=json.loads((out/'timeline.json').read_text(encoding='utf-8'));shots=timeline['shots'];assets=timeline['assets']
+    timeline=json.loads((out/'timeline.json').read_text(encoding='utf-8'));shots=timeline['shots'];assets=timeline['assets'];duration=timeline.get('duration_seconds',60)
     for asset in assets.values():
         if digest(asset['file'])!=asset['sha256']:raise ValueError('Source bytes changed after render')
     intervals=validate_ranges(shots,assets)
@@ -477,13 +488,19 @@ def audit(project):
     volume=run(['ffmpeg','-hide_banner','-i',target,'-vn','-af','volumedetect','-f','null','-'],log=out/'volume.log').stderr
     mean=float(re.search(r'mean_volume: ([-\d.]+)',volume).group(1));peak=float(re.search(r'max_volume: ([-\d.]+)',volume).group(1))
     v=next(s for s in media['streams'] if s['codec_type']=='video')
-    checks={'full_decode':not dec.stderr.strip(),'exactly_one_minute':abs(float(media['format']['duration'])-60)<.08,
+    checks={'full_decode':not dec.stderr.strip(),'planned_duration':abs(float(media['format']['duration'])-duration)<.08,
             '1080p':(v['width'],v['height'])==(1920,1080),'no_source_interval_reuse':True,
-            'captions_in_bounds':all(0<=c['start']<c['end']<=60 for c in captions),
+            'captions_in_bounds':all(0<=c['start']<c['end']<=duration for c in captions),
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
             'audio_level':mean>-30 and peak<-.1,'multiple_source_assets':len(intervals)>=3}
+    sound_report=out/'source-audio.json'
+    if any(s.get('mode') in ('immersive','quote') for s in shots):
+        sound=json.loads(sound_report.read_text(encoding='utf-8'))
+        checks['original_audio_stems_verified']=all(digest(out/name)==sha for name,sha in sound['stems'].items())
+        checks['narration_yields_to_original']=sound['narration_silent_in_original_windows'] and sound['music_silent_in_original_windows']
+        checks['no_narration_subtitles_on_original']=captions_avoid_windows(captions,sound['windows'])
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
-            'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
+            'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,

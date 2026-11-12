@@ -140,7 +140,7 @@ def review_packet(root, output_dir=None):
     out=Path(output_dir) if output_dir else root/'rendered';dest=out/'review';dest.mkdir(exist_ok=True);timeline=read(out/'timeline.json')
     # One frame per clause, including every screenshot/claim transition.
     groups={}
-    for s in timeline['shots']:groups.setdefault(s['clause'],[]).append(s)
+    for s in timeline['shots']:groups.setdefault((s['clause'],s.get('mode','narration')),[]).append(s)
     sheet=Image.new('RGB',(1200,235*((len(groups)+2)//3)),'#111111');draw=ImageDraw.Draw(sheet);frames=[]
     for i,shots in enumerate(groups.values()):
         second=(shots[0]['start']+shots[-1]['end'])/2;p=dest/f'{i:02}.jpg'

@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import wave
 
@@ -73,9 +74,45 @@ def synthesis_identity(config):
     return hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
 
 
+def resolve_timing(script):
+    """Validate assembly-only pauses before any remote synthesis request.
+
+    A pause is real silence in the narration track. The editor must provide
+    separately reviewed original footage/audio for that window; this function
+    neither invents speech nor claims a listening review.
+    """
+    mode=script.get('timing_mode','fixed')
+    if mode not in ('fixed','natural'):raise ValueError('Unknown timing mode')
+    pauses=script.get('pauses_after',[0]*len(script['clauses']))
+    if not isinstance(pauses,list) or len(pauses)!=len(script['clauses']):
+        raise ValueError('Pauses must have exactly one entry per narration clause')
+    for pause in pauses:
+        if isinstance(pause,bool) or not isinstance(pause,(int,float)) or not math.isfinite(pause) or not 0<=pause<=60:
+            raise ValueError('Original-audio pause must be finite and 0..60 seconds')
+        if pause and round(pause*30)<1:raise ValueError('Original-audio pause must occupy at least one video frame')
+    if mode=='fixed' and any(pauses):raise ValueError('Original-audio pauses require natural timing mode')
+    maximum=script.get('max_duration_seconds',180)
+    end_hold=script.get('end_hold_seconds',.5)
+    for value,name,lo,hi in ((maximum,'Maximum duration',5,180),(end_hold,'End hold',0,3)):
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or not lo<=value<=hi:
+            raise ValueError(f'{name} must be finite and {lo}..{hi} seconds')
+    if sum(pauses)>maximum:raise ValueError('Requested pauses exceed maximum duration')
+    return dict(mode=mode,pauses_after=pauses,max_duration_seconds=maximum,end_hold_seconds=end_hold)
+
+
 def retiming_plan(script, raw_seconds):
     """Natural mode rewrites outliers rather than stretching or crushing speech."""
     if not math.isfinite(raw_seconds) or raw_seconds<=0:raise ValueError('Voice duration must be positive and finite')
+    mode=script.get('timing_mode','fixed')
+    if mode not in ('fixed','natural'):raise ValueError('Unknown timing mode')
+    if mode=='natural':
+        assembly=resolve_timing(script)
+        total=math.ceil((.35+raw_seconds+assembly['end_hold_seconds'])*30-1e-8)/30
+        if raw_seconds<5 or total>assembly['max_duration_seconds']:
+            raise ValueError(f'Natural timeline must contain at least 5 seconds and finish within {assembly["max_duration_seconds"]} seconds; revise the narration or original-audio windows')
+        return dict(target_seconds=raw_seconds,tempo_ratio=1.0,speech_seconds=raw_seconds,
+                    tail_padding_seconds=0,total_duration_seconds=total,
+                    end_hold_seconds=total-.35-raw_seconds)
     target=58.6
     if script.get('voice_profile')=='expressive_natural':
         ratio=max(1.0,raw_seconds/target)
@@ -87,7 +124,7 @@ def retiming_plan(script, raw_seconds):
         if not minimum<=ratio<=1.22:
             raise ValueError(f'Script must be revised: retiming ratio {ratio:.3f} outside {minimum}..1.22; energetic mode never slows voice to fill time')
     return dict(target_seconds=target,tempo_ratio=ratio,speech_seconds=raw_seconds/ratio,
-                tail_padding_seconds=max(0,target-raw_seconds/ratio))
+                tail_padding_seconds=max(0,target-raw_seconds/ratio),total_duration_seconds=60.0)
 
 
 def command(args):
@@ -113,9 +150,9 @@ async def prepare(project, *, allow_free_online=False):
     if not allow_free_online: raise ValueError('This voice route requires explicit free-online selection')
     import edge_tts
     project=Path(project).resolve(); script=json.loads((project/'script.json').read_text(encoding='utf-8'))
-    delivery=resolve_prosody(script)
+    delivery=resolve_prosody(script);assembly=resolve_timing(script)
     out=project/'voice';out.mkdir(exist_ok=True)
-    chunks=[];clauses=[];position=0
+    chunks=[];clauses=[];pause_windows=[];position=0
     for index,text in enumerate(script['clauses']):
         prosody=delivery[index];config=synthesis_config(script,text,prosody)
         identity=synthesis_identity(config)
@@ -148,28 +185,56 @@ async def prepare(project, *, allow_free_online=False):
                           'raw_start':position+max(0,word['offset']/1e7-trim_start/48000),
                           'raw_end':position+min(length,(word['offset']+word['duration'])/1e7-trim_start/48000)})
         gap=prosody['gap_seconds']
-        if natural and index==len(script['clauses'])-1:gap=0
+        if (natural or assembly['mode']=='natural') and index==len(script['clauses'])-1:gap=0
+        if assembly['mode']=='natural':gap=round(gap*48000)/48000
+        requested_pause=assembly['pauses_after'][index]
+        pause_frames=round(requested_pause*30)
+        pause=pause_frames/30
         clauses.append({'index':index,'text':text,'raw_start':position,'raw_end':position+length,'raw_seconds':length,'words':words,
-                        'delivery':dict(prosody),'applied_gap_seconds':gap,'synthesis_identity':identity})
+                        'delivery':dict(prosody),'applied_gap_seconds':gap,'inserted_pause_seconds':pause,'alignment_gap_seconds':0,'synthesis_identity':identity})
         chunks.extend([samples,np.zeros(round(gap*48000),dtype=np.float32)]);position+=length+gap
+        if pause:
+            start_frame=math.ceil((.35+position)*30-1e-8)
+            alignment_samples=max(0,start_frame*1600-round((.35+position)*48000))
+            alignment=alignment_samples/48000
+            chunks.append(np.zeros(alignment_samples,dtype=np.float32));position+=alignment
+            clauses[-1]['alignment_gap_seconds']=alignment
+            pause_windows.append(dict(clause_index=index,raw_start=start_frame/30-.35,
+                                     raw_end=(start_frame+pause_frames)/30-.35,duration=pause,
+                                     requested_duration=requested_pause,start_frame=start_frame,end_frame=start_frame+pause_frames))
+            chunks.append(np.zeros(pause_frames*1600,dtype=np.float32));position+=pause
         print(f'voice {index+1}/{len(script["clauses"])}: {length:.2f}s',flush=True)
     raw=out/'narration-raw.wav';write_wav(raw,np.concatenate(chunks))
-    write_json(out/'delivery-review.json',dict(voice_profile=script.get('voice_profile','legacy'),raw_seconds=position,
-        clauses=[{k:c[k] for k in ('index','raw_seconds','delivery','applied_gap_seconds')} for c in clauses],
+    write_json(out/'delivery-review.json',dict(voice_profile=script.get('voice_profile','legacy'),timing_mode=assembly['mode'],raw_seconds=position,
+        clauses=[{k:c[k] for k in ('index','raw_seconds','delivery','applied_gap_seconds','inserted_pause_seconds','alignment_gap_seconds')} for c in clauses],
+        pause_windows=pause_windows,
         subjective_listening_verified=False))
     retiming=retiming_plan(script,position);target=retiming['target_seconds'];ratio=retiming['tempo_ratio']
     final=out/'narration.wav'
-    command(['ffmpeg','-v','error','-y','-i',raw,'-af',f'atempo={ratio:.9f},apad,atrim=duration={target}','-ac','1','-ar','48000',final])
+    if assembly['mode']=='natural':
+        # Preserve exact PCM boundaries and genuinely silent original-audio
+        # windows; even atempo=1 need not be applied to an unretimed track.
+        shutil.copyfile(raw,final)
+    else:
+        command(['ffmpeg','-v','error','-y','-i',raw,'-af',f'atempo={ratio:.9f},apad,atrim=duration={target}','-ac','1','-ar','48000',final])
     for clause in clauses:
         clause['start']=.35+clause['raw_start']/ratio
         clause['end']=.35+clause['raw_end']/ratio
         for word in clause['words']:
             word['start']=.35+word['raw_start']/ratio
             word['end']=.35+word['raw_end']/ratio
+    for window in pause_windows:
+        window.update(start=.35+window['raw_start']/ratio,end=.35+window['raw_end']/ratio,duration=window['duration']/ratio)
     report={'provider':'edge-tts free online','voice':script['voice'],
             'rate':'per-clause' if script.get('voice_profile')=='expressive_natural' else script['rate'],'raw_seconds':position,
-            'voice_profile':script.get('voice_profile','legacy'),'retiming':retiming,
+            'voice_profile':script.get('voice_profile','legacy'),'retiming':retiming,'timing_mode':assembly['mode'],
             'tempo_ratio':ratio,'target_speech_seconds':target,'start_offset':.35,'clauses':clauses,
+            'raw_speech_seconds':sum(c['raw_seconds'] for c in clauses),
+            'regular_gap_seconds':sum(c['applied_gap_seconds'] for c in clauses),
+            'alignment_gap_seconds':sum(c['alignment_gap_seconds'] for c in clauses),
+            'inserted_pause_seconds':sum(w['duration'] for w in pause_windows),
+            'pause_windows':pause_windows,'speech_windows':[dict(clause_index=c['index'],start=c['start'],end=c['end']) for c in clauses],
+            'total_duration_seconds':retiming['total_duration_seconds'],
             'timing_method':'TTS WordBoundary metadata, adjusted for measured silence trim and global tempo; not human listening or independent forced alignment',
             'subjective_listening_verified':False,'sha256':digest(final)}
     write_json(out/'timing.json',report)
