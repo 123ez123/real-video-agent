@@ -247,6 +247,7 @@ def match(project):
                 gaps.append({'clause':i,'reason':'document_time_budget','seconds':total});continue
             path=validate_capture(root,source);document_seconds+=total
             capture=dict(path=str(path),sha256=digest(path),author=source['author'],date=source['capture']['visible_date'],url=source['url'],summary=beat['screenshot_summary'],source_id=sid,crop=source['capture'].get('crop'))
+            capture['source_note']=beat.get('evidence_note','作者报告 · 未独立复现')
             sections.append({'clause':i,'shots':[dict(kind='document',community_capture=capture,phase=beat['phase'],headline=beat['headline'],credit='来源：'+source['author']+' / 原帖文字报告 · 未独立复现',weight=1)]})
             continue
         if beat.get('card'):
@@ -335,6 +336,7 @@ def match(project):
                 capture_path=validate_capture(root,source)
                 capture={'path':str(capture_path),'sha256':digest(capture_path),'author':source['author'],'date':source['capture']['visible_date'],
                          'url':source['url'],'summary':beat['screenshot_summary'],'source_id':source['id'],'crop':source['capture'].get('crop')}
+                capture['source_note']=beat.get('evidence_note','作者报告 · 未独立复现')
             parts.append({'kind':'video','asset':scene['asset'],'source_start':round(start,6),'weight':frames,'phase':beat['phase'],
                           'headline':beat['headline'],'credit':scene['credit'],'review_note':scene['review_note'],
                           'quote':beat.get('quote'),'community_capture':capture,'scene_id':scene['id']})
@@ -359,6 +361,7 @@ def match(project):
         from .shot_rhythm import coalesce_continuous_shots
         sections=coalesce_continuous_shots(sections)
     plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
+    plan['style']['evidence_design']=config.get('evidence_design','legacy')
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, ordered reviewed-scene preferences, hash/range exclusion','automatic':True,
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),
         'continuity_note':'Contiguous source ranges and unchanged graphics may share one render job; this is not a measured improvement in visual quality' if continuity else 'Legacy diversity preference; no coalescing'})

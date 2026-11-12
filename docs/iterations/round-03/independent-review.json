@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-13",
+  "file": "runs\\iteration-lab\\round-03\\rendered\\one-minute-final.mp4",
+  "sha256": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+  "status": "visual_and_signal_pass",
+  "final_hash_binding_verified": true,
+  "duration_seconds": 70.93333333333334,
+  "subjective_listening_verified": false,
+  "upward_changes": [
+    "Original source identity is separated from editorial interpretation: lime original-post badge, larger white author/date, explicit 本片摘要 tag and white 36 px summary. Actual final frames show all lines clear and unobscured.",
+    "Two crowded stacked footnotes are replaced by one spaced provenance row: source on left, evidence qualification on right. Narration subtitle has its own lower zone.",
+    "Creator reports retain 作者报告 · 未独立复现; critic/reply captures use 社区个案 · 非统计结论. This clarifies evidence strength without changing the facts."
+  ],
+  "visual_findings": [
+    "Reviewed all eleven claim openings/midpoints and both original windows; full-size creator and critic panels checked against R2 frames.",
+    "Original post English text, author and author reply remain visible at the same size/origin. No summary, credit or note overlaps the capture or subtitle.",
+    "Seven identical-capture boundaries retain monotonic motion offsets and no visible scaling restart; boundary frame differences remain below neighboring frame differences."
+  ],
+  "non_regression_checks": {
+    "shot_and_motion_contracts_identical_to_r2": true,
+    "evidence_planes": [
+      {
+        "shot": 8,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 9,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 10,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 11,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 12,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 13,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 14,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 15,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 16,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      },
+      {
+        "shot": 17,
+        "plane_bytes_identical": true,
+        "source_hash_identical": true
+      }
+    ],
+    "source_roi_comparison": [
+      {
+        "clause": 3,
+        "mean_absolute_pixel_difference": 1.477644813488187,
+        "correlation": 0.9988314739910149
+      },
+      {
+        "clause": 4,
+        "mean_absolute_pixel_difference": 1.0073188848188848,
+        "correlation": 0.9989585568168027
+      },
+      {
+        "clause": 5,
+        "mean_absolute_pixel_difference": 0.9763125763125763,
+        "correlation": 0.9990182637623393
+      },
+      {
+        "clause": 6,
+        "mean_absolute_pixel_difference": 1.3883702863861593,
+        "correlation": 0.9979084339638883
+      },
+      {
+        "clause": 7,
+        "mean_absolute_pixel_difference": 1.3630672433582487,
+        "correlation": 0.9974584301150912
+      }
+    ],
+    "layout_collision_count": 0,
+    "all_audio_stems_identical_to_r2": {
+      "mix.wav": true,
+      "narration-bed.wav": true,
+      "music-bed.wav": true,
+      "source-bed.wav": true
+    },
+    "subtitle_file_identical_to_r2": true,
+    "source_windows_seconds": 12.1,
+    "signal_checks": [
+      {
+        "asset": "riley",
+        "correlation": 0.9997586204583074,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      },
+      {
+        "asset": "meng",
+        "correlation": 0.9997602421054742,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      }
+    ],
+    "capture_continuity": [
+      {
+        "boundary": 27.133333333333333,
+        "capture": "Riley Brown",
+        "differences": [
+          1.77570641040802,
+          1.1056206226348877,
+          1.3182052373886108
+        ],
+        "boundary_to_adjacent_ratio": 0.6226370621598643,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 30.066666666666666,
+        "capture": "maggie",
+        "differences": [
+          1.3723341226577759,
+          0.7864804863929749,
+          0.24054944515228271
+        ],
+        "boundary_to_adjacent_ratio": 0.5730969400293069,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 32.0,
+        "capture": "maggie",
+        "differences": [
+          1.3500142097473145,
+          0.16090252995491028,
+          0.6639763712882996
+        ],
+        "boundary_to_adjacent_ratio": 0.11918580470721624,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 33.5,
+        "capture": "maggie",
+        "differences": [
+          1.2669403553009033,
+          0.9027085900306702,
+          0.6786202788352966
+        ],
+        "boundary_to_adjacent_ratio": 0.7125107241660743,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 34.6,
+        "capture": "maggie",
+        "differences": [
+          1.9079517126083374,
+          0.21491554379463196,
+          0.6097801923751831
+        ],
+        "boundary_to_adjacent_ratio": 0.11264202462483894,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 36.7,
+        "capture": "maggie",
+        "differences": [
+          1.4715567827224731,
+          0.028646724298596382,
+          0.16655169427394867
+        ],
+        "boundary_to_adjacent_ratio": 0.019466951350391067,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 42.166666666666664,
+        "capture": "KanadaKid19",
+        "differences": [
+          1.5471311807632446,
+          0.5840142965316772,
+          0.3357275724411011
+        ],
+        "boundary_to_adjacent_ratio": 0.3774820802484028,
+        "offset_contiguous": true
+      }
+    ]
+  },
+  "limits": [
+    "This iteration improves hierarchy and removes footnote crowding; it does not enlarge or independently verify the original screenshots.",
+    "Preview/render still frames and signal measurements are not real-time subjective listening; passion, pronunciation and music taste remain unverified."
+  ],
+  "blocking_findings": [],
+  "evidence_files": [
+    "runs/iteration-lab/review/r3/contact.jpg",
+    "runs/iteration-lab/review/r3/sampled.json",
+    "runs/iteration-lab/review/r3/clause-04-mid.jpg",
+    "runs/iteration-lab/review/r3/clause-06-mid.jpg"
+  ]
+}

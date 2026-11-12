@@ -1,0 +1,164 @@
+{
+  "sha256": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+  "cuts": [
+    {
+      "frame": 814,
+      "seconds": 27.133333333333333,
+      "source_id": "riley",
+      "roi": [
+        60,
+        330,
+        1080,
+        428
+      ],
+      "neighbor_mad": 1.0778161264505803,
+      "boundary_mad": 1.2919301053754837,
+      "threshold": 4.811264505802321,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 17.053688141923438,
+      "boundary_top_mad": 10.53688141923436,
+      "top_threshold": 70.21475256769375,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 902,
+      "seconds": 30.066666666666666,
+      "source_id": "room",
+      "roi": [
+        60,
+        330,
+        864,
+        774
+      ],
+      "neighbor_mad": 0.677299967878326,
+      "boundary_mad": 1.260776634843799,
+      "threshold": 3.209199871513304,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 11.963723457896801,
+      "boundary_top_mad": 11.21424169421256,
+      "top_threshold": 49.854893831587205,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 960,
+      "seconds": 32.0,
+      "source_id": "room",
+      "roi": [
+        60,
+        330,
+        864,
+        774
+      ],
+      "neighbor_mad": 0.07181481854989318,
+      "boundary_mad": 1.2266072042191445,
+      "threshold": 3.0,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 1.436280277139709,
+      "boundary_top_mad": 10.255756625021009,
+      "top_threshold": 12.0,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 1005,
+      "seconds": 33.5,
+      "source_id": "room",
+      "roi": [
+        60,
+        330,
+        864,
+        774
+      ],
+      "neighbor_mad": 0.43771430012101653,
+      "boundary_mad": 1.087256099382965,
+      "threshold": 3.0,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 6.925831512503033,
+      "boundary_top_mad": 9.918632229630045,
+      "top_threshold": 29.703326050012134,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 1038,
+      "seconds": 34.6,
+      "source_id": "room",
+      "roi": [
+        60,
+        330,
+        864,
+        774
+      ],
+      "neighbor_mad": 0.2737196151375256,
+      "boundary_mad": 1.8452995906354115,
+      "threshold": 3.0,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 4.937895680430276,
+      "boundary_top_mad": 18.487702392290885,
+      "top_threshold": 21.751582721721103,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 1101,
+      "seconds": 36.7,
+      "source_id": "room",
+      "roi": [
+        60,
+        330,
+        864,
+        774
+      ],
+      "neighbor_mad": 0.7758327357207954,
+      "boundary_mad": 1.3159147953924077,
+      "threshold": 3.6033309428831815,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 11.595915737576334,
+      "boundary_top_mad": 11.619679907371095,
+      "top_threshold": 48.383662950305336,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "frame": 1265,
+      "seconds": 42.166666666666664,
+      "source_id": "critic",
+      "roi": [
+        462,
+        260,
+        1458,
+        774
+      ],
+      "neighbor_mad": 0.8105518702566427,
+      "boundary_mad": 1.4058855395642234,
+      "threshold": 3.7422074810265706,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 12.276981274578743,
+      "boundary_top_mad": 10.06281740760997,
+      "top_threshold": 51.10792509831497,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": []
+    }
+  ],
+  "passed": true,
+  "method": "Decoded screenshot ROI mean plus strongest 5% pixel MAD, each compared with immediate neighbors; no subjective motion approval",
+  "applicable_cut_count": 7,
+  "status": "checked",
+  "coverage": "Adjacent same-capture motion groups only; source changes require visual review"
+}

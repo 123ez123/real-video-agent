@@ -1,0 +1,11 @@
+{
+  "round": 3,
+  "sha256": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+  "duration": 70.933333,
+  "local_video": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\deliverables\\iteration-lab\\round-03\\round-03.mp4",
+  "flow_complete": true,
+  "subjective_listening_verified": false,
+  "source_downloaded_this_round": false,
+  "source_reuse": "hash-verified existing originals",
+  "published": false
+}

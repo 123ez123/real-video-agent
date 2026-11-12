@@ -83,7 +83,8 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
     if card:text(d,(1380,40),shot.get('label','真实素材 / 来源核验'),20,MUTED)
     if not card:
         if headline_layer:draw_headline(d,shot)
-        text(d,(72,899),shot['credit'],23,WHITE)
+        if not (shot.get('community_capture') and shot.get('evidence_design')=='clear'):
+            text(d,(72,899),shot['credit'],23,WHITE)
         if shot.get('footage_label'):
             label=shot['footage_label']
             label_width=min(680,round(font(20).getlength(label))+28)
@@ -95,7 +96,14 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
             text(d,(1140,362),q.get('label','社区反馈 · 中文摘要'),27,TEAL,True)
             for j,line in enumerate(q['lines']):text(d,(1140,427+j*62),line,38,WHITE,True)
             text(d,(1140,665),q['author'],25,MUTED)
-        if shot.get('community_capture'):
+        if shot.get('community_capture') and shot.get('evidence_design')=='clear':
+            from .editorial_design import evidence_layout, draw_evidence_chrome
+            c=shot['community_capture'];screen=capture_plane(shot);x,y=capture_origin(shot,screen)
+            layout=evidence_layout(shot,screen.size,(x,y),font_factory=font,palette=palette,
+                source_note=c.get('source_note','作者报告 · 未独立复现'))
+            draw_evidence_chrome(im,layout,font_factory=font)
+            if screenshot_layer:im.alpha_composite(screen.convert('RGBA'),(x,y))
+        elif shot.get('community_capture'):
             c=shot['community_capture']
             summary_lines,_=screenshot_text_layout(c['summary'])
             panel_width=1600 if shot['kind']=='document' else 1020

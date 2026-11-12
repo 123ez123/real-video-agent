@@ -1,0 +1,276 @@
+{
+  "topic_id": "blender-film",
+  "title": "AI 搭 Blender 场景，能拍电影了吗？",
+  "search_name": "AI Blender cinematic scenes",
+  "label": "BLENDER / 社区制作拆解",
+  "editorial_note": "Creator reports and rendered examples, not independent reproduction; critical Reddit scene has document-only original feedback because video access failed. Inference about cinema scope is explicitly editorial.",
+  "beats": [
+    {
+      "text": "这真是AI搭的布景？光线、景深、运镜，都有电影味了！",
+      "headline": "AI，已经能拍电影了？",
+      "phase": "01 / 看结果",
+      "source_ids": [
+        "shun",
+        "riley"
+      ],
+      "visual_source_ids": [
+        "shun"
+      ],
+      "tags": [
+        "cinematic",
+        "world"
+      ],
+      "delivery": "hook",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "AI"
+    },
+    {
+      "text": "但别急！好看的镜头，和完整的电影，中间还隔着一整套制作。",
+      "headline": "电影感 ≠ 完整电影",
+      "phase": "01 / 看结果",
+      "source_ids": [
+        "riley",
+        "room",
+        "blender"
+      ],
+      "visual_source_ids": [
+        "riley"
+      ],
+      "tags": [
+        "cinematic",
+        "detail"
+      ],
+      "delivery": "turn",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "电影感 ≠ 完整电影",
+      "max_shot_seconds": 2.9
+    },
+    {
+      "text": "莱利说，代码搭房间、安排十三个镜头。先看一段：日光怎样变成夜色。",
+      "headline": "房间、机位、日夜光线",
+      "phase": "02 / 拆流程",
+      "source_ids": [
+        "riley"
+      ],
+      "visual_source_ids": [
+        "riley"
+      ],
+      "tags": [
+        "room",
+        "night",
+        "light"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "房间、机位、日夜光线",
+      "max_shot_seconds": 2.9,
+      "original_after": {
+        "scene_id": "riley-nightwide",
+        "source_start": 18.5,
+        "duration": 4.8,
+        "mode": "immersive",
+        "purpose": "完整观看从日落到夜间灯光成为主体的过程"
+      }
+    },
+    {
+      "text": "有感觉了！但作者说，调色、标题是他补的，配乐音效也另做。",
+      "headline": "一句提示，后面还有工序",
+      "phase": "02 / 拆流程",
+      "source_ids": [
+        "riley"
+      ],
+      "visual_source_ids": [
+        "riley"
+      ],
+      "tags": [
+        "cinematic"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "riley",
+      "screenshot_summary": "作者披露：自己调色、加标题，另做音乐音效",
+      "headline_accent": "一句提示",
+      "max_shot_seconds": 2.9
+    },
+    {
+      "text": "玛吉也做出了漂亮的室内光影。但她自己点名：",
+      "headline": "漂亮之外，作者也挑刺",
+      "phase": "03 / 看短板",
+      "source_ids": [
+        "room"
+      ],
+      "visual_source_ids": [
+        "room"
+      ],
+      "tags": [
+        "light",
+        "room"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "room",
+      "screenshot_summary": "作者自评：光影成形，细节仍需改进",
+      "headline_accent": "漂亮之外"
+    },
+    {
+      "text": "叶片、窗帘、窗户，都还需要改。氛围成立，不等于细节过关！",
+      "headline": "氛围成立，细节待磨",
+      "phase": "03 / 看短板",
+      "source_ids": [
+        "room"
+      ],
+      "visual_source_ids": [
+        "room"
+      ],
+      "tags": [
+        "cinematic",
+        "light",
+        "detail"
+      ],
+      "delivery": "turn",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "room",
+      "screenshot_summary": "作者点名：叶片、窗帘、窗户需要改进",
+      "headline_accent": "氛围成立",
+      "must_show_tags": [
+        "leaf",
+        "curtain"
+      ],
+      "max_shot_seconds": 2.4
+    },
+    {
+      "text": "另一条蜘蛛场景，观众批评墙面像平面贴图。",
+      "headline": "真实反馈：墙面缺少立体感",
+      "phase": "03 / 看短板",
+      "source_ids": [
+        "critic",
+        "spider"
+      ],
+      "visual_source_ids": [
+        "critic"
+      ],
+      "tags": [
+        "feedback"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "critic",
+      "screenshot_summary": "KanadaKid19：墙面缺少立体感",
+      "visual_mode": "source_document",
+      "headline_accent": "墙面缺少立体感",
+      "evidence_note": "社区个案 · 非统计结论"
+    },
+    {
+      "text": "原作者也认可。注意，这只是个案反馈。",
+      "headline": "作者认可，但只是个案",
+      "phase": "03 / 看短板",
+      "source_ids": [
+        "critic",
+        "spider"
+      ],
+      "visual_source_ids": [
+        "critic"
+      ],
+      "tags": [
+        "feedback"
+      ],
+      "delivery": "turn",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "critic",
+      "screenshot_summary": "原作者回复：认可这一条反馈",
+      "visual_mode": "source_document",
+      "headline_accent": "作者认可",
+      "evidence_note": "社区个案 · 非统计结论"
+    },
+    {
+      "text": "孟拓的公寓，更值得看的是三维结构。先停一下，看网格怎样显露，再回到材质。",
+      "headline": "真正价值：场景可继续调整",
+      "phase": "04 / 下判断",
+      "source_ids": [
+        "meng",
+        "blender"
+      ],
+      "visual_source_ids": [
+        "meng"
+      ],
+      "tags": [
+        "camera",
+        "materials",
+        "wireframe",
+        "light"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "场景可继续调整",
+      "max_shot_seconds": 2.9,
+      "original_after": {
+        "scene_id": "meng-wireframe-sequence",
+        "source_start": 35.58,
+        "duration": 7.3,
+        "mode": "immersive",
+        "purpose": "观看原片完整网格显露到材质恢复，保留原作者切换与原声"
+      }
+    },
+    {
+      "text": "这就是它的价值：概念短片、广告预演，已经值得试！",
+      "headline": "概念短片、广告预演：值得试",
+      "phase": "04 / 下判断",
+      "source_ids": [
+        "riley",
+        "meng",
+        "shun"
+      ],
+      "visual_source_ids": [
+        "shun"
+      ],
+      "tags": [
+        "cinematic",
+        "world"
+      ],
+      "delivery": "hook",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "值得试",
+      "max_shot_seconds": 2.9,
+      "preferred_scene_ids": [
+        "shun-flower-world"
+      ]
+    },
+    {
+      "text": "电影还得讲故事、保连续、磨细节。片场能搭，导演还得在场！",
+      "headline": "AI 搭片场，人来把关",
+      "phase": "04 / 下判断",
+      "source_ids": [
+        "riley",
+        "room",
+        "meng",
+        "blender"
+      ],
+      "visual_source_ids": [
+        "meng"
+      ],
+      "tags": [
+        "light",
+        "finish"
+      ],
+      "delivery": "verdict",
+      "claim_type": "community",
+      "attributed": true,
+      "headline_accent": "AI 搭片场",
+      "max_shot_seconds": 3.5,
+      "preferred_scene_ids": [
+        "meng-sunlight",
+        "meng-finished"
+      ]
+    }
+  ]
+}

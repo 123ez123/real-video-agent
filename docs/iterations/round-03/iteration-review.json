@@ -1,0 +1,28 @@
+{
+  "parent_sha256": "0ed42d610173e84b1d19f729a8b087551c97b28b5592ae2196b26993d1db1faa",
+  "verdict": "upward",
+  "regressions": [],
+  "improvements": [
+    {
+      "objective": "原帖与本片摘要层级分明",
+      "observation": "亮绿原帖标签与白色本片摘要分开，作者字级提高；完整原文画面保持10个plane字节一致。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "来源与证据边界合并为清晰单行",
+      "observation": "来源左置与证据限定右置为一行，两个critic段明确社区个案而非统计结论，字幕安全区无碰撞。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "保持连续推近与原声窗口",
+      "observation": "所有镜头与动效时钟和R2一致，七个截图边界通过，四份音频stem与字幕逐字节相同，原声窗12.1秒保留。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    }
+  ]
+}
