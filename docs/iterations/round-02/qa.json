@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "full_decode": true,
+    "planned_duration": true,
+    "1080p": true,
+    "no_source_interval_reuse": true,
+    "captions_in_bounds": true,
+    "captions_do_not_overlap": true,
+    "audio_level": true,
+    "multiple_source_assets": true,
+    "original_audio_stems_verified": true,
+    "narration_yields_to_original": true,
+    "no_narration_subtitles_on_original": true
+  },
+  "passed": true,
+  "output": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-02\\rendered\\one-minute-final.mp4",
+  "sha256": "0ed42d610173e84b1d19f729a8b087551c97b28b5592ae2196b26993d1db1faa",
+  "duration": 70.933333,
+  "planned_duration": 70.93333333333334,
+  "original_audio_seconds": 12.1,
+  "shots": 25,
+  "video_seconds": 63.3,
+  "card_seconds": 0,
+  "document_seconds": 7.633333333333333,
+  "unique_source_files": 4,
+  "repeat_seconds": 0,
+  "voice": "zh-CN-YunxiNeural",
+  "tempo_ratio": 1.0,
+  "still_motion": "fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in",
+  "community_screenshot_shots": 10,
+  "audio_mean_db": -19.5,
+  "audio_peak_db": -3.1,
+  "subjective_listening_verified": false,
+  "publication_authorized": false,
+  "published": false,
+  "limits": [
+    "Active agent researches, writes and visually annotates; no standalone arbitrary-topic reasoning service",
+    "Source interval reuse only; not semantic duplicate detection",
+    "TTS-provided word timing, not independent forced alignment",
+    "Assess independence by original author; file count is not independent evidence count",
+    "No direct listening interface; audio checks are technical only"
+  ]
+}

@@ -167,6 +167,61 @@ def compile_brief(project):
     return {'clauses':len(beats),'characters':sum(len(b['text']) for b in beats),'next':'acquire sources; index and inspect frames; provide shot-bank.json'}
 
 
+def _preferred_scene_ids(beat,bank,records,root):
+    """Preferences choose among approved evidence; they never authorize footage."""
+    preferred=beat.get('preferred_scene_ids',[])
+    if not isinstance(preferred,list) or any(not isinstance(s,str) or not s for s in preferred) or len(set(preferred))!=len(preferred):
+        raise ValueError('Preferred scene IDs must be a unique list of nonempty strings')
+    for sid in preferred:
+        found=[s for s in bank['scenes'] if s.get('id')==sid]
+        if len(found)!=1:raise ValueError('Preferred scene must identify exactly one reviewed scene')
+        scene=found[0]
+        if scene.get('source_id') not in beat.get('source_ids',[]) or (beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']):
+            raise ValueError('Preferred scene is outside the allowed supporting sources')
+        if not scene.get('review_note') or not scene.get('frame_evidence'):
+            raise ValueError('Preferred scene must have frame review evidence')
+        asset=records.get(scene.get('asset'))
+        if not asset or scene.get('source_sha256')!=asset.get('sha256'):
+            raise ValueError('Preferred scene is not bound to verified source bytes')
+        for frame in scene['frame_evidence']:
+            path=(root/frame).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.is_file():
+                raise ValueError('Preferred scene evidence frame missing or outside project')
+        if any(isinstance(scene[k],bool) or not isinstance(scene[k],(int,float)) or not math.isfinite(scene[k]) for k in ('start','end')) or scene['start']<0 or scene['end']<=scene['start'] or scene['end']>asset['duration_seconds']:
+            raise ValueError('Preferred scene range is outside reviewed media')
+    return preferred
+
+
+def _free_scene_intervals(start,end,used):
+    """Return only still-unused source ranges, including gaps before reservations."""
+    free=[];cursor=start
+    for a,b in sorted(used):
+        if b<=cursor:continue
+        if a>=end:break
+        if a>cursor:free.append((cursor,min(a,end)))
+        cursor=max(cursor,b)
+        if cursor>=end:break
+    if cursor<end:free.append((cursor,end))
+    return free
+
+
+def _tail_fits_one_scene(bank,records,beat,required,used,budget,chosen,start,take,tail):
+    """One-step lookahead prevents a 30..59-frame remainder needing two cuts."""
+    selected_sha=records[chosen['asset']]['sha256']
+    for scene in bank['scenes']:
+        if not scene.get('review_note') or not scene.get('frame_evidence'):continue
+        if beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']:continue
+        if required and required[0] not in scene['tags']:continue
+        if not (set(beat['tags'])|set(required[:1]))&set(scene['tags']):continue
+        sha=records[scene['asset']]['sha256'];intervals=list(used.get(sha,[]))
+        if sha==selected_sha:intervals.append((start,start+take/30))
+        remaining_budget=budget-sum(b-a for a,b in intervals)
+        if remaining_budget<tail/30-.0001:continue
+        if any(b-a>=tail/30-.0001 for a,b in _free_scene_intervals(scene['start'],scene['end']-.04,intervals)):
+            return True
+    return False
+
+
 def match(project):
     """Match narrated beats to visually annotated ranges; emit gaps, never loops."""
     root=Path(project);config=read(root/'episode.json');brief=read(root/'brief.json');bank=read(root/'shot-bank.json');timing=read(root/'voice/timing.json')
@@ -174,6 +229,9 @@ def match(project):
     for row in records.values():
         if row.get('status')!='downloaded_and_decode_verified' or digest(row['file'])!=row['sha256']:raise ValueError('Unverified asset')
     evidence=evidence_map(root)
+    continuity=config.get('continuity_edit',False)
+    if not isinstance(continuity,bool):raise ValueError('continuity_edit must be boolean')
+    preferences=[_preferred_scene_ids(beat,bank,records,root) for beat in brief['beats']]
     from .editorial_timeline import section_windows,original_shots
     windows=section_windows(timing);narration={w['clause']:w for w in windows if w['mode']=='narration'}
     originals,used=original_shots(brief,bank,records,timing,root=root)
@@ -200,7 +258,7 @@ def match(project):
             raise ValueError('Shot pacing must be 0.6..3.5 seconds')
         required=list(beat.get('must_show_tags',[]))
         if any(not isinstance(t,str) or not t for t in required):raise ValueError('Required visual tags must be nonempty strings')
-        n=max(1,math.ceil(total/shot_limit));parts=[]
+        n=max(1,math.ceil(total/shot_limit));parts=[];previous_scene=None;previous_source_end=None
         remaining=round(total*30);part=0
         while remaining>0:
             frames=min(remaining,math.ceil(total*30/n));duration=frames/30;candidates=[]
@@ -222,14 +280,32 @@ def match(project):
                 intervals=sorted(used.get(asset['sha256'],[]))
                 # Short reviewed windows remain usable: fit to the next free
                 # interval instead of requiring every slot to be equally long.
-                free_end=end-.04
-                for a,b in intervals:
-                    if b<=start+.0001:continue
-                    if a-start>=min(18,remaining)/30-.0001:
-                        free_end=min(free_end,a);break
-                    start=max(start,b)
+                free_end=end-.04;is_continuation=False
+                if continuity:
+                    free=_free_scene_intervals(start,free_end,intervals)
+                    # Prefer the exact next frame in the same inspected moment.
+                    # A reserved original-sound interval cannot be crossed.
+                    contiguous=[(a,b) for a,b in free if b-a>=min(18,remaining)/30-.0001 and scene['id']==previous_scene and previous_source_end is not None and abs(a-previous_source_end)<=1e-6]
+                    candidates_free=contiguous or [(a,b) for a,b in free if b-a>=min(30,remaining)/30-.0001]
+                    if not candidates_free:continue
+                    start,free_end=candidates_free[0];is_continuation=bool(contiguous) and not beat.get('quote')
+                else:
+                    for a,b in intervals:
+                        if b<=start+.0001:continue
+                        if a-start>=min(18,remaining)/30-.0001:
+                            free_end=min(free_end,a);break
+                        start=max(start,b)
                 available=min(free_end-start,source_budget)
                 take=min(frames,max(0,math.floor(available*30+1e-6)))
+                if continuity:
+                    # Leave at least a full second for a different final shot.
+                    # A short continuation can safely join the preceding shot;
+                    # a new <1s fragment cannot masquerade as breathing room.
+                    if 0<remaining-take<30:take=remaining-30
+                    tail=remaining-take
+                    if 30<=tail<60 and not _tail_fits_one_scene(bank,records,beat,required[1:],used,config.get('max_source_seconds',24),scene,start,take,tail):
+                        take=remaining-60
+                    if take<30 and not is_continuation and remaining>=30:continue
                 # Do not strand a 1–17 frame tail: that becomes a visible flash
                 # even though the source intervals themselves are valid.
                 if 0<remaining-take<18:take=remaining-18
@@ -240,12 +316,16 @@ def match(project):
                 if part==0 and scene['id'] not in scene_last_clause:score+=25
                 elif scene_last_clause.get(scene['id'])==i:score+=8
                 score-=(frames-take)*.04
-                candidates.append((score,scene,start,take))
+                preferred=preferences[i]
+                priority=(len(preferred)-preferred.index(scene['id'])) if scene['id'] in preferred else 0
+                rank=(priority,int(is_continuation),score) if continuity else (priority,0,score)
+                candidates.append((rank,scene,start,take))
             if not candidates:
                 gaps.append({'clause':i,'tags':beat['tags'],'seconds':remaining/30,'reason':'no_unused_matching_visual',
                              'query':f"{brief['search_name']} {' '.join(beat['tags'])} real footage"});break
             _,scene,start,frames=max(candidates,key=lambda c:c[0]);duration=frames/30;asset=records[scene['asset']]
             used.setdefault(asset['sha256'],[]).append((start,start+duration));last_asset=scene['asset']
+            previous_scene=scene['id'];previous_source_end=start+duration
             scene_last_clause[scene['id']]=i
             if required:required.pop(0)
             capture=None
@@ -274,8 +354,14 @@ def match(project):
     if gaps:raise ValueError(f'{len(gaps)} visual gaps; execute research/gaps.json before rendering')
     for section in sections:section.update(narration[section['clause']])
     sections+=originals;sections.sort(key=lambda s:s['start_frame'])
+    uncoalesced_shots=sum(len(s['shots']) for s in sections)
+    if continuity:
+        from .shot_rhythm import coalesce_continuous_shots
+        sections=coalesce_continuous_shots(sections)
     plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
-    write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, diversity preference, hash/range exclusion','automatic':True})
+    write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, ordered reviewed-scene preferences, hash/range exclusion','automatic':True,
+        'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),
+        'continuity_note':'Contiguous source ranges and unchanged graphics may share one render job; this is not a measured improvement in visual quality' if continuity else 'Legacy diversity preference; no coalescing'})
     return {'shots':sum(len(s['shots']) for s in sections),'matches':len(matches),'gaps':0}
 
 

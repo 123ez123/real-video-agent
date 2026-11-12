@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-13",
+  "file": "runs\\iteration-lab\\round-02\\rendered\\one-minute-final.mp4",
+  "sha256": "0ed42d610173e84b1d19f729a8b087551c97b28b5592ae2196b26993d1db1faa",
+  "status": "visual_and_signal_pass",
+  "final_hash_binding_verified": true,
+  "duration_seconds": 70.93333333333334,
+  "subjective_listening_verified": false,
+  "visual_findings": [
+    "Reviewed all eleven narrated claim openings and midpoints, both source-window entry/middle/exit and seven continuous-capture boundaries from the actual final MP4.",
+    "Both original-audio windows retain full-frame source footage with the small original-audio badge and source attribution; narration headings/subtitles/chapter progress are absent.",
+    "Riley preserves the daylight-to-evening-to-night change. Meng dense samples every 0.45 s confirm two mesh sweeps and material restoration across original shot sequencing; no added cut interrupts a sweep.",
+    "The room criticism now visibly pairs leaf wording with a leaf detail, and includes curtain/window-wide views; English original criticism and author acknowledgement remain visible.",
+    "Ending now follows one Meng apartment source forward through sunlit room and finished desk, replacing R1 four alternating Shun/Meng fragments and its return to the early prompt screen.",
+    "No capture scaling reset observed at the seven same-capture boundaries; source plane movement remains continuous even when summary/headline or background video changes."
+  ],
+  "upward_changes": [
+    {
+      "area": "Narrative purpose of breathing windows",
+      "evidence": "Both windows now have specific observation prompts, and the following clauses reconnect to the visual evidence. R1 had no explicit observation instruction."
+    },
+    {
+      "area": "Ending coherence",
+      "evidence": "R2 ending: Meng source 43.08..46.28 then 46.58..49.78; R1 ending alternated Shun/Meng/Shun/Meng with a 0.6 s final fragment."
+    },
+    {
+      "area": "Fewer very brief content runs",
+      "evidence": "Content-run analysis reports 0 runs below 1 s versus 3 in R1; 24 content runs versus 26. These are content-run counts, not the 25 versus 34 render segment counts."
+    }
+  ],
+  "non_regression_checks": {
+    "source_window_seconds": 12.1,
+    "tempo_ratio": 1.0,
+    "repeated_source_interval_overlaps": [],
+    "screenshot_boundaries_checked": 7,
+    "source_audio_signal_checks": [
+      {
+        "asset": "riley",
+        "correlation": 0.9997586204583074,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      },
+      {
+        "asset": "meng",
+        "correlation": 0.9997602421054742,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      }
+    ],
+    "capture_continuity": [
+      {
+        "boundary": 27.133333333333333,
+        "capture": "Riley Brown",
+        "differences": [
+          1.7775652408599854,
+          1.0923287868499756,
+          1.2979485988616943
+        ],
+        "boundary_to_adjacent_ratio": 0.6145084083223339,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 30.066666666666666,
+        "capture": "maggie",
+        "differences": [
+          1.3812617063522339,
+          0.8011253476142883,
+          0.24057692289352417
+        ],
+        "boundary_to_adjacent_ratio": 0.5799953360974407,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 32.0,
+        "capture": "maggie",
+        "differences": [
+          1.3555505275726318,
+          0.1721123307943344,
+          0.6834126710891724
+        ],
+        "boundary_to_adjacent_ratio": 0.1269685838288403,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 33.5,
+        "capture": "maggie",
+        "differences": [
+          1.2819241285324097,
+          0.8924714922904968,
+          0.6709849238395691
+        ],
+        "boundary_to_adjacent_ratio": 0.6961968126087372,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 34.6,
+        "capture": "maggie",
+        "differences": [
+          1.920592188835144,
+          0.23691391944885254,
+          0.5978713631629944
+        ],
+        "boundary_to_adjacent_ratio": 0.12335461990634404,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 36.7,
+        "capture": "maggie",
+        "differences": [
+          1.4899704456329346,
+          0.02372710593044758,
+          0.17211131751537323
+        ],
+        "boundary_to_adjacent_ratio": 0.015924548033815787,
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 42.166666666666664,
+        "capture": "KanadaKid19",
+        "differences": [
+          1.5943989753723145,
+          0.5579119920730591,
+          0.3497900366783142
+        ],
+        "boundary_to_adjacent_ratio": 0.34991993891791034,
+        "offset_contiguous": true
+      }
+    ]
+  },
+  "tradeoffs_and_limits": [
+    "Same-asset source jumps increased from 15 to 17; do not claim that every cut or jump metric improved. Windows intentionally enter/exit reserved source ranges.",
+    "The 1.1 s Shun shot immediately before the final Meng sequence remains a brisk transition. The stronger ending benefit applies to the final clause itself.",
+    "R2 retains R1 dense screenshot footnotes. R3 packaging module addresses this pending improvement; it is not a new R2 regression.",
+    "Signal correlation and silent-stem checks are not subjective listening. No claim is made that passion, pronunciation, music taste or speech intelligibility was heard and approved."
+  ],
+  "evidence_files": [
+    "runs/iteration-lab/review/r2/sampled.json",
+    "runs/iteration-lab/review/r2/contact.jpg",
+    "runs/iteration-lab/review/r2/mesh-contact.jpg"
+  ],
+  "blocking_findings": []
+}
