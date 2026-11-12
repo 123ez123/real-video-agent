@@ -2,9 +2,9 @@
 
 当前阶段：**关键词入口已接入带进度记录的自动调度器：选题、检索、下载、原帖截图、逐句配画面、配音、剪辑、素材不足补搜和审核返工。宿主 Agent 执行搜索/截图/视觉判断，本地程序执行确定性阶段；尚不是脱离宿主 Agent 的无人值守服务。**
 
-最新代码回归：323 passed、14 skipped、83 subtests passed。通用调度入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，第四条完整实跑见 [EPISODE_V4.md](docs/EPISODE_V4.md)。
+最新代码回归：424 passed、14 skipped、83 subtests passed（2026-11-13 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，本轮 Blender 制作记录见 [EPISODE_V5.md](docs/EPISODE_V5.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
 
-用户同意现阶段保留加速测试、优先打通链路。第四条将文案缩到 363 字，保留 +18% TTS，额外压缩约 1.045 倍（第三条约 1.172 倍）；视频素材未额外倍速。激情与自然度仍未实际听审，不能把技术检查当成听感验收。
+新项目默认亮绿 electric_lime 包装及 expressive_natural 分句配音；不同句子分别控制语速、音高和停顿，全局额外加速最多 3%。本轮旁白实测 57.18 秒、atempo=1.0，视频素材不额外倍速。同截图跨句采用连续运动层并检查真实成片切点。激情和自然度仍需实际听审，不能用技术检查替代。
 
 ```powershell
 .venv/Scripts/python.exe -X utf8 -m real_video_agent autopilot start runs/new-topic --keywords "近期 AI 模型的社区真实测试" --as-of-date YYYY-MM-DD --free-online

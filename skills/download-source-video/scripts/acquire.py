@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single-source acquisition; standard downloader only, no access bypass."""
 import argparse,datetime,hashlib,json,pathlib,subprocess,sys,urllib.request,urllib.parse,ipaddress,shutil,math
-from real_video_agent.download_support import write_json, digest, classify_failure, run_logged, artifact_inventory
+from real_video_agent.download_support import write_json, digest, classify_failure, run_logged, artifact_inventory, media_identity_matches
 
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def url(s):
@@ -18,9 +18,10 @@ class PublicRedirect(urllib.request.HTTPRedirectHandler):
   return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--url');p.add_argument('--page',required=True);p.add_argument('--author',required=True);p.add_argument('--title');p.add_argument('--rights-note',default='not_determined');p.add_argument('--footage-type',default='unreviewed');p.add_argument('--out',required=True);p.add_argument('--direct',action='store_true');p.add_argument('--verify-file');p.add_argument('--max-bytes',type=int,default=500*1024*1024);p.add_argument('--max-height',type=int);p.add_argument('--inspect-only',action='store_true');p.add_argument('--download-timeout',type=int,default=600);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--url');p.add_argument('--page',required=True);p.add_argument('--author',required=True);p.add_argument('--title');p.add_argument('--expected-media-id');p.add_argument('--rights-note',default='not_determined');p.add_argument('--footage-type',default='unreviewed');p.add_argument('--out',required=True);p.add_argument('--direct',action='store_true');p.add_argument('--verify-file');p.add_argument('--max-bytes',type=int,default=500*1024*1024);p.add_argument('--max-height',type=int);p.add_argument('--inspect-only',action='store_true');p.add_argument('--download-timeout',type=int,default=600);a=p.parse_args()
  if a.max_bytes<=0 or a.download_timeout<=0 or (a.max_height is not None and a.max_height<=0):raise ValueError('Limits must be positive')
  if a.inspect_only and (a.direct or a.verify_file):raise ValueError('Inspect-only uses the standard metadata extractor')
+ if a.expected_media_id is not None and (not a.expected_media_id or a.direct or a.verify_file):raise ValueError('Expected media identity requires a standard extractor download; direct/file verification cannot establish it')
  url(a.page)
  if not a.verify_file: url(a.url or '')
  out=pathlib.Path(a.out).resolve()
@@ -60,7 +61,9 @@ def main():
    pre=run_logged(inspect,out/'preflight-private.log',120);(out/'preflight.log').write_text(pre.stderr,encoding='utf-8')
    if pre.returncode:raise RuntimeError('Metadata inspection failed: '+pre.stderr[-4000:])
    metadata=json.loads(pre.stdout);write_json(out/'preflight-private.json',metadata)
+   rec['expected_media_id']=a.expected_media_id
    rec['preflight']={k:metadata.get(k) for k in ['id','title','uploader','uploader_id','webpage_url','duration','width','height','format_id','availability']};save()
+   if a.expected_media_id and (metadata.get('id') is None or str(metadata['id'])!=a.expected_media_id):raise ValueError('Source media identity mismatch during preflight: expected '+a.expected_media_id+', observed '+str(metadata.get('id')))
    rec['available_formats']=[{k:f.get(k) for k in ('format_id','ext','width','height','fps','vcodec','acodec','filesize','filesize_approx','has_drm')} for f in metadata.get('formats',[])]
    rec['observed_title']=a.title or metadata.get('title')
    rec['source_title']=metadata.get('title');rec['source_author']=metadata.get('uploader');save()
@@ -87,6 +90,8 @@ def main():
    info=out/'source.info.json'
    if info.exists():
     metadata=json.loads(info.read_text(encoding='utf-8'));rec['extracted_metadata']={k:metadata.get(k) for k in ['id','title','uploader','uploader_id','webpage_url','duration','extractor','upload_date','license']}
+   save()
+   if not media_identity_matches(rec,a.expected_media_id):raise ValueError('Source media identity mismatch after download: expected '+a.expected_media_id+', observed '+str(rec.get('extracted_metadata',{}).get('id')))
   if f.stat().st_size>a.max_bytes:raise RuntimeError('File exceeds maximum bytes')
   rec.update(file=str(f),size_bytes=f.stat().st_size,sha256=digest(f))
   reject_html(f)

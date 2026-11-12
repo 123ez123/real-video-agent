@@ -1,0 +1,313 @@
+{
+  "matches": [
+    {
+      "clause": 0,
+      "scene_id": "shun-desk-open",
+      "source_start": 0.12,
+      "duration": 1.8666666666666667,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 0,
+      "scene_id": "shun-desk-open",
+      "source_start": 1.9866666666666668,
+      "duration": 0.9,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 0,
+      "scene_id": "shun-desk-dive",
+      "source_start": 3.02,
+      "duration": 1.8666666666666667,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 0,
+      "scene_id": "shun-book-world",
+      "source_start": 6.22,
+      "duration": 0.9,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 1,
+      "scene_id": "riley-keyboard",
+      "source_start": 5.05,
+      "duration": 2.033333333333333,
+      "tag_overlap": [
+        "detail",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 1,
+      "scene_id": "riley-keyboard",
+      "source_start": 7.083333333333333,
+      "duration": 1.5,
+      "tag_overlap": [
+        "detail",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 1,
+      "scene_id": "riley-timeline",
+      "source_start": 28.5,
+      "duration": 1.9333333333333333,
+      "tag_overlap": [
+        "detail",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 1,
+      "scene_id": "riley-timeline",
+      "source_start": 30.433333333333334,
+      "duration": 0.6,
+      "tag_overlap": [
+        "detail",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 2,
+      "scene_id": "riley-nightwide",
+      "source_start": 18.5,
+      "duration": 2.7,
+      "tag_overlap": [
+        "room",
+        "night",
+        "light"
+      ]
+    },
+    {
+      "clause": 2,
+      "scene_id": "riley-nightwide",
+      "source_start": 21.2,
+      "duration": 2.033333333333333,
+      "tag_overlap": [
+        "room",
+        "night",
+        "light"
+      ]
+    },
+    {
+      "clause": 2,
+      "scene_id": "riley-daywide",
+      "source_start": 1.5,
+      "duration": 0.6666666666666666,
+      "tag_overlap": [
+        "room",
+        "light"
+      ]
+    },
+    {
+      "clause": 3,
+      "scene_id": "riley-screenwork",
+      "source_start": 13.48,
+      "duration": 2.9,
+      "tag_overlap": [
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 3,
+      "scene_id": "riley-screenwork",
+      "source_start": 16.38,
+      "duration": 1.8666666666666667,
+      "tag_overlap": [
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 3,
+      "scene_id": "riley-screenprompt",
+      "source_start": 8.85,
+      "duration": 1.0333333333333334,
+      "tag_overlap": [
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 4,
+      "scene_id": "room-establishing",
+      "source_start": 0.8,
+      "duration": 1.9333333333333333,
+      "tag_overlap": [
+        "room",
+        "light"
+      ]
+    },
+    {
+      "clause": 4,
+      "scene_id": "room-wide",
+      "source_start": 12.6,
+      "duration": 1.9333333333333333,
+      "tag_overlap": [
+        "room",
+        "light"
+      ]
+    },
+    {
+      "clause": 5,
+      "scene_id": "room-leaf",
+      "source_start": 9.2,
+      "duration": 1.5,
+      "tag_overlap": [
+        "detail"
+      ]
+    },
+    {
+      "clause": 5,
+      "scene_id": "room-wide",
+      "source_start": 14.533333333333333,
+      "duration": 1.1,
+      "tag_overlap": [
+        "light",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 5,
+      "scene_id": "room-dust",
+      "source_start": 5.05,
+      "duration": 2.1,
+      "tag_overlap": [
+        "light",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 5,
+      "scene_id": "room-lamp",
+      "source_start": 15.9,
+      "duration": 1.5333333333333334,
+      "tag_overlap": [
+        "light",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 8,
+      "scene_id": "meng-views",
+      "source_start": 19.58,
+      "duration": 2.8333333333333335,
+      "tag_overlap": [
+        "camera",
+        "materials"
+      ]
+    },
+    {
+      "clause": 8,
+      "scene_id": "meng-views",
+      "source_start": 22.41333333333333,
+      "duration": 1.2333333333333334,
+      "tag_overlap": [
+        "camera",
+        "materials"
+      ]
+    },
+    {
+      "clause": 8,
+      "scene_id": "meng-lighting",
+      "source_start": 23.85,
+      "duration": 1.6,
+      "tag_overlap": [
+        "light",
+        "materials"
+      ]
+    },
+    {
+      "clause": 9,
+      "scene_id": "shun-flower-world",
+      "source_start": 10.22,
+      "duration": 1.9333333333333333,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 9,
+      "scene_id": "shun-flower-world",
+      "source_start": 12.153333333333334,
+      "duration": 1.3333333333333333,
+      "tag_overlap": [
+        "cinematic",
+        "world"
+      ]
+    },
+    {
+      "clause": 9,
+      "scene_id": "meng-clay-intro",
+      "source_start": 1.1,
+      "duration": 0.6,
+      "tag_overlap": [
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 10,
+      "scene_id": "shun-desk-end",
+      "source_start": 15.85,
+      "duration": 2.2333333333333334,
+      "tag_overlap": [
+        "scene",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 10,
+      "scene_id": "meng-prompt-screen",
+      "source_start": 5.3,
+      "duration": 2.5,
+      "tag_overlap": [
+        "scene",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 10,
+      "scene_id": "shun-book-world",
+      "source_start": 7.12,
+      "duration": 2.5,
+      "tag_overlap": [
+        "scene",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 10,
+      "scene_id": "meng-prompt-screen",
+      "source_start": 7.8,
+      "duration": 2.1,
+      "tag_overlap": [
+        "scene",
+        "cinematic"
+      ]
+    },
+    {
+      "clause": 10,
+      "scene_id": "shun-desk-return",
+      "source_start": 14.22,
+      "duration": 0.6,
+      "tag_overlap": [
+        "scene",
+        "cinematic"
+      ]
+    }
+  ],
+  "method": "exact semantic tags from agent-inspected frames, diversity preference, hash/range exclusion",
+  "automatic": true
+}

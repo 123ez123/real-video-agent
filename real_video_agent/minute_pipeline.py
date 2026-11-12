@@ -19,7 +19,9 @@ from PIL import Image, ImageDraw, ImageFont
 from .download_support import digest, write_json
 from .minute_voice import prepare, write_wav
 
-BG='#101719';WHITE='#f5f2e9';MUTED='#aab8b7';ACCENT='#f2b357';TEAL='#7ed8c4'
+BG='#101113';WHITE='#f1f2ed';MUTED='#a5a8a5';ACCENT='#d1fe17';TEAL='#d1fe17'
+THEMES={'electric_lime':dict(bg=BG,white=WHITE,muted=MUTED,accent=ACCENT,teal=TEAL),
+        'warm_amber':dict(bg='#101719',white='#f5f2e9',muted='#aab8b7',accent='#f2b357',teal='#7ed8c4')}
 
 
 def run(args, *, cwd=None, log=None, timeout=600):
@@ -57,7 +59,10 @@ def screenshot_text_layout(value):
     return lines,min(460,490-45*len(lines))
 
 
-def graphic(shot,index,total,path):
+def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True):
+    palette=THEMES.get(shot.get('theme','electric_lime'))
+    if palette is None:raise ValueError('Unknown editorial theme')
+    BG,WHITE,MUTED,ACCENT,TEAL=(palette[k] for k in ('bg','white','muted','accent','teal'))
     card=shot['kind']=='card'
     im=Image.new('RGBA',(1920,1080),BG if card or shot['kind']=='document' else (0,0,0,0));d=ImageDraw.Draw(im)
     if not card:
@@ -66,38 +71,35 @@ def graphic(shot,index,total,path):
             d.line((0,y,1919,y),fill=(5,12,15,int(180*(1-y/180))))
         for y in range(830,1080):
             d.line((0,y,1919,y),fill=(5,12,15,int(190*(y-830)/250)))
-    d.rectangle((62,47,68,79),fill=ACCENT)
-    text(d,(86,45),shot.get('brand','一分钟 · 看懂 AI'),27,WHITE,True)
-    text(d,(1380,47),shot.get('label','SKILD S1  /  公开演示解读'),23,MUTED)
-    text(d,(70,114),shot['phase'],24,TEAL,True)
+    d.rectangle((62,40,68,67),fill=ACCENT)
+    text(d,(82,36),shot.get('brand','一分钟 · 看懂 AI'),23,WHITE,True)
+    text(d,(420,39),shot['phase'],20,TEAL,True)
+    if card:text(d,(1380,40),shot.get('label','真实素材 / 来源核验'),20,MUTED)
     if not card:
-        text(d,(70,151),shot.get('headline',''),54,WHITE,True)
+        if headline_layer:draw_headline(d,shot)
         text(d,(72,899),shot['credit'],23,WHITE)
         if shot.get('footage_label'):
             label=shot['footage_label']
-            d.rounded_rectangle((1370,103,1895,143),radius=8,fill=(8,14,22,230))
-            text(d,(1384,109),label,23,WHITE,True)
-        if shot.get('energetic'):
-            width=min(1550,80+len(shot.get('headline',''))*58)
-            d.rounded_rectangle((58,145,width,234),radius=12,fill=(7,13,20,220))
-            text(d,(78,153),shot.get('headline',''),59,ACCENT,True)
+            label_width=min(680,round(font(20).getlength(label))+28)
+            x=1855-label_width
+            d.rounded_rectangle((x,36,1855,72),radius=7,fill=(16,17,19,200))
+            text(d,(x+14,40),label,20,MUTED)
         if shot.get('quote'):
             q=shot['quote'];d.rounded_rectangle((1100,330,1850,740),radius=20,fill=(12,20,27,239))
             text(d,(1140,362),q.get('label','社区反馈 · 中文摘要'),27,TEAL,True)
             for j,line in enumerate(q['lines']):text(d,(1140,427+j*62),line,38,WHITE,True)
             text(d,(1140,665),q['author'],25,MUTED)
         if shot.get('community_capture'):
-            c=shot['community_capture'];screen=Image.open(c['path']).convert('RGBA')
-            if c.get('crop'):screen=screen.crop(c['crop'])
-            summary_lines,max_height=screenshot_text_layout(c['summary'])
+            c=shot['community_capture']
+            summary_lines,_=screenshot_text_layout(c['summary'])
             panel_width=1600 if shot['kind']=='document' else 1020
-            screen.thumbnail((panel_width,max_height),Image.Resampling.LANCZOS)
-            factor=min(panel_width/screen.width,max_height/screen.height)
-            screen=screen.resize((round(screen.width*factor),round(screen.height*factor)),Image.Resampling.LANCZOS)
-            x=60;y=330
-            d.rounded_rectangle((x-18,y-65,x+panel_width+18,844),radius=18,fill=(8,14,22,244))
-            text(d,(x,y-49),'社区原帖截图  /  '+c['author']+'  /  '+c['date'],27,TEAL,True)
-            im.alpha_composite(screen,(x,y))
+            screen=capture_plane(shot)
+            x,y=capture_origin(shot,screen)
+            if shot['kind']=='document':panel_width=screen.width
+            panel_bottom=min(844,y+screen.height+38+len(summary_lines)*45)
+            d.rounded_rectangle((x-18,y-65,x+panel_width+18,panel_bottom),radius=18,fill=(8,14,22,244))
+            text(d,(x,y-49),'原帖  /  '+c['author']+'  /  '+c['date'],23,TEAL,True)
+            if screenshot_layer:im.alpha_composite(screen.convert('RGBA'),(x,y))
             for line_no,line in enumerate(summary_lines):
                 text(d,(x+15,y+screen.height+18+line_no*45),line,35,ACCENT,True)
             text(d,(72,865),'社区个案，非统计结论  ·  截图保留原文，中文为本片摘要',23,WHITE)
@@ -169,6 +171,26 @@ def graphic(shot,index,total,path):
     im.save(path)
 
 
+def draw_headline(draw,shot):
+    palette=THEMES[shot.get('theme','electric_lime')]
+    headline=shot.get('headline','')
+    text(draw,(70,109),headline,46,palette['white'],True)
+    emphasis=shot.get('headline_accent')
+    if emphasis:
+        if emphasis not in headline:raise ValueError('Headline emphasis must occur in the headline')
+        text(draw,(70+font(46,True).getlength(headline.split(emphasis,1)[0]),109),emphasis,46,palette['accent'],True)
+
+
+def headline_graphic(shot,path):
+    im=Image.new('RGBA',(1920,1080),(0,0,0,0))
+    draw_headline(ImageDraw.Draw(im),shot);im.save(path)
+
+
+def headline_filter(shot):
+    """Four-frame title entrance, once per clause; evidence/chrome stay fixed."""
+    return 'format=rgba'+(',fade=t=in:st=0:d=0.133333:alpha=1' if shot.get('headline_enter') else '')
+
+
 def stamp(s):
     ticks=round(s*100);return f'{ticks//360000}:{ticks//6000%60:02}:{ticks//100%60:02}.{ticks%100:02}'
 
@@ -183,14 +205,76 @@ def caption_chunks(text_value,limit=19):
     return result
 
 
-def still_motion_filter(frames, *, alpha=False, offset_frames=0):
-    """Slow 3% push-in; content stays inside the renderer's safe margins."""
-    if frames<=0:raise ValueError('Motion needs positive frame count')
-    if alpha:
-        duration=frames/30
-        offset=offset_frames/30
-        return f"scale=w='iw*(1+0.03*(t+{offset:.8f})/{duration:.8f})':h='ih*(1+0.03*(t+{offset:.8f})/{duration:.8f})':eval=frame,crop=1920:1080:(iw-1920)/2:(ih-1080)/2,format=rgba"
-    return f"zoompan=z='1+0.03*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30,format=yuv420p"
+def capture_plane(shot):
+    """Opaque evidence plane, inset so a 3% push never crops original text.
+
+    Chrome is rendered separately and never enters the animation filter. The
+    group reserves one height even when adjacent narration summaries change.
+    """
+    c=shot['community_capture']
+    with Image.open(c['path']) as original:
+        screen=original.convert('RGB')
+    if c.get('crop'):screen=screen.crop(c['crop'])
+    max_width=1600 if shot['kind']=='document' else 1020
+    _,height=screenshot_text_layout(c['summary'])
+    max_height=shot.get('motion_panel_height',height)+(70 if shot['kind']=='document' else 0)
+    factor=min(max_width/screen.width,max_height/screen.height)
+    width=max(2,int(screen.width*factor)//2*2)
+    height=max(2,int(screen.height*factor)//2*2)
+    plane=Image.new('RGB',(width,height),(8,14,22))
+    factor=min(width*.96/screen.width,height*.96/screen.height)
+    screen=screen.resize((max(1,round(screen.width*factor)),max(1,round(screen.height*factor))),Image.Resampling.LANCZOS)
+    plane.paste(screen,((width-screen.width)//2,(height-screen.height)//2))
+    return plane
+
+
+def capture_origin(shot,plane):
+    return ((1920-plane.width)//2,260) if shot['kind']=='document' else (60,330)
+
+
+def assign_motion_groups(shots):
+    """Give contiguous identical evidence one absolute clock, across clauses.
+
+    Geometry changes (document vs inset video) intentionally start a new group;
+    headlines, summaries, background cuts and clause IDs do not reset motion.
+    """
+    groups=[];last_key=None
+    for i,shot in enumerate(shots):
+        c=shot.get('community_capture')
+        if c:
+            actual=digest(c['path'])
+            if c.get('sha256') and c['sha256']!=actual:raise ValueError('Screenshot changed after review')
+            c['sha256']=actual
+            key=(actual,tuple(c.get('crop') or ()),shot['kind'])
+        else:key=('single',i)
+        contiguous=bool(i and shots[i-1]['end_frame']==shot['start_frame'])
+        if key!=last_key or not contiguous:groups.append([])
+        groups[-1].append(shot);last_key=key
+    for index,group in enumerate(groups):
+        first=group[0]['start_frame'];last=group[-1]['end_frame']
+        if last<=first:raise ValueError('Motion group needs positive frame count')
+        heights=[screenshot_text_layout(s['community_capture']['summary'])[1] for s in group if s.get('community_capture')]
+        for shot in group:
+            shot.update(motion_group_id=index,motion_group_frames=last-first,motion_offset_frames=shot['start_frame']-first)
+            if heights:shot['motion_panel_height']=min(heights)
+    return shots
+
+
+def still_motion_filter(frames, *, alpha=False, offset_frames=0, size=(1920,1080)):
+    """Fixed geometry and an absolute frame clock prevent segment-boundary jumps.
+
+    Dynamic scale -> crop -> overlay renegotiates geometry at each segment's
+    first frame. Supersampled fixed-size zoompan instead keeps output dimensions
+    constant and reduces integer crop rounding to quarter-output-pixel steps.
+    """
+    if not isinstance(frames,int) or frames<=0:raise ValueError('Motion needs positive integer frame count')
+    if not isinstance(offset_frames,int) or not 0<=offset_frames<frames:raise ValueError('Motion offset outside group')
+    if alpha:raise ValueError('Animate an opaque image plane; keep transparent chrome fixed')
+    width,height=size
+    if any(not isinstance(v,int) or v<=0 for v in size):raise ValueError('Motion dimensions must be positive integers')
+    return (f"scale={width*4}:{height*4}:flags=lanczos,format=yuv444p,"
+            f"zoompan=z='1+0.03*(on+{offset_frames})/{max(1,frames-1)}':"
+            f"x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={width}x{height}:fps=30,setsar=1,format=yuv420p")
 
 
 def subtitles(timing,out,limit=19):
@@ -290,6 +374,16 @@ def source_video_filter(shot):
     return prefix+scale+',setsar=1,fps=30[v];'
 
 
+def video_composite_filter(shot,motion=None):
+    """Keep source, fixed chrome, moving evidence and title entrance separate."""
+    graph=source_video_filter(shot)+'[v][1:v]overlay=0:0:shortest=1[b];'
+    if motion:
+        graph+=f'[2:v]{motion}[s];[b][s]overlay=60:330:shortest=1[base];'
+        title_input=3;base='base'
+    else:title_input=2;base='b'
+    return graph+f'[{title_input}:v]{headline_filter(shot)}[title];[{base}][title]overlay=0:0:shortest=1,format=yuv420p[out]'
+
+
 def render(project, *, synthesize=False, acquire=False, free_online=False):
     project=Path(project).resolve();project.mkdir(exist_ok=True)
     if acquire:
@@ -319,18 +413,39 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
                           'motion_group_frames':last_frame-first_frame,'motion_offset_frames':begin-first_frame})
     if shots[0]['start_frame']!=0 or shots[-1]['end_frame']!=1800 or any(s['end_frame']!=shots[i+1]['start_frame'] for i,s in enumerate(shots[:-1])):
         raise ValueError('Timeline must exactly cover 1800 continuous frames')
+    assign_motion_groups(shots)
+    for i,shot in enumerate(shots):
+        shot['headline_enter']=shot['kind']=='video' and (i==0 or shot['clause']!=shots[i-1]['clause'])
     intervals=validate_ranges(shots,assets)
     out=project/'rendered';out.mkdir(exist_ok=True)
     write_json(out/'timeline.json',{'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
     for i,shot in enumerate(shots):
-        overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay)
+        overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay,screenshot_layer=False,headline_layer=shot['kind']!='video')
+        title_path=out/f'title-{i:03}.png'
+        if shot['kind']=='video':headline_graphic(shot,title_path)
         target=out/f'shot-{i:03}.mp4';frames=shot['end_frame']-shot['start_frame']
-        if shot['kind'] in ('card','document'):
+        capture=shot.get('community_capture')
+        if capture:
+            plane=capture_plane(shot);plane_path=out/f'evidence-{i:03}.png';plane.save(plane_path)
+            motion=still_motion_filter(shot['motion_group_frames'],offset_frames=shot['motion_offset_frames'],size=plane.size)
+            if shot['kind']=='document':
+                x,y=capture_origin(shot,plane)
+                args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',overlay,
+                      '-loop','1','-framerate','30','-i',plane_path,
+                      '-filter_complex',f'[1:v]{motion}[s];[0:v][s]overlay={x}:{y}:shortest=1,format=yuv420p[out]',
+                      '-map','[out]','-frames:v',frames]
+            else:
+                args=['ffmpeg','-v','error','-y','-ss',shot['source_start'],'-i',assets[shot['asset']]['file'],
+                      '-loop','1','-framerate','30','-i',overlay,'-loop','1','-framerate','30','-i',plane_path,
+                      '-loop','1','-framerate','30','-i',title_path,
+                      '-filter_complex',video_composite_filter(shot,motion),
+                      '-map','[out]','-frames:v',frames]
+        elif shot['kind']=='card':
             args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',overlay,'-vf',still_motion_filter(frames),'-frames:v',frames]
         else:
-            overlay_chain='[1:v]'+still_motion_filter(shot['motion_group_frames'],alpha=True,offset_frames=shot['motion_offset_frames'])+'[g];' if shot.get('community_capture') or shot.get('quote') else '[1:v]format=rgba[g];'
             args=['ffmpeg','-v','error','-y','-ss',shot['source_start'],'-i',assets[shot['asset']]['file'],'-loop','1','-framerate','30','-i',overlay,
-                  '-filter_complex',source_video_filter(shot)+overlay_chain+'[v][g]overlay=0:0:shortest=1,format=yuv420p[out]',
+                  '-loop','1','-framerate','30','-i',title_path,
+                  '-filter_complex',video_composite_filter(shot),
                   '-map','[out]','-frames:v',frames]
         args+=['-an','-c:v','libx264','-preset','veryfast','-crf','19','-threads','4',target]
         run(args,log=out/f'shot-{i:03}.log')
@@ -370,7 +485,7 @@ def audit(project):
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
             'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
-            'still_motion':'all cards and screenshot/quote layers: slow 3 percent push-in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
+            'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,
             'limits':['Active agent researches, writes and visually annotates; no standalone arbitrary-topic reasoning service','Source interval reuse only; not semantic duplicate detection','TTS-provided word timing, not independent forced alignment','Assess independence by original author; file count is not independent evidence count','No direct listening interface; audio checks are technical only']}
     write_json(out/'qa.json',report)

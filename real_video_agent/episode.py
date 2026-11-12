@@ -30,7 +30,7 @@ def begin(project, keywords, *, model_review=False, as_of_date=None, recent_days
     (root/'research').mkdir(exist_ok=True)
     if (root/'episode.json').exists():raise ValueError('Episode exists; inputs remain intact')
     config={'keywords':keywords,'duration':60,'max_shot_seconds':2.2,'max_card_seconds':2.4,
-            'voice':'zh-CN-YunxiNeural','rate':'+18%','pitch':'+5Hz','gap_seconds':.065,'max_source_seconds':24,
+            'voice':'zh-CN-YunxiNeural','rate':'+10%','pitch':'+1Hz','gap_seconds':.12,'voice_profile':'expressive_natural','max_source_seconds':24,
             'agent_bridge':'active-agent-tools; no background or paid model','published':False}
     if model_review:config.update(review_type='model',as_of_date=as_of_date,recent_days=recent_days)
     write_json(root/'episode.json',config)
@@ -73,8 +73,9 @@ def acquire(project):
         if not url or url in seen:continue
         if urlparse(url).hostname in blocked:
             skipped.append({'source_id':sid,'url':url,'reason':'prior host restriction; no automatic retry'});continue
-        seen.add(url);items.append(dict(url=url,page=url,author=row.get('video_author',row['author']),title=row['title'],
+        seen.add(url);items.append(dict(url=url,page=row['url'],author=row.get('video_author',row['author']),title=row['title'],
                                        max_height=1080,max_bytes=700000000,footage_type=row['kind'],reuse_permission='private_preview_not_cleared'))
+        if row.get('expected_media_id'):items[-1]['expected_media_id']=row['expected_media_id']
     batches=[]
     for offset in range(0,len(items),10):
         index=len(list((root/'research').glob('auto-manifest-*.json')));manifest=root/f'research/auto-manifest-{index:03}.json'
@@ -154,6 +155,10 @@ def compile_brief(project):
             if sid not in beat['source_ids']:raise ValueError('Screenshot source must support the narration')
             validate_capture(root,evidence[sid])
     script={k:config[k] for k in ('voice','rate','pitch','gap_seconds')}
+    if config.get('voice_profile'):
+        script['voice_profile']=config['voice_profile']
+        if config['voice_profile']=='expressive_natural':
+            script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
     script.update(title=brief['title'],clauses=[b['text'] for b in beats],source_pages=[e['url'] for e in evidence.values()],
                   energetic=True,minimum_tempo_ratio=1.0,subtitle_limit=14,editorial_note=brief['editorial_note'])
     write_json(root/'script.json',script)
@@ -186,9 +191,15 @@ def match(project):
             if total>config['max_card_seconds']:
                 gaps.append({'clause':i,'reason':'card_too_long','seconds':total});continue
             sections.append({'clause':i,'shots':[{'kind':'card','card':'editorial','phase':beat['phase'],**beat['card'],'weight':1}]});continue
-        n=max(1,math.ceil(total/config['max_shot_seconds']));parts=[]
-        for part in range(n):
-            frames=round(total*30*(part+1)/n)-round(total*30*part/n);duration=frames/30;candidates=[]
+        shot_limit=beat.get('max_shot_seconds',config['max_shot_seconds'])
+        if not isinstance(shot_limit,(int,float)) or not math.isfinite(shot_limit) or not .6<=shot_limit<=3.5:
+            raise ValueError('Shot pacing must be 0.6..3.5 seconds')
+        required=list(beat.get('must_show_tags',[]))
+        if any(not isinstance(t,str) or not t for t in required):raise ValueError('Required visual tags must be nonempty strings')
+        n=max(1,math.ceil(total/shot_limit));parts=[]
+        remaining=round(total*30);part=0
+        while remaining>0:
+            frames=min(remaining,math.ceil(total*30/n));duration=frames/30;candidates=[]
             for scene in bank['scenes']:
                 if not scene.get('review_note') or not scene.get('frame_evidence'):continue
                 if scene.get('source_sha256')!=records[scene['asset']]['sha256']:raise ValueError('Visual annotation is not bound to current source bytes')
@@ -196,34 +207,49 @@ def match(project):
                     fp=(root/frame).resolve()
                     if not fp.is_relative_to(root.resolve()) or not fp.is_file():raise ValueError('Visual evidence frame missing or outside project')
                 if beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']:continue
-                overlap=len(set(beat['tags'])&set(scene['tags']))
+                if required and required[0] not in scene['tags']:continue
+                overlap=len((set(beat['tags'])|set(required[:1]))&set(scene['tags']))
                 if not overlap:continue
                 asset=records[scene['asset']];start=scene['start'];end=scene['end']
                 source_used=sum(b-a for a,b in used.get(asset['sha256'],[]))
-                if source_used+duration>config.get('max_source_seconds',24):continue
+                source_budget=config.get('max_source_seconds',24)-source_used
+                if source_budget<=0:continue
                 if start<0 or end>asset['duration_seconds']:raise ValueError('Annotated scene outside media')
                 intervals=sorted(used.get(asset['sha256'],[]))
+                # Short reviewed windows remain usable: fit to the next free
+                # interval instead of requiring every slot to be equally long.
+                free_end=end-.04
                 for a,b in intervals:
-                    if start+duration<=a:break
-                    if start<b and start+duration>a:start=b
-                if start+duration>end-.04:continue
+                    if b<=start+.0001:continue
+                    if a-start>=min(18,remaining)/30-.0001:
+                        free_end=min(free_end,a);break
+                    start=max(start,b)
+                available=min(free_end-start,source_budget)
+                take=min(frames,max(0,math.floor(available*30+1e-6)))
+                # Do not strand a 1–17 frame tail: that becomes a visible flash
+                # even though the source intervals themselves are valid.
+                if 0<remaining-take<18:take=remaining-18
+                if take<18:continue
                 score=overlap*10+(12 if scene['asset']!=last_asset else 0)-source_used*.35-(start-scene['start'])*.1
                 # Keep a coherent inspected moment within a sentence; seek a new
                 # moment at its next mention instead of adjacent unused seconds.
                 if part==0 and scene['id'] not in scene_last_clause:score+=25
                 elif scene_last_clause.get(scene['id'])==i:score+=8
-                candidates.append((score,scene,start))
+                score-=(frames-take)*.04
+                candidates.append((score,scene,start,take))
             if not candidates:
-                gaps.append({'clause':i,'tags':beat['tags'],'seconds':duration,'reason':'no_unused_matching_visual',
-                             'query':f"{brief['search_name']} {' '.join(beat['tags'])} real footage"});continue
-            _,scene,start=max(candidates,key=lambda c:c[0]);asset=records[scene['asset']]
+                gaps.append({'clause':i,'tags':beat['tags'],'seconds':remaining/30,'reason':'no_unused_matching_visual',
+                             'query':f"{brief['search_name']} {' '.join(beat['tags'])} real footage"});break
+            _,scene,start,frames=max(candidates,key=lambda c:c[0]);duration=frames/30;asset=records[scene['asset']]
             used.setdefault(asset['sha256'],[]).append((start,start+duration));last_asset=scene['asset']
             scene_last_clause[scene['id']]=i
+            if required:required.pop(0)
             capture=None
             if beat.get('community_source_id'):
                 from .community_evidence import validate_capture
                 source=evidence[beat['community_source_id']]
-                capture={'path':str(validate_capture(root,source)),'author':source['author'],'date':source['capture']['visible_date'],
+                capture_path=validate_capture(root,source)
+                capture={'path':str(capture_path),'sha256':digest(capture_path),'author':source['author'],'date':source['capture']['visible_date'],
                          'url':source['url'],'summary':beat['screenshot_summary'],'source_id':source['id'],'crop':source['capture'].get('crop')}
             parts.append({'kind':'video','asset':scene['asset'],'source_start':round(start,6),'weight':frames,'phase':beat['phase'],
                           'headline':beat['headline'],'credit':scene['credit'],'review_note':scene['review_note'],
@@ -233,11 +259,16 @@ def match(project):
             parts[-1]['background_style']=scene.get('background_style')
             parts[-1]['comparison_panels']=scene.get('comparison_panels')
             parts[-1]['metrics']=beat.get('metrics')
+            parts[-1]['headline_accent']=beat.get('headline_accent')
             matches.append({'clause':i,'scene_id':scene['id'],'source_start':start,'duration':duration,'tag_overlap':list(set(beat['tags'])&set(scene['tags']))})
+            remaining-=frames;part+=1
+        if required and remaining==0:
+            gaps.append({'clause':i,'reason':'required_visual_not_shown','tags':required,
+                         'query':f"{brief['search_name']} {' '.join(required)} real footage"})
         sections.append({'clause':i,'shots':parts})
     write_json(root/'research/gaps.json',{'gaps':gaps,'action':'Search/download/index more or revise claim; never duplicate footage' if gaps else 'covered'})
     if gaps:raise ValueError(f'{len(gaps)} visual gaps; execute research/gaps.json before rendering')
-    plan={'assets':bank['assets'],'sections':sections,'style':{'brand':'一分钟 · 真体验','label':brief['label'],'energetic':True}}
+    plan={'assets':bank['assets'],'sections':sections,'style':{'brand':'一分钟 · 真体验','label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, diversity preference, hash/range exclusion','automatic':True})
     return {'shots':sum(len(s['shots']) for s in sections),'matches':len(matches),'gaps':0}
 

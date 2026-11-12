@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ordered, bounded batch with verified resume; never auto-retry failures."""
 import argparse,hashlib,json,pathlib,subprocess,sys,datetime,urllib.parse
-from real_video_agent.download_support import write_json
+from real_video_agent.download_support import write_json, media_identity_matches
 
 def digest(path):
  h=hashlib.sha256()
@@ -13,6 +13,7 @@ def main():
  if not isinstance(items,list) or not 1<=len(items)<=10:raise ValueError('Batch requires 1 to 10 reviewed source records')
  for i in items:
   if not all(isinstance(i.get(k),str) and i[k] for k in ['url','page','author']):raise ValueError('Each item needs observed url, original page, and author')
+  if 'expected_media_id' in i and (not isinstance(i['expected_media_id'],str) or not i['expected_media_id']):raise ValueError('Expected media ID must be a nonempty string')
  if a.reverse:items.reverse()
  root=pathlib.Path(a.out).resolve();identity=json.dumps(items,ensure_ascii=False,sort_keys=True)
  if root.exists():
@@ -30,7 +31,8 @@ def main():
    d=json.loads(record.read_text(encoding="utf-8")) if record.exists() else {'status':'uncertain_existing_attempt'};code=1
    if d.get('status')=='downloaded_and_decode_verified' and d.get('requested_url')==item['url'] and d.get('page_url')==item['page'] and d.get('observed_author')==item['author']:
     f=pathlib.Path(d['file']).resolve()
-    if f.is_relative_to(target.resolve()) and f.is_file() and digest(f)==d.get('sha256'):code=0;reused=True
+    if not media_identity_matches(d,item.get('expected_media_id')):d=dict(d,status='prior_media_identity_mismatch',failure_category='source_identity_mismatch')
+    elif f.is_relative_to(target.resolve()) and f.is_file() and digest(f)==d.get('sha256'):code=0;reused=True
     else:d=dict(d,status='prior_file_missing_or_changed')
    # Failed, canceled, pending or untrusted records are never retried by resume.
   else:
@@ -38,7 +40,7 @@ def main():
    if item.get('direct'):cmd.append('--direct')
    for key in ('max_height','max_bytes'):
     if key in item:cmd.extend(['--'+key.replace('_','-'),str(item[key])])
-   for key,flag in [('title','--title'),('reuse_permission','--rights-note'),('footage_type','--footage-type')]:
+   for key,flag in [('title','--title'),('reuse_permission','--rights-note'),('footage_type','--footage-type'),('expected_media_id','--expected-media-id')]:
     if item.get(key):cmd.extend([flag,str(item[key])])
    try:r=subprocess.run(cmd,text=True,capture_output=True,encoding="utf-8",errors="replace")
    except KeyboardInterrupt:
@@ -48,8 +50,9 @@ def main():
    d=json.loads(record.read_text(encoding="utf-8")) if record.exists() else {'status':'failed_before_attempt_record','error':r.stderr[-2000:]}
    if code==0:
     f=pathlib.Path(d.get('file','')).resolve()
-    good=d.get('status')=='downloaded_and_decode_verified' and d.get('requested_url')==item['url'] and d.get('page_url')==item['page'] and f.is_relative_to(target.resolve()) and f.is_file() and digest(f)==d.get('sha256')
-    if not good:code=1;d=dict(d,status='download_success_not_verifiable')
+    good=d.get('status')=='downloaded_and_decode_verified' and d.get('requested_url')==item['url'] and d.get('page_url')==item['page'] and d.get('observed_author')==item['author'] and f.is_relative_to(target.resolve()) and f.is_file() and digest(f)==d.get('sha256')
+    if not media_identity_matches(d,item.get('expected_media_id')):code=1;d=dict(d,status='downloaded_media_identity_mismatch',failure_category='source_identity_mismatch')
+    elif not good:code=1;d=dict(d,status='download_success_not_verifiable')
   if d.get('failure_category') in ('access_restriction','authentication_required','drm_restricted'):restricted_hosts.add(host)
   if d.get('status')=='canceled':canceled=True
   summary.append({'index':n,'page':item['page'],'url':item['url'],'author':d.get('source_author') or d.get('preflight',{}).get('uploader') or d.get('observed_author',item['author']),'title':d.get('source_title') or d.get('preflight',{}).get('title') or d.get('observed_title') or item.get('title'),'status':d['status'],'failure_category':d.get('failure_category'),'returncode':code,'reused_verified_file':reused,'attempt_record':str(record) if record.exists() else None,'sha256':d.get('sha256'),'bytes':d.get('size_bytes') or 0,'duration_seconds':d.get('duration_seconds'),'video_streams':d.get('video_streams',[]),'decode':d.get('decode'),'reuse_permission':item.get('reuse_permission') or d.get('reuse_permission','not_determined')})

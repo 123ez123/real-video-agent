@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-13",
+  "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q",
+  "passed": 424,
+  "skipped": 14,
+  "subtests_passed": 83,
+  "seconds": 50.46,
+  "skip_reason": "11 Windows symlink permissions, 3 absent semantic model fixtures",
+  "actual_execution": true
+}

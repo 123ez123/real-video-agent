@@ -1,0 +1,236 @@
+{
+  "qa": {
+    "checks": {
+      "full_decode": true,
+      "exactly_one_minute": true,
+      "1080p": true,
+      "no_source_interval_reuse": true,
+      "captions_in_bounds": true,
+      "captions_do_not_overlap": true,
+      "audio_level": true,
+      "multiple_source_assets": true
+    },
+    "passed": true,
+    "output": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\blender-cinematic\\rendered\\one-minute-final.mp4",
+    "sha256": "850e4a3b4fafe6e5d3e2f765a5c35afb0da9cb920e8f178d94e8b79ad03ab798",
+    "duration": 60.0,
+    "shots": 33,
+    "video_seconds": 52.36666666666667,
+    "card_seconds": 0,
+    "document_seconds": 7.633333333333333,
+    "unique_source_files": 4,
+    "repeat_seconds": 0,
+    "voice": "zh-CN-YunxiNeural",
+    "tempo_ratio": 1.0,
+    "still_motion": "fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in",
+    "community_screenshot_shots": 11,
+    "audio_mean_db": -21.3,
+    "audio_peak_db": -4.8,
+    "subjective_listening_verified": false,
+    "publication_authorized": false,
+    "published": false,
+    "limits": [
+      "Active agent researches, writes and visually annotates; no standalone arbitrary-topic reasoning service",
+      "Source interval reuse only; not semantic duplicate detection",
+      "TTS-provided word timing, not independent forced alignment",
+      "Assess independence by original author; file count is not independent evidence count",
+      "No direct listening interface; audio checks are technical only"
+    ]
+  },
+  "motion": {
+    "sha256": "850e4a3b4fafe6e5d3e2f765a5c35afb0da9cb920e8f178d94e8b79ad03ab798",
+    "cuts": [
+      {
+        "frame": 597,
+        "seconds": 19.9,
+        "source_id": "riley",
+        "roi": [
+          60,
+          330,
+          1080,
+          428
+        ],
+        "neighbor_mad": 1.3109443777511003,
+        "boundary_mad": 1.9373416033079898,
+        "threshold": 5.743777511004401,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 18.57673069227691,
+        "boundary_top_mad": 17.83046551954115,
+        "top_threshold": 76.30692276910764,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 653,
+        "seconds": 21.766666666666666,
+        "source_id": "riley",
+        "roi": [
+          60,
+          330,
+          1080,
+          428
+        ],
+        "neighbor_mad": 0.599111311191143,
+        "boundary_mad": 1.7757002801120452,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 9.22388955582233,
+        "boundary_top_mad": 17.712351607309593,
+        "top_threshold": 38.89555822328932,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 742,
+        "seconds": 24.733333333333334,
+        "source_id": "room",
+        "roi": [
+          60,
+          330,
+          864,
+          774
+        ],
+        "neighbor_mad": 0.7048914586228019,
+        "boundary_mad": 1.2777563010771966,
+        "threshold": 3.3195658344912076,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 12.2889797747773,
+        "boundary_top_mad": 11.414999906624086,
+        "top_threshold": 51.1559190991092,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 800,
+        "seconds": 26.666666666666668,
+        "source_id": "room",
+        "roi": [
+          60,
+          330,
+          864,
+          774
+        ],
+        "neighbor_mad": 0.06425828813888515,
+        "boundary_mad": 1.2452050931528544,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 1.2851513623545672,
+        "boundary_top_mad": 10.483481801034605,
+        "top_threshold": 12.0,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 845,
+        "seconds": 28.166666666666668,
+        "source_id": "room",
+        "roi": [
+          60,
+          330,
+          864,
+          774
+        ],
+        "neighbor_mad": 0.4407051641193432,
+        "boundary_mad": 1.130864073028252,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 6.942835266214728,
+        "boundary_top_mad": 10.127551496815883,
+        "top_threshold": 29.771341064858913,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 878,
+        "seconds": 29.266666666666666,
+        "source_id": "room",
+        "roi": [
+          60,
+          330,
+          864,
+          774
+        ],
+        "neighbor_mad": 0.2608634754157142,
+        "boundary_mad": 1.863131788504923,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 4.729639382224962,
+        "boundary_top_mad": 18.601228827011784,
+        "top_threshold": 20.918557528899846,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 941,
+        "seconds": 31.366666666666667,
+        "source_id": "room",
+        "roi": [
+          60,
+          330,
+          864,
+          774
+        ],
+        "neighbor_mad": 0.7676333049467379,
+        "boundary_mad": 1.3483203352606337,
+        "threshold": 3.5705332197869515,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 11.558462658972491,
+        "boundary_top_mad": 11.951762003473585,
+        "top_threshold": 48.233850635889965,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      },
+      {
+        "frame": 1104,
+        "seconds": 36.8,
+        "source_id": "critic",
+        "roi": [
+          462,
+          260,
+          1458,
+          774
+        ],
+        "neighbor_mad": 0.37218686679272217,
+        "boundary_mad": 2.221094494710359,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 5.81281740760997,
+        "boundary_top_mad": 19.37907909472094,
+        "top_threshold": 25.25126963043988,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": []
+      }
+    ],
+    "passed": true,
+    "method": "Decoded screenshot ROI mean plus strongest 5% pixel MAD, each compared with immediate neighbors; no subjective motion approval",
+    "applicable_cut_count": 8,
+    "status": "checked",
+    "coverage": "Adjacent same-capture motion groups only; source changes require visual review"
+  },
+  "workflow": {
+    "status": "complete",
+    "rounds": {
+      "research": 1,
+      "supplement": 2,
+      "inspect": 2,
+      "review": 2,
+      "repair": 1
+    }
+  }
+}

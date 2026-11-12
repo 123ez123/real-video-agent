@@ -31,6 +31,8 @@ def digest(path):
 
 def classify_failure(exc, stage):
     message = str(exc).lower()
+    if 'source media identity mismatch' in message: return 'source_identity_mismatch'
+    if 'playlist expansion' in message:return 'source_selection_required'
     if isinstance(exc, KeyboardInterrupt): return 'canceled'
     if isinstance(exc, FileNotFoundError) or any(t in message for t in ('no module named', 'ffmpeg not found', 'javascript runtime', 'js runtime', 'ejs component')):
         return 'tool_dependency'
@@ -49,6 +51,22 @@ def classify_failure(exc, stage):
     if 'duration mismatch' in message or 'incomplete' in message: return 'incomplete_transfer'
     if stage in ('probe', 'decode'): return 'file_corruption'
     return 'unknown_extractor_error'
+
+
+def media_identity_matches(record, expected):
+    """Both extractor passes must identify the reviewed media before reuse.
+
+    The page URL may contain a quoted post or multiple attached videos. A valid
+    file/hash alone does not prove that the extractor selected the reviewed one.
+    """
+    if expected is None: return True
+    if not isinstance(expected,str) or not expected: return False
+    if not isinstance(record,dict): return False
+    for key in ('preflight','extracted_metadata'):
+        metadata=record.get(key)
+        if not isinstance(metadata,dict) or metadata.get('id') is None or str(metadata['id'])!=expected:
+            return False
+    return True
 
 
 def run_logged(command, logfile, timeout):

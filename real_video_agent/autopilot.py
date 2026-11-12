@@ -12,7 +12,7 @@ from pathlib import Path
 import shutil
 
 from . import episode
-from .download_support import digest, write_json
+from .download_support import digest, write_json, media_identity_matches
 from .minute_pipeline import render, run
 from .minute_voice import prepare
 
@@ -82,6 +82,10 @@ def submit(project, result):
         if review['verdict']=='pass':
             required=('claim_visual_match','source_labels','screenshots_readable','narrative_complete','no_padding')
             if not all(review.get(k) is True for k in required):raise ValueError('Review omits required visual/editorial checks')
+            if job['payload'].get('motion_audit'):
+                motion=read(root/job['payload']['motion_audit'])
+                if review.get('motion_review') is not True or not motion.get('passed') or motion.get('sha256')!=review['sha256']:
+                    raise ValueError('Motion review missing, failed or stale')
             qa=read(root/'rendered/qa.json')
             if not qa.get('passed') or qa.get('sha256')!=review['sha256']:raise ValueError('Technical QA has not passed for current output')
             next_stage['review']='complete'
@@ -106,6 +110,7 @@ def inventory(root):
     for p in sorted(root.rglob('attempt.json')):
         a=read(p);sid=urls.get(a.get('requested_url'))
         if not sid or a.get('status')!='downloaded_and_decode_verified':continue
+        if not media_identity_matches(a,sources[sid].get('expected_media_id')):continue
         f=Path(a['file']).resolve()
         if not f.is_relative_to(root) or not f.is_file() or digest(f)!=a['sha256']:continue
         rows.setdefault(a['sha256'],dict(source_id=sid,record=str(p.relative_to(root)),**a))
@@ -126,7 +131,7 @@ def inspect_packet(root, rows):
             im=Image.open(path);im.thumbnail((318,180));sheet.paste(im,(j*320,i*215+28));draw.text((j*320+4,i*215+4),f'{a["source_id"]} {second:.1f}s',fill='white')
         items.append(dict(source_id=a['source_id'],record=a['record'],sha256=a['sha256'],duration=a['duration_seconds'],frames=frames))
     sheet.save(dest/'contact.jpg');packet={'assets':items,'contact_sheet':'research/auto-frames/contact.jpg',
-        'contract':'Inspect pixels, add closer frames when needed; write shot-bank.json with reviewed intervals, semantic tags, frame_evidence and source_sha256. Use several distinct short scene windows for long clips; a whole-file label is not a scene review. Reject unknown model/irrelevant scenes. Preserve comparison identity and choose reviewed focus panels only when needed.'}
+        'contract':'Inspect pixels, add closer frames when needed; write shot-bank.json with reviewed intervals, semantic tags, frame_evidence and source_sha256. Use several distinct short scene windows for long clips; a whole-file label is not a scene review. Include precise detail tags for objects named in narration. Reject unknown model/irrelevant scenes. Preserve comparison identity and choose reviewed focus panels only when needed.'}
     write_json(root/'research/inspection-packet.json',packet);return packet
 
 
@@ -142,8 +147,11 @@ def review_packet(root, output_dir=None):
         run(['ffmpeg','-v','error','-y','-ss',second,'-i',out/'one-minute-final.mp4','-frames:v',1,p])
         im=Image.open(p);im.thumbnail((400,225));sheet.paste(im,(i%3*400,i//3*235));draw.text((i%3*400+5,i//3*235+4),f'{second:.2f}s',fill='yellow');frames.append(str(p.relative_to(root)))
     sheet.save(dest/'contact.jpg')
+    from .review_evidence import motion_cut_review
+    motion_cut_review(out,timeline['shots'])
     return dict(sha256=digest(out/'one-minute-final.mp4'),frames=frames,contact_sheet=str((dest/'contact.jpg').relative_to(root)),
-                contract='Compare narration, original source and frames. Check labels, readability, narrative, padding. Pass or revise with precise issue and stage; do not invent listening approval.')
+                motion_audit=str((dest/'motion/audit.json').relative_to(root)),
+                contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Check labels, readability, narrative, padding and transition continuity. Pass needs motion_review=true for current output; revise specific issues. Never invent listening approval.')
 
 
 def replenish(root,state,reason):
@@ -173,7 +181,7 @@ def advance(project):
             save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable)
             if len(rows)<3 or usable<72:return replenish(root,state,{'kind':'material_shortage','unique_files':len(rows),'usable_seconds_upper_bound':usable,'required':72})
             return request(root,state,'inspect',inspect_packet(root,rows))
-        if stage=='draft':return request(root,state,'draft',{'contract':'Write fresh brief.json from reviewed footage; 8-24 energetic Chinese beats, roughly 360-410 characters. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. Do not reuse prior episode script.'})
+        if stage=='draft':return request(root,state,'draft',{'contract':'Write fresh brief.json from reviewed footage; 8-24 energetic Chinese beats, use measured speech duration instead of a fixed character target; expressive_natural delivery intents hook/evidence/turn/verdict, measured voice must be 56-60.358 seconds; rewrite rather than speed up more than 3%. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. Do not reuse prior episode script.'})
         if stage=='repair':return request(root,state,'repair',{'issues':state.get('repair_issues',[]),'contract':'Fix the actual failing input or generic Agent module. Keep evidence standards; no fabricated source, loops or unchecked claims. Submit changed artifacts.'})
         if stage=='compile':
             try:

@@ -1,0 +1,205 @@
+{
+  "sources": [
+    {
+      "id": "blender",
+      "url": "https://github.com/blender/blender",
+      "author": "Blender Foundation",
+      "title": "Official Blender repository",
+      "summary": "Blender supports modeling, rigging, animation, simulation, rendering, compositing, motion tracking and editing. Does not certify any AI example.",
+      "kind": "primary",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "mixed",
+      "test_conditions": {
+        "workflow": "Blender supports modeling, rigging, animation, simulation, rendering, compositing, motion tracking and editing. Does not certify any AI example.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      }
+    },
+    {
+      "id": "riley",
+      "url": "https://x.com/rileybrown/status/2119902109709537708",
+      "author": "Riley Brown",
+      "title": "The Edge: Blender room film",
+      "summary": "Author reports Fable 5.2 one prompt, Blender room, 13 shots, golden hour/night/sunrise; RunPod GPU render 52 minutes, author quoted $5.75; music/SFX ElevenLabs. Not a total production cost comparison. Creator explicitly says he graded it, added titles and made music/SFX with ElevenLabs.",
+      "kind": "community",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "positive",
+      "test_conditions": {
+        "workflow": "Author reports Fable 5.2 one prompt, Blender room, 13 shots, golden hour/night/sunrise; RunPod GPU render 52 minutes, author quoted $5.75; music/SFX ElevenLabs. Not a total production cost comparison.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      },
+      "video_url": "https://x.com/rileybrown/status/2119902109709537708",
+      "capture": {
+        "path": "research\\community\\riley.png",
+        "sha256": "e9706ba2f65682f6a263f4d6daadae2519c8b1cdeea2496029c338766f21d178",
+        "captured_at": "2026-11-13",
+        "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+        "method": "browser_screenshot",
+        "visible_author": "Riley Brown",
+        "visible_date": "2026-11-10",
+        "crop": [
+          185,
+          600,
+          755,
+          655
+        ],
+        "excerpt": true,
+        "crop_note": "Exact original post-production sentence; full original and author retained in original capture, displayed author label outside excerpt."
+      }
+    },
+    {
+      "id": "room",
+      "url": "https://x.com/untitled_sys/status/2120265921390621058",
+      "author": "maggie",
+      "title": "Blender light in a room",
+      "summary": "Author reports one initial prompt and followups to tone down music/SFX and render; acknowledges monstera leaf, art, curtains and windows need improvement.",
+      "kind": "community",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "negative",
+      "test_conditions": {
+        "workflow": "Author reports one initial prompt and followups to tone down music/SFX and render; acknowledges monstera leaf, art, curtains and windows need improvement.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      },
+      "video_url": "https://x.com/untitled_sys/status/2120265921390621058",
+      "capture": {
+        "path": "research\\community\\room.png",
+        "sha256": "b8692f2ed95846c7df823f83a76d9fc5e9b915d946e1485c9453c7e105d4f054",
+        "captured_at": "2026-11-13",
+        "page_url": "https://x.com/untitled_sys/status/2120265921390621058",
+        "method": "browser_screenshot",
+        "visible_author": "maggie",
+        "visible_date": "2026-11-11",
+        "crop": [
+          185,
+          55,
+          755,
+          370
+        ]
+      }
+    },
+    {
+      "id": "spider",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1xu4r5m/fable_52_built_this_scene_in_blender/",
+      "author": "Gambo7592",
+      "title": "Fable 5.2 built this scene in Blender",
+      "summary": "Original creator reports GPT reference images, Tripo models, procedural walking, free recorded sounds, Eevee rented GPU. Multi-tool pipeline, not a pure one-prompt film.",
+      "kind": "community",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "mixed",
+      "test_conditions": {
+        "workflow": "Original creator reports GPT reference images, Tripo models, procedural walking, free recorded sounds, Eevee rented GPU. Multi-tool pipeline, not a pure one-prompt film.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      },
+      "video_url": "https://www.reddit.com/r/ClaudeAI/comments/1xu4r5m/fable_52_built_this_scene_in_blender/",
+      "capture": {
+        "path": "research\\community\\spider.png",
+        "sha256": "66d7b6f3a936f33d408bc578a12aad94cd470160cf229dd0662835e3af121fd7",
+        "captured_at": "2026-11-13",
+        "page_url": "https://www.reddit.com/r/ClaudeAI/comments/1xu4r5m/fable_52_built_this_scene_in_blender/",
+        "method": "browser_screenshot",
+        "visible_author": "Gambo7592",
+        "visible_date": "11小时前（抓取于2026-11-13）"
+      }
+    },
+    {
+      "id": "critic",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1xu4r5m/comment/19sih63elbtgj/",
+      "author": "KanadaKid19",
+      "title": "Walls appear flat: original viewer feedback",
+      "summary": "Viewer says walls have flat textures and implied bars/bolts lack depth; original creator agrees with feedback. One viewer judgement, not a community consensus.",
+      "kind": "community",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "negative",
+      "test_conditions": {
+        "workflow": "Viewer says walls have flat textures and implied bars/bolts lack depth; original creator agrees with feedback. One viewer judgement, not a community consensus.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      },
+      "capture": {
+        "path": "research\\community\\critic.png",
+        "sha256": "1366a17ed27861f80fd4cc7404109283721034da8219be7461c6ce349f6262c8",
+        "captured_at": "2026-11-13",
+        "page_url": "https://www.reddit.com/r/ClaudeAI/comments/1xu4r5m/comment/19sih63elbtgj/",
+        "method": "browser_screenshot",
+        "visible_author": "KanadaKid19",
+        "visible_date": "9小时前（抓取于2026-11-13）",
+        "crop": [
+          330,
+          730,
+          920,
+          1035
+        ]
+      },
+      "discusses_source_id": "spider"
+    },
+    {
+      "id": "shun",
+      "url": "https://x.com/shun_cmdouga/status/2120622594663616515",
+      "author": "しゅん｜AI×企業CM動画制作",
+      "title": "First-person Blender film across worlds",
+      "summary": "Original author explicitly identifies Fable 5.2 x Blender; begins on desk and jumps into changing worlds. Attempt count and render costs not disclosed.",
+      "kind": "community",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original page read via web/CUA; original AX and screenshot retained where captured",
+      "original_page_read": true,
+      "stance": "positive",
+      "test_conditions": {
+        "workflow": "Original author explicitly identifies Fable 5.2 x Blender; begins on desk and jumps into changing worlds. Attempt count and render costs not disclosed.",
+        "attempts": "Only disclosed creator report; not independently reproduced"
+      },
+      "video_url": "https://x.com/shun_cmdouga/status/2120622594663616515/video/1",
+      "capture": {
+        "path": "research\\community\\shun.png",
+        "sha256": "4e2b0f859bfbf4643ea8e2231ce0599728b21ddd004c56034868191904182ab9",
+        "captured_at": "2026-11-13",
+        "page_url": "https://x.com/shun_cmdouga/status/2120622594663616515",
+        "method": "browser_screenshot",
+        "visible_author": "しゅん｜AI×企業CM動画制作",
+        "visible_date": "2026-11-12"
+      },
+      "expected_media_id": "2120351689219936256",
+      "selection_review": "Original first-person 18.25s; quoted Riley59s excluded. Matched original post and preflight entries."
+    },
+    {
+      "id": "meng",
+      "url": "https://x.com/MengTo/status/2120316203738829180",
+      "video_url": "https://x.com/MengTo/status/2120316203738829180/video/1",
+      "expected_media_id": "2120315007900819456",
+      "author": "Meng To",
+      "title": "Blender recreation of an apartment",
+      "kind": "community",
+      "summary": "Creator reports Fable 5.2 recreated his earlier three.js apartment in Blender. Claimed efficiency is subjective; no controlled speed/cost measurement. Quoted prior three.js clip excluded.",
+      "retrieved_at": "2026-11-13",
+      "tool_reference": "Original X post read and browser capture; explicit first media preflight",
+      "original_page_read": true,
+      "stance": "positive",
+      "test_conditions": {
+        "attempts": "unknown",
+        "reference": "authors earlier three.js apartment"
+      },
+      "capture": {
+        "path": "research\\community\\meng.png",
+        "sha256": "a1c3a8aea1cb58329ec2a06f22b256936734dfb1f0f3fa2ab185793fce0f13ca",
+        "captured_at": "2026-11-13",
+        "page_url": "https://x.com/MengTo/status/2120316203738829180",
+        "method": "browser_screenshot",
+        "visible_author": "Meng To",
+        "visible_date": "2026-11-11",
+        "crop": [
+          185,
+          55,
+          755,
+          250
+        ]
+      }
+    }
+  ]
+}

@@ -70,5 +70,5 @@ def test_new_model_task_contract_is_not_topic_specific():
 
 def test_image_motion_continues_across_background_cuts():
     assert 'zoompan=' in still_motion_filter(60)
-    assert 't+1.00000000' in still_motion_filter(150,alpha=True,offset_frames=30)
+    with pytest.raises(ValueError):still_motion_filter(150,alpha=True,offset_frames=30)
     with pytest.raises(ValueError):still_motion_filter(0)

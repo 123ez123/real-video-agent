@@ -1,0 +1,27 @@
+{
+  "candidates": [
+    {
+      "id": "blender-film",
+      "title": "AI 搭 Blender 场景，能拍电影了吗？",
+      "search_query": "Fable 5.2 Blender cinematic scene real workflow",
+      "source_ids": [
+        "blender",
+        "riley",
+        "room",
+        "spider",
+        "critic",
+        "shun",
+        "meng"
+      ]
+    },
+    {
+      "id": "one-click-budget",
+      "title": "一键五美元电影是否成立",
+      "source_ids": [
+        "riley",
+        "blender"
+      ],
+      "rejection": "Single creator self-report; no independently comparable total cost evidence"
+    }
+  ]
+}

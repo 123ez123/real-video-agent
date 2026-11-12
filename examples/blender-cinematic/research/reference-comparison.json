@@ -1,0 +1,250 @@
+{
+  "schema": "reference-visual-comparison/v1",
+  "created_at": "2026-11-13",
+  "reference": {
+    "path": "D:/YouTube Downloads/aZ1gQJWF0cw/aZ1gQJWF0cw.mp4",
+    "sha256": "248556d588c27335196bf7380ce653cc732a760ac11fd62ea2956c02c713d32d",
+    "range_seconds": [
+      0,
+      60
+    ],
+    "algorithm": {
+      "0.12": {
+        "times": [
+          7.4,
+          11.9,
+          16.3,
+          17.233333,
+          17.466667,
+          17.766667,
+          18.1,
+          18.166667,
+          18.2,
+          18.433333,
+          18.466667,
+          18.733333,
+          18.8,
+          18.866667,
+          19.233333,
+          19.266667,
+          19.366667,
+          19.533333,
+          20.0,
+          20.133333,
+          20.3,
+          20.5,
+          20.7,
+          20.766667,
+          20.833333,
+          21.066667,
+          21.133333,
+          21.166667,
+          21.2,
+          21.233333,
+          21.266667,
+          22.333333,
+          34.533333,
+          36.6,
+          37.1,
+          37.166667,
+          37.5,
+          38.2,
+          38.266667,
+          39.7,
+          39.733333,
+          45.6,
+          52.933333,
+          59.933333
+        ],
+        "candidate_count": 44,
+        "mean_interval": 1.3333333333333333,
+        "median_interval": 0.1999999999999993
+      },
+      "0.28": {
+        "times": [
+          7.4,
+          11.9,
+          16.3,
+          17.233333,
+          18.1,
+          18.433333,
+          18.733333,
+          18.8,
+          18.866667,
+          19.233333,
+          20.766667,
+          20.833333,
+          21.233333,
+          22.333333,
+          34.533333,
+          37.1,
+          37.5,
+          39.733333,
+          45.6,
+          52.933333,
+          59.933333
+        ],
+        "candidate_count": 21,
+        "mean_interval": 2.727272727272727,
+        "median_interval": 1.0166664999999995
+      }
+    },
+    "manual_review": {
+      "approximate_visual_boundaries": [
+        7.4,
+        11.9,
+        16.3,
+        17.233333,
+        19.233333,
+        21.233333,
+        22.333333,
+        34.533333,
+        37.1,
+        37.5,
+        38.2,
+        39.733333,
+        45.6,
+        52.933333,
+        59.933333
+      ],
+      "shot_or_visual_block_count": 16,
+      "mean_seconds": 3.75,
+      "median_seconds": 2.2833335000000012,
+      "longest_seconds": 12.2,
+      "note": "Approximate editorial picture-change boundaries, not exhaustive source-edit reconstruction. Frame-pair review rejects gun flashes at 18.1/18.433/18.733/18.8/18.867 and steering motion at20.767/20.833. Additional logo wipe starts around38.2. The16.3 transition includes a momentary clock angle before gameplay; treat as one transition cluster. Same-game time jumps at17.233/37.1 and camera-angle change21.233 count as picture changes. Motion-graphic steps inside22.333–34.533 are a single designed block, not12.2seconds of static image."
+    },
+    "uniform_sample": {
+      "count": 24,
+      "interval_seconds": 2.5,
+      "approximate_midpoints": true,
+      "fullscreen_demo_indices": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        14,
+        21,
+        22,
+        23
+      ],
+      "fullscreen_document_indices": [
+        18,
+        19,
+        20
+      ],
+      "designed_card_indices": [
+        3,
+        4,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17
+      ],
+      "identity_sting_indices": [
+        15
+      ],
+      "fullscreen_demo_fraction": 0.4583333333333333,
+      "fullscreen_demo_or_document_fraction": 0.5833333333333334,
+      "meaning": "Manual layout coding on sampled frames. Main content image covers >=80% of frame; card canvases are categorized separately. This is sampling, not exact time occupancy."
+    }
+  },
+  "carbon": {
+    "path": "runs/carbon-autopilot/rendered/one-minute-final.mp4",
+    "sha256": "407af8ba35a206e5011ebb8c23c3bfe22ab63bc21c6084bddce296f63b0f0147",
+    "algorithm": {
+      "0.12": {
+        "times": [
+          1.533333,
+          1.733333,
+          3.1,
+          4.633333,
+          6.8,
+          9.266667,
+          13.433333,
+          18.133333,
+          22.566667,
+          28.066667,
+          32.966667,
+          34.9,
+          36.833333,
+          41.933333,
+          45.466667,
+          49.133333,
+          50.1,
+          53.666667,
+          55.766667,
+          57.9
+        ],
+        "candidate_count": 20,
+        "mean_interval": 2.857142857142857,
+        "median_interval": 2.1666669999999995
+      },
+      "0.28": {
+        "times": [
+          1.533333,
+          3.1,
+          4.633333,
+          6.8,
+          9.266667,
+          13.433333,
+          18.133333,
+          22.566667,
+          28.066667,
+          32.966667,
+          34.9,
+          36.833333,
+          45.466667,
+          49.133333,
+          55.766667,
+          57.9
+        ],
+        "candidate_count": 16,
+        "mean_interval": 3.5294117647058822,
+        "median_interval": 2.466667
+      }
+    },
+    "render_segments": 32,
+    "continuous_picture_runs": 17,
+    "mean_run_seconds": 3.5294117647058827,
+    "median_run_seconds": 3.6666666666666643,
+    "longest_run_seconds": 8.633333333333333,
+    "run_definition": "Merge adjacent same asset with contiguous source timestamps and same screenshot layout; merge consecutive identical document captures across narration clauses. Original source-internal edits are not reconstructed by this count. Thus32rendersegments is not32visualcuts.",
+    "uniform_sample": {
+      "count": 24,
+      "fullscreen_main_content_ge80percent": 0,
+      "portrait_source_with_blurred_padding": 8,
+      "small_or_split_content": 13,
+      "document": 3,
+      "note": "Blurred padding is not counted as main source image. Most source subjects occupy approximately one-third to one-half frame; paired comparisons are appropriate evidence but not fullframe action."
+    }
+  },
+  "findings": [
+    "Cut frequency alone does not explain reference energy. The reference holds a moving clock for7.4seconds and a designed cost comparison for12.2seconds while continuously changing camera framing or information emphasis.",
+    "Reference demo passages are fullframe with small source label, bottom narration subtitle and one orange emphasis element. Carbon persistently stacks brand, phase, large headline, source/category labels and progress; screenshots add more text layers.",
+    "The new topic offers native16:9 scenes, so use fullframe footage for hook/evidence/verdict and reserve split/document layouts for the original community arguments.",
+    "Reserve slower motion and sufficient reading duration for original post evidence; do not zoom the entire UI or restart animation when a narration clause changes.",
+    "Shun source white flashes are intentionally omitted from the reviewed bank; adding generic flashes to every cut would reduce readability and recreate the reported jumping sensation."
+  ],
+  "evidence_artifacts": [
+    "evidence/reference/opening.jpg",
+    "research/inspection-reference-uniform/contact.jpg",
+    "research/inspection-carbon-uniform/contact.jpg",
+    "research/inspection-reference-pairs/contact-0.jpg",
+    "research/inspection-reference-pairs/contact-1.jpg",
+    "research/inspection-reference-pairs/contact-2.jpg",
+    "research/inspection-reference-detail/clock-game-contact.jpg",
+    "research/inspection-reference-detail/logo-contact.jpg"
+  ],
+  "limitations": [
+    "No direct audio listening interface; no statement about vocal passion, pronunciation or hearing comfort is verified.",
+    "Scene thresholds are picture-change candidates and can count motion, lighting, flashes, graphics, and captions; candidate counts must not be advertised as true shot counts.",
+    "Manual boundary and fullscreen classifications are approximate, not complete annotation of the484-second reference.",
+    "No claims in the reference video were independently fact-checked during style analysis."
+  ]
+}

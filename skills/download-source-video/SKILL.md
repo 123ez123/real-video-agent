@@ -67,3 +67,16 @@ In this managed environment, the downloader uses the existing system certificate
 ## Discovery, quality, and resumption
 
 Run `scripts/check_dependencies.py` before diagnosing missing-tool failures. Standard downloads perform metadata preflight; use `--inspect-only` to inspect without downloading. Default is best available quality, not a hidden 720p cap. Use `--max-height` only when that cap is intended, and report the selected and actual resolution. Size limits stop rather than downgrade. Read [methodology-integration.md](references/methodology-integration.md) for incorporated user methodology, exact resume semantics, unimplemented Windows/Drive/playlist routes, and the remaining YouTube limit.
+
+
+## Explicit reviewed X media selection (2026-11-13)
+
+A post can include both its own video and a quoted post's video. The extractor may
+return multiple entries; the workflow still does not automatically expand them.
+After reading the original and inspecting the entry identities, an explicit X
+`/video/1` URL may select the reviewed item while `page` remains the original post.
+Set `expected_media_id` in the batch manifest (CLI `--expected-media-id`). Both
+preflight and downloaded info IDs must match; otherwise preserve the attempt as
+`source_identity_mismatch`. Resume and episode inventory check this identity too.
+Do not infer creator identity from the playlist uploader: quoted entries may carry
+the parent author's label. This option cannot validate direct or existing-file routes.

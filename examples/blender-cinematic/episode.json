@@ -1,0 +1,15 @@
+{
+  "keywords": "AI 用 Blender 搭场景，能做到电影质感吗？社区成片与真实制作过程，区别一键生成和人工迭代",
+  "duration": 60,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "pitch": "+1Hz",
+  "gap_seconds": 0.12,
+  "max_source_seconds": 24,
+  "agent_bridge": "active-agent-tools; no background or paid model",
+  "published": false,
+  "voice_profile": "expressive_natural",
+  "theme": "electric_lime"
+}

@@ -1,0 +1,876 @@
+{
+  "assets": {
+    "riley": "acquisition-auto-000/000/attempt.json",
+    "room": "acquisition-auto-000/001/attempt.json",
+    "shun": "acquisition-auto-001/000/attempt.json",
+    "meng": "acquisition-auto-001/001/attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "riley-daywide",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 1.5,
+      "end": 4.9,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "establishing",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Daylit desk, plants and laptop in wide composition",
+      "frame_evidence": [
+        "research/inspection-frames/riley-03.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-keyboard",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 5.05,
+      "end": 8.65,
+      "tags": [
+        "keyboard",
+        "detail",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Shallow-focus laptop keys; generated 3D detail, not real capture",
+      "frame_evidence": [
+        "research/inspection-frames/riley-06.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-screenprompt",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 8.85,
+      "end": 11.6,
+      "tags": [
+        "screen",
+        "prompt",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Laptop screen shows typed prompt; creator states this is staged web page within 3D scene",
+      "frame_evidence": [
+        "research/inspection-frames/riley-09.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-clawd",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 11.76,
+      "end": 13.35,
+      "tags": [
+        "character",
+        "detail",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Small orange block character on desk beside blurred lamp",
+      "frame_evidence": [
+        "research/inspection-frames/riley-12.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-screenwork",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 13.48,
+      "end": 18.3,
+      "tags": [
+        "screen",
+        "workflow",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Laptop work UI and Clawd, a fictional rendered in-world UI, not proof of actual execution logs",
+      "frame_evidence": [
+        "research/inspection-frames/riley-15.jpg",
+        "research/inspection-frames/riley-18.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-nightwide",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 18.5,
+      "end": 23.3,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "night",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Same room transitions to evening/night with warm desk lamp",
+      "frame_evidence": [
+        "research/inspection-frames/riley-21.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-nightdetail",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 23.5,
+      "end": 28.3,
+      "tags": [
+        "screen",
+        "character",
+        "night",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Clawd in foreground and laptop with output/status mockup behind",
+      "frame_evidence": [
+        "research/inspection-frames/riley-24.jpg",
+        "research/inspection-frames/riley-27.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-timeline",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 28.5,
+      "end": 32.3,
+      "tags": [
+        "screen",
+        "detail",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "In-world laptop screen depicts editing interface; not actual Blender process capture",
+      "frame_evidence": [
+        "research/inspection-frames/riley-30.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-nightlaptop",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 32.5,
+      "end": 37.5,
+      "tags": [
+        "screen",
+        "light",
+        "night",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Angled laptop and lit lamp at night, followed by laptop close view",
+      "frame_evidence": [
+        "research/inspection-frames/riley-33.jpg",
+        "research/inspection-frames/riley-36.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-sleep",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 38,
+      "end": 41.3,
+      "tags": [
+        "character",
+        "night",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Orange character asleep close-up with shallow depth of field",
+      "frame_evidence": [
+        "research/inspection-frames/riley-39.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-completed",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 41.5,
+      "end": 46.3,
+      "tags": [
+        "screen",
+        "cinematic",
+        "finish",
+        "scene",
+        "3d"
+      ],
+      "review_note": "In-world laptop shows Done and a movie preview, simulated UI in rendered scene",
+      "frame_evidence": [
+        "research/inspection-frames/riley-42.jpg",
+        "research/inspection-frames/riley-45.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-waking",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 46.5,
+      "end": 50.3,
+      "tags": [
+        "character",
+        "light",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Orange character by laptop in daylight",
+      "frame_evidence": [
+        "research/inspection-frames/riley-48.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "riley-sunrise",
+      "asset": "riley",
+      "source_id": "riley",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "start": 50.5,
+      "end": 54.8,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "finish",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Daylit room and laptop, then widening closing shot",
+      "frame_evidence": [
+        "research/inspection-frames/riley-51.jpg",
+        "research/inspection-frames/riley-54.jpg"
+      ],
+      "credit": "来源：Riley Brown / The Edge",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-establishing",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 0.8,
+      "end": 3.2,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "curtain",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Dim room with translucent curtain, plant, record player and warm lamp",
+      "frame_evidence": [
+        "research/inspection-frames/room-02.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-record",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 3.4,
+      "end": 4.9,
+      "tags": [
+        "record",
+        "detail",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Close-up of spinning record stylus",
+      "frame_evidence": [
+        "research/inspection-frames/room-04.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-dust",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 5.05,
+      "end": 7.4,
+      "tags": [
+        "light",
+        "dust",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Floating dust illuminated in warm light and shallow focus",
+      "frame_evidence": [
+        "research/inspection-frames/room-06.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-curtain",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 7.55,
+      "end": 9.1,
+      "tags": [
+        "curtain",
+        "window",
+        "detail",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Translucent curtains and window, leaf visible at left; matches creator caveat about curtains/windows",
+      "frame_evidence": [
+        "research/inspection-frames/room-08.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-leaf",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 9.2,
+      "end": 10.75,
+      "tags": [
+        "leaf",
+        "detail",
+        "limitation",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Close-up large monstera leaf with highly uniform strip-like segmentation; creator explicitly identifies leaf as needing improvement, aesthetic judgement not universal benchmark",
+      "frame_evidence": [
+        "research/inspection-frames/room-10.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-glass",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 10.9,
+      "end": 12.4,
+      "tags": [
+        "glass",
+        "detail",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Wine glass and book in warm shallow-focus light",
+      "frame_evidence": [
+        "research/inspection-frames/room-12.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-wide",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 12.6,
+      "end": 15.7,
+      "tags": [
+        "room",
+        "light",
+        "curtain",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Room with window, plant and cabinet; soft motion toward lamp",
+      "frame_evidence": [
+        "research/inspection-frames/room-14.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "room-lamp",
+      "asset": "room",
+      "source_id": "room",
+      "source_sha256": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+      "start": 15.9,
+      "end": 19.7,
+      "tags": [
+        "light",
+        "record",
+        "room",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Lit lamp and record player on wooden cabinet; camera widens",
+      "frame_evidence": [
+        "research/inspection-frames/room-16.jpg",
+        "research/inspection-frames/room-18.jpg"
+      ],
+      "credit": "来源：maggie / Blender 室内短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-desk-open",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 0.12,
+      "end": 2.95,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "world",
+        "hook",
+        "scene",
+        "3d"
+      ],
+      "review_note": "First-person camera approaches desk with glowing laptop and miniature forest; opening before source white flash",
+      "frame_evidence": [
+        "research/inspection-frames/shun-00.jpg",
+        "research/inspection-frames/shun-01.jpg",
+        "research/inspection-frames/shun-02.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-desk-dive",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 3.02,
+      "end": 5.7,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "world",
+        "hook",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Camera arcs around miniature forest and books then dives toward glowing laptop screen",
+      "frame_evidence": [
+        "research/inspection-frames/shun-03.jpg",
+        "research/inspection-frames/shun-04.jpg",
+        "research/inspection-frames/shun-05.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-book-world",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 6.22,
+      "end": 9.7,
+      "tags": [
+        "world",
+        "cinematic",
+        "books",
+        "hook",
+        "scene",
+        "3d"
+      ],
+      "review_note": "First-person flight through book canyon, clock, reflective turquoise floor; source flash excluded",
+      "frame_evidence": [
+        "research/inspection-frames/shun-07.jpg",
+        "research/inspection-frames/shun-08.jpg",
+        "research/inspection-frames/shun-09.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-flower-world",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 10.22,
+      "end": 13.7,
+      "tags": [
+        "world",
+        "cinematic",
+        "flowers",
+        "hook",
+        "scene",
+        "3d"
+      ],
+      "review_note": "First-person flight through warm sunlit miniature flower garden; source flash excluded",
+      "frame_evidence": [
+        "research/inspection-frames/shun-11.jpg",
+        "research/inspection-frames/shun-12.jpg",
+        "research/inspection-frames/shun-13.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-desk-return",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 14.22,
+      "end": 15.8,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "world",
+        "finish",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Return to desk with miniature forest and waterfall; source flash excluded",
+      "frame_evidence": [
+        "research/inspection-frames/shun-15.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "shun-desk-end",
+      "asset": "shun",
+      "source_id": "shun",
+      "source_sha256": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+      "start": 15.85,
+      "end": 18.15,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "world",
+        "finish",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Desk pulls back; original Japanese closing caption at upper left, preserve source identity",
+      "frame_evidence": [
+        "research/inspection-frames/shun-16.jpg",
+        "research/inspection-frames/shun-17.jpg",
+        "research/inspection-frames/shun-18.jpg"
+      ],
+      "credit": "来源：しゅん / Blender 穿越短片",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-clay-intro",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 1.1,
+      "end": 5.08,
+      "tags": [
+        "room",
+        "clay",
+        "cinematic",
+        "workflow",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Gray clay-style studio with chair and shelf; original title How I prompt, a creator presentation",
+      "frame_evidence": [
+        "research/inspection-frames/meng-03.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-prompt-screen",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 5.3,
+      "end": 11.85,
+      "tags": [
+        "screen",
+        "prompt",
+        "workflow",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Presentation of prompt on monitor inside studio; not independently verified real execution recording",
+      "frame_evidence": [
+        "research/inspection-frames/meng-06.jpg",
+        "research/inspection-frames/meng-09.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-clay-sweep",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 12.08,
+      "end": 19.38,
+      "tags": [
+        "room",
+        "clay",
+        "workflow",
+        "cinematic",
+        "materials",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Rendered desk switches between clay and textured appearance with creator chapter Make it check its own work",
+      "frame_evidence": [
+        "research/inspection-frames/meng-12.jpg",
+        "research/inspection-frames/meng-15.jpg",
+        "research/inspection-frames/meng-18.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-views",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 19.58,
+      "end": 23.7,
+      "tags": [
+        "room",
+        "camera",
+        "workflow",
+        "cinematic",
+        "materials",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Camera tours studio/bookshelf and creator score overlays; scores are creator presentation, not independent benchmark",
+      "frame_evidence": [
+        "research/inspection-frames/meng-21.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-lighting",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 23.85,
+      "end": 29.8,
+      "tags": [
+        "room",
+        "light",
+        "workflow",
+        "cinematic",
+        "materials",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Creator presentation switches clay, warm evening and room lighting; no external accuracy claim",
+      "frame_evidence": [
+        "research/inspection-frames/meng-24.jpg",
+        "research/inspection-frames/meng-27.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-night",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 29.92,
+      "end": 35.38,
+      "tags": [
+        "room",
+        "light",
+        "night",
+        "workflow",
+        "cinematic",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Night-time room and monitor with changing score; do not narrate score as independently measured quality",
+      "frame_evidence": [
+        "research/inspection-frames/meng-30.jpg",
+        "research/inspection-frames/meng-33.jpg",
+        "research/inspection-frames/meng-34.jpg",
+        "research/inspection-frames/meng-35.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-wireframe-desk",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 35.58,
+      "end": 39.38,
+      "tags": [
+        "detail",
+        "wireframe",
+        "workflow",
+        "cinematic",
+        "geometry",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Close-up keyboard/mouse/microphone changing into visible wireframe outlines",
+      "frame_evidence": [
+        "research/inspection-frames/meng-36.jpg",
+        "research/inspection-frames/meng-37.jpg",
+        "research/inspection-frames/meng-39.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-geometry",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 39.58,
+      "end": 42.88,
+      "tags": [
+        "detail",
+        "wireframe",
+        "workflow",
+        "cinematic",
+        "geometry",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Desk objects and monitor with moving mesh-style reveal and creator Every object is code caption",
+      "frame_evidence": [
+        "research/inspection-frames/meng-40.jpg",
+        "research/inspection-frames/meng-42.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-sunlight",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 43.08,
+      "end": 46.38,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "render",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Sunbeams through window into modeled studio, Then let it render caption",
+      "frame_evidence": [
+        "research/inspection-frames/meng-43.jpg",
+        "research/inspection-frames/meng-44.jpg",
+        "research/inspection-frames/meng-45.jpg",
+        "research/inspection-frames/meng-46.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-finished",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 46.58,
+      "end": 50.45,
+      "tags": [
+        "room",
+        "light",
+        "cinematic",
+        "finish",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Finished studio pulls back with creator My studio Done title and self-reported numbers",
+      "frame_evidence": [
+        "research/inspection-frames/meng-47.jpg",
+        "research/inspection-frames/meng-48.jpg",
+        "research/inspection-frames/meng-49.jpg",
+        "research/inspection-frames/meng-50.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    },
+    {
+      "id": "meng-wireframe-room",
+      "asset": "meng",
+      "source_id": "meng",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "start": 50.62,
+      "end": 51.85,
+      "tags": [
+        "room",
+        "wireframe",
+        "workflow",
+        "geometry",
+        "scene",
+        "3d"
+      ],
+      "review_note": "Final blue wireframe room; short valid endpoint avoids end frame",
+      "frame_evidence": [
+        "research/inspection-frames/meng-51.jpg"
+      ],
+      "credit": "来源：Meng To / Blender 公寓",
+      "footage_label": "创作者展示 · 未独立复现"
+    }
+  ],
+  "inspection_note": "Four original creator files decoded and visually sampled. Multiple short source-bound windows; Shun original white flashes at 6,10,14 seconds explicitly excluded. Laptop UI and self-scores are creator presentation, not independent validation. No hearing review."
+}

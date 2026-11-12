@@ -1,0 +1,72 @@
+{
+  "ranked": [
+    {
+      "id": "blender-film",
+      "title": "AI 搭 Blender 场景，能拍电影了吗？",
+      "search_query": "Fable 5.2 Blender cinematic scene real workflow",
+      "source_ids": [
+        "blender",
+        "riley",
+        "room",
+        "spider",
+        "critic",
+        "shun",
+        "meng"
+      ],
+      "score": 22,
+      "eligible": true,
+      "release_error": null,
+      "basis": {
+        "primary": 1,
+        "community": 6,
+        "creators": 7,
+        "video_candidates": 5,
+        "viewpoints": 3
+      }
+    },
+    {
+      "id": "one-click-budget",
+      "title": "一键五美元电影是否成立",
+      "source_ids": [
+        "riley",
+        "blender"
+      ],
+      "rejection": "Single creator self-report; no independently comparable total cost evidence",
+      "score": 10,
+      "eligible": false,
+      "release_error": null,
+      "basis": {
+        "primary": 1,
+        "community": 1,
+        "creators": 2,
+        "video_candidates": 1,
+        "viewpoints": 1
+      }
+    }
+  ],
+  "selected": {
+    "id": "blender-film",
+    "title": "AI 搭 Blender 场景，能拍电影了吗？",
+    "search_query": "Fable 5.2 Blender cinematic scene real workflow",
+    "source_ids": [
+      "blender",
+      "riley",
+      "room",
+      "spider",
+      "critic",
+      "shun",
+      "meng"
+    ],
+    "score": 22,
+    "eligible": true,
+    "release_error": null,
+    "basis": {
+      "primary": 1,
+      "community": 6,
+      "creators": 7,
+      "video_candidates": 5,
+      "viewpoints": 3
+    }
+  },
+  "score_is": "operational evidence coverage, not popularity or truth probability"
+}
