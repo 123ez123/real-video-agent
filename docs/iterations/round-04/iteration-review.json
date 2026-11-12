@@ -1,0 +1,28 @@
+{
+  "parent_sha256": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+  "verdict": "upward",
+  "regressions": [],
+  "improvements": [
+    {
+      "objective": "结尾判断清晰可记并保留收尾余韵",
+      "observation": "结尾用故事、连续性、细节三项对照旁白，最后保留约1秒真实相机运动；原片与字幕区域未被挡住。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "减少过渡碎片并保持顺向镜头",
+      "observation": "引入段从3个镜头收为2个，后期说明去掉1秒碎片，花丛后接源时间正向的桌面返回；24个源连续内容段以内，低于1秒的内容段仍为0。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "实际声音与跨版本证据门禁闭环",
+      "observation": "独立复审纠正原文归属错误，并拒绝两次动效失败；源视频时钟归零、8倍采样、无损中间片后七个完整ROI均值与强边缘门禁全过。当前PCM重建及AAC窗口核验通过，所有目标均有当前画面证据。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    }
+  ]
+}

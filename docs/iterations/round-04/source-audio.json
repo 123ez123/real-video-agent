@@ -1,0 +1,58 @@
+{
+  "duration_seconds": 72.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows": [
+    {
+      "mode": "immersive",
+      "asset": "riley",
+      "start": 17.866666666666667,
+      "end": 22.666666666666668,
+      "source_start": 18.5,
+      "source_end": 23.3,
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+      "quote_evidence": null,
+      "input_peak": 0.6603227853775024,
+      "input_rms": 0.16440208727015176,
+      "applied_gain": 1.0,
+      "edge_ramp_seconds": 0.03,
+      "subjective_listening_verified": false,
+      "narration_peak": 0.0,
+      "added_music_peak": 0.0
+    },
+    {
+      "mode": "immersive",
+      "asset": "meng",
+      "start": 53.266666666666666,
+      "end": 60.56666666666666,
+      "source_start": 35.58,
+      "source_end": 42.879999999999995,
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "page_url": "https://x.com/MengTo/status/2120316203738829180",
+      "quote_evidence": null,
+      "input_peak": 0.8268340826034546,
+      "input_rms": 0.21373715169575844,
+      "applied_gain": 0.8466027401723791,
+      "edge_ramp_seconds": 0.03,
+      "subjective_listening_verified": false,
+      "narration_peak": 0.0,
+      "added_music_peak": 0.0
+    }
+  ],
+  "source_seconds": 12.099999999999998,
+  "mix_gain": 1.0,
+  "stems": {
+    "source-bed.wav": "3a10792d99f460ef77e55d86f2b4c8c04735001165f225707faa1dec9ff1d2eb",
+    "narration-bed.wav": "f058e5df02cb4ed41e74fd68e2be9e0cda1bce744e48ee37091aaa2f163eaed6",
+    "music-bed.wav": "67485eb29a5c62a44610c1824e1a97517915161b6c2f532c7d58881637011c30",
+    "mix.wav": "2ce26f3ec841a04437f2744458ac8be9d20c70180e124b7ca0235553933d569c"
+  },
+  "narration_silent_in_original_windows": true,
+  "music_silent_in_original_windows": true,
+  "subjective_listening_verified": false,
+  "limits": [
+    "Boundary approval is supplied evidence, not automated speech comprehension",
+    "Signal and timing checks do not replace actual listening"
+  ]
+}

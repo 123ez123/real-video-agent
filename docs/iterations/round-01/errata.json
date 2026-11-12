@@ -1,0 +1,9 @@
+{
+  "discovered_in_round": 4,
+  "source": "https://x.com/rileybrown/status/2119902109709537708",
+  "source_quote": "It graded it, added the titles, and made the music and sound effects with ElevenLabs.",
+  "incorrect_interpretation": "creator manually graded and added titles",
+  "corrected_interpretation": "creator reports the model workflow performed these steps with ElevenLabs for sound",
+  "final_delivery": "round-04",
+  "historical_video_retained": true
+}

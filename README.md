@@ -2,17 +2,17 @@
 
 当前阶段：**关键词入口已接入带进度记录的自动调度器：选题、检索、下载、原帖截图、逐句配画面、配音、剪辑、素材不足补搜和审核返工。宿主 Agent 执行搜索/截图/视觉判断，本地程序执行确定性阶段；尚不是脱离宿主 Agent 的无人值守服务。**
 
-最新代码回归：424 passed、14 skipped、83 subtests passed（2026-11-13 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，本轮 Blender 制作记录见 [EPISODE_V5.md](docs/EPISODE_V5.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
+最新代码回归：751 passed、14 skipped、83 subtests passed（2026-11-13 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
 
-新项目默认亮绿 electric_lime 包装及 expressive_natural 分句配音；不同句子分别控制语速、音高和停顿，全局额外加速最多 3%。本轮旁白实测 57.18 秒、atempo=1.0，视频素材不额外倍速。同截图跨句采用连续运动层并检查真实成片切点。激情和自然度仍需实际听审，不能用技术检查替代。
+新入口默认自然时长、亮绿包装和 expressive_natural 分句配音，跟随实测解说及有目的的原声窗口，不再强制一分钟。原声期间旁白、附加音乐和本片字幕让位；截图连续慢推近。修复后的第四版为 72 秒，原声 12.1 秒、全局 tempo=1.0，视频不额外倍速。激情和自然度仍需实际听审，不能用技术检查替代。
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -m real_video_agent autopilot start runs/new-topic --keywords "近期 AI 模型的社区真实测试" --as-of-date YYYY-MM-DD --free-online
+.venv/Scripts/python.exe -X utf8 -m real_video_agent.editorial_workflow start runs/new-topic --keywords "近期 AI 模型的社区真实测试" --as-of-date YYYY-MM-DD --free-online
 ```
 
 在 Agent 中提出关键词后，Agent 持续处理调度器的工具任务直至成片；单独运行此命令会等待宿主处理工具任务。结果、补搜和返工都记录在该期 `flow/`，不会偷偷启用付费模型或自动发布。
 
-本仓库保存源码、测试、说明和研究编排样例。`runs/`、`deliverables/`、下载素材、配音、模型和虚拟环境仅在本机保留，不随 Git 上传。样例内的本机路径和历史哈希是执行记录，重新下载后必须重新验证；不可直接当成新环境的验证结果。
+本仓库保存源码、测试、说明和研究编排样例。`runs/`、`deliverables/`、下载素材、配音、模型和虚拟环境不进入 Git；本次四版成片另按用户要求存入私有 draft release，未公开发布。样例内的本机路径和历史哈希是执行记录，重新下载后必须重新验证；不可直接当成新环境的验证结果。
 
 2026-11-12 接手原始源码包，57 个清单文件哈希全部匹配。原包说明保存在
 `docs/README-package-original.md`；`SOURCE_SHA256.json` 是原包校验清单，不代表修改后的源码。

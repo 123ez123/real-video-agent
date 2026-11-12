@@ -82,6 +82,13 @@ def submit(project, result):
         if review['verdict']=='pass':
             required=('claim_visual_match','source_labels','screenshots_readable','narrative_complete','no_padding')
             if not all(review.get(k) is True for k in required):raise ValueError('Review omits required visual/editorial checks')
+            attribution=root/'research/attribution-check.json'
+            if attribution.exists() and read(attribution).get('checks',0)>0:
+                if review.get('attribution_review') is not True:raise ValueError('Original-context attribution review is required')
+                from .claim_attribution import validate_attribution
+                validate_attribution(root,read(root/'brief.json'),episode.evidence_map(root))
+                if not {'brief.json','research/evidence.json','research/attribution-check.json'}<=set(artifacts):
+                    raise ValueError('Attribution review must bind current brief and source evidence')
             if job['payload'].get('motion_audit'):
                 motion=read(root/job['payload']['motion_audit'])
                 if review.get('motion_review') is not True or not motion.get('passed') or motion.get('sha256')!=review['sha256']:
@@ -98,6 +105,24 @@ def submit(project, result):
             if (root/'rendered/review').is_dir():shutil.copytree(root/'rendered/review',archive/'review')
             state['repair_issues']=review['issues'];next_stage['review']='repair'
     write_json(root/f'flow/jobs/{job["id"]}-result.json',{**result,'artifact_sha256':artifacts})
+    if job['kind']=='review' and result['review']['verdict']=='pass' and read(root/'episode.json').get('enforce_iteration_gate'):
+        from .iteration_gate import compare_revision
+        try:
+            revision=read(root/'revision.json')
+            gate=compare_revision(revision['parent_project'],root,revision['objectives'])
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            gate={'upward_confirmed':False,'technical_non_regression':False,'editorial_issues':[],
+                  'error':f'{type(exc).__name__}: {exc}'}
+        write_json(root/'research/iteration-gate.json',gate)
+        if not gate['upward_confirmed']:
+            archive=root/f'flow/revisions/{job["id"]}-gate';archive.mkdir(parents=True,exist_ok=True)
+            for relative in ('rendered/one-minute-final.mp4','rendered/qa.json','rendered/timeline.json','research/iteration-gate.json'):
+                if (root/relative).is_file():shutil.copy2(root/relative,archive/Path(relative).name)
+            state.update(pending=None,status='running',stage='repair',repair_issues=[{
+                'stage':'iteration_gate','message':gate.get('error') or '; '.join(gate['editorial_issues']),
+                'report':'research/iteration-gate.json'}])
+            save(root,state,'iteration_gate_rejected',job_id=job['id'],report='research/iteration-gate.json')
+            return state
     state.update(pending=None,status='running',stage=next_stage[job['kind']])
     save(root,state,'tool_job_completed',job_id=job['id'],kind=job['kind'],artifact_sha256=artifacts,
          verdict=result.get('review',{}).get('verdict'))
@@ -181,7 +206,19 @@ def advance(project):
             save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable)
             if len(rows)<3 or usable<72:return replenish(root,state,{'kind':'material_shortage','unique_files':len(rows),'usable_seconds_upper_bound':usable,'required':72})
             return request(root,state,'inspect',inspect_packet(root,rows))
-        if stage=='draft':return request(root,state,'draft',{'contract':'Write fresh brief.json from reviewed footage; 8-24 energetic Chinese beats, use measured speech duration instead of a fixed character target; expressive_natural delivery intents hook/evidence/turn/verdict, measured voice must be 56-60.358 seconds; rewrite rather than speed up more than 3%. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. Do not reuse prior episode script.'})
+        if stage=='draft':
+            config=read(root/'episode.json')
+            if config.get('timing_mode')=='natural':
+                contract=(f'Write fresh brief.json from reviewed footage; 8-24 energetic, natural Chinese beats. Use measured speech duration, not a fixed character count or a one-minute target. '
+                    f'Total measured narration, gaps, original-sound windows and end hold must remain within {config.get("max_duration_seconds",180)} seconds; keep original narration speed (tempo ratio 1.0), rewrite or gather more footage rather than force acceleration. '
+                    'Use expressive_natural delivery intents hook/evidence/turn/verdict. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. '
+                    'When original_after adds an immersive or quote window, state its editorial purpose and source-bound reviewed scene/range; introduce what to watch before it and explain what the evidence means after it. '
+                    'Quote windows need a complete statement, speaker identity and reviewed start/end boundaries; do not cut off a word or pretend transcripts are listening review. Preserve original audio; no narration over these windows. '
+                    'Use continuous reviewed moments where appropriate, clear readable evidence packaging and moving screenshots. If unique material is insufficient, request more research; never loop or freeze footage to fill duration. Do not reuse a fixed prior episode script.')
+            else:
+                contract='Write fresh brief.json from reviewed footage; 8-24 energetic Chinese beats, use measured speech duration instead of a fixed character target; expressive_natural delivery intents hook/evidence/turn/verdict, measured voice must be 56-60.358 seconds; rewrite rather than speed up more than 3%. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. Do not reuse prior episode script.'
+            contract+=' For actor, pronoun, translation or causal claims, read the original context; mark attribution_required=true and provide fingerprint-bound attribution_checks/source attribution_statements. Do not infer human labor from an It clause or upgrade creator reports into independently verified facts.'
+            return request(root,state,'draft',{'contract':contract})
         if stage=='repair':return request(root,state,'repair',{'issues':state.get('repair_issues',[]),'contract':'Fix the actual failing input or generic Agent module. Keep evidence standards; no fabricated source, loops or unchecked claims. Submit changed artifacts.'})
         if stage=='compile':
             try:
@@ -200,7 +237,17 @@ def advance(project):
             except (ValueError,RuntimeError) as exc:
                 state['repair_issues']=[{'stage':'render','message':str(exc)}];state['stage']='repair';save(root,state,'render_rejected',reason=str(exc));continue
             save(root,state,'technical_qa_passed',sha256=qa['sha256'])
-            return request(root,state,'review',review_packet(root))
+            packet=review_packet(root)
+            motion=read(root/packet['motion_audit'])
+            if not motion['passed']:
+                archive=root/f'flow/revisions/automatic-motion-{len(list((root/"flow/revisions").glob("automatic-motion-*"))):03d}'
+                archive.mkdir(parents=True,exist_ok=False)
+                for relative in ('rendered/one-minute-final.mp4','rendered/qa.json','rendered/timeline.json',packet['motion_audit']):
+                    shutil.copy2(root/relative,archive/Path(relative).name)
+                state.update(stage='repair',repair_issues=[dict(stage='motion',message='Decoded screenshot boundary gate failed; repair motion, do not weaken thresholds.',
+                    failed_frames=[c['frame'] for c in motion['cuts'] if not c['passed']],archive=str(archive.relative_to(root)))])
+                save(root,state,'motion_gate_rejected',report=packet['motion_audit']);continue
+            return request(root,state,'review',packet)
         if stage=='complete':
             state['status']='complete';state['output']=str(root/'rendered/one-minute-final.mp4')
             save(root,state,'completed',sha256=digest(state['output']),published=False);return state

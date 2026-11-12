@@ -1,0 +1,7 @@
+{
+  "cause": "Nonzero first source timestamp after fps advanced screenshot framesync by one frame; independent uninterrupted zoom quantization also reproduced.",
+  "fix": "Normalize source video PTS after fps in every layout; increase image supersampling 4x to 8x. Keep exact decoded PNG strong-edge threshold unchanged. Automatically archive failed motion renders and request repair.",
+  "tests": "37 motion/render tests passed",
+  "renderer_sha256": "152af1027ea6769a42979792a7b8242690f27702e7254aa89d2f555003bf1d4d",
+  "subjective_listening_verified": false
+}

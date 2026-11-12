@@ -197,7 +197,11 @@ def draw_headline(draw,shot):
 
 def headline_graphic(shot,path):
     im=Image.new('RGBA',(1920,1080),(0,0,0,0))
-    draw_headline(ImageDraw.Draw(im),shot);im.save(path)
+    draw_headline(ImageDraw.Draw(im),shot)
+    if shot.get('takeaway'):
+        from .closing_design import draw_takeaway
+        draw_takeaway(im,shot,font_factory=font,palette=THEMES[shot.get('theme','electric_lime')])
+    im.save(path)
 
 
 def headline_filter(shot):
@@ -279,14 +283,14 @@ def still_motion_filter(frames, *, alpha=False, offset_frames=0, size=(1920,1080
 
     Dynamic scale -> crop -> overlay renegotiates geometry at each segment's
     first frame. Supersampled fixed-size zoompan instead keeps output dimensions
-    constant and reduces integer crop rounding to quarter-output-pixel steps.
+    constant and reduces integer crop rounding to eighth-output-pixel steps.
     """
     if not isinstance(frames,int) or frames<=0:raise ValueError('Motion needs positive integer frame count')
     if not isinstance(offset_frames,int) or not 0<=offset_frames<frames:raise ValueError('Motion offset outside group')
     if alpha:raise ValueError('Animate an opaque image plane; keep transparent chrome fixed')
     width,height=size
     if any(not isinstance(v,int) or v<=0 for v in size):raise ValueError('Motion dimensions must be positive integers')
-    return (f"scale={width*4}:{height*4}:flags=lanczos,format=yuv444p,"
+    return (f"scale={width*8}:{height*8}:flags=lanczos,format=yuv444p,"
             f"zoompan=z='1+0.03*(on+{offset_frames})/{max(1,frames-1)}':"
             f"x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={width}x{height}:fps=30,setsar=1,format=yuv420p")
 
@@ -374,9 +378,9 @@ def source_video_filter(shot):
             if not all(math.isfinite(v) for v in (x,y,w,h)) or not (0<=x<1 and 0<=y<1 and w>0 and h>0 and x+w<=1 and y+h<=1):raise ValueError('Comparison crop outside source')
             if not p.get('label') or len(p['label'])>40:raise ValueError('Comparison needs readable source panel identity')
             chunks.append(f'[p{i}]crop=trunc(iw*{w}/2)*2:trunc(ih*{h}/2)*2:trunc(iw*{x}/2)*2:trunc(ih*{y}/2)*2,scale=880:550:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=880:550:(ow-iw)/2:(oh-ih)/2:color=0x101719[c{i}];')
-        return ''.join(chunks)+'[c0][c1]hstack=inputs=2,pad=1920:1080:80:310:color=0x101719,setsar=1,fps=30[v];'
+        return ''.join(chunks)+'[c0][c1]hstack=inputs=2,pad=1920:1080:80:310:color=0x101719,setsar=1,fps=30,setpts=PTS-STARTPTS[v];'
     if shot.get('background_style')=='blurred_source' and not shot.get('community_capture'):
-        return '[0:v]split=2[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:2,eq=brightness=-0.22:saturation=0.5[b];[fg]scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2[f];[b][f]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30[v];'
+        return '[0:v]split=2[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:2,eq=brightness=-0.22:saturation=0.5[b];[fg]scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2[f];[b][f]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,setpts=PTS-STARTPTS[v];'
     if layout=='stacked_to_side_by_side' and not shot.get('community_capture'):
         prefix='[0:v]split=2[upper][lower];[upper]crop=iw:ih/2:0:0[u];[lower]crop=iw:ih/2:0:ih/2[l];[u][l]hstack=inputs=2[paired];[paired]'
     if shot.get('community_capture'):
@@ -385,7 +389,10 @@ def source_video_filter(shot):
         scale='scale=1760:610:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:260:color=0x101719'
     else:
         scale='scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2'
-    return prefix+scale+',setsar=1,fps=30[v];'
+    # Seeking may leave the first decoded frame at +1/30s. Framesync would then
+    # consume an evidence frame before the first output frame, advancing its
+    # supposedly absolute motion clock. Normalize after fps in every layout.
+    return prefix+scale+',setsar=1,fps=30,setpts=PTS-STARTPTS[v];'
 
 
 def video_composite_filter(shot,motion=None):
@@ -396,6 +403,11 @@ def video_composite_filter(shot,motion=None):
         title_input=3;base='base'
     else:title_input=2;base='b'
     return graph+f'[{title_input}:v]{headline_filter(shot)}[title];[{base}][title]overlay=0:0:shortest=1,format=yuv420p[out]'
+
+
+def intermediate_video_options():
+    """Keep evidence edges intact until the single final delivery encode."""
+    return ['-an','-c:v','libx264','-preset','veryfast','-crf','0','-threads','4']
 
 
 def render(project, *, synthesize=False, acquire=False, free_online=False):
@@ -462,7 +474,7 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
                   '-loop','1','-framerate','30','-i',title_path,
                   '-filter_complex',video_composite_filter(shot),
                   '-map','[out]','-frames:v',frames]
-        args+=['-an','-c:v','libx264','-preset','veryfast','-crf','19','-threads','4',target]
+        args+=intermediate_video_options()+[target]
         run(args,log=out/f'shot-{i:03}.log')
         print(f'render {i+1}/{len(shots)} ({shot["duration"]:.2f}s)',flush=True)
     (out/'concat.txt').write_text(''.join(f"file 'shot-{i:03}.mp4'\n" for i in range(len(shots))),encoding='utf-8')
@@ -507,6 +519,14 @@ def audit(project):
         checks['original_audio_stems_verified']=all(digest(out/name)==sha for name,sha in sound['stems'].items())
         checks['narration_yields_to_original']=sound['narration_silent_in_original_windows'] and sound['music_silent_in_original_windows']
         checks['no_narration_subtitles_on_original']=captions_avoid_windows(captions,sound['windows'])
+        from .audio_audit import audit_editorial_audio
+        audio_audit=audit_editorial_audio(project,out,timeline,duration)
+        write_json(out/'audio-audit.json',audio_audit)
+        checks.update(audio_audit['checks'])
+        from .encoded_audio_review import inspect_final_original_audio
+        encoded_audio=inspect_final_original_audio(project)
+        write_json(out/'encoded-audio-review.json',encoded_audio)
+        checks['final_encoded_original_audio_verified']=encoded_audio['passed']
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
             'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],

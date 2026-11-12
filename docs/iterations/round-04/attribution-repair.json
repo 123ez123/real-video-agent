@@ -1,0 +1,14 @@
+{
+  "status": "corrected_after_original_capture_review",
+  "old_interpretation": "creator manually graded and added titles",
+  "correction": "The author reports the model workflow did these actions, with ElevenLabs for music and sound effects.",
+  "original_capture_sha256": "e9706ba2f65682f6a263f4d6daadae2519c8b1cdeea2496029c338766f21d178",
+  "source": "https://x.com/rileybrown/status/2119902109709537708",
+  "affected_historical_rounds": [
+    1,
+    2,
+    3
+  ],
+  "generic_fix": "Reviewed actor, exact source annotation fingerprint and current narration/summary are bound; compiler rejects conflicting actors or stale text.",
+  "limits": "Host still performs semantic review; the validator is not an automatic fact checker."
+}

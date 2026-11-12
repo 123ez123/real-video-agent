@@ -1,0 +1,93 @@
+{
+  "reviewed_at": "2026-11-12T18:02:04.330623+00:00",
+  "status": "technical_pass",
+  "passed": true,
+  "final_path": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\one-minute-final.mp4",
+  "checks": {
+    "current_pcm_audit": true,
+    "final_aac_format": true,
+    "final_duration": true,
+    "original_windows_signal_preserved": true,
+    "inputs_unchanged": true
+  },
+  "windows": [
+    {
+      "asset": "riley",
+      "mode": "immersive",
+      "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+      "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "source_start": 18.5,
+      "source_end": 23.3,
+      "timeline_start": 17.866666666666667,
+      "timeline_end": 22.666666666666668,
+      "duration_seconds": 4.8,
+      "narration_pcm_nonzero_samples": 0,
+      "added_music_pcm_nonzero_samples": 0,
+      "final_aac_interior_correlation": 0.9997586167223967,
+      "final_aac_interior_normalized_rmse": 0.0221471552985623,
+      "aac_boundary_excluded_seconds": 0.1,
+      "technical_pass": true
+    },
+    {
+      "asset": "meng",
+      "mode": "immersive",
+      "page_url": "https://x.com/MengTo/status/2120316203738829180",
+      "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "source_start": 35.58,
+      "source_end": 42.879999999999995,
+      "timeline_start": 53.266666666666666,
+      "timeline_end": 60.56666666666666,
+      "duration_seconds": 7.3,
+      "narration_pcm_nonzero_samples": 0,
+      "added_music_pcm_nonzero_samples": 0,
+      "final_aac_interior_correlation": 0.9998537016571191,
+      "final_aac_interior_normalized_rmse": 0.0173015048009832,
+      "aac_boundary_excluded_seconds": 0.1,
+      "technical_pass": true
+    }
+  ],
+  "subjective_listening_verified": false,
+  "aac_interpretation": "PCM voice/music must be exactly zero inside original windows. Lossy AAC residuals and boundary ringing are not themselves evidence of narration leakage; window interiors are compared with the verified source PCM.",
+  "limits": [
+    "Technical signal, identity and duration checks only; no actual listening.",
+    "Correlation > 0.98 and relative RMS error < 0.20 are engineering checks, not a perceptual quality score.",
+    "The original source may contain its own speech or music; only added narration/music is muted."
+  ],
+  "final_sha256": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+  "duration_seconds": 72.0,
+  "original_audio_seconds": 12.099999999999998,
+  "stem_sha256": {
+    "source-bed.wav": "3a10792d99f460ef77e55d86f2b4c8c04735001165f225707faa1dec9ff1d2eb",
+    "narration-bed.wav": "f058e5df02cb4ed41e74fd68e2be9e0cda1bce744e48ee37091aaa2f163eaed6",
+    "music-bed.wav": "67485eb29a5c62a44610c1824e1a97517915161b6c2f532c7d58881637011c30",
+    "mix.wav": "2ce26f3ec841a04437f2744458ac8be9d20c70180e124b7ca0235553933d569c"
+  },
+  "pcm_audit_checks": {
+    "audio_duration_bound": true,
+    "audio_windows_bound": true,
+    "audio_sources_current": true,
+    "audio_stems_current": true,
+    "audio_pcm_format_and_length": true,
+    "audio_original_reconstructed": true,
+    "audio_narration_reconstructed": true,
+    "audio_music_reconstructed": true,
+    "audio_original_windows_silent": true,
+    "audio_mix_reconstructed": true,
+    "audio_inputs_stable": true
+  },
+  "decoded_audio_samples": 3456000,
+  "input_sha256": {
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\one-minute-final.mp4": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\timeline.json": "39e249cf85560e63bdf69249cbbd20f3e415a7cd2cf3440e11778f9dbf1867bf",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-audio.json": "9327a8e06a32a22cdea64fd6984d4ec6427c8a55fdc6752e87a1a194414b1b06",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-000\\000\\source.mp4": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-001\\001\\source.mp4": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-bed.wav": "3a10792d99f460ef77e55d86f2b4c8c04735001165f225707faa1dec9ff1d2eb",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\narration-bed.wav": "f058e5df02cb4ed41e74fd68e2be9e0cda1bce744e48ee37091aaa2f163eaed6",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-bed.wav": "67485eb29a5c62a44610c1824e1a97517915161b6c2f532c7d58881637011c30",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\mix.wav": "2ce26f3ec841a04437f2744458ac8be9d20c70180e124b7ca0235553933d569c",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\timing.json": "945987a3b24ae846279d5d52201df5ed3a883fa26633b512e78de48c323ddcd2",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\narration.wav": "8bc7b2f4055f923ce38e27a9129172c1cb350476fd217ec23640231fa4937cec",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-original.wav": "923a159f8a211c6374e96e322353a8a4d23a7a4922cdf75ba65ab25ffba691b2"
+  }
+}

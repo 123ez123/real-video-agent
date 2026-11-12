@@ -1,0 +1,11 @@
+{
+  "cause": "Segment CRF19 plus final CRF19 introduced independent text-edge compression changes at a scene boundary; raw plane passed.",
+  "fix": "Lossless H264 intermediate segments, one final delivery CRF19 encode; unchanged exact-PNG motion thresholds.",
+  "real_pair_result": {
+    "original_final_top": 18.79,
+    "original_threshold": 17.655,
+    "lossless_intermediate_final_top": 9.873,
+    "lossless_threshold": 18.608
+  },
+  "full_film_still_requires_recheck": true
+}

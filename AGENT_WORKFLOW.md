@@ -4,12 +4,34 @@
 
 ## 执行入口
 
-当前推荐入口是带进度记录和返工回路的 `autopilot`：
+当前推荐入口按实测解说和原声段落决定时长，使用同一 `autopilot` 调度与返工回路：
 
 ```powershell
-python -X utf8 -m real_video_agent autopilot start runs/NEW_EPISODE --keywords "用户主题或关键词" --as-of-date YYYY-MM-DD --free-online
+python -X utf8 -m real_video_agent.editorial_workflow start runs/NEW_EPISODE --keywords "用户主题或关键词" --as-of-date YYYY-MM-DD --free-online
 python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 ```
+
+新入口默认 `timing_mode=natural`，上限 180 秒（`--max-duration` 可缩小），按内容收尾，不要求用满上限；句内保持连续动作，证据使用亮绿清晰版式。明确要求固定一分钟时仍可用旧 `autopilot start`，不要把两种时长契约混用。
+
+## 原片呼吸与逐轮改进
+
+先检视原视频，再在需要停下解说的 beat 写 `original_after`，包含 `scene_id`、`source_start`、`duration`、`mode=immersive` 和观看目的 `purpose`。正文要有观看引导，后一句回扣刚看到的证据。旁白、附加音乐和本片字幕在窗口内让位，保留原片自带文字与音轨；不得把无声源伪装成原声。
+
+人物关键台词使用 `mode=quote`，另提供 `quote_evidence`：speaker、source_url、source_sha256、source_start/source_end、transcript、boundaries_reviewed、review_method 和 review_note。审核方法为原字幕加画面上下文或真实听审；单靠 ASR 不足以认定说完。源区间必须完整，不能为了时长剪掉结尾。本次四轮只验证了真实演示原声，未宣称已验证商业人物讲话案例。
+
+用户要求同片迭代时可复用经重新核对哈希的原始输入，不能称为新下载：
+
+```powershell
+python -X utf8 -m real_video_agent.editorial_workflow revise runs/NEXT --parent runs/PREVIOUS --round 2 --objective "观看引导与原声后回扣" --as-of-date YYYY-MM-DD --free-online
+```
+
+该入口创建真实 repair 任务，修改通用 Agent 和本期输入后仍按 `autopilot submit` 推进；不继承父版完成状态。最终审核 artifacts 必须含当前 QA、timeline、voice/timing、motion audit、source-audio 和真实画面。`review.iteration` 必须给出父片 SHA、`verdict=upward`、无已知退步的 `regressions=[]`，以及每个 objective 对应的 observation 和已绑定图片 evidence。技术不退步与审美提升分开核验；不通过便归档旧片、进入返工。不能自动编造向上评分。
+
+可选 `preferred_scene_ids` 只允许已审核、正确来源的场景，不能覆盖必须细节或源预算。最终 beat 的 `takeaway` 可给最多三项短判断词；`end_hold_seconds` 可保留自然余韵，仍要有足够未使用的真实画面。原声窗口不会显示结论条。
+
+涉及执行者、代词、翻译或因果归属的句子必须标 `attribution_required=true`，宿主阅读原帖上下文后填来源 `attribution_statements` 与句子 `attribution_checks`，绑定原文注释指纹、原图哈希、actor、scope 及当前旁白/摘要。`claim_attribution.attribution_statement_sha256()` 生成指纹。最终复审还须 `attribution_review=true`，artifacts 包括当前 brief、evidence 和 attribution-check。程序检查一致性与旧审核失效，不会自动理解代词；不能把创作者说的模型行为译成作者手工完成。第四轮正是因这个真实错误拒绝旧片并返工，前三版保留勘误历史。
+
+截图切点复核必须按精确帧号 `select=eq(n,...)` 提取 PNG，检查完整截图 ROI 的平均变化和最强 5% 边缘变化。时间戳快寻址加 JPEG 可能取错帧并稀释问题，不能代替正式门禁。任何一项不通过都必须返工；渲染后自动保存失败版本并请求 repair，不能用目测“还行”覆盖失败结果。
 
 默认检查最近模型发布；普通非模型题加 `--general`。`--free-online` 选择已有免费在线配音服务，将旁白发送给该服务；不调用付费模型。检索、原帖截图、语义判断由宿主 Agent 的工具执行，**单独启动 CLI 会停在工具任务，不能伪装成后台已经全部完成**。
 

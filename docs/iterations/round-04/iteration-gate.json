@@ -1,0 +1,171 @@
+{
+  "technical_non_regression": true,
+  "editorial_review_required": false,
+  "upward_confirmed": true,
+  "checks": {
+    "current_qa_bound": true,
+    "actual_media_verified": true,
+    "source_files_current": true,
+    "source_intervals_unique": true,
+    "no_additional_speedup": true,
+    "original_windows_preserved": true,
+    "original_audio_verified": true,
+    "motion_bound": true,
+    "flow_review_bound": true,
+    "inputs_stable": true
+  },
+  "delta": {
+    "parent_sha256": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+    "current_sha256": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+    "movie_changed": true,
+    "duration_seconds": {
+      "parent": 70.93333333333334,
+      "current": 72.0
+    },
+    "tempo_ratio": {
+      "parent": 1.0,
+      "current": 1.0
+    },
+    "original_windows": {
+      "parent": [
+        {
+          "mode": "immersive",
+          "asset": "riley",
+          "start": 17.866666666666667,
+          "end": 22.666666666666668,
+          "source_start": 18.5,
+          "source_end": 23.3,
+          "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+          "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+          "quote_evidence": null
+        },
+        {
+          "mode": "immersive",
+          "asset": "meng",
+          "start": 52.7,
+          "end": 60.0,
+          "source_start": 35.58,
+          "source_end": 42.879999999999995,
+          "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+          "page_url": "https://x.com/MengTo/status/2120316203738829180",
+          "quote_evidence": null
+        }
+      ],
+      "current": [
+        {
+          "mode": "immersive",
+          "asset": "riley",
+          "start": 17.866666666666667,
+          "end": 22.666666666666668,
+          "source_start": 18.5,
+          "source_end": 23.3,
+          "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+          "page_url": "https://x.com/rileybrown/status/2119902109709537708",
+          "quote_evidence": null
+        },
+        {
+          "mode": "immersive",
+          "asset": "meng",
+          "start": 53.266666666666666,
+          "end": 60.56666666666666,
+          "source_start": 35.58,
+          "source_end": 42.879999999999995,
+          "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+          "page_url": "https://x.com/MengTo/status/2120316203738829180",
+          "quote_evidence": null
+        }
+      ],
+      "preserved": true
+    },
+    "screenshot_boundaries_checked": 7,
+    "unique_source_hashes": 4
+  },
+  "objectives": [
+    "结尾判断清晰可记并保留收尾余韵",
+    "减少过渡碎片并保持顺向镜头",
+    "实际声音与跨版本证据门禁闭环"
+  ],
+  "editorial_issues": [],
+  "input_sha256": {
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-03\\rendered\\one-minute-final.mp4": "0139f50d40f3a40011a7e0c8cf6fd3bcc8efeb2d7869651859d7c81e2541887c",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\one-minute-final.mp4": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-03\\rendered\\qa.json": "dc280a9fe2dad8d57202f2fa6d76fb61a179aaef3f48a97c560886f3e4692d84",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\qa.json": "7627fb2069f66a01dcb3a5d98cba6f5cf9a7c294443d5b7fdbc94f61da83d6c2",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-03\\rendered\\timeline.json": "d83a661a8221bc96fad2ae21fecc114e6ef7cfff359ff324ce0cecd379597a17",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\timeline.json": "39e249cf85560e63bdf69249cbbd20f3e415a7cd2cf3440e11778f9dbf1867bf",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\timing.json": "945987a3b24ae846279d5d52201df5ed3a883fa26633b512e78de48c323ddcd2",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-03\\voice\\timing.json": "63ae2698e11599f34be7234a277c4ea8c339b71a086b05cd2aa79dedad0b5580",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-000\\000\\source.mp4": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-000\\001\\source.mp4": "891fcbe67b302e741a6bd3b41a140871212cabecc033523708f6985a6b58c609",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-001\\000\\source.mp4": "8b96b0ea7dac19b42fff4f95c60dd438d732b3423c0c6ba2da61b05c0a216699",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-001\\001\\source.mp4": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\community\\riley.png": "e9706ba2f65682f6a263f4d6daadae2519c8b1cdeea2496029c338766f21d178",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\community\\room.png": "b8692f2ed95846c7df823f83a76d9fc5e9b915d946e1485c9453c7e105d4f054",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\community\\critic.png": "1366a17ed27861f80fd4cc7404109283721034da8219be7461c6ce349f6262c8",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-audio.json": "9327a8e06a32a22cdea64fd6984d4ec6427c8a55fdc6752e87a1a194414b1b06",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-bed.wav": "3a10792d99f460ef77e55d86f2b4c8c04735001165f225707faa1dec9ff1d2eb",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\narration-bed.wav": "f058e5df02cb4ed41e74fd68e2be9e0cda1bce744e48ee37091aaa2f163eaed6",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-bed.wav": "67485eb29a5c62a44610c1824e1a97517915161b6c2f532c7d58881637011c30",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\mix.wav": "2ce26f3ec841a04437f2744458ac8be9d20c70180e124b7ca0235553933d569c",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\narration.wav": "8bc7b2f4055f923ce38e27a9129172c1cb350476fd217ec23640231fa4937cec",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-original.wav": "923a159f8a211c6374e96e322353a8a4d23a7a4922cdf75ba65ab25ffba691b2",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\motion\\audit.json": "12d6cfccbac0a0e5be7cb1d968ec4b133a4d26b364875e007e92627d110ffb60",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\000-request.json": "30aa4949780e2dbb4bfd5b2bc57d439e95c1fb803de5fc2c7d459bb07fcf0094",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\001-request.json": "6957f8d7396e0a9fac91ae8d7eee87330b03f871ce628a1ccd4dc70ec4ab54b6",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\002-request.json": "f525cd4769991fec19d42db9ab59a86073b0c1179e48173d9dfa487241ce7595",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\003-request.json": "e258f81a2bbdaaa37323165d4ca004a9e3134686af674dd851a6fdcfc8cc18d2",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\004-request.json": "a89d3c85b09c6ec7e52520c380c63c5d62cab76f1340f0b14e929665f6a84d97",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\005-request.json": "bd8d37886b60ee8602e3ad5ab902e0f7cf7ae5048412bf95b8e68cde64b8d3f1",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\006-request.json": "617b8feae658f6f5427636a0026b44c138cd3f8818c8e3c20c5c5ef058e4caa5",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\flow\\jobs\\006-result.json": "e100d0780babc2c19691072d69990c30efd25e11d6df792d70cadf29bfe007f4",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\contact.jpg": "99827f42f51c93aaa43d45b41b4e2304059a3bb24faae482dafc420a31c63642",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\brief.json": "6642d1ca15f8db7359d4cc63e851df485eab57f9ff9b7e17bfd97e0bfa1f23e7",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\evidence.json": "0a17e0caf624ad16665ada645151891685482279ee467f2f6535f8e28dbc9c93",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\attribution-check.json": "2b63f5db9141665d6016f3f34bbdb5df8bbacbca09cd78b547c9b33e94af505c",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\audio-audit.json": "440fc259de3f02529d3db5cb4f38f04b228f2193802fccd30c6c3e9a5e89da71",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\encoded-audio-review.json": "c15aef585717825e63efe221767a8830956ef35f0d2b16ef178d20b039b020e0",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\research\\independent-review.json": "20248e838c94f76ace74c6ad071f2a4f7c51b0b9dcf3f18e34fa3772b11219cd",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\00.jpg": "2c2cc335af9970e4c68fd5f46fbdcfd85c3c0d453d5843fc497d0d8e06cc2dde",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\01.jpg": "3e28256e528b4ec5a6b9b041de48000c8079fb973707691e7d9132ef8134197f",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\02.jpg": "e6c60a4d103d127081f62fc8a99d259a1e04a2ecda2d5e709bf7345862febf42",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\03.jpg": "717fd4327ae26bc2fff6a277e1ee6bea4ce0d0214468db54ebbc190bfc8dca81",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\04.jpg": "a9a95953399bba6be5d9ba10cfc30f808e7a1659cc2c913425fbffd667b34f7d",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\05.jpg": "491ab64956c413cb6cd2c8d1e6a5719f4c32c7b97f1f148409076f2ba3ee88dc",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\06.jpg": "9f3fe4d2029d2ce138dbd9705ceccc5a368342c22c7dbd05a2f89b85ff3ae049",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\07.jpg": "6b420c4798931353263cf26c758f0e21e5fdc914d45b1a74b42b0f95684b49dc",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\08.jpg": "57a0885037e5656af61edc109e10b605768dfe3824b99eff28082c86d71afa62",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\09.jpg": "d14da6bf65bd47354c338a5655e388c0445dbd08364575cbbe78c85c0e8e595c",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\10.jpg": "33cb5aeb7466bbb480d57c583ecf2bca711cab46cb9cd9c2d16e3ad43a8af928",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\11.jpg": "a997b0cc8342008119441cea917c39e87791bb8777a7f07d41f2c596c243745b",
+    "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\review\\12.jpg": "5dbfbf65d25c16749b461538c74579a4d7c0de67bea87e7909138c6b0d8caf4a"
+  },
+  "limits": [
+    "Technical checks do not establish aesthetic progress.",
+    "Host review declarations require actual visual inspection; this module cannot authenticate perception.",
+    "Source interval uniqueness is not semantic duplicate detection.",
+    "No subjective listening verification is performed."
+  ],
+  "reviewed_improvements": [
+    {
+      "objective": "结尾判断清晰可记并保留收尾余韵",
+      "observation": "结尾用故事、连续性、细节三项对照旁白，最后保留约1秒真实相机运动；原片与字幕区域未被挡住。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "减少过渡碎片并保持顺向镜头",
+      "observation": "引入段从3个镜头收为2个，后期说明去掉1秒碎片，花丛后接源时间正向的桌面返回；24个源连续内容段以内，低于1秒的内容段仍为0。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    },
+    {
+      "objective": "实际声音与跨版本证据门禁闭环",
+      "observation": "独立复审纠正原文归属错误，并拒绝两次动效失败；源视频时钟归零、8倍采样、无损中间片后七个完整ROI均值与强边缘门禁全过。当前PCM重建及AAC窗口核验通过，所有目标均有当前画面证据。",
+      "evidence": [
+        "rendered/review/contact.jpg"
+      ]
+    }
+  ]
+}

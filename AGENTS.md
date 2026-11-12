@@ -1,7 +1,9 @@
 # Keyword-to-film Agent entry point
 
 For a user request to make a video from a topic or keywords, read
-`AGENT_WORKFLOW.md` and use `autopilot`. Continue the authorized work until the
+`AGENT_WORKFLOW.md` and use `editorial_workflow start` for natural-length films,
+or the legacy `autopilot start` for explicitly fixed-minute work. Both use the
+same `autopilot` job controller. Continue the authorized work until the
 controller reports `complete`, or a concrete user/external dependency blocks it.
 Do not stop at creating a research job or rerun a previous episode's script.
 
@@ -23,3 +25,8 @@ claim transition; reject with actionable issues and fulfill the repair job when
 needed. Preserve earlier failed artifacts. Never invent listening verification.
 Do not publish, use paid services, bypass access controls or disable TLS checks.
 Only one process may mutate an episode at a time.
+
+For requested iterations, use `editorial_workflow revise` with explicit goals and
+a completed parent. Preserve original-sound passages and verify current output
+against its parent. Each improvement needs a concrete host observation and bound
+frame evidence; passing technical tests alone is not an aesthetic improvement.

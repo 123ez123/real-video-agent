@@ -154,13 +154,15 @@ def compile_brief(project):
             sid=beat['community_source_id']
             if sid not in beat['source_ids']:raise ValueError('Screenshot source must support the narration')
             validate_capture(root,evidence[sid])
+    from .claim_attribution import validate_attribution
+    write_json(root/'research/attribution-check.json',validate_attribution(root,brief,evidence,required=config.get('require_attribution_checks',False)))
     script={k:config[k] for k in ('voice','rate','pitch','gap_seconds')}
     if config.get('voice_profile'):
         script['voice_profile']=config['voice_profile']
         if config['voice_profile']=='expressive_natural':
             script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
     if config.get('timing_mode')=='natural':
-        script.update(timing_mode='natural',pauses_after=[b.get('original_after',{}).get('duration',0) for b in beats],max_duration_seconds=config.get('max_duration_seconds',180),end_hold_seconds=.5)
+        script.update(timing_mode='natural',pauses_after=[b.get('original_after',{}).get('duration',0) for b in beats],max_duration_seconds=config.get('max_duration_seconds',180),end_hold_seconds=config.get('end_hold_seconds',.5))
     script.update(title=brief['title'],clauses=[b['text'] for b in beats],source_pages=[e['url'] for e in evidence.values()],
                   energetic=True,minimum_tempo_ratio=1.0,subtitle_limit=14,editorial_note=brief['editorial_note'])
     write_json(root/'script.json',script)
@@ -346,6 +348,7 @@ def match(project):
             parts[-1]['comparison_panels']=scene.get('comparison_panels')
             parts[-1]['metrics']=beat.get('metrics')
             parts[-1]['headline_accent']=beat.get('headline_accent')
+            if beat.get('takeaway'):parts[-1]['takeaway']=beat['takeaway']
             matches.append({'clause':i,'scene_id':scene['id'],'source_start':start,'duration':duration,'tag_overlap':list(set(beat['tags'])&set(scene['tags']))})
             remaining-=frames;part+=1
         if required and remaining==0:

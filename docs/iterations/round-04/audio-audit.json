@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "audio_duration_bound": true,
+    "audio_windows_bound": true,
+    "audio_sources_current": true,
+    "audio_stems_current": true,
+    "audio_pcm_format_and_length": true,
+    "audio_original_reconstructed": true,
+    "audio_narration_reconstructed": true,
+    "audio_music_reconstructed": true,
+    "audio_original_windows_silent": true,
+    "audio_mix_reconstructed": true,
+    "audio_inputs_stable": true
+  },
+  "details": {
+    "subjective_listening_verified": false,
+    "final_encoded_audio_verified": false,
+    "binding_method": "reconstruction_from_current_inputs",
+    "windows": [
+      {
+        "asset": "riley",
+        "start": 17.866666666666667,
+        "end": 22.666666666666668,
+        "source_sha256": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+        "narration_nonzero_samples": 0,
+        "music_nonzero_samples": 0
+      },
+      {
+        "asset": "meng",
+        "start": 53.266666666666666,
+        "end": 60.56666666666666,
+        "source_sha256": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+        "narration_nonzero_samples": 0,
+        "music_nonzero_samples": 0
+      }
+    ],
+    "duration_seconds": 72.0,
+    "timeline_sha256": "ccabbe012438290818bf0af1a59aaa658900c3382b09a8e287c7cd8b59aad4fa",
+    "original_audio_seconds": 12.099999999999998,
+    "music_input_present": true,
+    "input_sha256": {
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-audio.json": "9327a8e06a32a22cdea64fd6984d4ec6427c8a55fdc6752e87a1a194414b1b06",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-000\\000\\source.mp4": "c420930e9eb4774cce693dbef972592978ca336ef2bd189f828c2ff931d6c257",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\acquisition-auto-001\\001\\source.mp4": "69dd7b3684824cfe839225c51c2894c88bec370a1fccf9811819752e794a7772",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\source-bed.wav": "3a10792d99f460ef77e55d86f2b4c8c04735001165f225707faa1dec9ff1d2eb",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\narration-bed.wav": "f058e5df02cb4ed41e74fd68e2be9e0cda1bce744e48ee37091aaa2f163eaed6",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-bed.wav": "67485eb29a5c62a44610c1824e1a97517915161b6c2f532c7d58881637011c30",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\mix.wav": "2ce26f3ec841a04437f2744458ac8be9d20c70180e124b7ca0235553933d569c",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\timing.json": "945987a3b24ae846279d5d52201df5ed3a883fa26633b512e78de48c323ddcd2",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\voice\\narration.wav": "8bc7b2f4055f923ce38e27a9129172c1cb350476fd217ec23640231fa4937cec",
+      "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\iteration-lab\\round-04\\rendered\\music-original.wav": "923a159f8a211c6374e96e322353a8a4d23a7a4922cdf75ba65ab25ffba691b2"
+    }
+  },
+  "passed": true
+}

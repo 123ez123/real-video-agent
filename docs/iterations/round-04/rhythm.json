@@ -1,0 +1,495 @@
+{
+  "render_segments": 24,
+  "source_continuous_content_runs": 23,
+  "estimated_content_changes": 22,
+  "content_runs": [
+    {
+      "start": 0.0,
+      "end": 2.7666666666666666,
+      "duration": 2.7666666666666666,
+      "kind": "video",
+      "asset": "shun",
+      "scene_id": "shun-desk-open",
+      "render_indices": [
+        0
+      ]
+    },
+    {
+      "start": 2.7666666666666666,
+      "end": 5.533333333333333,
+      "duration": 2.7666666666666666,
+      "kind": "video",
+      "asset": "shun",
+      "scene_id": "shun-book-world",
+      "render_indices": [
+        1
+      ]
+    },
+    {
+      "start": 5.533333333333333,
+      "end": 9.066666666666666,
+      "duration": 3.533333333333333,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-keyboard",
+      "render_indices": [
+        2
+      ]
+    },
+    {
+      "start": 9.066666666666666,
+      "end": 11.6,
+      "duration": 2.533333333333333,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-completed",
+      "render_indices": [
+        3
+      ]
+    },
+    {
+      "start": 11.6,
+      "end": 14.933333333333334,
+      "duration": 3.333333333333334,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-daywide",
+      "render_indices": [
+        4
+      ]
+    },
+    {
+      "start": 14.933333333333334,
+      "end": 17.866666666666667,
+      "duration": 2.9333333333333336,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-nightlaptop",
+      "render_indices": [
+        5
+      ]
+    },
+    {
+      "start": 17.866666666666667,
+      "end": 22.666666666666668,
+      "duration": 4.800000000000001,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-nightwide",
+      "render_indices": [
+        6
+      ]
+    },
+    {
+      "start": 22.666666666666668,
+      "end": 26.4,
+      "duration": 3.7333333333333307,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-timeline",
+      "render_indices": [
+        7
+      ]
+    },
+    {
+      "start": 26.4,
+      "end": 28.666666666666668,
+      "duration": 2.2666666666666693,
+      "kind": "video",
+      "asset": "riley",
+      "scene_id": "riley-nightdetail",
+      "render_indices": [
+        8
+      ]
+    },
+    {
+      "start": 28.666666666666668,
+      "end": 30.633333333333333,
+      "duration": 1.966666666666665,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-establishing",
+      "render_indices": [
+        9
+      ]
+    },
+    {
+      "start": 30.633333333333333,
+      "end": 32.56666666666667,
+      "duration": 1.9333333333333371,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-wide",
+      "render_indices": [
+        10
+      ]
+    },
+    {
+      "start": 32.56666666666667,
+      "end": 34.06666666666667,
+      "duration": 1.5,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-leaf",
+      "render_indices": [
+        11
+      ]
+    },
+    {
+      "start": 34.06666666666667,
+      "end": 35.166666666666664,
+      "duration": 1.0999999999999943,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-wide",
+      "render_indices": [
+        12
+      ]
+    },
+    {
+      "start": 35.166666666666664,
+      "end": 37.233333333333334,
+      "duration": 2.06666666666667,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-dust",
+      "render_indices": [
+        13
+      ]
+    },
+    {
+      "start": 37.233333333333334,
+      "end": 38.766666666666666,
+      "duration": 1.5333333333333314,
+      "kind": "video",
+      "asset": "room",
+      "scene_id": "room-lamp",
+      "render_indices": [
+        14
+      ]
+    },
+    {
+      "start": 38.766666666666666,
+      "end": 46.43333333333333,
+      "duration": 7.666666666666664,
+      "kind": "document",
+      "asset": null,
+      "scene_id": null,
+      "render_indices": [
+        15,
+        16
+      ]
+    },
+    {
+      "start": 46.43333333333333,
+      "end": 50.5,
+      "duration": 4.06666666666667,
+      "kind": "video",
+      "asset": "meng",
+      "scene_id": "meng-views",
+      "render_indices": [
+        17
+      ]
+    },
+    {
+      "start": 50.5,
+      "end": 53.266666666666666,
+      "duration": 2.7666666666666657,
+      "kind": "video",
+      "asset": "meng",
+      "scene_id": "meng-lighting",
+      "render_indices": [
+        18
+      ]
+    },
+    {
+      "start": 53.266666666666666,
+      "end": 60.56666666666667,
+      "duration": 7.300000000000004,
+      "kind": "video",
+      "asset": "meng",
+      "scene_id": "meng-wireframe-sequence",
+      "render_indices": [
+        19
+      ]
+    },
+    {
+      "start": 60.56666666666667,
+      "end": 64.0,
+      "duration": 3.43333333333333,
+      "kind": "video",
+      "asset": "shun",
+      "scene_id": "shun-flower-world",
+      "render_indices": [
+        20
+      ]
+    },
+    {
+      "start": 64.0,
+      "end": 65.1,
+      "duration": 1.0999999999999943,
+      "kind": "video",
+      "asset": "shun",
+      "scene_id": "shun-desk-return",
+      "render_indices": [
+        21
+      ]
+    },
+    {
+      "start": 65.1,
+      "end": 68.33333333333333,
+      "duration": 3.2333333333333343,
+      "kind": "video",
+      "asset": "meng",
+      "scene_id": "meng-sunlight",
+      "render_indices": [
+        22
+      ]
+    },
+    {
+      "start": 68.33333333333333,
+      "end": 72.0,
+      "duration": 3.6666666666666714,
+      "kind": "video",
+      "asset": "meng",
+      "scene_id": "meng-finished",
+      "render_indices": [
+        23
+      ]
+    }
+  ],
+  "short_render_segments_under_1s": 0,
+  "short_content_runs_under_1s": 0,
+  "median_content_run_seconds": 2.7666666666666666,
+  "mean_content_run_seconds": 3.130434782608696,
+  "same_asset_source_jump_count": 16,
+  "same_asset_source_jumps": [
+    {
+      "at": 2.7666666666666666,
+      "asset": "shun",
+      "previous_source_end": 2.8866666666666667,
+      "next_source_start": 6.22,
+      "source_delta_seconds": 3.333333333333333,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 9.066666666666666,
+      "asset": "riley",
+      "previous_source_end": 8.583333333333334,
+      "next_source_start": 41.5,
+      "source_delta_seconds": 32.916666666666664,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 11.6,
+      "asset": "riley",
+      "previous_source_end": 44.03333333333333,
+      "next_source_start": 1.5,
+      "source_delta_seconds": -42.53333333333333,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 14.933333333333334,
+      "asset": "riley",
+      "previous_source_end": 4.833333333333334,
+      "next_source_start": 32.5,
+      "source_delta_seconds": 27.666666666666664,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 17.866666666666667,
+      "asset": "riley",
+      "previous_source_end": 35.43333333333334,
+      "next_source_start": 18.5,
+      "source_delta_seconds": -16.933333333333337,
+      "original_mode_boundary": true
+    },
+    {
+      "at": 22.666666666666668,
+      "asset": "riley",
+      "previous_source_end": 23.300000000000004,
+      "next_source_start": 28.5,
+      "source_delta_seconds": 5.199999999999996,
+      "original_mode_boundary": true
+    },
+    {
+      "at": 26.4,
+      "asset": "riley",
+      "previous_source_end": 32.233333333333334,
+      "next_source_start": 23.5,
+      "source_delta_seconds": -8.733333333333334,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 30.633333333333333,
+      "asset": "room",
+      "previous_source_end": 2.7666666666666657,
+      "next_source_start": 12.6,
+      "source_delta_seconds": 9.833333333333334,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 32.56666666666667,
+      "asset": "room",
+      "previous_source_end": 14.533333333333339,
+      "next_source_start": 9.2,
+      "source_delta_seconds": -5.333333333333339,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 34.06666666666667,
+      "asset": "room",
+      "previous_source_end": 10.699999999999996,
+      "next_source_start": 14.533333,
+      "source_delta_seconds": 3.833333000000005,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 35.166666666666664,
+      "asset": "room",
+      "previous_source_end": 15.633332999999993,
+      "next_source_start": 5.05,
+      "source_delta_seconds": -10.583332999999993,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 37.233333333333334,
+      "asset": "room",
+      "previous_source_end": 7.116666666666667,
+      "next_source_start": 15.9,
+      "source_delta_seconds": 8.783333333333333,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 50.5,
+      "asset": "meng",
+      "previous_source_end": 23.64666666666667,
+      "next_source_start": 23.85,
+      "source_delta_seconds": 0.20333333333333314,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 53.266666666666666,
+      "asset": "meng",
+      "previous_source_end": 26.616666666666674,
+      "next_source_start": 35.58,
+      "source_delta_seconds": 8.963333333333324,
+      "original_mode_boundary": true
+    },
+    {
+      "at": 64.0,
+      "asset": "shun",
+      "previous_source_end": 13.653333333333329,
+      "next_source_start": 14.22,
+      "source_delta_seconds": 0.5666666666666718,
+      "original_mode_boundary": false
+    },
+    {
+      "at": 68.33333333333333,
+      "asset": "meng",
+      "previous_source_end": 46.31333333333333,
+      "next_source_start": 46.58,
+      "source_delta_seconds": 0.2666666666666657,
+      "original_mode_boundary": false
+    }
+  ],
+  "graphic_changes": [
+    {
+      "at": 5.533333333333333,
+      "before": 1,
+      "after": 2
+    },
+    {
+      "at": 11.6,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "at": 17.866666666666667,
+      "before": 5,
+      "after": 6
+    },
+    {
+      "at": 22.666666666666668,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "at": 28.666666666666668,
+      "before": 8,
+      "after": 9
+    },
+    {
+      "at": 32.56666666666667,
+      "before": 10,
+      "after": 11
+    },
+    {
+      "at": 38.766666666666666,
+      "before": 14,
+      "after": 15
+    },
+    {
+      "at": 42.7,
+      "before": 15,
+      "after": 16
+    },
+    {
+      "at": 46.43333333333333,
+      "before": 16,
+      "after": 17
+    },
+    {
+      "at": 53.266666666666666,
+      "before": 18,
+      "after": 19
+    },
+    {
+      "at": 60.56666666666667,
+      "before": 19,
+      "after": 20
+    },
+    {
+      "at": 65.1,
+      "before": 21,
+      "after": 22
+    }
+  ],
+  "original_windows": [
+    {
+      "start": 17.866666666666667,
+      "end": 22.666666666666668,
+      "duration": 4.800000000000001,
+      "mode": "immersive",
+      "asset": "riley",
+      "source_start": 18.5,
+      "source_end": 23.3,
+      "render_indices": [
+        6
+      ],
+      "quote_evidence": null
+    },
+    {
+      "start": 53.266666666666666,
+      "end": 60.56666666666667,
+      "duration": 7.300000000000004,
+      "mode": "immersive",
+      "asset": "meng",
+      "source_start": 35.58,
+      "source_end": 42.88,
+      "render_indices": [
+        19
+      ],
+      "quote_evidence": null
+    }
+  ],
+  "original_window_count": 2,
+  "original_seconds": 12.100000000000005,
+  "original_windows_preserved": true,
+  "preservation_check": "checked_against_expected_windows",
+  "limits": [
+    "Source-continuous reviewed-scene runs are not pixel-detected physical shot cuts",
+    "Source clips may already contain cuts; inspect original frames",
+    "Fewer render jobs alone do not demonstrate improved motion, narration or aesthetic quality"
+  ]
+}

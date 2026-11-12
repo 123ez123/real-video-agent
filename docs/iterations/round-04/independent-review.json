@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-13",
+  "file": "runs\\iteration-lab\\round-04\\rendered\\one-minute-final.mp4",
+  "sha256": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+  "status": "visual_and_signal_pass",
+  "final_hash_binding_verified": true,
+  "duration_seconds": 72.0,
+  "subjective_listening_verified": false,
+  "repaired_blocker": {
+    "id": "riley-pronoun-attribution",
+    "resolved": true,
+    "rejected_sha256": "59e8a28138abda71f834af4f51372d07115763acb8793530e2abef22f395c11b",
+    "prior_report": "runs/iteration-lab/review/r4-independent-review-pre-repair.json",
+    "source_quote": "It graded it, added the titles, and made the music and sound effects with ElevenLabs.",
+    "actor_interpretation": "model_workflow",
+    "scope": "creator_report",
+    "current_narration": "有感觉了！作者说，模型还做了调色和标题，音乐音效则用了外部工具。",
+    "current_summary": "作者报告：模型完成调色、标题，并用 ElevenLabs 制作音乐音效",
+    "verification": "Original full source screenshot and surrounding It clauses manually read. Repaired final frame 04 viewed full-size; visible Chinese summary and subtitle now assign the work to the model workflow as an author report, not manual work by the creator. Evidence JSON also corrected. No claim of independently reproduced workflow."
+  },
+  "visual_findings": [
+    "Re-read full-size corrected Riley final frame: original It statement, model-workflow Chinese attribution, source-report qualification and neutral production-chain headline agree. Two-line summary remains readable without overlap.",
+    "Reviewed final contact sheet of all eleven narrated claims, both source-window head/middle/tail and ending. Three takeaway tags remain clear and do not cover the central studio title, key scene content, source credit or narration subtitle.",
+    "Decoded all seven same-capture cut neighborhoods by exact frame number to PNG and inspected their full source ROI. Mean and strongest-5% checks all pass at unchanged thresholds and reproduce the formal audit exactly.",
+    "Specifically viewed full-size frame pairs 918/919 and 1116/1117; the screenshot edges/text remain stable through the background cuts. This supports the checked-boundary result, not a claim that every frame in the entire film has been subjectively motion-rated.",
+    "Two source-audio windows retain clean original footage and original English captions, with only small source attribution and 原片原声 label from this film. Both added narration and music stems remain zero within the windows.",
+    "Final image continues to move naturally after the concluding narration, keeping the three judgement points visible for approximately one second."
+  ],
+  "upward_changes_over_r3": [
+    "Visible three-point judgement anchors the final claim in story, continuity and detail.",
+    "Final hold increases from about 0.52 s to about 1.02 s using continued source footage.",
+    "Flower-world return now progresses forward through the source; production-chain shots give the process claim more directly relevant imagery.",
+    "Independent review caught and repaired an inherited source-actor error; generic capture/quote/actor/scope/current-text bindings now prevent stale reviewed annotations from surviving changed narration."
+  ],
+  "non_regression_checks": {
+    "source_window_seconds": 12.1,
+    "tempo_ratio": 1.0,
+    "end_hold_seconds": 1.0233333333333405,
+    "overlapping_source_ranges": [],
+    "signal_checks": [
+      {
+        "asset": "riley",
+        "correlation": 0.9997586204583074,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      },
+      {
+        "asset": "meng",
+        "correlation": 0.9998536978357384,
+        "stem_peaks": {
+          "narration-bed.wav": 0.0,
+          "music-bed.wav": 0.0
+        }
+      }
+    ],
+    "capture_continuity": [
+      {
+        "boundary": 26.4,
+        "frame": 792,
+        "capture": "Riley Brown",
+        "neighbor_mad": 0.5630852340936374,
+        "boundary_mad": 0.5863478724823263,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 8.37278244631186,
+        "boundary_top_mad": 8.459317060157396,
+        "top_threshold": 35.49112978524744,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 30.633333333333333,
+        "frame": 919,
+        "capture": "maggie",
+        "neighbor_mad": 0.6433821881583076,
+        "boundary_mad": 0.3164068919665935,
+        "threshold": 3.0735287526332304,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 8.603376473005024,
+        "boundary_top_mad": 5.183408967822661,
+        "top_threshold": 36.4135058920201,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 32.56666666666667,
+        "frame": 977,
+        "capture": "maggie",
+        "neighbor_mad": 0.6852687575635338,
+        "boundary_mad": 0.10987106509494568,
+        "threshold": 3.241075030254135,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 9.424085382934617,
+        "boundary_top_mad": 1.9383158720376492,
+        "top_threshold": 39.69634153173847,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 34.06666666666667,
+        "frame": 1022,
+        "capture": "maggie",
+        "neighbor_mad": 0.4784934187919263,
+        "boundary_mad": 0.3900196838629674,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 7.207350551851643,
+        "boundary_top_mad": 5.642388929351784,
+        "top_threshold": 30.829402207406574,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 35.166666666666664,
+        "frame": 1055,
+        "capture": "maggie",
+        "neighbor_mad": 0.46876494031344773,
+        "boundary_mad": 0.7272122869137794,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 6.375623284217605,
+        "boundary_top_mad": 9.890395353614583,
+        "top_threshold": 27.50249313687042,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 37.233333333333334,
+        "frame": 1117,
+        "capture": "maggie",
+        "neighbor_mad": 0.2884689727040473,
+        "boundary_mad": 0.7172900512452751,
+        "threshold": 3.0,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 4.331942032233366,
+        "boundary_top_mad": 10.026966963602069,
+        "top_threshold": 19.327768128933464,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      },
+      {
+        "boundary": 42.7,
+        "frame": 1281,
+        "capture": "KanadaKid19",
+        "neighbor_mad": 0.65868011605436,
+        "boundary_mad": 0.2933230978388261,
+        "threshold": 3.13472046421744,
+        "top_pixel_fraction": 0.05,
+        "neighbor_top_mad": 7.962822616350235,
+        "boundary_top_mad": 4.654308930385186,
+        "top_threshold": 33.851290465400936,
+        "mean_passed": true,
+        "sparse_edge_passed": true,
+        "passed": true,
+        "failure_reasons": [],
+        "offset_contiguous": true
+      }
+    ],
+    "attribution_binding": {
+      "checks": 1,
+      "required_beats": 1,
+      "bindings": [
+        {
+          "clause_index": 3,
+          "source_id": "riley",
+          "statement_id": "postproduction-actor",
+          "statement_sha256": "f0da11d006600c9d4cff4f3eb75b6e6df04a118b90ac9442da3ef1881f857c11",
+          "actor": "model_workflow",
+          "scope": "creator_report",
+          "capture_sha256": "e9706ba2f65682f6a263f4d6daadae2519c8b1cdeea2496029c338766f21d178",
+          "capture_path": "research\\community\\riley.png"
+        }
+      ],
+      "validation": "host_review_binding_consistency",
+      "semantic_fact_verification": false,
+      "limits": [
+        "The host must inspect original pixels and surrounding context before annotating.",
+        "Code cannot understand pronouns, resolve actors or verify translation meaning automatically.",
+        "Matching annotations may still share a mistaken interpretation; independent review remains necessary.",
+        "Creator reports, observed evidence, official claims and editorial inference remain distinct scopes.",
+        "No claim of independent workflow reproduction or subjective listening verification."
+      ]
+    },
+    "attribution_test_result": "42 tests passed",
+    "formal_motion_gate": {
+      "sha256": "6ecdbfac06b9ec724b67d2f6990f069bda0c3304516148538422956731adaf7f",
+      "passed": true,
+      "applicable_cut_count": 7,
+      "independent_exact_decode_matches_formal": true,
+      "method": "select=eq(n,frame) lossless PNG; complete capture ROI; unchanged mean and strongest-5% pixel boundary_score"
+    }
+  },
+  "limits": [
+    "No subjective listening was possible. Audio signal correlation, metadata and silent stems do not verify passion, pronunciation or musical taste.",
+    "Attribution validation checks bindings and consistency; it cannot understand pronouns or prove the creator report. Original-source semantic review remains required.",
+    "Earlier round files retain the now-disclosed attribution error and should be treated as iteration archives, not the corrected deliverable."
+  ],
+  "blocking_findings": [],
+  "evidence_files": [
+    "runs/iteration-lab/review/r4-final-lossless/sampled.json",
+    "runs/iteration-lab/review/r4-final-lossless/contact.jpg",
+    "runs/iteration-lab/review/r4-final-lossless/critical-919-1117.png",
+    "runs/iteration-lab/round-04/rendered/review/04.jpg",
+    "runs/iteration-lab/round-04/rendered/review/motion/audit.json"
+  ],
+  "review_scope": "Source-actor correction, actual final-image visual sampling, exact-frame PNG mean+strongest-5% motion boundary gates, and original-audio signal checks. Not subjective listening or complete independent source-workflow reproduction.",
+  "motion_repair_history": {
+    "rejected_sha256": "2e637eb5075339ebeb432943c6fb95980468883237173120dbb5205b2504952f",
+    "rejected_frame": 919,
+    "rejected_boundary_top_mad": 18.22298167964592,
+    "rejected_top_threshold": 12.0,
+    "prior_report": "runs/iteration-lab/review/r4-independent-review-before-lossless-repair.json",
+    "limitations_of_prior_sampling": "Timestamp-seek JPEG/inset mean-only checks were insufficient and were replaced by exact frame-number PNG and the complete official two-part score.",
+    "final_frame_919": {
+      "boundary": 30.633333333333333,
+      "frame": 919,
+      "capture": "maggie",
+      "neighbor_mad": 0.6433821881583076,
+      "boundary_mad": 0.3164068919665935,
+      "threshold": 3.0735287526332304,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 8.603376473005024,
+      "boundary_top_mad": 5.183408967822661,
+      "top_threshold": 36.4135058920201,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": [],
+      "offset_contiguous": true
+    },
+    "final_frame_1117": {
+      "boundary": 37.233333333333334,
+      "frame": 1117,
+      "capture": "maggie",
+      "neighbor_mad": 0.2884689727040473,
+      "boundary_mad": 0.7172900512452751,
+      "threshold": 3.0,
+      "top_pixel_fraction": 0.05,
+      "neighbor_top_mad": 4.331942032233366,
+      "boundary_top_mad": 10.026966963602069,
+      "top_threshold": 19.327768128933464,
+      "mean_passed": true,
+      "sparse_edge_passed": true,
+      "passed": true,
+      "failure_reasons": [],
+      "offset_contiguous": true
+    }
+  },
+  "archived_reports": [
+    "runs/iteration-lab/review/r4-independent-review-pre-repair.json",
+    "runs/iteration-lab/review/r4-independent-review-before-motion-gate.json",
+    "runs/iteration-lab/review/r4-independent-review-before-lossless-repair.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "checks": 1,
+  "required_beats": 1,
+  "bindings": [
+    {
+      "clause_index": 3,
+      "source_id": "riley",
+      "statement_id": "postproduction-actor",
+      "statement_sha256": "f0da11d006600c9d4cff4f3eb75b6e6df04a118b90ac9442da3ef1881f857c11",
+      "actor": "model_workflow",
+      "scope": "creator_report",
+      "capture_sha256": "e9706ba2f65682f6a263f4d6daadae2519c8b1cdeea2496029c338766f21d178",
+      "capture_path": "research\\community\\riley.png"
+    }
+  ],
+  "validation": "host_review_binding_consistency",
+  "semantic_fact_verification": false,
+  "limits": [
+    "The host must inspect original pixels and surrounding context before annotating.",
+    "Code cannot understand pronouns, resolve actors or verify translation meaning automatically.",
+    "Matching annotations may still share a mistaken interpretation; independent review remains necessary.",
+    "Creator reports, observed evidence, official claims and editorial inference remain distinct scopes.",
+    "No claim of independent workflow reproduction or subjective listening verification."
+  ]
+}
