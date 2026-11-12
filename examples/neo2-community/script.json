@@ -1,0 +1,40 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "pitch": "+5Hz",
+  "gap_seconds": 0.065,
+  "title": "自动摄影师？先看它什么时候跟丢！",
+  "clauses": [
+    "这台小飞机，能把一个人拍成一支摄制组？",
+    "先别急着下单！宣传片之外，它到底有多能打？",
+    "尼奥二能掌上起飞，自动跟随，连手势都能控制。",
+    "但真正要问的是，环境一复杂，它还能不能跟住你？",
+    "我翻了社区讨论，也找了两位创作者的真实录像。",
+    "先看好消息！骑行社区有人说，体验不错，比上一代更好，还附上了实拍链接。",
+    "另一位用户说，四百米慢跑的录像，比百米冲刺更好用。",
+    "注意！飞得够快，和人始终拍得稳，是两回事！",
+    "另一位骑友却说，低矮树枝多的路段，经常撞上障碍，甚至要提前备好桨叶。",
+    "这些只是个案！场景、设置和固件不同，不能算成故障率。",
+    "官方手册也提醒，小树枝、细杆这类障碍，可能影响感知。",
+    "所以别光问有没有避障！要问这种环境，它到底看不看得见！",
+    "我的判断：日常记录，它确实能帮你解放双手。",
+    "但复杂林道，别把自动跟拍，当成自动保险！",
+    "想知道适不适合你，就找同场景、不中断的长段实拍。",
+    "看它跟住多久，更要看，它什么时候跟丢！"
+  ],
+  "source_pages": [
+    "https://www.dji.com/global/neo-2",
+    "https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20251210/DJI_Neo_2_User_Manual_v1.2_en.pdf",
+    "https://www.reddit.com/r/dji/comments/1p8541r/neo_2_woods_walk_obstacle_avoidance_demo/",
+    "https://www.reddit.com/r/dji/comments/1txg5o0/neo_2_does_a_great_job_tracking_a_400m_jog_for/",
+    "https://www.reddit.com/r/DjiNeo/comments/1vqhchb/dji_neo_2_lose_tracking/",
+    "https://www.youtube.com/watch?v=e6iWamLs8UU",
+    "https://www.youtube.com/watch?v=12n_xZ2Tnfc",
+    "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643875",
+    "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643894"
+  ],
+  "energetic": true,
+  "minimum_tempo_ratio": 1.0,
+  "subtitle_limit": 14,
+  "editorial_note": "非本项目亲测；社区陈述不是统计；相关实拍配图不冒充发帖人录像；不当作最新固件评测"
+}

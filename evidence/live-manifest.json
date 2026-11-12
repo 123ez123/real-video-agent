@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://x.com/NASA/status/1474724928360525827",
+    "page": "https://x.com/NASA/status/1474724928360525827",
+    "author": "NASA",
+    "title": "Webb separation (candidate; metadata to verify)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=dRqHlta6lr8",
+    "page": "https://www.youtube.com/watch?v=dRqHlta6lr8",
+    "author": "European Space Agency, ESA",
+    "title": "Webb separation from Ariane 5"
+  },
+  {
+    "url": "https://www.bilibili.com/video/BV1gT421r7tP",
+    "page": "https://www.bilibili.com/video/BV1gT421r7tP",
+    "author": "CGTN",
+    "title": "《科技潮概念》：三分钟速通中国探月工程历史",
+    "reuse_permission": "未经作者授权，禁止转载"
+  },
+  {
+    "url": "https://svs.gsfc.nasa.gov/vis/a020000/a020300/a020339/WEBB_SMAhinge_4k_30fps_h264.mp4",
+    "page": "https://svs.gsfc.nasa.gov/20339",
+    "author": "NASA Goddard / Adriana Manrique Gutierrez",
+    "direct": true,
+    "title": "WEBB_SMAhinge_4k_30fps_h264.mp4",
+    "footage_type": "official_animation"
+  },
+  {
+    "url": "https://svs.gsfc.nasa.gov/vis/a020000/a020300/a020339/WEBB_Tower_4k_30fps_h264.mp4",
+    "page": "https://svs.gsfc.nasa.gov/20339",
+    "author": "NASA Goddard / Adriana Manrique Gutierrez",
+    "direct": true,
+    "title": "WEBB_Tower_4k_30fps_h264.mp4",
+    "footage_type": "official_animation"
+  }
+]

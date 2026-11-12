@@ -1,0 +1,24 @@
+attrs==26.1.0
+brotli==1.2.1
+certifi==2026.10.23
+charset-normalizer==3.5.2
+colorama==0.4.6
+espeakng-loader==0.2.4
+idna==3.20
+iniconfig==2.3.1
+mutagen==1.48.1
+numpy==2.5.4
+packaging==26.3
+pillow==12.3.0
+pluggy==1.7.0
+pycryptodomex==3.24.2
+Pygments==2.21.0
+pytest==9.2.0
+pytest-subtests==0.15.0
+# Editable Git install with no remote (real-video-agent==0.1.0)
+-e c:\users\liurongyi\documents\chatgpt\zmt\real-video-agent
+requests==2.34.2
+urllib3==2.8.0
+websockets==17.4
+yt-dlp==2026.10.26
+yt-dlp-ejs==0.8.0

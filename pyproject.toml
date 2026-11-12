@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "real-video-agent"
+version = "0.1.0"
+description = "Auditable real-footage Chinese narration pipeline"
+requires-python = ">=3.10"
+dependencies = ["espeakng-loader==0.2.4"]
+
+[project.optional-dependencies]
+downloads = ["yt-dlp[default]==2026.10.26"]
+local-voice = ["sherpa-onnx>=1.12", "soundfile>=0.12", "numpy>=1.26,<3"]
+preview = ["numpy>=1.26,<3", "Pillow>=10,<13"]
+minute = ["edge-tts==7.3.1", "numpy>=1.26,<3", "Pillow>=10,<13"]
+test = ["pytest>=8,<10", "pytest-subtests>=0.13,<1", "numpy>=1.26,<3", "Pillow>=10,<13"]
+
+[project.scripts]
+real-video = "real_video_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["real_video_agent*"]

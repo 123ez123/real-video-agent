@@ -1,0 +1,117 @@
+{
+  "sources": [
+    {
+      "source_id": "peter",
+      "record": "acquisition-auto-000/000/attempt.json",
+      "page_url": "https://x.com/petergyang/status/2119886560992854431",
+      "source_author": "Peter Yang",
+      "source_title": "Peter Yang - Fushimi Inari in Kyoto is one of my favorite places in Japan.  So I a...",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "file": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-community\\acquisition-auto-000\\000\\source.mp4",
+      "size_bytes": 11761337,
+      "duration_seconds": 20.062041,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "sha256": "b44a48cfb1aa55e1865626867f4549b125310a9fd1636a9253a9f3a68253aa20",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      }
+    },
+    {
+      "source_id": "daniel",
+      "record": "acquisition-retry-network/000/attempt.json",
+      "page_url": "https://x.com/DanielZambrini/status/2119893834276507954",
+      "source_author": "Daniel Zambrini",
+      "source_title": "Daniel Zambrini - FINALLY FABLE 5.2 IS HERE!!!  And now we have the first Stickman figh...",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "file": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-community\\acquisition-retry-network\\000\\source.mp4",
+      "size_bytes": 3272429,
+      "duration_seconds": 15.0,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 900
+        }
+      ],
+      "sha256": "2f016b933d20214385795aae024c4a2f0eaa5aa8c0d8b1a443ca2dbd38c4c89e",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      }
+    },
+    {
+      "source_id": "rocket",
+      "record": "acquisition-auto-000/002/attempt.json",
+      "page_url": "https://x.com/Bhavani_00007/status/2119902204320780676",
+      "source_author": "Bhavy☄️",
+      "source_title": "Bhavy☄️ - Fable 5.2 vs Opus 5.5   Tested both on a rocket launch scene.  Fable ...",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "file": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-community\\acquisition-auto-000\\002\\source.mp4",
+      "size_bytes": 1255951,
+      "duration_seconds": 25.0,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 720
+        }
+      ],
+      "sha256": "523f3eef05781b0cf938b15fabb50187106976d3b58c2db180bb33393375bb31",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      }
+    },
+    {
+      "source_id": "ken",
+      "record": "acquisition-auto-001/000/attempt.json",
+      "page_url": "https://x.com/KenGrayAI/status/2119987846446502279",
+      "source_author": "Ken Gray",
+      "source_title": "Ken Gray - @Bhavani_00007",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "file": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-community\\acquisition-auto-001\\000\\source.mp4",
+      "size_bytes": 5813302,
+      "duration_seconds": 24.0,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1008
+        }
+      ],
+      "sha256": "3b0fe3056c04d9dceda0a8a3424fb50d2e383e011b1cea824d24fbac543880c2",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      }
+    }
+  ],
+  "failed_attempt": {
+    "record": "acquisition-auto-000/001/attempt.json",
+    "original_category": "unknown_extractor_error",
+    "reviewed_category": "network_error",
+    "result": "single retry passed; certificate validation unchanged"
+  },
+  "youtube_probe": "Sign in to confirm not a bot; metadata probe only; no cookies used",
+  "reddit": "Network security block; no bypass",
+  "usage_clearance": "private preview; not cleared for publication"
+}

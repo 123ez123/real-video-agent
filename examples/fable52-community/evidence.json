@@ -1,0 +1,195 @@
+{
+  "sources": [
+    {
+      "id": "official",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "author": "Anthropic",
+      "title": "Claude Fable 5.2 and Mythos 5.2",
+      "kind": "primary",
+      "summary": "Released November 9 2026. Ambitious technical tasks; recommends Opus 5.5 for most daily work.",
+      "model_version": "Claude Fable 5.2",
+      "release_date": "2026-11-09",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "web official original page",
+      "original_page_read": true
+    },
+    {
+      "id": "peter",
+      "url": "https://x.com/petergyang/status/2119886560992854431",
+      "video_url": "https://x.com/petergyang/status/2119886560992854431",
+      "author": "Peter Yang",
+      "title": "Kyoto travel video test",
+      "kind": "community",
+      "stance": "positive",
+      "summary": "Creator says code-built 20-second Kyoto autumn advert with music; same-prompt comparison linked.",
+      "model_version": "Claude Fable 5.2",
+      "post_date": "2026-11-10",
+      "test_conditions": {
+        "model_version": "Claude Fable 5.2",
+        "effort": "unknown",
+        "attempts": "unknown",
+        "prompt": "Kyoto 20-second autumn travel ad entirely in code including music"
+      },
+      "capture": {
+        "path": "research/captures/peter.png",
+        "sha256": "4d560751f128c8b0a7fcae6ca3cc8464c87a2365b360a9f852157fde6b5fb5de",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/petergyang/status/2119886560992854431",
+        "method": "browser_screenshot",
+        "visible_author": "Peter Yang",
+        "visible_date": "2026-11-10 (UTC+8)",
+        "crop": [
+          185,
+          55,
+          755,
+          387
+        ]
+      },
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original X page; AX and full screenshot retained",
+      "original_page_read": true,
+      "post_timezone": "Asia/Shanghai (visible browser date)"
+    },
+    {
+      "id": "daniel",
+      "url": "https://x.com/DanielZambrini/status/2119893834276507954",
+      "video_url": "https://x.com/DanielZambrini/status/2119893834276507954",
+      "author": "Daniel Zambrini",
+      "title": "Stickman fight Extra High test",
+      "kind": "community",
+      "stance": "mixed",
+      "summary": "Author praises choreography; Fable $40.36 vs Opus $18.88; one minute faster; Extra High effort.",
+      "model_version": "Claude Fable 5.2",
+      "post_date": "2026-11-10",
+      "test_conditions": {
+        "model_version": "Claude Fable 5.2",
+        "effort": "Extra High",
+        "attempts": "unknown",
+        "prompt": "unknown"
+      },
+      "capture": {
+        "path": "research/captures/daniel.png",
+        "sha256": "aa12a8921fd14b83799176f4c5caddc302f3c40fe47ff6b4c1b81a3e8a7b86be",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/DanielZambrini/status/2119893834276507954",
+        "method": "browser_screenshot",
+        "visible_author": "Daniel Zambrini",
+        "visible_date": "2026-11-10 (UTC+8)",
+        "crop": [
+          185,
+          55,
+          755,
+          505
+        ]
+      },
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original X page; AX and full screenshot retained",
+      "original_page_read": true,
+      "post_timezone": "Asia/Shanghai (visible browser date)"
+    },
+    {
+      "id": "rocket",
+      "url": "https://x.com/Bhavani_00007/status/2119902204320780676",
+      "video_url": "https://x.com/Bhavani_00007/status/2119902204320780676",
+      "author": "Bhavy鈽勶笍",
+      "title": "Rocket scene comparison",
+      "kind": "community",
+      "stance": "mixed",
+      "summary": "Author praises detail but reports $23.45/32min Fable vs $10.35/24min Opus; prompt and effort not disclosed.",
+      "model_version": "Claude Fable 5.2",
+      "post_date": "2026-11-10",
+      "test_conditions": {
+        "model_version": "Claude Fable 5.2",
+        "effort": "unknown",
+        "attempts": "unknown",
+        "prompt": "unknown"
+      },
+      "capture": {
+        "path": "research/captures/rocket.png",
+        "sha256": "907d9d8f29aba159cf0ae15bac9cd475323e8c887173eed8dc9247196707f0ce",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/Bhavani_00007/status/2119902204320780676",
+        "method": "browser_screenshot",
+        "visible_author": "Bhavy鈽勶笍",
+        "visible_date": "2026-11-10 (UTC+8)",
+        "crop": [
+          185,
+          55,
+          755,
+          387
+        ]
+      },
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original X page; AX and full screenshot retained",
+      "original_page_read": true,
+      "post_timezone": "Asia/Shanghai (visible browser date)"
+    },
+    {
+      "id": "ken",
+      "url": "https://x.com/KenGrayAI/status/2119987846446502279",
+      "video_url": "https://x.com/KenGrayAI/status/2119987846446502279",
+      "author": "Ken Gray",
+      "title": "Kayak game comparison posted in rocket discussion",
+      "kind": "community",
+      "stance": "comparison",
+      "summary": "Reply contains labeled Opus 5.5 / Fable 5.2 kayak game outputs. No prompt, cost or effort disclosed; use as labeled illustration, not measured performance proof.",
+      "model_version": "Claude Fable 5.2",
+      "test_conditions": {
+        "model_version": "labels in clip, pending frame inspection",
+        "effort": "unknown",
+        "prompt": "unknown",
+        "attempts": "unknown"
+      },
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original X reply; full AX and screenshot retained",
+      "original_page_read": true
+    },
+    {
+      "id": "carbon-official",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "author": "Google DeepMind",
+      "title": "Gemini 4 Carbon is now available",
+      "kind": "primary",
+      "summary": "General availability Nov10; early Fairwind release two weeks earlier. Candidate deferred: Fable original community videos verified first.",
+      "model_version": "Gemini 4 Carbon",
+      "release_date": "2026-11-10",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "web original Google page, lines214-258",
+      "original_page_read": true
+    },
+    {
+      "id": "felis",
+      "url": "https://x.com/mrfokki/status/2119924533662474496",
+      "author": "Felis",
+      "title": "Cost versus one minute saved",
+      "kind": "community",
+      "stance": "skeptical",
+      "summary": "Felis replies to Daniel: visual improvement impressive, but questions $40 vs $19 with only one minute saved. Comment, not a separate test.",
+      "model_version": "Claude Fable 5.2",
+      "discusses_source_id": "daniel",
+      "reply_to_url": "https://x.com/DanielZambrini/status/2119893834276507954",
+      "test_conditions": {
+        "role": "commenter, no separate test",
+        "costs": "rounded from parent test"
+      },
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original reply with visible Daniel parent, full screenshot and AX retained",
+      "original_page_read": true,
+      "capture": {
+        "path": "research/captures/felis.png",
+        "sha256": "7cef4cc76edbdc77597a6b963596076434f6a8151b0162d13c2a42e004a341e4",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/mrfokki/status/2119924533662474496",
+        "method": "browser_screenshot",
+        "visible_author": "Felis",
+        "visible_date": "2026-11-10 (UTC+8)",
+        "crop": [
+          185,
+          877,
+          755,
+          1054
+        ]
+      }
+    }
+  ]
+}

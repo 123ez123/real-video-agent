@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.youtube.com/watch?v=Qf63bKCklRw",
+    "page": "https://www.youtube.com/watch?v=Qf63bKCklRw",
+    "author": "Eoin's mostly bike videos",
+    "title": "DJI Neo 2 - damaged on first ride",
+    "max_height": 1080,
+    "max_bytes": 500000000,
+    "footage_type": "community_linked_test",
+    "reuse_permission": "private_preview_not_cleared"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/8j7Ej0zON8g",
+    "page": "https://www.youtube.com/shorts/8j7Ej0zON8g",
+    "author": "fodmtb (forum sharer; uploader resolved by extractor)",
+    "title": "Community linked Neo 2 ride",
+    "max_height": 1080,
+    "max_bytes": 500000000,
+    "footage_type": "community_linked_test",
+    "reuse_permission": "private_preview_not_cleared"
+  }
+]

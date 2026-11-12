@@ -1,0 +1,176 @@
+{
+  "sources": [
+    {
+      "id": "dji",
+      "url": "https://www.dji.com/global/neo-2",
+      "author": "DJI",
+      "title": "DJI Neo 2 - Fly Your Way",
+      "kind": "primary",
+      "summary": "支持掌上起降、手势和跟随；本片不宣称独立复现。",
+      "tool_reference": "web primary page",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "video_url": "https://www.youtube.com/watch?v=p6aNfWdPqJQ"
+    },
+    {
+      "id": "manual",
+      "url": "https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20251210/DJI_Neo_2_User_Manual_v1.2_en.pdf",
+      "author": "DJI",
+      "title": "Neo 2 User Manual v1.2",
+      "kind": "primary",
+      "summary": "视觉感知有环境和细小障碍限制。",
+      "tool_reference": "downloaded official PDF; extracted page evidence in research",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true
+    },
+    {
+      "id": "woods",
+      "url": "https://www.reddit.com/r/dji/comments/1p8541r/neo_2_woods_walk_obstacle_avoidance_demo/",
+      "author": "fusillade762",
+      "title": "Neo 2 Woods Walk Obstacle Avoidance Demo",
+      "kind": "community",
+      "summary": "作者表示林间步行跟拍效果不错，也遇到数次卡住；社区个案，未验证固件条件。",
+      "tool_reference": "web original thread read",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "stance": "positive_with_limits",
+      "video_url": "https://www.reddit.com/r/dji/comments/1p8541r/neo_2_woods_walk_obstacle_avoidance_demo/"
+    },
+    {
+      "id": "jog",
+      "url": "https://www.reddit.com/r/dji/comments/1txg5o0/neo_2_does_a_great_job_tracking_a_400m_jog_for/",
+      "author": "RadimSwiss",
+      "title": "Neo 2 Does a Great Job Tracking a 400m Jog for Form Analysis",
+      "kind": "community",
+      "summary": "作者认为四百米慢跑录像比百米冲刺更适合动作分析；不是统计比较。",
+      "tool_reference": "web original thread read",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "stance": "mixed"
+    },
+    {
+      "id": "lost",
+      "url": "https://www.reddit.com/r/DjiNeo/comments/1vqhchb/dji_neo_2_lose_tracking/",
+      "author": "BAL-BADOS",
+      "title": "DJI Neo 2 lose tracking",
+      "kind": "community",
+      "summary": "作者报告漂移车急转弯后可能丢失跟踪并悬停；只作为用户陈述，不替作者确认原因。",
+      "tool_reference": "web original thread read",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "stance": "negative"
+    },
+    {
+      "id": "flying",
+      "url": "https://www.youtube.com/watch?v=e6iWamLs8UU",
+      "author": "Flying Filmmaker",
+      "title": "DJI Neo 2 Tracking TESTED",
+      "kind": "creator_test",
+      "summary": "骑行和林间跟拍实测录像；说明中有商业链接，不能视为无商业关联。",
+      "tool_reference": "web description plus yt-dlp metadata and inspected frames",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "video_url": "https://www.youtube.com/watch?v=e6iWamLs8UU"
+    },
+    {
+      "id": "toronto",
+      "url": "https://www.youtube.com/watch?v=12n_xZ2Tnfc",
+      "author": "Toronto RC",
+      "title": "Dji NEO 2 - Obstacle Avoidance Test (around lots of trees)",
+      "kind": "creator_test",
+      "summary": "公开树木环境测试录像；本片使用者为原作者，非本项目亲测。",
+      "tool_reference": "live yt-dlp discovery; downloaded metadata and inspected frames",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "video_url": "https://www.youtube.com/watch?v=12n_xZ2Tnfc"
+    },
+    {
+      "id": "forum-positive",
+      "author": "fodmtb",
+      "url": "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643875",
+      "title": "DJI neo 2, tips and tricks / #2",
+      "kind": "community",
+      "summary": "骑友表示体验不错，比自己的Neo1更好，并附实拍链接。",
+      "tool_reference": "CUA original forum page DOM and screenshot",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "stance": "positive",
+      "video_url": "https://www.youtube.com/shorts/8j7Ej0zON8g",
+      "hot_label": false,
+      "popularity": {
+        "scope": "post",
+        "observed_value": 1,
+        "metric": "visible named reaction",
+        "captured_at": "2026-11-12",
+        "note": "User profile totals are not post likes; no hot claim"
+      },
+      "test_conditions": {
+        "environment": "not fully disclosed",
+        "firmware": "unknown",
+        "sample_size": "one user report",
+        "test_date": "2025-11-25 post date, exact flight date unknown"
+      },
+      "capture": {
+        "path": "research/community/forum-positive-full.jpg",
+        "sha256": "0c19a0f63aad97ec1f97199a193f1d9207bd6ed7a94768781e8203607ab1efc5",
+        "captured_at": "2026-11-12",
+        "page_url": "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643875",
+        "method": "browser_screenshot",
+        "visible_author": "fodmtb",
+        "visible_date": "2025-11-25",
+        "crop": [
+          8,
+          78,
+          900,
+          390
+        ]
+      }
+    },
+    {
+      "id": "forum-negative",
+      "author": "Rando_12345",
+      "url": "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643894",
+      "title": "DJI neo 2, tips and tricks / #3",
+      "kind": "community",
+      "summary": "作者在低矮树枝较多的区域测试，报告多次撞击，准备备用桨叶。原帖线程首帖附有受损视频。",
+      "tool_reference": "CUA original forum page DOM and screenshot",
+      "retrieved_at": "2026-11-12",
+      "original_page_read": true,
+      "stance": "negative",
+      "video_url": "https://www.youtube.com/watch?v=Qf63bKCklRw",
+      "hot_label": false,
+      "popularity": {
+        "scope": "post",
+        "observed_value": 1,
+        "metric": "visible named reaction",
+        "captured_at": "2026-11-12",
+        "note": "User profile totals are not post likes; no hot claim"
+      },
+      "test_conditions": {
+        "environment": "low trees and branches",
+        "firmware": "unknown",
+        "sample_size": "one user report",
+        "test_date": "2025-11-25 post date, exact flight date unknown"
+      },
+      "capture": {
+        "path": "research/community/forum-negative-full.jpg",
+        "sha256": "b93d9fe123521df48429f85e26be851dee8d5de27f4d0b99aefaea1ac3fc63cd",
+        "captured_at": "2026-11-12",
+        "page_url": "https://www.emtbforums.com/threads/dji-neo-2-tips-and-tricks.44226/post-643894",
+        "method": "browser_screenshot",
+        "visible_author": "Rando_12345",
+        "visible_date": "2025-11-25",
+        "crop": [
+          8,
+          78,
+          900,
+          390
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Reddit media download returned403; do not retry bypass. Text feedback available via original page reading.",
+    "Original relative timestamps vary between cached views; no precise release date or freshness claim."
+  ]
+}

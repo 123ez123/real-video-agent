@@ -1,0 +1,25 @@
+{
+  "candidates": [
+    {
+      "id": "neo2",
+      "title": "随身无人机，真能当自动摄影师吗？",
+      "source_ids": [
+        "dji",
+        "manual",
+        "woods",
+        "jog",
+        "lost",
+        "flying",
+        "toronto",
+        "forum-positive",
+        "forum-negative"
+      ]
+    },
+    {
+      "id": "a1",
+      "title": "3D打印机开箱即用，维护成本藏在哪里？",
+      "source_ids": [],
+      "reason": "Search found discussions; original evidence and footage not sufficiently reviewed in this run"
+    }
+  ]
+}

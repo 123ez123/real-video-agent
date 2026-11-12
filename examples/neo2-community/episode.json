@@ -1,0 +1,12 @@
+{
+  "keywords": "随身摄影科技 社区实测 DJI Neo 2 拓竹 A1",
+  "duration": 60,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "pitch": "+5Hz",
+  "gap_seconds": 0.065,
+  "agent_bridge": "active-agent-tools; no background or paid model",
+  "published": false
+}

@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="7" failures="18" skipped="3" tests="374" time="5.706" timestamp="2026-11-12T19:56:22.030443+08:00" hostname="UE-124"><testcase classname="skills.download-source-video.scripts.test_workflow.Regression" name="test_html_media_rejected" time="0.051" /><testcase classname="skills.download-source-video.scripts.test_workflow.Regression" name="test_interrupt_preserves_previous_summary" time="0.027" /><testcase classname="skills.download-source-video.scripts.test_workflow.Regression" name="test_zero_exit_without_file_is_not_success" time="0.034" /><testcase classname="tests.test_adapters.AdapterTests" name="test_documented_hit_fields" time="0.001" /><testcase classname="tests.test_adapters.AdapterTests" name="test_invalid_ranges_and_nonfinite_scores" time="0.002" /><testcase classname="tests.test_adapters.AdapterTests" name="test_not_ready_is_not_success" time="0.001" /><testcase classname="tests.test_adapters.AdapterTests" name="test_ready_search_uses_real_contract" time="0.001" /><testcase classname="tests.test_adapters.AdapterTests" name="test_relevance_does_not_grant_rights" time="0.003" /><testcase classname="tests.test_adapters.AdapterTests" name="test_remote_api_rejected" time="0.000" /><testcase classname="tests.test_adapters.AdapterTests" name="test_wrong_field_names_rejected" time="0.000" /><testcase classname="tests.test_adapters.ProjectTests" name="test_existing_project_not_overwritten" time="0.027" /><testcase classname="tests.test_adapters.ProjectTests" name="test_missing_topic_rejected" time="0.023" /><testcase classname="tests.test_adapters.ProjectTests" name="test_selected_topic_creates_unapproved_project" time="0.031" /><testcase classname="tests.test_audit_regressions" name="test_invalid_provenance_is_rejected[asset_sha256-not-a-hash]" time="0.001" /><testcase classname="tests.test_audit_regressions" name="test_invalid_provenance_is_rejected[source_video_sha256-gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg]" time="0.001" /><testcase classname="tests.test_audit_regressions" name="test_invalid_provenance_is_rejected[primary_source_url-javascript:alert(1)]" time="0.001" /><testcase classname="tests.test_audit_regressions" name="test_invalid_provenance_is_rejected[evidence_source_url-https://user:secret@example.com]" time="0.000" /><testcase classname="tests.test_audit_regressions" name="test_invalid_provenance_is_rejected[evidence_source_url-https://example.com:bad]" time="0.001" /><testcase classname="tests.test_audit_regressions" name="test_provenance_needs_object[None]" time="0.000" /><testcase classname="tests.test_audit_regressions" name="test_provenance_needs_object[value1]" time="0.000" /><testcase classname="tests.test_audit_regressions" name="test_provenance_needs_object[claim]" time="0.000" /><testcase classname="tests.test_audit_regressions" name="test_shot_cache_is_bound_to_source_bytes" time="0.014" /><testcase classname="tests.test_audit_regressions" name="test_provenance_cli_validates_records" time="0.023" /><testcase classname="tests.test_audit_regressions" name="test_cli_routes_acquisition" time="0.009" /><testcase classname="tests.test_demo_renderer" name="test_valid" time="0.009" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change0]" time="0.007" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change1]" time="0.008" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change2]" time="0.005" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change3]" time="0.009" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change4]" time="0.006" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change5]" time="0.006" /><testcase classname="tests.test_demo_renderer" name="test_invalid[change6]" time="0.007" /><testcase classname="tests.test_demo_renderer" name="test_source_mutation" time="0.006" /><testcase classname="tests.test_demo_renderer" name="test_reviewed_range_required" time="0.009" /><testcase classname="tests.test_demo_renderer" name="test_time" time="0.000" /><testcase classname="tests.test_demo_voice" name="test_adapter_emits_measured_clause_plan_without_semantic_claim" time="0.019"><failure message="UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 389: illegal multibyte sequence">local_voice = (WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_adapter_emits_measured_cl0/pro...ured_cl0/project/voice/000-raw.wav'), ...]], 'sample': &lt;function local_voice.&lt;locals&gt;.&lt;lambda&gt; at 0x000001B563B32350&gt;})
+
+    def test_adapter_emits_measured_clause_plan_without_semantic_claim(local_voice):
+        project,model,state=local_voice
+        result=voice.prepare_voice(project,model)
+&gt;       plan=json.loads((project/'demo-plan.json').read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_demo_voice.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_adapter_emits_measured_cl0/project/demo-plan.json')
+encoding = 'locale', errors = None, newline = None
+
+    def read_text(self, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        # Call io.text_encoding() here to ensure any warning is raised at an
+        # appropriate stack level.
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+&gt;           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 389: illegal multibyte sequence
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:788: UnicodeDecodeError</failure></testcase><testcase classname="tests.test_demo_voice" name="test_rejects_invalid_or_silent_audio[samples0-16000]" time="0.013" /><testcase classname="tests.test_demo_voice" name="test_rejects_invalid_or_silent_audio[samples1-16000]" time="0.013" /><testcase classname="tests.test_demo_voice" name="test_rejects_invalid_or_silent_audio[samples2-0]" time="0.015" /><testcase classname="tests.test_demo_voice" name="test_rejects_invalid_or_silent_audio[samples3-16000]" time="0.012" /><testcase classname="tests.test_demo_voice" name="test_rejects_invalid_or_silent_audio[samples4-16000]" time="0.016" /><testcase classname="tests.test_demo_voice" name="test_rejects_sample_rate_changes_between_clauses" time="0.013" /><testcase classname="tests.test_demo_voice" name="test_rejects_excessive_speedup" time="0.036" /><testcase classname="tests.test_demo_voice" name="test_plan_temp_symlink_does_not_overwrite" time="0.018"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_plan_temp_symlink_does_no0\\project\\keep.txt' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_plan_temp_symlink_does_no0\\project\\demo-plan.json.tmp'">local_voice = (WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_plan_temp_symlink_does_no0/pro...generated': 0, 'writes': [], 'commands': [], 'sample': &lt;function local_voice.&lt;locals&gt;.&lt;lambda&gt; at 0x000001B5629D6AE0&gt;})
+
+    def test_plan_temp_symlink_does_not_overwrite(local_voice):
+        project,model,state=local_voice
+        other=project/'keep.txt';other.write_text('keep')
+&gt;       (project/'demo-plan.json.tmp').symlink_to(other)
+
+tests\test_demo_voice.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_plan_temp_symlink_does_no0/project/demo-plan.json.tmp')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_plan_temp_symlink_does_no0/project/keep.txt')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_plan_temp_symlink_does_no0\\project\\keep.txt' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_plan_temp_symlink_does_no0\\project\\demo-plan.json.tmp'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_demo_voice" name="test_cli_routes_prepare_voice" time="0.010" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC BY 3.0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC BY 4.0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC BY-SA 3.0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC BY-SA 4.0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[CC0 1.0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_accepts_explicit_supported_metadata[GPLv3]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[download_url-http://upload.wikimedia.org/clip.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[download_url-https://upload.wikimedia.org.attacker.example/clip.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[download_url-https://127.0.0.1/clip.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[download_url-https://user:secret@upload.wikimedia.org/clip.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[download_url-https://upload.wikimedia.org:444/clip.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[source_url-http://commons.wikimedia.org/wiki/File:Clock.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[source_url-https://commons.wikimedia.org.attacker.example/wiki/File:Clock.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[source_url-https://user:secret@commons.wikimedia.org/wiki/File:Clock.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[source_url-https://commons.wikimedia.org:444/wiki/File:Clock.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[source_url-]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[license-all rights reserved]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[license-]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[license_url-]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[artist_html-]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-None]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size--1]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-42]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-3.5]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-True]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_policy_rejects_invalid_source_host_license_or_size[size-50000001]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_candidate_size_limit_is_inclusive" time="0.000" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[racing-File:Wild boar running in forest.webm-TORCS search result]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[racing-File:Cell division and cytoplasm.webm-SuperTuxKart search result]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[racing-File:Torch fire in the night.webm-TORCS]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[shooter-File:Open air cinema.webm-OpenArena gameplay]" time="0.002" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[blender-File:Cell animation.webm-Blender modeling introduction]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_approximate_search_titles_cannot_borrow_relevance_from_description[clock-File:Stock market chart.webm-clock mechanical movement]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[clock-File:Horloge en mouvement.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[clock-File:Pendulum clock.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[blender-File:Blender modeling introduction.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[shooter-File:Xonotic gameplay.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[shooter-File:Red Eclipse gameplay.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[racing-File:TORCS benchmark.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_relevant_titles_remain_candidates[racing-File:SuperTuxKart gameplay.webm]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_ranking_deduplicates_page_ids_prefers_evidence_then_smaller_files" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_ranking_deduplicates_same_download_even_with_different_page_ids" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_ranking_uses_download_identity_when_page_id_is_missing" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_invalid_bounds_fail_before_reading_inputs[0-50]" time="0.005" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_invalid_bounds_fail_before_reading_inputs[3-50]" time="0.006" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_invalid_bounds_fail_before_reading_inputs[1-0]" time="0.003" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_invalid_bounds_fail_before_reading_inputs[1--1]" time="0.005" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_invalid_bounds_fail_before_reading_inputs[1-50000001]" time="0.003" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_downloads_real_bytes_and_keeps_review_and_provenance_flags" time="0.023" /><testcase classname="tests.test_footage_acquire" name="test_policy_failure_never_fetches_and_marks_concept_unfilled" time="0.012" /><testcase classname="tests.test_footage_acquire" name="test_corrupt_fresh_download_is_not_accepted_or_saved" time="0.011" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_rejects_unusable_media[319-180-10-True]" time="0.016" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_rejects_unusable_media[320-179-10-True]" time="0.022" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_rejects_unusable_media[640-360-2.999-True]" time="0.018" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_rejects_unusable_media[640-360-900.001-True]" time="0.020" /><testcase classname="tests.test_footage_acquire" name="test_acquisition_rejects_unusable_media[640-360-10-False]" time="0.013" /><testcase classname="tests.test_footage_acquire" name="test_valid_ordinary_cache_skips_download_and_verifies_checksum" time="0.034" /><testcase classname="tests.test_footage_acquire" name="test_cache_evidence_must_bind_to_requested_download_url" time="0.015" /><testcase classname="tests.test_footage_acquire" name="test_video_cache_symlink_cannot_read_or_overwrite_an_outside_file[False]" time="0.010"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno0\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno0\\out\\d4adb0f590865c682503.webm'">media_stubs = {'fetch': [], 'probe': [], 'motion': [], 'run': []}
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno0')
+with_evidence = False
+
+    @pytest.mark.parametrize("with_evidence", [False, True])
+    def test_video_cache_symlink_cannot_read_or_overwrite_an_outside_file(media_stubs, tmp_path, with_evidence):
+        item = candidate()
+        directory = tmp_path / "out"
+        directory.mkdir()
+        outside = tmp_path / "outside.webm"
+        sentinel = b"outside file must remain unchanged"
+        outside.write_bytes(sentinel)
+        path, evidence_path = cached_paths(directory, item)
+&gt;       path.symlink_to(outside)
+
+tests\test_footage_acquire.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno0/out/d4adb0f590865c682503.webm')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno0/outside.webm')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno0\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno0\\out\\d4adb0f590865c682503.webm'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_footage_acquire" name="test_video_cache_symlink_cannot_read_or_overwrite_an_outside_file[True]" time="0.005"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno1\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno1\\out\\d4adb0f590865c682503.webm'">media_stubs = {'fetch': [], 'probe': [], 'motion': [], 'run': []}
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno1')
+with_evidence = True
+
+    @pytest.mark.parametrize("with_evidence", [False, True])
+    def test_video_cache_symlink_cannot_read_or_overwrite_an_outside_file(media_stubs, tmp_path, with_evidence):
+        item = candidate()
+        directory = tmp_path / "out"
+        directory.mkdir()
+        outside = tmp_path / "outside.webm"
+        sentinel = b"outside file must remain unchanged"
+        outside.write_bytes(sentinel)
+        path, evidence_path = cached_paths(directory, item)
+&gt;       path.symlink_to(outside)
+
+tests\test_footage_acquire.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno1/out/d4adb0f590865c682503.webm')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_video_cache_symlink_canno1/outside.webm')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno1\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_video_cache_symlink_canno1\\out\\d4adb0f590865c682503.webm'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_footage_acquire" name="test_contact_sheet_symlink_cannot_overwrite_an_outside_file" time="0.005"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_contact_sheet_symlink_can0\\outside.jpg' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_contact_sheet_symlink_can0\\out\\d4adb0f590865c682503-contact.jpg'">media_stubs = {'fetch': [], 'probe': [], 'motion': [], 'run': []}
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_contact_sheet_symlink_can0')
+
+    def test_contact_sheet_symlink_cannot_overwrite_an_outside_file(media_stubs, tmp_path):
+        directory = tmp_path / "out"
+        directory.mkdir()
+        item = candidate()
+        identifier = hashlib.sha256(item["download_url"].encode()).hexdigest()[:20]
+        outside = tmp_path / "outside.jpg"
+        outside.write_bytes(b"preserve external image")
+&gt;       (directory / f"{identifier}-contact.jpg").symlink_to(outside)
+
+tests\test_footage_acquire.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_contact_sheet_symlink_can0/out/d4adb0f590865c682503-contact.jpg')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_contact_sheet_symlink_can0/outside.jpg')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_contact_sheet_symlink_can0\\outside.jpg' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_contact_sheet_symlink_can0\\out\\d4adb0f590865c682503-contact.jpg'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_footage_acquire" name="test_evidence_temporary_symlink_cannot_overwrite_an_outside_file" time="0.005"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_evidence_temporary_symlin0\\outside.txt' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_evidence_temporary_symlin0\\out\\d4adb0f590865c682503.fetch.json.tmp'">media_stubs = {'fetch': [], 'probe': [], 'motion': [], 'run': []}
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_evidence_temporary_symlin0')
+
+    def test_evidence_temporary_symlink_cannot_overwrite_an_outside_file(media_stubs, tmp_path):
+        directory = tmp_path / "out"
+        directory.mkdir()
+        _, evidence_path = cached_paths(directory, candidate())
+        outside = tmp_path / "outside.txt"
+        outside.write_bytes(b"preserve external document")
+&gt;       evidence_path.with_suffix(evidence_path.suffix + ".tmp").symlink_to(outside)
+
+tests\test_footage_acquire.py:310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_evidence_temporary_symlin0/out/d4adb0f590865c682503.fetch.json.tmp')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_evidence_temporary_symlin0/outside.txt')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_evidence_temporary_symlin0\\outside.txt' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_evidence_temporary_symlin0\\out\\d4adb0f590865c682503.fetch.json.tmp'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_footage_acquire" name="test_verified_existing_large_source_is_reused_not_claimed_as_new_download" time="0.014" /><testcase classname="tests.test_footage_acquire" name="test_curated_cache_requires_safe_existing_path_and_correct_sha[outside]" time="0.014" /><testcase classname="tests.test_footage_acquire" name="test_curated_cache_requires_safe_existing_path_and_correct_sha[symlink]" time="0.005"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_curated_cache_requires_sa1\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_curated_cache_requires_sa1\\repo\\cached.webm'">media_stubs = {'fetch': [], 'probe': [], 'motion': [], 'run': []}
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001B5629C5240&gt;
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_curated_cache_requires_sa1')
+failure = 'symlink'
+
+    @pytest.mark.parametrize("failure", ["outside", "symlink", "wrong-sha", "missing"])
+    def test_curated_cache_requires_safe_existing_path_and_correct_sha(media_stubs, monkeypatch, tmp_path, failure):
+        root = tmp_path / "repo"
+        root.mkdir()
+        monkeypatch.setattr(acquire, "ROOT", root)
+        outside = tmp_path / "outside.webm"
+        outside.write_bytes(VIDEO)
+        clip = root / "cached.webm"
+        if failure == "symlink":
+&gt;           clip.symlink_to(outside)
+
+tests\test_footage_acquire.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_curated_cache_requires_sa1/repo/cached.webm')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_curated_cache_requires_sa1/outside.webm')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_curated_cache_requires_sa1\\outside.webm' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_curated_cache_requires_sa1\\repo\\cached.webm'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_footage_acquire" name="test_curated_cache_requires_safe_existing_path_and_correct_sha[wrong-sha]" time="0.023" /><testcase classname="tests.test_footage_acquire" name="test_curated_cache_requires_safe_existing_path_and_correct_sha[missing]" time="0.019" /><testcase classname="tests.test_footage_acquire" name="test_motion_threshold_boundary[0-False]" time="0.004" /><testcase classname="tests.test_footage_acquire" name="test_motion_threshold_boundary[4319-False]" time="0.004" /><testcase classname="tests.test_footage_acquire" name="test_motion_threshold_boundary[4320-True]" time="0.003" /><testcase classname="tests.test_footage_acquire" name="test_motion_threshold_boundary[4321-True]" time="0.002" /><testcase classname="tests.test_footage_acquire" name="test_motion_threshold_boundary[14400-True]" time="0.003" /><testcase classname="tests.test_footage_acquire" name="test_motion_rejects_decoder_failure" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_motion_rejects_too_few_decodable_samples[0]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_motion_rejects_too_few_decodable_samples[1]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_motion_rejects_too_few_decodable_samples[3]" time="0.001" /><testcase classname="tests.test_footage_acquire" name="test_motion_cannot_select_beyond_actual_decoded_sample_coverage" time="0.000" /><testcase classname="tests.test_footage_acquire" name="test_motion_bounds_scan_and_selected_range" time="0.042" /><testcase classname="tests.test_footage_acquire" name="test_motion_rejects_short_candidate" time="0.002" /><testcase classname="tests.test_footage_acquire" name="test_curated_cache_cannot_relabel_different_download_url" time="0.011" /><testcase classname="tests.test_model_provenance.ProvenanceTests" name="test_generic_stock_metadata_rejected" time="0.000" /><testcase classname="tests.test_model_provenance.ProvenanceTests" name="test_incomplete_or_unreviewed_evidence_rejected" time="0.002" /><testcase classname="tests.test_model_provenance.ProvenanceTests" name="test_original_creator_attribution_accepted" time="0.000" /><testcase classname="tests.test_model_provenance.ProvenanceTests" name="test_strict_match_mode_has_no_thematic_fallback" time="0.001" /><testcase classname="tests.test_model_provenance.ProvenanceTests" name="test_wrong_version_rejected" time="0.001" /><testcase classname="tests.test_news.NewsTests" name="test_caption_chunks_preserve_text_and_fit" time="0.001" /><testcase classname="tests.test_news.NewsTests" name="test_future_news_rejected" time="0.018" /><testcase classname="tests.test_news.NewsTests" name="test_publication_mode_rejected" time="0.018" /><testcase classname="tests.test_news.NewsTests" name="test_single_source_news_rejected" time="0.017" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_conflicting_dates" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_date_precision" time="0.000" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_denial_is_explicit" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_download_review_and_magic" time="0.111" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_feed" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_home_and_host_boundary" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_media_resolution_and_filter" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_metadata_and_binding" time="0.001" /><testcase classname="tests.test_news_collection.CollectionTests" name="test_unverified_modified_and_future" time="0.001" /><testcase classname="tests.test_official_media" name="test_extracts_html_and_json_escaped_media_but_no_unknown_hosts" time="0.001" /><testcase classname="tests.test_official_media" name="test_discover_persists_original_bytes_and_no_truth_claim" time="0.013" /><testcase classname="tests.test_official_media" name="test_changed_page_fails_closed" time="0.012" /><testcase classname="tests.test_official_media" name="test_download_and_review_preserve_hashes_and_ranges" time="0.027" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[hash]" time="0.026" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[model]" time="0.031" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[source]" time="0.028" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[page]" time="0.027" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[range]" time="0.030" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[description]" time="0.028" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[unreviewed]" time="0.025" /><testcase classname="tests.test_official_media" name="test_review_rejects_wrong_evidence[duplicate]" time="0.027" /><testcase classname="tests.test_official_media" name="test_changed_download_cannot_be_reused_or_reviewed" time="0.031" /><testcase classname="tests.test_official_media" name="test_successful_cache_does_not_refetch" time="0.028" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids0-10]" time="0.004" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids1-10]" time="0.003" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids2-10]" time="0.005" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids3-0]" time="0.004" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids4-100000001]" time="0.004" /><testcase classname="tests.test_official_media" name="test_invalid_download_bounds_fail_before_read[ids5-True]" time="0.006" /><testcase classname="tests.test_official_media" name="test_symlink_output_cannot_overwrite" time="0.017"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_symlink_output_cannot_ove0\\other' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_symlink_output_cannot_ove0\\518d191ba69bf87f.mp4'">project = (WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_symlink_output_cannot_ove0'), '518d191ba69bf87f')
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_symlink_output_cannot_ove0')
+
+    def test_symlink_output_cannot_overwrite(project,tmp_path):
+        directory,ident=project
+        outside=directory/'other';outside.write_bytes(b'preserve')
+&gt;       (directory/(ident+'.mp4')).symlink_to(outside)
+
+tests\test_official_media.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_symlink_output_cannot_ove0/518d191ba69bf87f.mp4')
+target = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_symlink_output_cannot_ove0/other')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_symlink_output_cannot_ove0\\other' -&gt; 'C:\\Users\\liurongyi\\AppData\\Local\\Temp\\pytest-of-liurongyi\\pytest-617\\test_symlink_output_cannot_ove0\\518d191ba69bf87f.mp4'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_official_media" name="test_only_allowlisted_hosts_are_fetched" time="0.001" /><testcase classname="tests.test_official_media" name="test_fetch_bounds_and_redirect_validation" time="0.001" /><testcase classname="tests.test_official_media" name="test_cli_routes_official_operations" time="0.026" /><testcase classname="tests.test_pipeline.Fixtures" name="test_approval_accepts_unchanged_and_invalidates_change" time="0.025" /><testcase classname="tests.test_pipeline.Fixtures" name="test_approval_binds_registry_footage_and_fixtures" time="0.136" /><testcase classname="tests.test_pipeline.Fixtures" name="test_approval_required" time="0.012" /><testcase classname="tests.test_pipeline.Fixtures" name="test_ass_escaping" time="0.003" /><testcase classname="tests.test_pipeline.Fixtures" name="test_asset_path_escape_and_symlink_rejected" time="0.012"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpj336ia2s-outside.mp4' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpj336ia2s\\linked.mp4'">self = &lt;test_pipeline.Fixtures testMethod=test_asset_path_escape_and_symlink_rejected&gt;
+
+    def test_asset_path_escape_and_symlink_rejected(self):
+        registry = self.root / 'assets.json'
+        outside = self.root.parent / (self.root.name + '-outside.mp4')
+        outside.write_bytes(b'outside')
+        self.addCleanup(outside.unlink)
+        symlink = self.root / 'linked.mp4'
+&gt;       symlink.symlink_to(outside)
+
+tests\test_pipeline.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpj336ia2s/linked.mp4')
+target = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpj336ia2s-outside.mp4')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpj336ia2s-outside.mp4' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpj336ia2s\\linked.mp4'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_pipeline.Fixtures" name="test_existing_asset_checksum_enforced" time="0.017" /><testcase classname="tests.test_pipeline.Fixtures" name="test_research_fixture_is_explicit_and_hashed" time="0.017" /><testcase classname="tests.test_pipeline.Fixtures" name="test_short_source_rejected" time="0.009" /><testcase classname="tests.test_pipeline.Fixtures" name="test_subtitle_time_boundaries_and_segmentation" time="0.007"><failure message="UnicodeDecodeError: 'gbk' codec can't decode byte 0xb0 in position 134: illegal multibyte sequence">self = &lt;test_pipeline.Fixtures testMethod=test_subtitle_time_boundaries_and_segmentation&gt;
+
+    def test_subtitle_time_boundaries_and_segmentation(self):
+        self.assertEqual(c.ass_time(59.999), '0:01:00.00')
+        self.assertEqual(c.ass_time(3661.23), '1:01:01.23')
+        shots = [dict(text='地' * 21, start=59.999, end=62.099, duration=2.1)]
+        path, captions = c.make_subtitles(shots, self.work, 'Title {tag}')
+        self.assertTrue(path.exists())
+        self.assertEqual([len(x['text']) for x in captions], [20, 1])
+        self.assertAlmostEqual(captions[-1]['end'], shots[-1]['end'])
+        self.assertEqual(captions[0]['end'], captions[1]['start'])
+&gt;       self.assertIn('00:00:59,999 --&gt; 00:01:01,999', (self.work / 'subtitles.srt').read_text())
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pipeline.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmp5afd62mc/output/subtitles.srt')
+encoding = 'locale', errors = None, newline = None
+
+    def read_text(self, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        # Call io.text_encoding() here to ensure any warning is raised at an
+        # appropriate stack level.
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+&gt;           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xb0 in position 134: illegal multibyte sequence
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:788: UnicodeDecodeError</failure></testcase><testcase classname="tests.test_pipeline.Fixtures" name="test_unsafe_source_identifier_rejected" time="0.009" /><testcase classname="tests.test_pipeline.Fixtures" name="test_wrong_topic_rejected" time="0.014" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_asset_license_and_provenance_rejections" time="0.002" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_invalid_scripts" time="0.003" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_paid_script_has_no_mock_fallback" time="0.002" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_paid_script_requires_explicit_flag" time="0.000" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_paid_tts_requires_explicit_flag" time="0.002" /><testcase classname="tests.test_pipeline.ValidationTests" name="test_valid_script" time="0.001" /><testcase classname="tests.test_pipeline.URLTests" name="test_download_size_limit" time="0.002" /><testcase classname="tests.test_pipeline.URLTests" name="test_public_url_accepted" time="0.001" /><testcase classname="tests.test_pipeline.URLTests" name="test_redirect_to_private_rejected" time="0.001" /><testcase classname="tests.test_pipeline.URLTests" name="test_reject_non_https_credentials_ports" time="0.001" /><testcase classname="tests.test_pipeline.URLTests" name="test_reject_private_and_reserved_ips" time="0.003" /><testcase classname="tests.test_pipeline.URLTests" name="test_unknown_dns_failure_rejected" time="0.001" /><testcase classname="tests.test_pipeline.MatchingTests" name="test_matching_loop_and_case_insensitive" time="0.000" /><testcase classname="tests.test_pipeline.MatchingTests" name="test_missing_match_rejected" time="0.000" /><testcase classname="tests.test_pipeline.MatchingTests" name="test_reuse_never_prefers_zero_relevance" time="0.000" /><testcase classname="tests.test_pipeline.MatchingTests" name="test_reuse_prefers_equally_relevant_unused" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u673a \u68b0\t\u949f-expected0]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u9f7f\n\u8f6e-expected1]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u540c\u3000\u4e00\xa0\u5ea7-expected2]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[B L E N D E R-expected3]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[A P I \u548c T o k e n-expected4]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u4e09 \u7ef4 \u5efa \u6a21-expected5]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u5c04 \u51fb \u548c g O d O t-expected6]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u8d5b \u8f66\u548c 3 D \u6e38 \u620f-expected7]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u673a\u68b0\u949f Blender Godot \u8d5b\u8f66 Blender-expected8]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_concepts_normalizes_whitespace_and_case[\u6ca1\u6709\u5bf9\u5e94\u5173\u952e\u8bcd-expected9]" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_plan_covers_total_duration_and_respects_shot_limit[60-3]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_plan_covers_total_duration_and_respects_shot_limit[9.75-3]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_plan_covers_total_duration_and_respects_shot_limit[7-1.75]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_short_caption_boundaries_do_not_drop_timeline_ranges[captions0-6]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_short_caption_boundaries_do_not_drop_timeline_ranges[captions1-6]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_short_caption_boundaries_do_not_drop_timeline_ranges[captions2-6]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_short_caption_boundaries_do_not_drop_timeline_ranges[captions3-0.1]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_plan_preserves_nonzero_source_offsets_and_never_repeats_ranges" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_same_source_under_different_ids_cannot_hide_repeated_ranges" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_plan_enforces_per_asset_usage_budget" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_insufficient_unused_footage_or_budget_fails_explicitly[assets0]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_insufficient_unused_footage_or_budget_fails_explicitly[assets1]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_insufficient_unused_footage_or_budget_fails_explicitly[assets2]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_insufficient_unused_footage_or_budget_fails_explicitly[assets3]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_insufficient_unused_footage_or_budget_fails_explicitly[assets4]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_context_carries_forward_and_substitution_is_disclosed" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_query_plan_uses_normalized_topics_and_retains_narration_evidence" time="0.000" /><testcase classname="tests.test_reference_matching" name="test_search_preserves_provenance_and_does_not_claim_rights_or_semantics" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_successful_empty_search_is_not_an_api_error" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_http_200_api_errors_are_not_empty_success[payload0]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_http_200_api_errors_are_not_empty_success[payload1]" time="0.001" /><testcase classname="tests.test_reference_matching" name="test_search_enforces_response_size_limit" time="0.002" /><testcase classname="tests.test_reference_matching" name="test_discover_records_transport_failure_without_mock_fallback" time="0.007"><failure message="UnicodeDecodeError: 'gbk' codec can't decode byte 0xa2 in position 222: illegal multibyte sequence">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001B5629F88A0&gt;
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_discover_records_transpor0')
+
+    def test_discover_records_transport_failure_without_mock_fallback(monkeypatch, tmp_path):
+        def search(query):
+            if query == footage_search.QUERIES["clock"]:
+                raise URLError("fixture connection failure")
+            return {"query": query, "results": []}
+    
+        monkeypatch.setattr(footage_search, "search", search)
+        captions_file = tmp_path / "captions.json"
+        captions_file.write_text(json.dumps({"captions": [caption(0, 3, "机械钟 Blender")]}))
+        out = tmp_path / "searches.json"
+        report = footage_search.discover(captions_file, out)
+        assert [s["concept"] for s in report["searches"]] == ["blender"]
+        assert len(report["errors"]) == 1
+        assert report["errors"][0]["concept"] == "clock"
+        assert "connection failure" in report["errors"][0]["error"]
+        assert "no mock fallback" in report["errors"][0]["status"]
+&gt;       assert json.loads(out.read_text()) == report
+                          ^^^^^^^^^^^^^^^
+
+tests\test_reference_matching.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_discover_records_transpor0/searches.json')
+encoding = 'locale', errors = None, newline = None
+
+    def read_text(self, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        # Call io.text_encoding() here to ensure any warning is raised at an
+        # appropriate stack level.
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+&gt;           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xa2 in position 222: illegal multibyte sequence
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:788: UnicodeDecodeError</failure></testcase><testcase classname="tests.test_reference_matching" name="test_discover_records_api_error_instead_of_success" time="0.006" /><testcase classname="tests.test_reference_matching" name="test_discover_expands_queries_and_reports_unfilled_topics" time="0.008" /><testcase classname="tests.test_reference_matching" name="test_discover_records_malformed_response_as_error[not valid JSON]" time="0.006" /><testcase classname="tests.test_reference_matching" name="test_discover_records_malformed_response_as_error[[]]" time="0.006" /><testcase classname="tests.test_reference_matching" name="test_ocr_tsv_filters_confidence_and_groups_words_into_lines" time="0.007"><failure message="UnicodeDecodeError: 'gbk' codec can't decode byte 0xa2 in position 160: illegal multibyte sequence">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001B563CC40C0&gt;
+tmp_path = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_ocr_tsv_filters_confidenc0')
+
+    def test_ocr_tsv_filters_confidence_and_groups_words_into_lines(monkeypatch, tmp_path):
+        document = tsv(("机", 90, 1), ("械", 80, 1), ("钟", 70, 1),
+                       ("误识别的低分文字", 24.9, 1), ("", -1, 1),
+                       ("一二", 99, 2), ("English only", 99, 3),
+                       ("另一字幕", 30, 1, 2))
+        calls = mock_ocr(monkeypatch, {1: document})
+        result = reference_ocr.extract("reference.mp4", tmp_path, duration=0.5, tessdata="/fixture/tessdata")
+        assert result["rows"] == [{"time": 0, "text": "机械钟", "confidence": 80}]
+        assert result["captions"][0]["start"] == 0
+        assert result["captions"][0]["end"] == 0.5
+        assert result["review_required"] is True
+        assert "not audio ASR" in result["method"]
+        assert calls[0][1]["check"] is True
+        assert calls[0][1]["env"]["OMP_THREAD_LIMIT"] == "1"
+&gt;       assert json.loads((tmp_path / "ocr-captions.json").read_text()) == result
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_reference_matching.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/pytest-of-liurongyi/pytest-617/test_ocr_tsv_filters_confidenc0/ocr-captions.json')
+encoding = 'locale', errors = None, newline = None
+
+    def read_text(self, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        # Call io.text_encoding() here to ensure any warning is raised at an
+        # appropriate stack level.
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+&gt;           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xa2 in position 160: illegal multibyte sequence
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:788: UnicodeDecodeError</failure></testcase><testcase classname="tests.test_reference_matching" name="test_ocr_chooses_best_scoring_chinese_line" time="0.005" /><testcase classname="tests.test_reference_matching" name="test_ocr_merges_adjacent_similar_rows_using_highest_confidence" time="0.007" /><testcase classname="tests.test_reference_matching" name="test_ocr_blank_frame_prevents_merging_across_missing_subtitles" time="0.007" /><testcase classname="tests.test_reference_matching" name="test_ocr_rerun_does_not_include_stale_frames" time="0.007" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_adversarial_lengths_keep_exact_coverage" time="0.002" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_bad_configuration_and_nonfinite_evidence_rejected" time="0.001" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_close_changes_keep_strongest_not_every_change" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_detects_only_evidence_above_threshold" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_equal_scores_have_stable_chronological_tie_break" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_long_continuous_scene_splits_are_not_visual_cuts" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_parse_metadata_and_empty_candidates" time="0.001" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_provenance_semantics_remain_unverified" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_short_edges_not_emitted" time="0.000" /><testcase classname="tests.test_scene_index.PartitionTests" name="test_source_shorter_than_min_is_preserved_and_labeled" time="0.000" /><testcase classname="tests.test_scene_index.PathTests" name="test_existing_lock_blocks_second_writer" time="0.014" /><testcase classname="tests.test_scene_index.PathTests" name="test_file_size_limit_is_enforced" time="0.010" /><testcase classname="tests.test_scene_index.PathTests" name="test_ingest_does_not_overwrite_source" time="0.021"><failure message="real_video_agent.scene_index.SceneIndexError: Artifact escapes output directory: sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media">self = &lt;test_scene_index.PathTests testMethod=test_ingest_does_not_overwrite_source&gt;
+
+    def test_ingest_does_not_overwrite_source(self):
+        before = self.source.read_bytes()
+&gt;       si._ingest(self.source, self.output, si.SceneConfig())
+
+tests\test_scene_index.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:150: in _ingest
+    stored = _safe_path(root, f"sources/{sha}/source.media")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmp7c9phhd3/output')
+relative = 'sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media'
+
+    def _safe_path(root: Path, relative: str | Path) -&gt; Path:
+        rel = Path(relative)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise SceneIndexError(f"Unsafe artifact path: {relative}")
+        target = root / rel
+        for part in [target, *target.parents]:
+            if part == root.parent:
+                break
+            if part.is_symlink():
+                raise SceneIndexError(f"Symlinks are not allowed in artifact paths: {part}")
+        if not target.resolve().is_relative_to(root):
+&gt;           raise SceneIndexError(f"Artifact escapes output directory: {relative}")
+E           real_video_agent.scene_index.SceneIndexError: Artifact escapes output directory: sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media
+
+real_video_agent\scene_index.py:88: SceneIndexError</failure></testcase><testcase classname="tests.test_scene_index.PathTests" name="test_ingest_same_bytes_share_identity_and_detect_corruption" time="0.021"><failure message="real_video_agent.scene_index.SceneIndexError: Artifact escapes output directory: sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media">self = &lt;test_scene_index.PathTests testMethod=test_ingest_same_bytes_share_identity_and_detect_corruption&gt;
+
+    def test_ingest_same_bytes_share_identity_and_detect_corruption(self):
+&gt;       stored, sha, size = si._ingest(self.source, self.output, si.SceneConfig())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:150: in _ingest
+    stored = _safe_path(root, f"sources/{sha}/source.media")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpob9iq93j/output')
+relative = 'sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media'
+
+    def _safe_path(root: Path, relative: str | Path) -&gt; Path:
+        rel = Path(relative)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise SceneIndexError(f"Unsafe artifact path: {relative}")
+        target = root / rel
+        for part in [target, *target.parents]:
+            if part == root.parent:
+                break
+            if part.is_symlink():
+                raise SceneIndexError(f"Symlinks are not allowed in artifact paths: {part}")
+        if not target.resolve().is_relative_to(root):
+&gt;           raise SceneIndexError(f"Artifact escapes output directory: {relative}")
+E           real_video_agent.scene_index.SceneIndexError: Artifact escapes output directory: sources/f0ba46f5fd3f2355acdd00255307a9f0aa04499b6ac25da9909daa763e9f0414/source.media
+
+real_video_agent\scene_index.py:88: SceneIndexError</failure></testcase><testcase classname="tests.test_scene_index.PathTests" name="test_output_traversal_and_symlink_rejected" time="0.012"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpckqxnvcv\\inputs' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpckqxnvcv\\output\\escape'">self = &lt;test_scene_index.PathTests testMethod=test_output_traversal_and_symlink_rejected&gt;
+
+    def test_output_traversal_and_symlink_rejected(self):
+        for unsafe in ("../source.mp4", "/tmp/source.mp4"):
+            with self.assertRaises(si.SceneIndexError):
+                si._safe_path(self.output, unsafe)
+&gt;       (self.output / "escape").symlink_to(self.inputs, target_is_directory=True)
+
+tests\test_scene_index.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpckqxnvcv/output/escape')
+target = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpckqxnvcv/inputs')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpckqxnvcv\\inputs' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpckqxnvcv\\output\\escape'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_scene_index.PathTests" name="test_parent_symlink_escape_rejected" time="0.009"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpuwc1k03d\\output' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpuwc1k03d\\inputs\\escape'">self = &lt;test_scene_index.PathTests testMethod=test_parent_symlink_escape_rejected&gt;
+
+    def test_parent_symlink_escape_rejected(self):
+&gt;       (self.inputs / "escape").symlink_to(self.output, target_is_directory=True)
+
+tests\test_scene_index.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpuwc1k03d/inputs/escape')
+target = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpuwc1k03d/output')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpuwc1k03d\\output' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmpuwc1k03d\\inputs\\escape'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_scene_index.PathTests" name="test_source_outside_explicit_roots_rejected" time="0.011"><failure message="AssertionError: WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpu7y4o39y/[14 chars]mp4') != WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpu7y4o39y/i[13 chars]mp4')">self = &lt;test_scene_index.PathTests testMethod=test_source_outside_explicit_roots_rejected&gt;
+
+    def test_source_outside_explicit_roots_rejected(self):
+        with self.assertRaises(si.SceneIndexError):
+            si._source_path(self.source, [self.output])
+        with self.assertRaises(si.SceneIndexError):
+            si._source_path(self.source, [])
+&gt;       self.assertEqual(si._source_path(self.source, [self.inputs]), self.source)
+E       AssertionError: WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpu7y4o39y/[14 chars]mp4') != WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmpu7y4o39y/i[13 chars]mp4')
+
+tests\test_scene_index.py:119: AssertionError</failure></testcase><testcase classname="tests.test_scene_index.PathTests" name="test_url_and_symlink_source_rejected" time="0.010"><failure message="OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmp03m6xctc\\inputs\\source.mp4' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmp03m6xctc\\inputs\\alias.mp4'">self = &lt;test_scene_index.PathTests testMethod=test_url_and_symlink_source_rejected&gt;
+
+    def test_url_and_symlink_source_rejected(self):
+        with self.assertRaises(si.SceneIndexError):
+            si._source_path("https://example.com/x.mp4", [self.inputs])
+        alias = self.inputs / "alias.mp4"
+&gt;       alias.symlink_to(self.source)
+
+tests\test_scene_index.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmp03m6xctc/inputs/alias.mp4')
+target = WindowsPath('C:/Users/LIURON~1/AppData/Local/Temp/tmp03m6xctc/inputs/source.mp4')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+&gt;       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmp03m6xctc\\inputs\\source.mp4' -&gt; 'C:\\Users\\LIURON~1\\AppData\\Local\\Temp\\tmp03m6xctc\\inputs\\alias.mp4'
+
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:1213: OSError</failure></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_actual_pixel_cuts_and_keyframes" time="0.458"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_cache_rejects_modified_frame_and_unsafe_reference" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_cache_rerun_does_not_decode" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_configuration_change_does_not_reuse_cache" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_invalid_source_does_not_publish_index_and_unlocks" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_playlist_disguised_as_video_is_rejected" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_scene_index.FFmpegIntegrationTests" name="test_single_frame_video_and_no_detected_cut" time="0.000"><error message="failed on setup with &quot;real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.&#10;Error splitting the argument list: Option not found&quot;">cls = &lt;class 'test_scene_index.FFmpegIntegrationTests'&gt;
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Pillow required")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.inputs = cls.root / "inputs"
+        cls.inputs.mkdir()
+        cls.source = cls.inputs / "hard cuts with spaces.mp4"
+        args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+        for color in ("black", "white", "red"):
+            args += ["-f", "lavfi", "-i", f"color=c={color}:s=160x90:r=10:d=2"]
+        args += ["-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "libx264", "-threads", "1", str(cls.source)]
+        subprocess.run(args, check=True, capture_output=True, timeout=30)
+        cls.output = cls.root / "indexed"
+&gt;       cls.result = si.index_video(cls.source, cls.output, allowed_roots=[cls.inputs])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_scene_index.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+real_video_agent\scene_index.py:416: in index_video
+    _extract_keyframes(stored, meta, scenes, generation, root, config)
+real_video_agent\scene_index.py:294: in _extract_keyframes
+    result = _run(_base_ffmpeg(source, meta, config) + ["-filter_script:v", "keyframe-filter.txt", "-fps_mode", "vfr", "-q:v", "3", "-threads", str(config.threads), "frame-%05d.jpg"], cwd=generation, timeout=config.timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['ffmpeg', '-hide_banner', '-nostdin', '-y', '-threads', '2', ...]
+cwd = WindowsPath('C:/Users/liurongyi/AppData/Local/Temp/tmpb79td_do/indexed/indexes/5158503c4b52c9f7221b8541f6d510c94c7dd6b7c19e4444569c0f3bd0a4233f/604ee9c33565c385a3a6/generation-pqfrl72d')
+timeout = 1800
+
+    def _run(args: list[str], *, cwd: Path, timeout: int) -&gt; subprocess.CompletedProcess:
+        try:
+            result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SceneIndexError(f"{args[0]} did not complete: {exc}") from exc
+        if result.returncode:
+&gt;           raise SceneIndexError(f"{args[0]} exited {result.returncode}: {result.stderr[-3000:]}")
+E           real_video_agent.scene_index.SceneIndexError: ffmpeg exited 2880417800: Unrecognized option 'filter_script:v'.
+E           Error splitting the argument list: Option not found
+
+real_video_agent\scene_index.py:168: SceneIndexError</error></testcase><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_duplicate_ids_fail" time="0.001" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_inference_failure_fails_closed" time="0.001" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_invalid_embeddings_fail_no_fallback" time="0.002" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_invalid_policy_is_rejected" time="0.001" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_missing_and_corrupt_artifacts_fail" time="0.004" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_no_scope_or_empty_allowlist_is_not_permissive" time="0.000" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_perfect_similarity_is_not_verification_or_probability" time="0.001" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_source_work_and_review_filters_precede_embeddings" time="0.000" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_top_k_does_not_hide_margin" time="0.000" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_weak_and_ambiguous_are_explicit" time="0.001" /><testcase classname="tests.test_semantic_matching.SemanticContracts" name="test_wrong_model_version_is_not_ranked" time="0.000" /><testcase classname="tests.test_semantic_matching.RealChineseModelTests" name="test_real_chinese_paraphrase_outranks_unrelated_text" time="0.001"><skipped type="pytest.skip" message="set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests">C:\Users\liurongyi\Documents\ChatGPT\ZMT\real-video-agent\tests\test_semantic_matching.py:130: set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests</skipped></testcase><testcase classname="tests.test_semantic_matching.RealChineseModelTests" name="test_real_oversize_text_fails_not_truncates" time="0.001"><skipped type="pytest.skip" message="set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests">C:\Users\liurongyi\Documents\ChatGPT\ZMT\real-video-agent\tests\test_semantic_matching.py:146: set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests</skipped></testcase><testcase classname="tests.test_semantic_matching.RealChineseModelTests" name="test_real_vectors_are_normalized_512_dimensional_cpu" time="0.000"><skipped type="pytest.skip" message="set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests">C:\Users\liurongyi\Documents\ChatGPT\ZMT\real-video-agent\tests\test_semantic_matching.py:139: set REAL_VIDEO_SEMANTIC_MODEL_DIR to run real local model tests</skipped></testcase><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_balanced_player_json_is_extracted" time="0.001" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_exact_source_identity_has_honest_boundaries" time="0.001" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_invalid_or_missing_public_metadata_is_explicit" time="0.001" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_missing_work_blocks_qualification" time="0.000" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_nested_player_json_form" time="0.000" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_old_episode_not_qualified_by_comparison_description" time="0.000" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_other_video_or_creator_is_not_original" time="0.001" /><testcase classname="tests.test_source_trace.SourceTraceTests" name="test_prefix_version_is_not_exact_match" time="0.000" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_download_hash_checked_before_writing" time="0.020" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_duplicate_asset_ids_rejected" time="0.022" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_keywords_must_be_nonempty_strings" time="0.001" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_original_source_hash_checked_before_derivation" time="0.012" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_rights_approval_must_be_boolean_true" time="0.002" /><testcase classname="tests.test_strict_inputs.StrictInputTests" name="test_tags_must_be_nonempty_strings" time="0.001" /></testsuite></testsuites>

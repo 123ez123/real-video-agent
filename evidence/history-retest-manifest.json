@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://x.com/NASA/status/2043428406407123203",
+    "page": "https://x.com/NASA/status/2043428406407123203",
+    "author": "NASA",
+    "title": "历史 X 样本，本轮重新核验",
+    "reuse_permission": "not_determined"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=vMGuObY8_sw",
+    "page": "https://www.youtube.com/watch?v=vMGuObY8_sw",
+    "author": "待提取器核验（历史提供 URL）",
+    "title": "历史 YouTube 失败样本，本轮重新核验",
+    "reuse_permission": "not_determined"
+  },
+  {
+    "url": "https://www.bilibili.com/video/BV19EZaYAEe9/",
+    "page": "https://www.bilibili.com/video/BV19EZaYAEe9/",
+    "author": "待提取器核验（历史提供 URL）",
+    "title": "历史 B 站失败样本，本轮重新核验",
+    "reuse_permission": "用户提供的历史页面注明未经授权禁止转载；本轮再次核对"
+  }
+]

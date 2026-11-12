@@ -1,0 +1,18 @@
+[
+  {
+    "page_url": "https://blogs.nvidia.com/blog/build-ai-with-nvidia-jetson/",
+    "source_url": "https://blogs.nvidia.com/wp-content/uploads/2026/07/JONS_robotic-ai-podcast.mp4",
+    "author": "NVIDIA Blog（发布页面作者 Matthew Leib）；演示创作者 Asier Arnaz",
+    "title": "Robotics AI Podcast — Jetson Orin Nano Super",
+    "footage_type": "official_hosted_developer_demo",
+    "evidence": "官方页面 Robotics AI Podcast 段落明确署名 Asier Arnaz；初始候选误把页面另一段视频中的 Sarah Guo 写入本条，现另记更正，不修改下载原始记录。",
+    "reviewed_date": "2026-11-12"
+  },
+  {
+    "page_url": "https://www.bilibili.com/video/BV1gT421r7tP",
+    "source_url": "https://www.bilibili.com/video/BV1gT421r7tP",
+    "footage_type": "official_ai_avatar_explainer_with_animation",
+    "evidence": "官方页面称数字人为你讲解；本轮14.1秒抽帧可见 AI-generated / AI生成内容 与 AI clone 标注，其余抽帧为探月动画。不能当作事件现场实拍。",
+    "reviewed_date": "2026-11-12"
+  }
+]

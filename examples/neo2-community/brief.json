@@ -1,0 +1,237 @@
+{
+  "topic_id": "neo2",
+  "title": "自动摄影师？先看它什么时候跟丢！",
+  "label": "DJI NEO 2 / 真实反馈拆解",
+  "search_name": "DJI Neo 2",
+  "beats": [
+    {
+      "text": "这台小飞机，能把一个人拍成一支摄制组？",
+      "headline": "一个人，一支摄制组？",
+      "tags": [
+        "hero",
+        "action"
+      ],
+      "source_ids": [
+        "dji"
+      ],
+      "phase": "先看效果"
+    },
+    {
+      "text": "先别急着下单！宣传片之外，它到底有多能打？",
+      "headline": "先别急着下单！",
+      "tags": [
+        "product",
+        "action"
+      ],
+      "source_ids": [
+        "dji"
+      ],
+      "phase": "先看效果"
+    },
+    {
+      "text": "尼奥二能掌上起飞，自动跟随，连手势都能控制。",
+      "headline": "掌上起飞 · 手势控制",
+      "tags": [
+        "palm",
+        "gesture"
+      ],
+      "source_ids": [
+        "dji"
+      ],
+      "phase": "功能亮点",
+      "visual_source_ids": [
+        "dji"
+      ]
+    },
+    {
+      "text": "但真正要问的是，环境一复杂，它还能不能跟住你？",
+      "headline": "换个环境，还能跟住？",
+      "tags": [
+        "forest",
+        "tracking"
+      ],
+      "source_ids": [
+        "flying"
+      ],
+      "phase": "关键问题"
+    },
+    {
+      "text": "我翻了社区讨论，也找了两位创作者的真实录像。",
+      "headline": "官方 × 创作者 × 社区",
+      "tags": [
+        "test",
+        "tracking"
+      ],
+      "source_ids": [
+        "flying",
+        "toronto",
+        "woods"
+      ],
+      "phase": "交叉看证据"
+    },
+    {
+      "text": "先看好消息！骑行社区有人说，体验不错，比上一代更好，还附上了实拍链接。",
+      "headline": "骑友：体验比上一代更好",
+      "tags": [
+        "ride"
+      ],
+      "source_ids": [
+        "forum-positive"
+      ],
+      "phase": "真实反馈",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "forum-positive",
+      "screenshot_summary": "中文摘要：体验不错，比自己的 Neo 1 更好",
+      "visual_source_ids": [
+        "forum-positive"
+      ]
+    },
+    {
+      "text": "另一位用户说，四百米慢跑的录像，比百米冲刺更好用。",
+      "headline": "慢跑 vs 冲刺：体验不同",
+      "tags": [
+        "tracking",
+        "outdoor"
+      ],
+      "source_ids": [
+        "jog"
+      ],
+      "phase": "真实反馈",
+      "claim_type": "community",
+      "attributed": true,
+      "quote": {
+        "label": "Reddit · 用户陈述摘要",
+        "lines": [
+          "400 米慢跑录像",
+          "比 100 米冲刺更好用"
+        ],
+        "author": "u/RadimSwiss · 非统一条件测试"
+      }
+    },
+    {
+      "text": "注意！飞得够快，和人始终拍得稳，是两回事！",
+      "headline": "飞得快 ≠ 拍得稳",
+      "tags": [
+        "speed",
+        "tracking"
+      ],
+      "source_ids": [
+        "jog",
+        "flying"
+      ],
+      "phase": "别混淆指标"
+    },
+    {
+      "text": "另一位骑友却说，低矮树枝多的路段，经常撞上障碍，甚至要提前备好桨叶。",
+      "headline": "另一位骑友：复杂林道频繁受挫",
+      "tags": [
+        "damage",
+        "ride"
+      ],
+      "source_ids": [
+        "forum-negative"
+      ],
+      "phase": "反面反馈",
+      "claim_type": "community",
+      "attributed": true,
+      "community_source_id": "forum-negative",
+      "screenshot_summary": "中文摘要：低矮树枝多的路段，报告多次撞击",
+      "visual_source_ids": [
+        "forum-negative"
+      ]
+    },
+    {
+      "text": "这些只是个案！场景、设置和固件不同，不能算成故障率。",
+      "headline": "个人反馈 ≠ 故障率",
+      "tags": [
+        "test",
+        "forest"
+      ],
+      "source_ids": [
+        "forum-negative",
+        "forum-positive",
+        "jog"
+      ],
+      "phase": "证据边界"
+    },
+    {
+      "text": "官方手册也提醒，小树枝、细杆这类障碍，可能影响感知。",
+      "headline": "细小障碍，感知有边界",
+      "tags": [
+        "branches",
+        "forest"
+      ],
+      "source_ids": [
+        "manual"
+      ],
+      "phase": "核对官方说明"
+    },
+    {
+      "text": "所以别光问有没有避障！要问这种环境，它到底看不看得见！",
+      "headline": "有避障 ≠ 什么都看得见",
+      "tags": [
+        "branches",
+        "test"
+      ],
+      "source_ids": [
+        "manual",
+        "flying"
+      ],
+      "phase": "关键判断"
+    },
+    {
+      "text": "我的判断：日常记录，它确实能帮你解放双手。",
+      "headline": "日常记录，降低拍摄门槛",
+      "tags": [
+        "action",
+        "gesture"
+      ],
+      "source_ids": [
+        "dji",
+        "woods"
+      ],
+      "phase": "使用判断"
+    },
+    {
+      "text": "但复杂林道，别把自动跟拍，当成自动保险！",
+      "headline": "自动跟拍，不是自动保险",
+      "tags": [
+        "forest",
+        "tracking"
+      ],
+      "source_ids": [
+        "manual",
+        "flying"
+      ],
+      "phase": "使用判断"
+    },
+    {
+      "text": "想知道适不适合你，就找同场景、不中断的长段实拍。",
+      "headline": "同场景 · 长段实拍",
+      "tags": [
+        "test",
+        "outdoor"
+      ],
+      "source_ids": [
+        "flying",
+        "toronto"
+      ],
+      "phase": "怎么评估"
+    },
+    {
+      "text": "看它跟住多久，更要看，它什么时候跟丢！",
+      "headline": "看成功，也看失败条件",
+      "tags": [
+        "tracking",
+        "branches"
+      ],
+      "source_ids": [
+        "manual",
+        "lost"
+      ],
+      "phase": "最后一句"
+    }
+  ],
+  "editorial_note": "非本项目亲测；社区陈述不是统计；相关实拍配图不冒充发帖人录像；不当作最新固件评测"
+}

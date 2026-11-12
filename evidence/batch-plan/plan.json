@@ -1,0 +1,10 @@
+{
+  "input_count": 5,
+  "unique_page_url_pairs": 5,
+  "duplicate_indices": [],
+  "batches": [
+    "batch-000.json",
+    "batch-001.json"
+  ],
+  "execution": "Run each batch explicitly; inspect restrictions before the next batch. No automatic retries or playlist expansion."
+}

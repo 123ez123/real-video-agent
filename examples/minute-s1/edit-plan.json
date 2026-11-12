@@ -1,0 +1,225 @@
+{
+  "assets": {
+    "x": "acquisition/002/attempt.json",
+    "pancake": "acquisition/000/attempt.json",
+    "factory": "acquisition/001/attempt.json"
+  },
+  "sections": [
+    {
+      "clause": 0,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 94,
+          "phase": "01 / 先看演示",
+          "headline": "看一遍，就学会？",
+          "review_note": "94–98s coffee action visible in sampled frames",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 1,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 4,
+          "phase": "01 / 先看演示",
+          "headline": "Skild S1",
+          "review_note": "Official introduction shows robot and presenter, sampled 5s",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 2,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 18,
+          "phase": "02 / 它怎么学",
+          "headline": "人先示范",
+          "review_note": "18–23s human demonstrates plant potting",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 3.1527049006381036
+        },
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 33,
+          "phase": "02 / 它怎么学",
+          "headline": "再由机器人执行",
+          "review_note": "Frames at 33,34,35 show robot moving plant; end before original cut to paper at36.",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1.7831565396536018
+        }
+      ]
+    },
+    {
+      "clause": 3,
+      "shots": [
+        {
+          "kind": "card",
+          "card": "mechanism",
+          "phase": "02 / 它怎么学",
+          "weight": 1.4
+        },
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 50,
+          "phase": "02 / 它怎么学",
+          "headline": "新任务，不再单独微调",
+          "review_note": "50s human video prompt demonstration",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 4,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 99,
+          "phase": "03 / 看具体任务",
+          "headline": "冲咖啡",
+          "review_note": "98–101s coffee demo",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1.800105790337284
+        },
+        {
+          "kind": "video",
+          "asset": "pancake",
+          "source_start": 3,
+          "phase": "03 / 看具体任务",
+          "headline": "翻煎饼",
+          "review_note": "NVIDIA hosted clip 3–5s pancake flip",
+          "credit": "来源：NVIDIA / Skild AI  ·  官方演示，原片标注 8×",
+          "weight": 0.9630901987237976
+        },
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 108,
+          "phase": "03 / 看具体任务",
+          "headline": "给植物换盆",
+          "review_note": "105–109s potting task",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1.4354913400182276
+        }
+      ]
+    },
+    {
+      "clause": 5,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 135,
+          "phase": "04 / 看懂前提",
+          "headline": "不是从零开始",
+          "review_note": "135–142s original pretraining task mosaic",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1.15
+        },
+        {
+          "kind": "card",
+          "card": "pretraining",
+          "phase": "04 / 看懂前提",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 6,
+      "shots": [
+        {
+          "kind": "card",
+          "card": "number",
+          "phase": "05 / 数字要看口径",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 7,
+      "shots": [
+        {
+          "kind": "card",
+          "card": "metric",
+          "phase": "05 / 数字要看口径",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 8,
+      "shots": [
+        {
+          "kind": "card",
+          "card": "intervention",
+          "phase": "05 / 数字要看口径",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 9,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 210,
+          "phase": "06 / 值得关注，但别夸大",
+          "headline": "示范能减少适配成本",
+          "review_note": "210–217s robot manipulation action, illustrative official claim, not new independent evaluation",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1
+        },
+        {
+          "kind": "video",
+          "asset": "factory",
+          "source_start": 0.7,
+          "phase": "06 / 值得关注，但别夸大",
+          "headline": "仍需独立验证",
+          "review_note": "NVIDIA factory clip observed at1/3/5s; related Skild Brain deployment, not S1 benchmark",
+          "credit": "来源：NVIDIA / Skild AI  ·  Skild Brain 工厂演示，非同一评测",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 10,
+      "shots": [
+        {
+          "kind": "card",
+          "card": "verdict",
+          "phase": "07 / 我的判断",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "clause": 11,
+      "shots": [
+        {
+          "kind": "video",
+          "asset": "x",
+          "source_start": 196,
+          "phase": "07 / 我的判断",
+          "headline": "会做，还要可靠",
+          "review_note": "196–200s person perturbs objects during official robot robustness demo; not labeled a benchmark failure",
+          "credit": "来源：Skild AI / X  ·  官方演示摘录",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

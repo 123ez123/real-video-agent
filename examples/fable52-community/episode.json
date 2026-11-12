@@ -1,0 +1,16 @@
+{
+  "keywords": "Claude Fable 5.2 real tests strengths weaknesses",
+  "duration": 60,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "pitch": "+7Hz",
+  "gap_seconds": 0.065,
+  "max_source_seconds": 23,
+  "agent_bridge": "active-agent-tools; no background or paid model",
+  "published": false,
+  "review_type": "model",
+  "as_of_date": "2026-11-12",
+  "recent_days": 30
+}

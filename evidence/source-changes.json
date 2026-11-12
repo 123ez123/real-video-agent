@@ -1,0 +1,86 @@
+{
+  "changed_original_files": [
+    {
+      "file": "README.md",
+      "original_sha256": "3b170390eb039b250f801efe914fd6d93fcdca83ea61b84c7884d438bca99ac0",
+      "current_sha256": "3b2bb8d82de27f08357ee305fd0ff3ac0a30e6d1aab72933d5e7e5fd97de4a9e"
+    },
+    {
+      "file": ".gitignore",
+      "original_sha256": "23d12f88f0bba1994b0dea9246a20e8f97b06e05b0d8742457db2eca4e0b5c55",
+      "current_sha256": "cfaaed3c89f0f86350de783dbcdc2502097badbc9a4ab646c1b3d37e412790e8"
+    },
+    {
+      "file": "tests/test_pipeline.py",
+      "original_sha256": "2719df13881650f3f251996fc74fb299c834488d89e375390a6ad99ea56c35e3",
+      "current_sha256": "d3876bb4e78379280b07a8959173385f5d9944f553bacb7b892539b0debb5649"
+    },
+    {
+      "file": "tests/test_scene_index.py",
+      "original_sha256": "bb7e199d52871ebafe88528dac8f46b45b2fec14ef39d1abc61baf7762a9e3e3",
+      "current_sha256": "afc05b8897f158d7d0239cfee828bf11613b41d1d131b302509529c80f9af31e"
+    },
+    {
+      "file": "tests/test_reference_matching.py",
+      "original_sha256": "01126657974e407c5e26a49ec1ce8ee24660eab5376029180b7f4e10a788dc27",
+      "current_sha256": "1960f2a16d9e11cd55615c45292fb97ccc3f97305bdc75a59e20163cd3c8fa6d"
+    },
+    {
+      "file": "tests/test_demo_voice.py",
+      "original_sha256": "5997d7cd82ebbeb5c8d8e265287bb7dea92a574d64ed82e3c951c1d773e936bf",
+      "current_sha256": "90c9401533987ee72c425cf9ba4aed57fce36ad8046cec0fa1545b5e11fc55db"
+    },
+    {
+      "file": "real_video_agent/scene_index.py",
+      "original_sha256": "c7f198c65a2d778e328813b97c7d3f80b12fd122968ebf49789488c6262076c7",
+      "current_sha256": "4831bec66e55934b25f2e0e9559082767b28b172fc45a758db3da7f267199852"
+    },
+    {
+      "file": "real_video_agent/demo_voice.py",
+      "original_sha256": "7108d512f84b6874e8906a76ca7988dc278135f306fb1e39576c3c5ecaae7d47",
+      "current_sha256": "452f8c5d179c583f6da5391f7f368a58a09aaec6796bd7d0be85b81baa7403b4"
+    },
+    {
+      "file": "real_video_agent/cli.py",
+      "original_sha256": "36f1bbd3ac61c773cc6ca86339be631ca9d6b19bbd86df55e045206ec58fcc2f",
+      "current_sha256": "863b21892cb6b7967e71d2ec5b0c4086c57686f62676ff587f4ee91ce6eb4e6d"
+    },
+    {
+      "file": "skills/download-source-video/SKILL.md",
+      "original_sha256": "afe3decf55590316eaf2da26a4937e29163d5d9bbad53ccce08b897959db560e",
+      "current_sha256": "3468d9154efb69ed50aa7043b73b5c5aa07ba428508892dd2f24b810d143b70a"
+    },
+    {
+      "file": "skills/download-source-video/references/channel-status.md",
+      "original_sha256": "e5e5e2a75587e67e68ef86289716324e9f550d46fccca22a4aed2c2d31a1be9c",
+      "current_sha256": "de2be47ac3a0a0edbbcff64dbbe63a467cec7680fea5270563f8e92d626325fd"
+    },
+    {
+      "file": "skills/download-source-video/scripts/acquire.py",
+      "original_sha256": "1dcf7ed5f88a205896454f036b58b85d37f7e1771f84b4bd6ef002c619c89307",
+      "current_sha256": "e839c93cedf22d5cc3acc91c64ce949ebc1fd23e3857a1295fe04eb6b2e2da97"
+    },
+    {
+      "file": "skills/download-source-video/scripts/check_dependencies.py",
+      "original_sha256": "3ee6c8a1b0afe374be967dc530d5914fc83ba41dc639b626649892fdd25c4139",
+      "current_sha256": "803fd59905e28f527c4f9cdffddcd9cf40ae9de08afa16401e9a9e7ae9b213e9"
+    },
+    {
+      "file": "skills/download-source-video/scripts/batch.py",
+      "original_sha256": "48888ab0dea6f94da58ced809e199de2b2e4fb42b1e198ed044fd5b6eb52a8ff",
+      "current_sha256": "ac4d18788f28caa2d6cc3cbfba3bdc7a82adf92ae73899e71e3f9a17ed05a6d4"
+    },
+    {
+      "file": "skills/download-source-video/scripts/test_workflow.py",
+      "original_sha256": "790c6b54740ffa704e3161f1308066463045e4c1e9072e911abceee44c9872bf",
+      "current_sha256": "b5ed97b165884b9406c16ba3176acc4285e0d16cda5442207dab62723bb79b88"
+    }
+  ],
+  "new_code_files": [
+    "real_video_agent/download_support.py",
+    "tests/conftest.py",
+    "tests/test_download_hardening.py",
+    "skills/download-source-video/scripts/plan.py",
+    "skills/download-source-video/scripts/report.py"
+  ]
+}

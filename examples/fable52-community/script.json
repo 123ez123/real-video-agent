@@ -1,0 +1,36 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "pitch": "+7Hz",
+  "gap_seconds": 0.065,
+  "title": "Fable 5.2：画面惊艳，账单更狠？",
+  "clauses": [
+    "新模型又封神？先别急，漂亮画面背后，这张账单有点狠！",
+    "十一月九日发布的费布尔五点二，强在哪，代价又是什么？",
+    "先看彼得的京都短片：鸟居、落叶、运镜，作者说连音乐都用代码完成！",
+    "这组结果的亮点，是把场景和运镜连起来，已经有完整短片的样子。",
+    "丹尼尔的火柴人对打，编排里还有慢动作，确实抓眼！",
+    "但注意，两边推理档位不同！费布尔用超高，欧普斯用最高。",
+    "费用四十点三六美元，对面十八点八八！评论也在问：多花一倍，就快一分钟？",
+    "另一个火箭测试，作者赞它细节，却也吐槽效率。",
+    "三十二分钟对二十四分钟，费用也超过两倍。好看，真的有代价！",
+    "这些案例里，视觉细节和动画编排出彩，成本和等待时间却要算清。",
+    "别把它讲成全面碾压！社区展示，不是我们独立复现的统一榜单。",
+    "提示词、重试次数，有些作者没交代，漂亮结果也可能经过筛选。",
+    "我的判断：做有表现力的原型，可以试；要稳定省钱，先拿自己的任务对比。",
+    "官方也建议日常工作先用欧普斯。别只看成片，时间和费用，一起看！"
+  ],
+  "source_pages": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "https://x.com/petergyang/status/2119886560992854431",
+    "https://x.com/DanielZambrini/status/2119893834276507954",
+    "https://x.com/Bhavani_00007/status/2119902204320780676",
+    "https://x.com/KenGrayAI/status/2119987846446502279",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+    "https://x.com/mrfokki/status/2119924533662474496"
+  ],
+  "energetic": true,
+  "minimum_tempo_ratio": 1.0,
+  "subtitle_limit": 14,
+  "editorial_note": "激情来自短句、反转和具体证据，不把个案夸成普遍能力；所有实际人物发帖截图保持原文；画面均为创作者发布的模型输出，不是现实现场。"
+}

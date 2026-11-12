@@ -1,0 +1,94 @@
+{
+  "assets": {
+    "peter": "acquisition-auto-000/000/attempt.json",
+    "daniel": "acquisition-retry-network/000/attempt.json",
+    "rocket": "acquisition-auto-000/002/attempt.json",
+    "ken": "acquisition-auto-001/000/attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "peter-reviewed",
+      "asset": "peter",
+      "source_id": "peter",
+      "source_sha256": "b44a48cfb1aa55e1865626867f4549b125310a9fd1636a9253a9f3a68253aa20",
+      "start": 0,
+      "end": 19.962041,
+      "tags": [
+        "kyoto"
+      ],
+      "review_note": "Downloaded frames show orange shrine gates, autumn trees, changing camera viewpoints and final Kyoto title. This is code-generated scenery, not footage of Japan.",
+      "frame_evidence": [
+        "research/frames/peter-1.jpg",
+        "research/frames/peter-6.jpg",
+        "research/frames/peter-11.jpg",
+        "research/frames/peter-16.jpg"
+      ],
+      "credit": "来源：Peter Yang / X 原帖 / 2026-11-10",
+      "comparison_layout": null,
+      "footage_label": "模型生成画面 · 创作者测试成果"
+    },
+    {
+      "id": "daniel-reviewed",
+      "asset": "daniel",
+      "source_id": "daniel",
+      "source_sha256": "2f016b933d20214385795aae024c4a2f0eaa5aa8c0d8b1a443ca2dbd38c4c89e",
+      "start": 0,
+      "end": 14.9,
+      "tags": [
+        "fight"
+      ],
+      "review_note": "Original stacked comparison: Fable 5.2 Extra High above, Opus 5.5 Max below. Figures fight with light swords. Labels show $40.36/1h15m vs $18.88/1h16m. Preserve both halves; settings differ.",
+      "frame_evidence": [
+        "research/frames/daniel-1.jpg",
+        "research/frames/daniel-5.jpg",
+        "research/frames/daniel-9.jpg",
+        "research/frames/daniel-13.jpg"
+      ],
+      "credit": "来源：Daniel Zambrini / X 原帖 / 不同推理档位",
+      "comparison_layout": "stacked_to_side_by_side",
+      "footage_label": "模型生成画面 · 创作者测试成果"
+    },
+    {
+      "id": "rocket-reviewed",
+      "asset": "rocket",
+      "source_id": "rocket",
+      "source_sha256": "523f3eef05781b0cf938b15fabb50187106976d3b58c2db180bb33393375bb31",
+      "start": 0,
+      "end": 24.9,
+      "tags": [
+        "rocket"
+      ],
+      "review_note": "Original side-by-side rocket render: Fable 5.2 left, Opus 5.5 right; launch pad, flames, rising rocket. Not a real launch.",
+      "frame_evidence": [
+        "research/frames/rocket-1.jpg",
+        "research/frames/rocket-7.jpg",
+        "research/frames/rocket-13.jpg",
+        "research/frames/rocket-20.jpg"
+      ],
+      "credit": "来源：Bhavy / X 原帖 / 费用与耗时为作者自报",
+      "comparison_layout": "preserve_labels",
+      "footage_label": "模型生成画面 · 创作者测试成果"
+    },
+    {
+      "id": "ken-reviewed",
+      "asset": "ken",
+      "source_id": "ken",
+      "source_sha256": "3b0fe3056c04d9dceda0a8a3424fb50d2e383e011b1cea824d24fbac543880c2",
+      "start": 0,
+      "end": 23.9,
+      "tags": [
+        "comparison"
+      ],
+      "review_note": "Original stacked kayaking game comparison: Opus 5.5 top and Fable 5.2 bottom. Different canyon scenes visible; no controls or timing claimed.",
+      "frame_evidence": [
+        "research/frames/ken-1.jpg",
+        "research/frames/ken-7.jpg",
+        "research/frames/ken-13.jpg",
+        "research/frames/ken-19.jpg"
+      ],
+      "credit": "来源：Ken Gray / X 原帖 / 提示词与重试次数未知",
+      "comparison_layout": "stacked_to_side_by_side",
+      "footage_label": "模型生成画面 · 创作者测试成果"
+    }
+  ]
+}

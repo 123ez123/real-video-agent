@@ -1,0 +1,1 @@
+本目录是第三条的研究与编排样例，不包含素材、配音或截图。完整可运行项目位于 runs/fable52-community。新选题用 episode begin --model-review --as-of-date 开始，由 Agent 重新检索、抓原帖、下载、检查画面并产生自己的 evidence/brief/shot-bank。不能只替换标题或直接复用本例的画面标签。重新下载后若哈希变化，必须重新审核并绑定新文件，不能假装与旧帧证据一致。

@@ -1,0 +1,33 @@
+{
+  "yt-dlp": {
+    "version": "2026.10.26"
+  },
+  "yt-dlp-ejs": {
+    "version": "0.8.0"
+  },
+  "ffmpeg": {
+    "installed": true,
+    "path": "C:\\Users\\liurongyi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-N-125365-g9a01c1cb6a-win64-gpl\\bin\\ffmpeg.EXE",
+    "version_line": "ffmpeg version N-125365-g9a01c1cb6a-20260630 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "ffprobe": {
+    "installed": true,
+    "path": "C:\\Users\\liurongyi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-N-125365-g9a01c1cb6a-win64-gpl\\bin\\ffprobe.EXE",
+    "version_line": "ffprobe version N-125365-g9a01c1cb6a-20260630 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "node": {
+    "installed": true,
+    "path": "C:\\Program Files\\nodejs\\node.EXE",
+    "version_line": "v24.15.0"
+  },
+  "deno": {
+    "installed": true,
+    "path": "C:\\Users\\liurongyi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\DenoLand.Deno_Microsoft.Winget.Source_8wekyb3d8bbwe\\deno.EXE",
+    "version_line": "deno 2.9.4 (stable, release, x86_64-pc-windows-msvc)"
+  },
+  "aria2c": {
+    "installed": true,
+    "path": "C:\\Users\\liurongyi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\aria2.aria2_Microsoft.Winget.Source_8wekyb3d8bbwe\\aria2-1.37.0-win-64bit-build1\\aria2c.EXE",
+    "version_line": "aria2 version 1.37.0"
+  }
+}

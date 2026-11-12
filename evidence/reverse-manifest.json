@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://blogs.nvidia.com/wp-content/uploads/2026/07/SarahGuo_Jetson01_captions.mp4",
+    "page": "https://blogs.nvidia.com/blog/build-ai-with-nvidia-jetson/",
+    "author": "NVIDIA Blog / Matthew Leib；出镜 Sarah Guo",
+    "title": "Sarah Guo shows Jetson Orin Nano Super",
+    "direct": true,
+    "footage_type": "official_promotional_video"
+  },
+  {
+    "url": "https://svs.gsfc.nasa.gov/vis/a020000/a020300/a020339/WEBB_SMAhinge_4k_30fps_h264.mp4",
+    "page": "https://svs.gsfc.nasa.gov/20339",
+    "author": "NASA Goddard / Adriana Manrique Gutierrez",
+    "direct": true,
+    "title": "WEBB_SMAhinge_4k_30fps_h264.mp4",
+    "footage_type": "official_animation"
+  }
+]

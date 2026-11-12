@@ -1,0 +1,20 @@
+{
+  "release": {
+    "age_days": 3,
+    "model_version": "Claude Fable 5.2",
+    "date": "2026-11-09",
+    "event": "model_release",
+    "source_id": "official"
+  },
+  "scope": "四位创作者发布的代码动画和游戏输出；重点比较可见表现、作者报告的任务成本和耗时，不外推模型全部能力。",
+  "limitations": [
+    "未独立运行模型复现",
+    "各测试提示词、档位、重试和环境不统一",
+    "效果展示可能经过筛选",
+    "时间和费用是作者自报，不是独立计费审计"
+  ],
+  "assessments": [
+    "strength",
+    "weakness"
+  ]
+}

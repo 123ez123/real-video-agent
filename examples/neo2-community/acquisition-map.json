@@ -1,0 +1,37 @@
+{
+  "official": {
+    "record": "acquisition/000/attempt.json",
+    "url": "https://www.youtube.com/watch?v=p6aNfWdPqJQ",
+    "page": "https://www.youtube.com/watch?v=p6aNfWdPqJQ",
+    "author": "DJI",
+    "sha256": "1da6ca91088cf2646e31371e5670c0326736747df57e007c24221d0ebaef0648"
+  },
+  "flying": {
+    "record": "acquisition/001/attempt.json",
+    "url": "https://www.youtube.com/watch?v=e6iWamLs8UU",
+    "page": "https://www.youtube.com/watch?v=e6iWamLs8UU",
+    "author": "Flying Filmmaker",
+    "sha256": "ec11940c414a69ea7cebf9527fb47db3e70648b9cc37fed7e6785d75881004d6"
+  },
+  "toronto": {
+    "record": "acquisition-extra/toronto/attempt.json",
+    "url": "https://www.youtube.com/watch?v=12n_xZ2Tnfc",
+    "page": "https://www.youtube.com/watch?v=12n_xZ2Tnfc",
+    "author": "Toronto RC",
+    "sha256": "72e1dab12b911cac2516d4c2a064f51983cdb04e3f7a6bbb296c06dc6e8450bb"
+  },
+  "community_positive": {
+    "record": "community-acquisition/001/attempt.json",
+    "url": "https://www.youtube.com/shorts/8j7Ej0zON8g",
+    "page": "https://www.youtube.com/shorts/8j7Ej0zON8g",
+    "author": "fodmtb (forum sharer; uploader resolved by extractor)",
+    "sha256": "f79d466de1252bc2af77f0729cc2ae6a6927a7ac3f01ce4d427ba2c5b439d736"
+  },
+  "community_negative": {
+    "record": "community-acquisition/000/attempt.json",
+    "url": "https://www.youtube.com/watch?v=Qf63bKCklRw",
+    "page": "https://www.youtube.com/watch?v=Qf63bKCklRw",
+    "author": "Eoin's mostly bike videos",
+    "sha256": "9ef93a0b2b78ff63b3ba0589e09e75f817f96640027d57714c93355cef466bb1"
+  }
+}

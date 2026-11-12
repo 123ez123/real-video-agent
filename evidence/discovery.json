@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Download-only validation; not a news fact-check or publication license review",
+  "searches": [
+    {
+      "query": "NASA Webb video / NASA Artemis splashdown site:x.com/NASA/status/",
+      "note": "X direct-post search was sparse; followed Webb separation lead to original NASA post",
+      "pages": [
+        "https://x.com/NASA/status/1474724928360525827"
+      ]
+    },
+    {
+      "query": "site:youtube.com/watch Webb NASA short separation",
+      "pages": [
+        "https://www.youtube.com/watch?v=dRqHlta6lr8"
+      ],
+      "observed_author": "European Space Agency, ESA",
+      "observed_publication_date": "2021-12-30"
+    },
+    {
+      "query": "site:bilibili.com/video 央视新闻 嫦娥 六号 返回",
+      "pages": [
+        "https://www.bilibili.com/video/BV1gT421r7tP"
+      ],
+      "observed_author": "CGTN",
+      "observed_publication_date": "2024-07-20",
+      "content_note": "AI digital presenter; not raw event footage"
+    },
+    {
+      "query": "site:svs.gsfc.nasa.gov Webb video download",
+      "pages": [
+        "https://svs.gsfc.nasa.gov/20339"
+      ],
+      "observed_publication_date": "2021-12-15",
+      "evidence_file": "nasa-page.html",
+      "selection": "Observed 4K H.264 MP4 links; explicit asset selection, not automatic best codec"
+    },
+    {
+      "query": "site:blogs.nvidia.com video physical AI robots 2026",
+      "pages": [
+        "https://blogs.nvidia.com/blog/build-ai-with-nvidia-jetson/"
+      ],
+      "observed_author": "Matthew Leib",
+      "observed_publication_date": "2026-07-28",
+      "evidence_file": "nvidia-page.html"
+    }
+  ],
+  "historical_retests": "history-retest-manifest.json; all newly downloaded in this run; historical outcome not reused",
+  "user_use_preference": "Noncommercial private analysis; retain prohibited-repost candidates with original rights notes; no automatic publishing"
+}

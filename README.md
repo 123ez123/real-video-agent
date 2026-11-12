@@ -1,0 +1,120 @@
+# 真实素材视频 Agent
+
+当前阶段：**已由活动 Agent 跑通选题、社区检索、原帖截图、真实视频下载、逐句配画面、中文配音、字幕、剪辑和一分钟成片；尚不是脱离 Agent 的任意关键词无人值守服务。**
+
+最新代码回归：311 passed、14 skipped、83 subtests passed。第三条样片与通用模块改动见 [EPISODE_V3.md](docs/EPISODE_V3.md)。
+
+当前待改进：用户反馈第三条旁白过快。该版使用 +18% TTS 语速，再以约 1.172 倍压缩至一分钟；视频素材未额外倍速。下一步应缩短文案、恢复自然语速，用重音与停顿增加激情，不能把这一问题标成已解决。尚未实际听审。
+
+本仓库保存源码、测试、说明和研究编排样例。`runs/`、`deliverables/`、下载素材、配音、模型和虚拟环境仅在本机保留，不随 Git 上传。样例内的本机路径和历史哈希是执行记录，重新下载后必须重新验证；不可直接当成新环境的验证结果。
+
+2026-11-12 接手原始源码包，57 个清单文件哈希全部匹配。原包说明保存在
+`docs/README-package-original.md`；`SOURCE_SHA256.json` 是原包校验清单，不代表修改后的源码。
+
+本机验证：X 2 条、YouTube 2 条、B 站 2 条，NASA 和 NVIDIA 官网合计 4 个不同视频文件。
+另重复下载一条验证反序批次，总计 **11 次成功、10 个不同哈希**；均做完整解码和哈希复查。
+不能据此保证任意视频都能下载，也不能把不同平台/哈希当作不同事件或独立证据。
+
+- [接手报告与下一阶段建议](docs/TAKEOVER_REPORT.md)
+- [全部真实下载记录](evidence/audit-final/report.md)
+- [机器可读完整记录](evidence/audit-final/records.json)
+- [下载 Skill](skills/download-source-video/SKILL.md)
+- [当前与历史渠道状态](skills/download-source-video/references/channel-status.md)
+
+## 本机运行
+
+已验证 Windows、Python 3.14.5、yt-dlp 2026.10.26、Node 24.15.0，使用本机 FFmpeg。
+场景索引采用新版 `-/filter:v`，要求 FFmpeg 7 或更新版本；其他版本尚未复测。
+
+在本目录 PowerShell 中：
+
+```powershell
+python -m venv .venv
+./.venv/Scripts/python.exe -m pip install -e '.[downloads,minute,test]'
+./.venv/Scripts/python.exe -m real_video_agent download-doctor
+./.venv/Scripts/python.exe -m pytest -q
+./.venv/Scripts/python.exe skills/download-source-video/scripts/test_workflow.py
+```
+
+接手阶段历史结果：原有核心 **277 passed、14 skipped**；新增下载测试 **15 passed**；
+合计 **292 passed、14 skipped、83 subtests passed**。独立下载回归 **3 passed**。
+跳过包括 3 个未提供真实语义模型的测试，以及 11 个本机无符号链接权限的安全测试；
+不把跳过计为通过，不为测试修改系统权限。模型推理和听感未验收。
+
+## 下载与批处理
+
+实际可复跑的多源清单是 `evidence/live-manifest.json`。每次新下载用新目录：
+
+```powershell
+./.venv/Scripts/python.exe -m real_video_agent download-batch evidence/live-manifest.json --out outputs/my-new-batch
+./.venv/Scripts/python.exe -m real_video_agent download-batch evidence/live-manifest.json --out outputs/my-new-batch --resume
+```
+
+单条、预检和反序：
+
+```powershell
+./.venv/Scripts/python.exe -m real_video_agent download-source --url 'https://www.youtube.com/watch?v=dRqHlta6lr8' --page 'https://www.youtube.com/watch?v=dRqHlta6lr8' --author 'European Space Agency, ESA' --out outputs/my-new-item
+./.venv/Scripts/python.exe -m real_video_agent download-source --inspect-only --url 'https://www.youtube.com/watch?v=dRqHlta6lr8' --page 'https://www.youtube.com/watch?v=dRqHlta6lr8' --author 'European Space Agency, ESA' --out outputs/my-new-inspection
+./.venv/Scripts/python.exe -m real_video_agent download-batch evidence/reverse-manifest.json --out outputs/my-new-reverse --reverse
+```
+
+清单是 1–10 个对象的 JSON 数组。每项必填 `url`、`page`、`author`；可选
+`title`、`direct`、`max_height`、`max_bytes`、`reuse_permission`、`footage_type`。
+`direct` 只用于已在原网页观察到的媒体链接。标准提取默认最佳可用画质；直链记录为
+`explicit_direct_asset`，不能声称自动选择了网页上所有编码中最好的一个。
+
+较大候选池先去除完全相同的 URL/页面组合、分为小批次，逐批检查：
+
+```powershell
+./.venv/Scripts/python.exe -m real_video_agent download-plan evidence/live-manifest.json --out outputs/my-plan --chunk-size 3
+./.venv/Scripts/python.exe -m real_video_agent download-batch outputs/my-plan/batch-000.json --out outputs/my-part-000
+./.venv/Scripts/python.exe -m real_video_agent download-report outputs/my-part-000 --out outputs/my-report
+```
+
+规划器只处理已筛选清单，不自动检索或执行后续批次。大批量持续运行、全局限流、
+跨批次调度和并发锁尚未实现；同一输出目录只能有一个写入进程。
+
+## 证据与失败处理
+
+新记录保存原始页面、候选/提取作者和标题、方法、格式、阶段、大小、时长、分辨率、
+SHA-256、`probe.json`、`decode.log` 和 `attempt.json`。无法获得的字段为 `null` / 空数组。
+
+失败分类包含依赖缺失、认证、访问限制、TLS 校验、网络、超时、取消、HTML 错误响应、
+残片/时长不符、文件损坏、资源限制及未知提取器错误。HTTP 567/403 只说明观察到访问限制，
+不擅自解释为登录、地域或平台永久封锁。
+
+同站认证/限制/DRM 失败会暂停该批后续同主机条目；取消会停止后续条目。
+启动下一批之前必须处理尚未解决的限制。`--resume` 只复用来源绑定且哈希一致的成功文件，
+并启动未尝试条目；不自动重试失败/取消/不确定项，不是字节级断点续传。
+不自动展开播放列表，不绕过 DRM、会员或访问控制，不关闭 TLS 验证，不导出 cookies。
+
+原始提取日志可能含临时签名 CDN 链接，保留本地并由 `.gitignore` 排除。
+对外使用 `download-report` 导出的审计报告；人工来源更正使用 `--reviews` 叠加，
+不改写原始下载尝试。下载/哈希复用不等于语义审核、听审或使用授权。
+
+## 后续边界
+
+第二轮已接入通用 `episode` 流程：选题证据评分、实时视频检索、社区原帖截图与所附测试视频绑定、无重复区间的逐句选镜、缺素材补搜任务，以及截图/图片慢推和更快的配音节奏。
+执行入口与 Agent 工作规则见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，实跑结果与限制见 [第二轮说明](docs/EPISODE_V2.md)。
+
+2026-11-12 新增一分钟端到端实跑：`runs/one-minute-s1/rendered/one-minute-final.mp4`。
+运行 `python -m real_video_agent make-minute runs/one-minute-s1 --acquire --voice --free-online`
+可复跑已有研究、脚本与镜头计划的下载校验、免费在线配音、字幕、包装、剪辑和成片 QA。
+需安装 `.[downloads,minute]`。详细证据、限制与下一步见 [一分钟实跑说明](docs/ONE_MINUTE_POC.md)。
+这是 Agent 完成的一条端到端样片，不代表任意关键词无人值守生成已经完成。
+
+用户说明仅非商用：带“禁止转载”的内容仍保留为本地测试与私人分析候选，保留原声明；
+后续公开使用单独核对授权。下载阶段未发布内容、未启用付费服务。
+
+原包没有素材、配音模型、账号或密钥。当前 `outputs/` 是本轮另外下载的本地文件。
+MeloTTS 接口仍在，未恢复 Kokoro 修改或黄仁勋专用剪辑脚本。
+参考视频已做视觉抽样和技术完整性检查，**未完成实际音频听审**。
+先解决真实素材覆盖、逐句证据与镜头对应，再做叙事、配音、字幕和剪辑；素材不足就补采或缩短，不能循环凑时长。
+# 新模型社区评述 V3
+
+本轮新增发布日期/版本与强弱项证据检查、评论到原测试的绑定、比较画面安全布局和截图摘要自适应换行。参见 [第三条制作与验证记录](docs/EPISODE_V3.md)。
+
+```powershell
+.venv/Scripts/python.exe -m real_video_agent episode begin runs/new-model --keywords "近期模型与社区真实测试" --model-review --as-of-date 2026-11-12
+.venv/Scripts/python.exe -m real_video_agent episode next runs/new-model
+```

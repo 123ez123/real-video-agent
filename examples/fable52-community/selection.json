@@ -1,0 +1,84 @@
+{
+  "ranked": [
+    {
+      "id": "fable52",
+      "source_ids": [
+        "official",
+        "peter",
+        "daniel",
+        "rocket",
+        "ken",
+        "felis"
+      ],
+      "release": {
+        "model_version": "Claude Fable 5.2",
+        "date": "2026-11-09",
+        "event": "model_release",
+        "source_id": "official"
+      },
+      "angle": "Code-driven animation: quality gains versus cost and latency",
+      "score": 22,
+      "eligible": true,
+      "release_error": null,
+      "basis": {
+        "primary": 1,
+        "community": 5,
+        "creators": 6,
+        "video_candidates": 4,
+        "viewpoints": 4
+      }
+    },
+    {
+      "id": "carbon",
+      "source_ids": [
+        "carbon-official"
+      ],
+      "release": {
+        "model_version": "Gemini 4 Carbon",
+        "date": "2026-11-10",
+        "event": "general_availability",
+        "source_id": "carbon-official"
+      },
+      "angle": "New availability; original comparison footage unverified",
+      "score": 3,
+      "eligible": false,
+      "release_error": null,
+      "basis": {
+        "primary": 1,
+        "community": 0,
+        "creators": 1,
+        "video_candidates": 0,
+        "viewpoints": 0
+      }
+    }
+  ],
+  "selected": {
+    "id": "fable52",
+    "source_ids": [
+      "official",
+      "peter",
+      "daniel",
+      "rocket",
+      "ken",
+      "felis"
+    ],
+    "release": {
+      "model_version": "Claude Fable 5.2",
+      "date": "2026-11-09",
+      "event": "model_release",
+      "source_id": "official"
+    },
+    "angle": "Code-driven animation: quality gains versus cost and latency",
+    "score": 22,
+    "eligible": true,
+    "release_error": null,
+    "basis": {
+      "primary": 1,
+      "community": 5,
+      "creators": 6,
+      "video_candidates": 4,
+      "viewpoints": 4
+    }
+  },
+  "score_is": "operational evidence coverage, not popularity or truth probability"
+}

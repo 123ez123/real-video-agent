@@ -1,0 +1,38 @@
+{
+  "built_utc": "2026-11-12T11:31:36.790111+00:00",
+  "restored_source_snapshot": "2026-11-12 07:32 UTC",
+  "integrated": "latest source-video download skill and CLI forwarding",
+  "core_tests": {
+    "passed": 288,
+    "skipped": 3,
+    "subtests_passed": 83,
+    "skips": "Local semantic model weights not configured"
+  },
+  "download_regression_tests": {
+    "passed": 3
+  },
+  "cli_smoke_checks": [
+    "download-source --help",
+    "download-doctor"
+  ],
+  "content_exclusions": [
+    "downloaded videos",
+    "generated videos",
+    "voice and semantic model weights",
+    "raw web captures",
+    "raw extraction metadata",
+    "private run logs",
+    "account credentials",
+    "browser cookies",
+    "machine-specific raw reports"
+  ],
+  "secret_pattern_scan": "no matches in shipped source/docs",
+  "limitations": [
+    "Not all later editing workspace changes were available in the saved backup.",
+    "MeloTTS backup adapter included; later Kokoro modifications and custom Huang edit script not recovered.",
+    "YouTube and Bilibili media access failures remain unresolved in the tested environment.",
+    "No fresh full end-to-end rendered video or subjective listening review in this packaging run.",
+    "No bundled example assets; old offline demo instructions are historical.",
+    "Linux validated; Windows/macOS not validated."
+  ]
+}

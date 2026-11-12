@@ -1,0 +1,35 @@
+{
+  "candidates": [
+    {
+      "id": "fable52",
+      "source_ids": [
+        "official",
+        "peter",
+        "daniel",
+        "rocket",
+        "ken",
+        "felis"
+      ],
+      "release": {
+        "model_version": "Claude Fable 5.2",
+        "date": "2026-11-09",
+        "event": "model_release",
+        "source_id": "official"
+      },
+      "angle": "Code-driven animation: quality gains versus cost and latency"
+    },
+    {
+      "id": "carbon",
+      "source_ids": [
+        "carbon-official"
+      ],
+      "release": {
+        "model_version": "Gemini 4 Carbon",
+        "date": "2026-11-10",
+        "event": "general_availability",
+        "source_id": "carbon-official"
+      },
+      "angle": "New availability; original comparison footage unverified"
+    }
+  ]
+}

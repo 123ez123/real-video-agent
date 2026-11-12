@@ -1,0 +1,277 @@
+{
+  "topic_id": "fable52",
+  "title": "Fable 5.2：画面惊艳，账单更狠？",
+  "label": "FABLE 5.2 / 社区实测解读",
+  "search_name": "Claude Fable 5.2 code animation community tests",
+  "review_scope": "四位创作者发布的代码动画和游戏输出；重点比较可见表现、作者报告的任务成本和耗时，不外推模型全部能力。",
+  "limitations": [
+    "未独立运行模型复现",
+    "各测试提示词、档位、重试和环境不统一",
+    "效果展示可能经过筛选",
+    "时间和费用是作者自报，不是独立计费审计"
+  ],
+  "editorial_note": "激情来自短句、反转和具体证据，不把个案夸成普遍能力；所有实际人物发帖截图保持原文；画面均为创作者发布的模型输出，不是现实现场。",
+  "beats": [
+    {
+      "text": "新模型又封神？先别急，漂亮画面背后，这张账单有点狠！",
+      "tags": [
+        "kyoto",
+        "rocket"
+      ],
+      "source_ids": [
+        "peter",
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "peter",
+        "rocket"
+      ],
+      "phase": "先看结果，再看代价",
+      "headline": "画面惊艳，账单更狠？"
+    },
+    {
+      "text": "十一月九日发布的费布尔五点二，强在哪，代价又是什么？",
+      "tags": [
+        "comparison"
+      ],
+      "source_ids": [
+        "official",
+        "ken"
+      ],
+      "visual_source_ids": [
+        "ken"
+      ],
+      "phase": "新模型 / 2026.11.09 发布",
+      "headline": "Fable 5.2：强在哪？差在哪？"
+    },
+    {
+      "text": "先看彼得的京都短片：鸟居、落叶、运镜，作者说连音乐都用代码完成！",
+      "tags": [
+        "kyoto"
+      ],
+      "source_ids": [
+        "peter"
+      ],
+      "visual_source_ids": [
+        "peter"
+      ],
+      "claim_type": "community",
+      "attributed": true,
+      "phase": "强项 01 / 场景与运镜",
+      "headline": "20 秒京都短片：代码做的",
+      "community_source_id": "peter",
+      "screenshot_summary": "Peter：京都秋日广告，画面和音乐由代码完成",
+      "assessment": "strength",
+      "claim_basis": "creator_report",
+      "scope": "Peter 的京都广告案例",
+      "caveat": "创作者自报；未独立检查生成代码和重试次数"
+    },
+    {
+      "text": "这组结果的亮点，是把场景和运镜连起来，已经有完整短片的样子。",
+      "tags": [
+        "kyoto"
+      ],
+      "source_ids": [
+        "peter"
+      ],
+      "visual_source_ids": [
+        "peter"
+      ],
+      "phase": "看画面 / 连续场景变化",
+      "headline": "场景 + 运镜 + 氛围",
+      "assessment": "strength",
+      "claim_basis": "observed_output",
+      "scope": "已下载的京都短片可见画面",
+      "caveat": "不代表任意提示词都能达到同样效果"
+    },
+    {
+      "text": "丹尼尔的火柴人对打，编排里还有慢动作，确实抓眼！",
+      "tags": [
+        "fight"
+      ],
+      "source_ids": [
+        "daniel"
+      ],
+      "visual_source_ids": [
+        "daniel"
+      ],
+      "claim_type": "community",
+      "attributed": true,
+      "phase": "强项 02 / 动画编排",
+      "headline": "火柴人对打，也有戏！",
+      "assessment": "strength",
+      "claim_basis": "creator_report",
+      "scope": "Daniel 的火柴人测试",
+      "caveat": "作者主观评价；比较档位不一致"
+    },
+    {
+      "text": "但注意，两边推理档位不同！费布尔用超高，欧普斯用最高。",
+      "tags": [
+        "fight"
+      ],
+      "source_ids": [
+        "daniel"
+      ],
+      "visual_source_ids": [
+        "daniel"
+      ],
+      "phase": "比较条件 / 不能省略",
+      "headline": "Extra High 对 Max：档位不同",
+      "community_source_id": "daniel",
+      "screenshot_summary": "Fable Extra High / Opus Max，不能当作同条件胜负"
+    },
+    {
+      "text": "费用四十点三六美元，对面十八点八八！评论也在问：多花一倍，就快一分钟？",
+      "tags": [
+        "fight"
+      ],
+      "source_ids": [
+        "daniel",
+        "felis"
+      ],
+      "visual_source_ids": [
+        "daniel"
+      ],
+      "phase": "短板 01 / 作者自报费用",
+      "headline": "$40.36 对 $18.88，只快 1 分钟",
+      "claim_type": "community",
+      "attributed": true,
+      "assessment": "weakness",
+      "claim_basis": "creator_report",
+      "scope": "Daniel 此次任务；不同推理档位",
+      "caveat": "任务费用自报，不是每百万 token 价格；不外推所有任务",
+      "community_source_id": "felis",
+      "screenshot_summary": "Felis 质疑：画面不错，但价差值得只省一分钟吗？"
+    },
+    {
+      "text": "另一个火箭测试，作者赞它细节，却也吐槽效率。",
+      "tags": [
+        "rocket"
+      ],
+      "source_ids": [
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "rocket"
+      ],
+      "claim_type": "community",
+      "attributed": true,
+      "phase": "另一位作者 / 同样的争议",
+      "headline": "细节更好，就一定更值？",
+      "community_source_id": "rocket",
+      "screenshot_summary": "Bhavy：细节好，但期待更好的效率与价格"
+    },
+    {
+      "text": "三十二分钟对二十四分钟，费用也超过两倍。好看，真的有代价！",
+      "tags": [
+        "rocket"
+      ],
+      "source_ids": [
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "rocket"
+      ],
+      "phase": "短板 02 / 作者自报耗时",
+      "headline": "32 对 24 分钟 / $23.45 对 $10.35",
+      "claim_type": "community",
+      "attributed": true,
+      "assessment": "weakness",
+      "claim_basis": "creator_report",
+      "scope": "Bhavy 火箭场景案例",
+      "caveat": "提示词、档位、重试次数未披露；仅此案例",
+      "metrics": [
+        {
+          "label": "Fable 5.2",
+          "value": "$23.45",
+          "detail": "32 分钟"
+        },
+        {
+          "label": "Opus 5.5",
+          "value": "$10.35",
+          "detail": "24 分钟"
+        }
+      ]
+    },
+    {
+      "text": "这些案例里，视觉细节和动画编排出彩，成本和等待时间却要算清。",
+      "tags": [
+        "kyoto",
+        "rocket"
+      ],
+      "source_ids": [
+        "peter",
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "peter",
+        "rocket"
+      ],
+      "phase": "强弱项 / 放在一起看",
+      "headline": "视觉表现强，效率要单算"
+    },
+    {
+      "text": "别把它讲成全面碾压！社区展示，不是我们独立复现的统一榜单。",
+      "tags": [
+        "comparison"
+      ],
+      "source_ids": [
+        "ken"
+      ],
+      "visual_source_ids": [
+        "ken"
+      ],
+      "phase": "证据边界 / 社区个案",
+      "headline": "展示成果 ≠ 统一评测"
+    },
+    {
+      "text": "提示词、重试次数，有些作者没交代，漂亮结果也可能经过筛选。",
+      "tags": [
+        "comparison"
+      ],
+      "source_ids": [
+        "ken",
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "ken"
+      ],
+      "phase": "还缺什么 / 测试条件",
+      "headline": "提示词？重试次数？环境？"
+    },
+    {
+      "text": "我的判断：做有表现力的原型，可以试；要稳定省钱，先拿自己的任务对比。",
+      "tags": [
+        "kyoto"
+      ],
+      "source_ids": [
+        "peter",
+        "daniel",
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "peter"
+      ],
+      "phase": "本片判断 / 有条件推荐",
+      "headline": "原型值得试，账单必须看"
+    },
+    {
+      "text": "官方也建议日常工作先用欧普斯。别只看成片，时间和费用，一起看！",
+      "tags": [
+        "comparison",
+        "rocket"
+      ],
+      "source_ids": [
+        "official",
+        "ken",
+        "rocket"
+      ],
+      "visual_source_ids": [
+        "ken",
+        "rocket"
+      ],
+      "phase": "结论 / 让结果对得起代价",
+      "headline": "好看 + 做完 + 划算，才算赢"
+    }
+  ]
+}
