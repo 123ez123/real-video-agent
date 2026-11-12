@@ -1,0 +1,163 @@
+{
+  "sources": [
+    {
+      "id": "official",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "author": "Google",
+      "title": "Gemini 4 Carbon is now available",
+      "kind": "primary",
+      "summary": "November 10 general availability, after October restricted defender release. Argon still recommended for most everyday work.",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "Primary original read via web or CUA; retained original X AX and screenshot",
+      "original_page_read": true,
+      "model_version": "Gemini 4 Carbon",
+      "release_date": "2026-11-10"
+    },
+    {
+      "id": "ling",
+      "url": "https://developer.ant-ling.com/en/docs/getting-started/changelog",
+      "author": "Ant Ling",
+      "title": "Ling-3.2-flash launch",
+      "kind": "primary",
+      "summary": "November 5 release; independent original test videos not yet verified.",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "Primary original read via web or CUA; retained original X AX and screenshot",
+      "original_page_read": true,
+      "model_version": "Ling-3.2-flash",
+      "release_date": "2026-11-05"
+    },
+    {
+      "id": "rhino",
+      "url": "https://x.com/0xRhinoX/status/2115891194383200515",
+      "author": "Rhino",
+      "title": "Rainbow jelly comparison",
+      "kind": "community",
+      "summary": "Author favors Carbon color and rainbow shadows. Early test before November GA; exact checkpoint not independently verified.",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "Primary original read via web or CUA; retained original X AX and screenshot",
+      "original_page_read": true,
+      "video_url": "https://x.com/0xRhinoX/status/2115891194383200515",
+      "model_version": "Gemini 4 Carbon",
+      "post_date": "2026-10-30",
+      "stance": "positive",
+      "test_phase": "early_access",
+      "test_conditions": {
+        "prompt": "Same prompt rainbow jelly cut, nail and torch; full wording, effort and retry count unknown",
+        "attempts": "unknown",
+        "checkpoint": "Author labels Carbon; before GA; checkpoint equivalence unknown"
+      },
+      "capture": {
+        "path": "research/community/rhino.png",
+        "sha256": "2f43bae772d338b3a1e641a63c361c50cc4a8e8e341cfb47122874b79cfedc4c",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/0xRhinoX/status/2115891194383200515",
+        "method": "browser_screenshot",
+        "visible_author": "Rhino",
+        "visible_date": "2026-10-30 (UTC+8)",
+        "crop": [
+          185,
+          55,
+          755,
+          490
+        ]
+      }
+    },
+    {
+      "id": "dino",
+      "url": "https://x.com/ValencianaAbel/status/2115918611676041698",
+      "author": "Valenciana",
+      "title": "Running T-rex Three.js comparison",
+      "kind": "community",
+      "summary": "Author favors Carbon detail; replies disagree. Early test before GA; exact checkpoint not independently verified.",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "Primary original read via web or CUA; retained original X AX and screenshot",
+      "original_page_read": true,
+      "video_url": "https://x.com/ValencianaAbel/status/2115918611676041698",
+      "model_version": "Gemini 4 Carbon",
+      "post_date": "2026-10-30",
+      "stance": "positive",
+      "test_phase": "early_access",
+      "test_conditions": {
+        "prompt": "Same prompt running T-rex in Three.js, both low effort; full prompt and retries unknown",
+        "attempts": "unknown",
+        "checkpoint": "Author labels Carbon; before GA; checkpoint equivalence unknown"
+      },
+      "capture": {
+        "path": "research/community/dino.png",
+        "sha256": "3ac749007d1b55b0a29d2ebff509d6fa92370af104cd60c5ac3691bb6b81ac87",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/ValencianaAbel/status/2115918611676041698",
+        "method": "browser_screenshot",
+        "visible_author": "Valenciana",
+        "visible_date": "2026-10-30 (UTC+8)",
+        "crop": [
+          185,
+          55,
+          755,
+          291
+        ]
+      }
+    },
+    {
+      "id": "dan",
+      "url": "https://x.com/danshipper/status/2120187507396530309",
+      "author": "Dan Shipper",
+      "title": "Day-zero Carbon review",
+      "kind": "community",
+      "summary": "Every team reports strong 3D and coding; one run took 15 tasks after identifying 6 ready, stopped after 4.5 hours. Creator report, not independent reproduction.",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "Primary original read via web or CUA; retained original X AX and screenshot",
+      "original_page_read": true,
+      "model_version": "Gemini 4 Carbon",
+      "stance": "mixed",
+      "test_conditions": {
+        "attempts": "one benchmark run; other attempts vary",
+        "effort": "unknown"
+      },
+      "post_date": "2026-11-11",
+      "capture": {
+        "path": "research/community/dan.png",
+        "sha256": "358d4c96fd8df2f237d5bedcc28f6eb4ad71b33e1f44fc1c6a84cb084858cf5a",
+        "captured_at": "2026-11-12",
+        "page_url": "https://x.com/danshipper/status/2120187507396530309",
+        "method": "browser_screenshot",
+        "visible_author": "Dan Shipper",
+        "visible_date": "2026-11-11 (UTC+8)",
+        "crop": [
+          185,
+          410,
+          755,
+          535
+        ]
+      }
+    },
+    {
+      "id": "campus",
+      "url": "https://x.com/Google/status/2120260356413051147",
+      "video_url": "https://x.com/Google/status/2120260356413051147",
+      "author": "Google",
+      "title": "Pelican Quest",
+      "kind": "primary",
+      "summary": "Google reports Carbon with Antigravity swarm built a 3D campus game; official selected demonstration, not independent test.",
+      "model_version": "Gemini 4 Carbon",
+      "post_date": "2026-11-11",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original post + retained AX and screenshot",
+      "original_page_read": true
+    },
+    {
+      "id": "textile",
+      "url": "https://x.com/Google/status/2120279087314837642",
+      "video_url": "https://x.com/Google/status/2120279087314837642",
+      "author": "Google",
+      "title": "Knitted textile mechanics visualizer",
+      "kind": "primary",
+      "summary": "Google reports interactive fiber mechanics visualization; not independently verified physical accuracy.",
+      "model_version": "Gemini 4 Carbon",
+      "post_date": "2026-11-11",
+      "retrieved_at": "2026-11-12",
+      "tool_reference": "CUA original post + retained AX and screenshot",
+      "original_page_read": true
+    }
+  ]
+}

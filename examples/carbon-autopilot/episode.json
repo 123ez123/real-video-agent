@@ -1,0 +1,16 @@
+{
+  "keywords": "最近发布的 AI 模型，社区真实测试，强项和失败案例，排除上一条 Fable 5.2",
+  "duration": 60,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "pitch": "+5Hz",
+  "gap_seconds": 0.065,
+  "max_source_seconds": 24,
+  "agent_bridge": "active-agent-tools; no background or paid model",
+  "published": false,
+  "review_type": "model",
+  "as_of_date": "2026-11-12",
+  "recent_days": 30
+}

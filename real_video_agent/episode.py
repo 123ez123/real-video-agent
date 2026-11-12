@@ -167,10 +167,21 @@ def match(project):
     for row in records.values():
         if row.get('status')!='downloaded_and_decode_verified' or digest(row['file'])!=row['sha256']:raise ValueError('Unverified asset')
     evidence=evidence_map(root)
-    used={};sections=[];gaps=[];last_asset=None;matches=[]
+    used={};sections=[];gaps=[];last_asset=None;matches=[];document_seconds=0;scene_last_clause={}
     bounds=[0]+[c['start']-.045 for c in timing['clauses'][1:]]+[60]
     for i,beat in enumerate(brief['beats']):
         total=(round(bounds[i+1]*30)-round(bounds[i]*30))/30
+        if beat.get('visual_mode')=='source_document':
+            from .community_evidence import validate_capture
+            sid=beat.get('community_source_id');source=evidence.get(sid,{})
+            if not sid or beat.get('visual_source_ids')!=[sid] or sid not in beat['source_ids']:
+                raise ValueError('Document must display its own supporting original source')
+            if total>8 or document_seconds+total>14:
+                gaps.append({'clause':i,'reason':'document_time_budget','seconds':total});continue
+            path=validate_capture(root,source);document_seconds+=total
+            capture=dict(path=str(path),sha256=digest(path),author=source['author'],date=source['capture']['visible_date'],url=source['url'],summary=beat['screenshot_summary'],source_id=sid,crop=source['capture'].get('crop'))
+            sections.append({'clause':i,'shots':[dict(kind='document',community_capture=capture,phase=beat['phase'],headline=beat['headline'],credit='来源：'+source['author']+' / 原帖文字报告 · 未独立复现',weight=1)]})
+            continue
         if beat.get('card'):
             if total>config['max_card_seconds']:
                 gaps.append({'clause':i,'reason':'card_too_long','seconds':total});continue
@@ -197,12 +208,17 @@ def match(project):
                     if start<b and start+duration>a:start=b
                 if start+duration>end-.04:continue
                 score=overlap*10+(12 if scene['asset']!=last_asset else 0)-source_used*.35-(start-scene['start'])*.1
+                # Keep a coherent inspected moment within a sentence; seek a new
+                # moment at its next mention instead of adjacent unused seconds.
+                if part==0 and scene['id'] not in scene_last_clause:score+=25
+                elif scene_last_clause.get(scene['id'])==i:score+=8
                 candidates.append((score,scene,start))
             if not candidates:
                 gaps.append({'clause':i,'tags':beat['tags'],'seconds':duration,'reason':'no_unused_matching_visual',
                              'query':f"{brief['search_name']} {' '.join(beat['tags'])} real footage"});continue
             _,scene,start=max(candidates,key=lambda c:c[0]);asset=records[scene['asset']]
             used.setdefault(asset['sha256'],[]).append((start,start+duration));last_asset=scene['asset']
+            scene_last_clause[scene['id']]=i
             capture=None
             if beat.get('community_source_id'):
                 from .community_evidence import validate_capture
@@ -214,6 +230,8 @@ def match(project):
                           'quote':beat.get('quote'),'community_capture':capture,'scene_id':scene['id']})
             parts[-1]['footage_label']=scene.get('footage_label','')
             parts[-1]['comparison_layout']=scene.get('comparison_layout')
+            parts[-1]['background_style']=scene.get('background_style')
+            parts[-1]['comparison_panels']=scene.get('comparison_panels')
             parts[-1]['metrics']=beat.get('metrics')
             matches.append({'clause':i,'scene_id':scene['id'],'source_start':start,'duration':duration,'tag_overlap':list(set(beat['tags'])&set(scene['tags']))})
         sections.append({'clause':i,'shots':parts})

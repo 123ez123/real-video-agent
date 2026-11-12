@@ -1,0 +1,144 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from real_video_agent import autopilot as flow
+from real_video_agent.download_support import digest, write_json
+from real_video_agent.minute_pipeline import validate_ranges, source_video_filter
+
+
+def begin(root):
+    return flow.start(root,'a fresh model','2026-11-12',free_online=True)
+
+
+def result(root,job,**kwargs):
+    (root/'evidence.txt').write_text('actual worker artifact',encoding='utf-8')
+    return dict(job_id=job['id'],status='done',worker='active_agent',summary='Source review completed',artifacts=['evidence.txt'],**kwargs)
+
+
+def stage(root,name):
+    s=flow.read(root/'flow/state.json');s.update(stage=name,pending=None,status='running')
+    write_json(root/'flow/state.json',s)
+    return s
+
+
+def test_pending_job_is_stable_and_submission_hashes_artifacts(tmp_path):
+    s=begin(tmp_path);assert s['pending']['kind']=='research'
+    assert flow.advance(tmp_path)==s
+    s=flow.submit(tmp_path,result(tmp_path,s['pending']))
+    assert s['stage']=='select' and s['pending'] is None
+    saved=flow.read(tmp_path/'flow/jobs/000-result.json')
+    assert saved['artifact_sha256']['evidence.txt']==digest(tmp_path/'evidence.txt')
+    with pytest.raises(ValueError,match='Stale'):flow.submit(tmp_path,saved)
+
+
+def test_artifacts_cannot_escape_project(tmp_path):
+    begin(tmp_path)
+    with pytest.raises(ValueError,match='outside project'):flow.checked_artifacts(tmp_path,['../private.txt'])
+
+
+def test_shortage_runs_discovery_and_requests_new_sources(tmp_path,monkeypatch):
+    begin(tmp_path);stage(tmp_path,'acquire')
+    write_json(tmp_path/'research/selection.json',{'selected':{'search_query':'new topic'}})
+    monkeypatch.setattr(flow.episode,'acquire',lambda r:{'new_candidates':2})
+    monkeypatch.setattr(flow,'inventory',lambda r:[{'duration_seconds':10},{'duration_seconds':20}])
+    calls=[]
+    monkeypatch.setattr(flow.episode,'discover',lambda r,q,limit:(calls.append(q) or {'status':'ok','results':[]}))
+    s=flow.advance(tmp_path)
+    assert calls==['new topic real test comparison demo']
+    assert s['pending']['kind']=='supplement'
+    assert s['pending']['payload']['reason']['usable_seconds_upper_bound']==30
+
+
+def test_retry_exhaustion_never_marks_complete(tmp_path):
+    s=begin(tmp_path);s['max_rounds']=1
+    s=flow.request(tmp_path,s,'research',{'validation_error':'still missing evidence'})
+    assert s['status']=='needs_attention' and s['stage']=='stopped'
+
+
+def review_job(root):
+    s=begin(root);s=stage(root,'render')
+    (root/'rendered').mkdir();(root/'rendered/one-minute-final.mp4').write_bytes(b'test-only media fixture')
+    sha=digest(root/'rendered/one-minute-final.mp4')
+    write_json(root/'rendered/qa.json',dict(passed=True,sha256=sha))
+    return flow.request(root,s,'review',{'sha256':sha})['pending'],sha
+
+
+def test_review_rejection_archives_and_routes_to_repair(tmp_path):
+    job,sha=review_job(tmp_path)
+    flow.submit(tmp_path,result(tmp_path,job,review=dict(sha256=sha,verdict='revise',issues=[{'stage':'layout','message':'source label clipped'}])))
+    s=flow.advance(tmp_path)
+    assert s['pending']['kind']=='repair'
+    assert s['pending']['payload']['issues'][0]['message']=='source label clipped'
+    assert digest(tmp_path/f'flow/revisions/{job["id"]}/one-minute-final.mp4')==sha
+
+
+def test_review_cannot_pass_stale_qa(tmp_path):
+    job,sha=review_job(tmp_path)
+    write_json(tmp_path/'rendered/qa.json',dict(passed=True,sha256='old film'))
+    review=dict(sha256=sha,verdict='pass',claim_visual_match=True,source_labels=True,screenshots_readable=True,narrative_complete=True,no_padding=True)
+    with pytest.raises(ValueError,match='current output'):flow.submit(tmp_path,result(tmp_path,job,review=review))
+    assert flow.read(tmp_path/'flow/state.json')['pending']['id']==job['id']
+
+
+def test_approved_completion_is_idempotent(tmp_path):
+    job,sha=review_job(tmp_path)
+    review=dict(sha256=sha,verdict='pass',claim_visual_match=True,source_labels=True,screenshots_readable=True,narrative_complete=True,no_padding=True)
+    flow.submit(tmp_path,result(tmp_path,job,review=review));s=flow.advance(tmp_path)
+    assert s['status']=='complete' and flow.advance(tmp_path)==s
+
+
+def test_compile_rejection_returns_actual_reason(tmp_path,monkeypatch):
+    begin(tmp_path);stage(tmp_path,'compile')
+    def invalid(_):raise ValueError('Original post screenshot must accompany its own test footage')
+    monkeypatch.setattr(flow.episode,'compile_brief',invalid)
+    s=flow.advance(tmp_path)
+    assert s['pending']['kind']=='repair'
+    assert 'Original post' in s['pending']['payload']['issues'][0]['message']
+
+
+def test_document_keeps_source_hash_and_reading_budget(tmp_path):
+    p=tmp_path/'screen.png';p.write_bytes(b'screenshot fixture')
+    shot=dict(kind='document',duration=5,community_capture=dict(path=str(p),sha256=digest(p)))
+    assert validate_ranges([shot],{})=={}
+    with pytest.raises(ValueError,match='Too much'):validate_ranges([shot,shot,shot],{})
+    p.write_bytes(b'changed')
+    with pytest.raises(ValueError,match='changed'):validate_ranges([shot],{})
+
+
+def test_new_clause_prefers_unseen_scene_not_adjacent_seconds(tmp_path):
+    (tmp_path/'research').mkdir();(tmp_path/'voice').mkdir()
+    (tmp_path/'media').write_bytes(b'fixture');(tmp_path/'frame').write_bytes(b'fixture')
+    sha=digest(tmp_path/'media')
+    write_json(tmp_path/'attempt.json',dict(status='downloaded_and_decode_verified',file=str(tmp_path/'media'),sha256=sha,duration_seconds=80))
+    write_json(tmp_path/'episode.json',dict(max_shot_seconds=2.2,max_source_seconds=80))
+    write_json(tmp_path/'brief.json',dict(label='test',beats=[dict(tags=['campus'],source_ids=['s'],visual_source_ids=['s'],headline='test',phase='test') for _ in range(6)]))
+    write_json(tmp_path/'voice/timing.json',dict(clauses=[dict(start=.35 if i==0 else i*10+.045) for i in range(6)]))
+    write_json(tmp_path/'research/evidence.json',dict(sources=[dict(id='s',url='https://example.org/s',author='s',title='test',kind='primary',summary='fixture',retrieved_at='today',tool_reference='fixture',original_page_read=True)]))
+    scenes=[dict(id=str(i),asset='s',source_id='s',source_sha256=sha,start=i*20,end=(i+1)*20,tags=['campus'],review_note='fixture',frame_evidence=['frame'],credit='test') for i in range(4)]
+    write_json(tmp_path/'shot-bank.json',dict(assets={'s':'attempt.json'},scenes=scenes))
+    flow.episode.match(tmp_path)
+    sections=flow.read(tmp_path/'edit-plan.json')['sections']
+    assert len({s['scene_id'] for s in sections[0]['shots']})==1
+    assert sections[0]['shots'][0]['scene_id']!=sections[1]['shots'][0]['scene_id']
+
+
+def test_supplement_searches_the_actual_missing_action(tmp_path,monkeypatch):
+    s=begin(tmp_path)
+    write_json(tmp_path/'research/selection.json',{'selected':{'search_query':'broad topic'}})
+    calls=[]
+    monkeypatch.setattr(flow.episode,'discover',lambda r,q,limit:(calls.append(q) or {'status':'ok'}))
+    reason={'gaps':[{'query':'model failure stop condition video'},{'query':'model restart test'}]}
+    s=flow.replenish(tmp_path,s,reason)
+    assert calls==['model failure stop condition video']
+    assert s['pending']['payload']['remaining_gap_queries']==['model restart test']
+
+
+def test_comparison_crop_cannot_remove_identity_or_escape_source():
+    panels=[dict(label='A original upper',crop=[.2,.05,.6,.4]),dict(label='B original lower',crop=[.2,.55,.6,.4])]
+    assert 'hstack=inputs=2' in source_video_filter(dict(comparison_panels=panels))
+    panels[0]['crop']=[.5,.05,.6,.4]
+    with pytest.raises(ValueError,match='outside source'):source_video_filter(dict(comparison_panels=panels))
+    panels[0]['crop']=[.2,.05,.6,.4];panels[0]['label']=''
+    with pytest.raises(ValueError,match='identity'):source_video_filter(dict(comparison_panels=panels))

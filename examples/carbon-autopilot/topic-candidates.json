@@ -1,0 +1,36 @@
+{
+  "candidates": [
+    {
+      "id": "carbon",
+      "source_ids": [
+        "official",
+        "rhino",
+        "dino",
+        "dan",
+        "campus",
+        "textile"
+      ],
+      "release": {
+        "model_version": "Gemini 4 Carbon",
+        "date": "2026-11-10",
+        "event": "general_availability",
+        "source_id": "official"
+      },
+      "angle": "Visual wow versus project delivery; distinguish early samples and launch tests",
+      "search_query": "Gemini 4 Carbon real coding tests November 2026"
+    },
+    {
+      "id": "ling32",
+      "source_ids": [
+        "ling"
+      ],
+      "release": {
+        "model_version": "Ling-3.2-flash",
+        "date": "2026-11-05",
+        "event": "model_release",
+        "source_id": "ling"
+      },
+      "angle": "Native multimodal; not enough independently verified videos yet"
+    }
+  ]
+}

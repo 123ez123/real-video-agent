@@ -1,0 +1,165 @@
+{
+  "status": "complete",
+  "rounds": {
+    "research": 1,
+    "supplement": 1,
+    "inspect": 1,
+    "draft": 1,
+    "review": 3,
+    "repair": 2
+  },
+  "output_sha256": "407af8ba35a206e5011ebb8c23c3bfe22ab63bc21c6084bddce296f63b0f0147",
+  "bytes": 30731419,
+  "technical_qa": {
+    "full_decode": true,
+    "exactly_one_minute": true,
+    "1080p": true,
+    "no_source_interval_reuse": true,
+    "captions_in_bounds": true,
+    "captions_do_not_overlap": true,
+    "audio_level": true,
+    "multiple_source_assets": true
+  },
+  "events": [
+    {
+      "event": "started"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "000",
+      "kind": "research"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "000",
+      "kind": "research",
+      "verdict": null
+    },
+    {
+      "event": "topic_selected"
+    },
+    {
+      "event": "acquired",
+      "unique_files": 2,
+      "usable_seconds_upper_bound": 30.222676
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "001",
+      "kind": "supplement"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "001",
+      "kind": "supplement",
+      "verdict": null
+    },
+    {
+      "event": "topic_selected"
+    },
+    {
+      "event": "acquired",
+      "unique_files": 4,
+      "usable_seconds_upper_bound": 74.468009
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "002",
+      "kind": "inspect"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "002",
+      "kind": "inspect",
+      "verdict": null
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "003",
+      "kind": "draft"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "003",
+      "kind": "draft",
+      "verdict": null
+    },
+    {
+      "event": "script_and_matching_passed"
+    },
+    {
+      "event": "technical_qa_passed"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "004",
+      "kind": "review"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "004",
+      "kind": "review",
+      "verdict": "revise"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "005",
+      "kind": "repair"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "005",
+      "kind": "repair",
+      "verdict": null
+    },
+    {
+      "event": "script_and_matching_passed"
+    },
+    {
+      "event": "technical_qa_passed"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "006",
+      "kind": "review"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "006",
+      "kind": "review",
+      "verdict": "revise"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "007",
+      "kind": "repair"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "007",
+      "kind": "repair",
+      "verdict": null
+    },
+    {
+      "event": "script_and_matching_passed"
+    },
+    {
+      "event": "technical_qa_passed"
+    },
+    {
+      "event": "tool_job_requested",
+      "job_id": "008",
+      "kind": "review"
+    },
+    {
+      "event": "tool_job_completed",
+      "job_id": "008",
+      "kind": "review",
+      "verdict": "pass"
+    },
+    {
+      "event": "completed"
+    }
+  ],
+  "note": "Historical execution evidence only; media, screenshots and voice remain local. Re-download and re-inspect before rendering elsewhere."
+}

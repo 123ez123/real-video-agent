@@ -1,0 +1,201 @@
+{
+  "assets": {
+    "rhino": "acquisition-auto-000\\000\\attempt.json",
+    "dino": "acquisition-auto-000\\001\\attempt.json",
+    "campus": "acquisition-auto-001\\000\\attempt.json",
+    "textile": "acquisition-auto-001\\001\\attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "rhino-inspected",
+      "asset": "rhino",
+      "source_id": "rhino",
+      "source_sha256": "8d7bba778e33d90a1e265a097c8f7d64898144bb3693b9c508a734e52f31a448",
+      "start": 0.15,
+      "end": 22.512676000000003,
+      "tags": [
+        "jelly",
+        "overview"
+      ],
+      "review_note": "Reviewed four sampled frames: stacked original comparison, Carbon above Opus; visible saturated rainbow jelly, cut chunks and shadows. Do not infer physical correctness or reproducibility. Early access checkpoint equivalence unknown. Full-resolution frame inspected: normalized focus crops show central jelly bodies; original top/bottom identity remains explicitly captioned; crop is disclosed.",
+      "frame_evidence": [
+        "research\\auto-frames\\rhino-8d7bba77-0.jpg",
+        "research\\auto-frames\\rhino-8d7bba77-1.jpg",
+        "research\\auto-frames\\rhino-8d7bba77-2.jpg",
+        "research\\auto-frames\\rhino-8d7bba77-3.jpg"
+      ],
+      "credit": "来源：Rhino / X / 10月早期测试",
+      "footage_label": "早期社区演示 · 模型生成画面",
+      "comparison_layout": "stacked_to_side_by_side",
+      "comparison_panels": [
+        {
+          "label": "Gemini 4 Carbon / 原片上屏",
+          "crop": [
+            0.24,
+            0.045,
+            0.6,
+            0.425
+          ]
+        },
+        {
+          "label": "Opus 5.5 / 原片下屏",
+          "crop": [
+            0.24,
+            0.545,
+            0.6,
+            0.425
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dino-inspected",
+      "asset": "dino",
+      "source_id": "dino",
+      "source_sha256": "36f8cbe5723cf4742c25a822559899e92b425beeddd36edeeec61d1cbc5b359c",
+      "start": 0.15,
+      "end": 7.409999999999999,
+      "tags": [
+        "dinosaur",
+        "overview"
+      ],
+      "review_note": "Four sampled frames show a green running dinosaur side by side, Opus left and Carbon right. Keep both model labels. Motion/detail visible, no verified universal superiority.",
+      "frame_evidence": [
+        "research\\auto-frames\\dino-36f8cbe5-0.jpg",
+        "research\\auto-frames\\dino-36f8cbe5-1.jpg",
+        "research\\auto-frames\\dino-36f8cbe5-2.jpg",
+        "research\\auto-frames\\dino-36f8cbe5-3.jpg"
+      ],
+      "credit": "来源：Valenciana / X / 10月早期测试",
+      "footage_label": "早期社区演示 · 模型生成画面",
+      "comparison_layout": "preserve_labels"
+    },
+    {
+      "id": "textile-inspected",
+      "asset": "textile",
+      "source_id": "textile",
+      "source_sha256": "4a90806115b603d66b6bbb4555188deb684c28143bb3f39f53e2eaf073fa8775",
+      "start": 0.15,
+      "end": 20.095333,
+      "tags": [
+        "textile",
+        "overview"
+      ],
+      "review_note": "Frames show an interactive fiber mesh and knitted loop array with controls and plots. This is a visualization, not verified mechanics accuracy.",
+      "frame_evidence": [
+        "research\\auto-frames\\textile-4a908061-0.jpg",
+        "research\\auto-frames\\textile-4a908061-1.jpg",
+        "research\\auto-frames\\textile-4a908061-2.jpg",
+        "research\\auto-frames\\textile-4a908061-3.jpg"
+      ],
+      "credit": "来源：Google / 纤维可视化官方演示",
+      "footage_label": "官方精选演示 · 计算未独立复核",
+      "comparison_layout": "preserve_labels"
+    },
+    {
+      "id": "campus-street",
+      "asset": "campus",
+      "source_id": "campus",
+      "source_sha256": "9a9b8bbf0f05468ef02ea33cd0c6529fd9eb4335bc9162364329b1a097a6d1fc",
+      "start": 10,
+      "end": 16,
+      "tags": [
+        "campus",
+        "overview",
+        "street"
+      ],
+      "review_note": "Frames show a pelican on a bicycle in a modeled campus, interiors, Android statue and street. Official demonstration, not footage of a real campus nor independent validation. Additional inspected frame confirms street scene; short range excludes intro hardware shot.",
+      "frame_evidence": [
+        "research/auto-frames/campus-extra-12.jpg"
+      ],
+      "credit": "来源：Google / Pelican Quest 官方演示",
+      "footage_label": "官方精选演示 · 模型生成场景",
+      "comparison_layout": null,
+      "background_style": "blurred_source"
+    },
+    {
+      "id": "campus-android",
+      "asset": "campus",
+      "source_id": "campus",
+      "source_sha256": "9a9b8bbf0f05468ef02ea33cd0c6529fd9eb4335bc9162364329b1a097a6d1fc",
+      "start": 22,
+      "end": 28,
+      "tags": [
+        "campus",
+        "overview",
+        "android"
+      ],
+      "review_note": "Frames show a pelican on a bicycle in a modeled campus, interiors, Android statue and street. Official demonstration, not footage of a real campus nor independent validation. Additional inspected frame confirms android scene; short range excludes intro hardware shot.",
+      "frame_evidence": [
+        "research/auto-frames/campus-9a9b8bbf-1.jpg"
+      ],
+      "credit": "来源：Google / Pelican Quest 官方演示",
+      "footage_label": "官方精选演示 · 模型生成场景",
+      "comparison_layout": null,
+      "background_style": "blurred_source"
+    },
+    {
+      "id": "campus-garden",
+      "asset": "campus",
+      "source_id": "campus",
+      "source_sha256": "9a9b8bbf0f05468ef02ea33cd0c6529fd9eb4335bc9162364329b1a097a6d1fc",
+      "start": 38,
+      "end": 44,
+      "tags": [
+        "campus",
+        "overview",
+        "garden"
+      ],
+      "review_note": "Frames show a pelican on a bicycle in a modeled campus, interiors, Android statue and street. Official demonstration, not footage of a real campus nor independent validation. Additional inspected frame confirms garden scene; short range excludes intro hardware shot.",
+      "frame_evidence": [
+        "research/auto-frames/campus-extra-40.jpg"
+      ],
+      "credit": "来源：Google / Pelican Quest 官方演示",
+      "footage_label": "官方精选演示 · 模型生成场景",
+      "comparison_layout": null,
+      "background_style": "blurred_source"
+    },
+    {
+      "id": "campus-exterior",
+      "asset": "campus",
+      "source_id": "campus",
+      "source_sha256": "9a9b8bbf0f05468ef02ea33cd0c6529fd9eb4335bc9162364329b1a097a6d1fc",
+      "start": 48,
+      "end": 54,
+      "tags": [
+        "campus",
+        "overview",
+        "exterior"
+      ],
+      "review_note": "Frames show a pelican on a bicycle in a modeled campus, interiors, Android statue and street. Official demonstration, not footage of a real campus nor independent validation. Additional inspected frame confirms exterior scene; short range excludes intro hardware shot.",
+      "frame_evidence": [
+        "research/auto-frames/campus-extra-50.jpg"
+      ],
+      "credit": "来源：Google / Pelican Quest 官方演示",
+      "footage_label": "官方精选演示 · 模型生成场景",
+      "comparison_layout": null,
+      "background_style": "blurred_source"
+    },
+    {
+      "id": "campus-signage",
+      "asset": "campus",
+      "source_id": "campus",
+      "source_sha256": "9a9b8bbf0f05468ef02ea33cd0c6529fd9eb4335bc9162364329b1a097a6d1fc",
+      "start": 67,
+      "end": 73,
+      "tags": [
+        "campus",
+        "overview",
+        "signage"
+      ],
+      "review_note": "Frames show a pelican on a bicycle in a modeled campus, interiors, Android statue and street. Official demonstration, not footage of a real campus nor independent validation. Additional inspected frame confirms signage scene; short range excludes intro hardware shot.",
+      "frame_evidence": [
+        "research/auto-frames/campus-extra-70.jpg"
+      ],
+      "credit": "来源：Google / Pelican Quest 官方演示",
+      "footage_label": "官方精选演示 · 模型生成场景",
+      "comparison_layout": null,
+      "background_style": "blurred_source"
+    }
+  ]
+}

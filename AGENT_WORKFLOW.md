@@ -4,6 +4,35 @@
 
 ## 执行入口
 
+当前推荐入口是带进度记录和返工回路的 `autopilot`：
+
+```powershell
+python -X utf8 -m real_video_agent autopilot start runs/NEW_EPISODE --keywords "用户主题或关键词" --as-of-date YYYY-MM-DD --free-online
+python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
+```
+
+默认检查最近模型发布；普通非模型题加 `--general`。`--free-online` 选择已有免费在线配音服务，将旁白发送给该服务；不调用付费模型。检索、原帖截图、语义判断由宿主 Agent 的工具执行，**单独启动 CLI 会停在工具任务，不能伪装成后台已经全部完成**。
+
+宿主读取 `flow/state.json.pending` 及 `flow/jobs/*-request.json`，实际完成任务，再写结果文件：
+
+```json
+{"job_id":"000","worker":"active_agent","status":"done","summary":"本次真实执行的证据摘要","artifacts":["research/evidence.json","research/topic-candidates.json"]}
+```
+
+```powershell
+python -X utf8 -m real_video_agent autopilot submit runs/NEW_EPISODE --result runs/NEW_EPISODE/worker-result.json
+```
+
+提交后程序自动推进到下一个需要工具判断的节点。宿主继续处理，直到 `complete`；中途的 `awaiting_agent_tools` 不是完成。支持 `run_with_worker(project, worker)` 嵌入回调以及 `advance` 恢复。没有隐含的 CLI 子 Agent 或密钥。
+
+流程是：关键词 → 多候选与原始证据 → 自动选题/下载 → 不足时实际发起视频检索并请求补搜 → 自动抽帧包 → 宿主审核并标注 → 新旁白 → 配音 → 逐句匹配 → 缺口补搜 → 渲染/技术 QA → 全片逐段视觉复审 → 通过或返工。每类工具任务默认最多 5 轮，超出后报告 `needs_attention`，禁止假装成功。宿主不能仅提交空泛的“已审核”，结果必须绑定真实文件哈希。
+
+复审结果需要 `review.sha256`、`verdict: pass/revise`。通过必须明确确认 `claim_visual_match`、`source_labels`、`screenshots_readable`、`narrative_complete`、`no_padding`，并匹配技术 QA 的文件哈希。返工须填写 `issues`；旧成片、QA、时间线和输入自动保存到 `flow/revisions/`，再请求修复和重渲染。
+
+纯文字测试结论可设 `visual_mode: source_document`：展示自身原帖截图，不硬配别人的录像。每段最多 8 秒、全片最多 14 秒，原图哈希必须保持一致，仍使用缓慢推近。需要更长说明就缩写或补充相关真实视频，不能无限堆截图凑时长。
+
+下面的 `episode` 命令保留用于单步骤诊断。
+
 ```powershell
 python -m real_video_agent episode begin runs/NEW_EPISODE --keywords "用户主题或候选方向"
 python -m real_video_agent episode next runs/NEW_EPISODE

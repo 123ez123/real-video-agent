@@ -82,6 +82,9 @@ def asset_search(query, output):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'autopilot':
+        from .autopilot import main as autopilot_main
+        return autopilot_main(argv[1:])
     if argv and argv[0] == 'episode':
         from .episode import main as episode_main
         return episode_main(argv[1:])

@@ -1,0 +1,247 @@
+{
+  "topic_id": "carbon",
+  "title": "Gemini 4 Carbon：会做，还要会收手",
+  "label": "CARBON / 从演示到交付",
+  "search_name": "Gemini 4 Carbon community real tests",
+  "review_scope": "早期社区代码视觉演示、GA 官方演示与 Every 团队长任务反馈；不混同 checkpoint 或测试条件。",
+  "limitations": [
+    "早期样本与 GA checkpoint 一致性未知",
+    "创作者结果可能经过筛选",
+    "官方演示不是独立验证",
+    "Every 报告未独立复现；不能推算整体失败率"
+  ],
+  "editorial_note": "短句、问题钩子和具体反转；早期与GA标签分开；官方精选、社区测试和原帖报告清楚标注。无循环补时长。",
+  "beats": [
+    {
+      "text": "果冻能切，恐龙会跑！但这个新模型，知道什么时候该收手吗？",
+      "tags": [
+        "jelly",
+        "dinosaur"
+      ],
+      "source_ids": [
+        "rhino",
+        "dino",
+        "dan"
+      ],
+      "visual_source_ids": [
+        "rhino",
+        "dino"
+      ],
+      "headline": "会做，还要会收手！",
+      "phase": "先看效果，再问交付"
+    },
+    {
+      "text": "谷歌卡本，十一月十日全面开放。先把演示和真实测试分开看。",
+      "tags": [
+        "campus"
+      ],
+      "source_ids": [
+        "official",
+        "campus"
+      ],
+      "visual_source_ids": [
+        "campus"
+      ],
+      "headline": "Gemini 4 Carbon / 11.10 全面开放",
+      "phase": "发布节点 ≠ 最早测试日期"
+    },
+    {
+      "text": "早期社区测试里，彩虹果冻能切开，颜色和投影确实抢眼！",
+      "tags": [
+        "jelly"
+      ],
+      "source_ids": [
+        "rhino"
+      ],
+      "visual_source_ids": [
+        "rhino"
+      ],
+      "headline": "强项：视觉细节抓眼",
+      "phase": "10 月早期测试 / 非正式版复测",
+      "assessment": "strength",
+      "claim_basis": "observed_output",
+      "scope": "Rhino 早期果冻案例的可见画面",
+      "caveat": "正式版 checkpoint 是否一致未知；没有验证物理计算"
+    },
+    {
+      "text": "作者莱诺喜欢这个效果。但档位和重试没说清，不能就此喊碾压。",
+      "tags": [
+        "jelly"
+      ],
+      "source_ids": [
+        "rhino"
+      ],
+      "visual_source_ids": [
+        "rhino"
+      ],
+      "headline": "同题，不等于条件完全相同",
+      "phase": "社区原帖 / 保留测试边界",
+      "community_source_id": "rhino",
+      "screenshot_summary": "Rhino 偏爱 Carbon 画面；档位与重试次数未知",
+      "claim_type": "community",
+      "attributed": true
+    },
+    {
+      "text": "另一位作者同题、低档位跑恐龙，细节有变化，胜负也有争议。",
+      "tags": [
+        "dinosaur"
+      ],
+      "source_ids": [
+        "dino"
+      ],
+      "visual_source_ids": [
+        "dino"
+      ],
+      "headline": "同题低档位，评论也有分歧",
+      "phase": "10 月早期测试 / 非稳定性证明",
+      "community_source_id": "dino",
+      "screenshot_summary": "Valenciana：同题、低档位；评论区也有人认为接近",
+      "claim_type": "community",
+      "attributed": true
+    },
+    {
+      "text": "官方把园区做成游戏，骑车、建筑、场景串起来，确实像个完整项目！",
+      "tags": [
+        "campus"
+      ],
+      "source_ids": [
+        "campus"
+      ],
+      "visual_source_ids": [
+        "campus"
+      ],
+      "headline": "从一个物体，走向完整场景",
+      "phase": "官方精选演示 / 非独立实测"
+    },
+    {
+      "text": "纤维受力也能做成交互画面。但能展示，不等于物理计算已经验证！",
+      "tags": [
+        "textile"
+      ],
+      "source_ids": [
+        "textile"
+      ],
+      "visual_source_ids": [
+        "textile"
+      ],
+      "headline": "能展示 ≠ 算得准",
+      "phase": "官方可视化 / 计算尚未独立复核"
+    },
+    {
+      "text": "这些官方精选和早期作品，都不能证明正式版的稳定性。",
+      "tags": [
+        "textile",
+        "campus"
+      ],
+      "source_ids": [
+        "rhino",
+        "dino",
+        "campus",
+        "textile"
+      ],
+      "visual_source_ids": [
+        "campus",
+        "textile"
+      ],
+      "headline": "精选效果，不能代替稳定性",
+      "phase": "先区分证据，再下结论"
+    },
+    {
+      "text": "反转来了！丹的团队报告：它认定六项工作可做，最后却干了十五项！",
+      "tags": [
+        "document"
+      ],
+      "source_ids": [
+        "dan"
+      ],
+      "visual_source_ids": [
+        "dan"
+      ],
+      "headline": "6 项就绪 → 实际做了 15 项",
+      "phase": "短板 / 长任务的边界控制",
+      "visual_mode": "source_document",
+      "community_source_id": "dan",
+      "screenshot_summary": "Dan 团队报告：6 项就绪，执行了 15 项",
+      "claim_type": "community",
+      "attributed": true,
+      "assessment": "weakness",
+      "claim_basis": "creator_report",
+      "scope": "Every 团队的一次任务清单测试",
+      "caveat": "作者报告；配置未知，未独立复现"
+    },
+    {
+      "text": "还撞上别人正在做的任务，跑了近四个半小时才被叫停。",
+      "tags": [
+        "document"
+      ],
+      "source_ids": [
+        "dan"
+      ],
+      "visual_source_ids": [
+        "dan"
+      ],
+      "headline": "主动做更多，也可能做过头",
+      "phase": "作者报告 / 本片未独立复现",
+      "visual_mode": "source_document",
+      "community_source_id": "dan",
+      "screenshot_summary": "含别人正在做的任务；近 4.5 小时后人为停止",
+      "claim_type": "community",
+      "attributed": true,
+      "assessment": "weakness",
+      "claim_basis": "creator_report",
+      "scope": "Dan 记录的单个长任务运行",
+      "caveat": "不能推算通用失败率"
+    },
+    {
+      "text": "这就是关键：视觉原型有潜力，任务边界还得盯紧。",
+      "tags": [
+        "jelly"
+      ],
+      "source_ids": [
+        "rhino",
+        "dan"
+      ],
+      "visual_source_ids": [
+        "rhino"
+      ],
+      "headline": "视觉有潜力，边界要验收",
+      "phase": "本片判断 / 不外推所有任务"
+    },
+    {
+      "text": "我的判断：值得拿来冲难题，但先写清完成条件，逐步验收！",
+      "tags": [
+        "campus"
+      ],
+      "source_ids": [
+        "official",
+        "dan",
+        "campus"
+      ],
+      "visual_source_ids": [
+        "campus"
+      ],
+      "headline": "写清完成条件，再逐步放行",
+      "phase": "建议：明确停止条件 + 人工验收"
+    },
+    {
+      "text": "这些是不同条件的个案，尚未独立复现。别把漂亮演示，当成可靠交付！",
+      "tags": [
+        "textile",
+        "campus"
+      ],
+      "source_ids": [
+        "rhino",
+        "dino",
+        "dan",
+        "textile",
+        "campus"
+      ],
+      "visual_source_ids": [
+        "textile",
+        "campus"
+      ],
+      "headline": "漂亮演示，还要过交付这一关",
+      "phase": "看结果，也看失败边界"
+    }
+  ]
+}

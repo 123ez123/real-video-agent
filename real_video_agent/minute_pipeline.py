@@ -59,7 +59,7 @@ def screenshot_text_layout(value):
 
 def graphic(shot,index,total,path):
     card=shot['kind']=='card'
-    im=Image.new('RGBA',(1920,1080),BG if card else (0,0,0,0));d=ImageDraw.Draw(im)
+    im=Image.new('RGBA',(1920,1080),BG if card or shot['kind']=='document' else (0,0,0,0));d=ImageDraw.Draw(im)
     if not card:
         # Gentle top and bottom masks leave the action area unobscured.
         for y in range(180):
@@ -90,16 +90,21 @@ def graphic(shot,index,total,path):
             c=shot['community_capture'];screen=Image.open(c['path']).convert('RGBA')
             if c.get('crop'):screen=screen.crop(c['crop'])
             summary_lines,max_height=screenshot_text_layout(c['summary'])
-            screen.thumbnail((1020,max_height),Image.Resampling.LANCZOS)
-            factor=min(1020/screen.width,max_height/screen.height)
+            panel_width=1600 if shot['kind']=='document' else 1020
+            screen.thumbnail((panel_width,max_height),Image.Resampling.LANCZOS)
+            factor=min(panel_width/screen.width,max_height/screen.height)
             screen=screen.resize((round(screen.width*factor),round(screen.height*factor)),Image.Resampling.LANCZOS)
             x=60;y=330
-            d.rounded_rectangle((x-18,y-65,x+1038,844),radius=18,fill=(8,14,22,244))
+            d.rounded_rectangle((x-18,y-65,x+panel_width+18,844),radius=18,fill=(8,14,22,244))
             text(d,(x,y-49),'社区原帖截图  /  '+c['author']+'  /  '+c['date'],27,TEAL,True)
             im.alpha_composite(screen,(x,y))
             for line_no,line in enumerate(summary_lines):
                 text(d,(x+15,y+screen.height+18+line_no*45),line,35,ACCENT,True)
             text(d,(72,865),'社区个案，非统计结论  ·  截图保留原文，中文为本片摘要',23,WHITE)
+        elif shot.get('comparison_panels'):
+            for x,panel in zip((100,1010),shot['comparison_panels']):
+                text(d,(x,253),panel['label'],30,TEAL,True)
+            text(d,(72,865),'原片局部放大对比 · 来源与上下屏身份已核对',23,WHITE)
         elif shot.get('metrics'):
             for x,metric in zip((90,1510),shot['metrics']):
                 d.rounded_rectangle((x-18,400,x+310,640),radius=20,fill=(8,14,22,235))
@@ -243,6 +248,10 @@ def validate_ranges(shots,assets):
     intervals={}
     for shot in shots:
         if not math.isfinite(shot['duration']) or shot['duration']<=0:raise ValueError('Shot duration must be positive and finite')
+        if shot['kind']=='document':
+            c=shot.get('community_capture',{})
+            if not c.get('sha256') or digest(c['path'])!=c['sha256']:raise ValueError('Document source changed after review')
+            if shot['duration']>8:raise ValueError('Document shot exceeds reading budget')
         if shot['kind']!='video':continue
         asset=assets[shot['asset']];start=shot['source_start'];end=start+shot['duration']
         if not math.isfinite(start) or start<0 or end>asset['duration_seconds']+.02:raise ValueError('Source range exceeds verified media')
@@ -250,6 +259,7 @@ def validate_ranges(shots,assets):
         for a,b in intervals.get(asset['sha256'],[]):
             if max(start,a)<min(end,b)-.001:raise ValueError('Repeated source interval rejected; acquire or rewrite instead')
         intervals.setdefault(asset['sha256'],[]).append((start,end))
+    if sum(s['duration'] for s in shots if s['kind']=='document')>14:raise ValueError('Too much document-only screen time')
     return intervals
 
 
@@ -257,6 +267,18 @@ def source_video_filter(shot):
     """Keep model labels in view; optionally rearrange a reviewed stacked comparison."""
     prefix='[0:v]'
     layout=shot.get('comparison_layout')
+    if shot.get('comparison_panels') and not shot.get('community_capture'):
+        panels=shot['comparison_panels']
+        if len(panels)!=2:raise ValueError('Comparison requires exactly two reviewed panels')
+        chunks=['[0:v]split=2[p0][p1];']
+        for i,p in enumerate(panels):
+            x,y,w,h=p['crop']
+            if not all(math.isfinite(v) for v in (x,y,w,h)) or not (0<=x<1 and 0<=y<1 and w>0 and h>0 and x+w<=1 and y+h<=1):raise ValueError('Comparison crop outside source')
+            if not p.get('label') or len(p['label'])>40:raise ValueError('Comparison needs readable source panel identity')
+            chunks.append(f'[p{i}]crop=trunc(iw*{w}/2)*2:trunc(ih*{h}/2)*2:trunc(iw*{x}/2)*2:trunc(ih*{y}/2)*2,scale=880:550:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=880:550:(ow-iw)/2:(oh-ih)/2:color=0x101719[c{i}];')
+        return ''.join(chunks)+'[c0][c1]hstack=inputs=2,pad=1920:1080:80:310:color=0x101719,setsar=1,fps=30[v];'
+    if shot.get('background_style')=='blurred_source' and not shot.get('community_capture'):
+        return '[0:v]split=2[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:2,eq=brightness=-0.22:saturation=0.5[b];[fg]scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2[f];[b][f]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30[v];'
     if layout=='stacked_to_side_by_side' and not shot.get('community_capture'):
         prefix='[0:v]split=2[upper][lower];[upper]crop=iw:ih/2:0:0[u];[lower]crop=iw:ih/2:0:ih/2[l];[u][l]hstack=inputs=2[paired];[paired]'
     if shot.get('community_capture'):
@@ -303,7 +325,7 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     for i,shot in enumerate(shots):
         overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay)
         target=out/f'shot-{i:03}.mp4';frames=shot['end_frame']-shot['start_frame']
-        if shot['kind']=='card':
+        if shot['kind'] in ('card','document'):
             args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',overlay,'-vf',still_motion_filter(frames),'-frames:v',frames]
         else:
             overlay_chain='[1:v]'+still_motion_filter(shot['motion_group_frames'],alpha=True,offset_frames=shot['motion_offset_frames'])+'[g];' if shot.get('community_capture') or shot.get('quote') else '[1:v]format=rgba[g];'
@@ -346,7 +368,7 @@ def audit(project):
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
             'audio_level':mean>-30 and peak<-.1,'multiple_source_assets':len(intervals)>=3}
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
-            'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),
+            'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'all cards and screenshot/quote layers: slow 3 percent push-in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,
