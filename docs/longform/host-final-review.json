@@ -1,0 +1,38 @@
+{
+  "sha256": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c",
+  "review_method": "Host read all narration and source/scene records, viewed actual reference contact sheet, all current-film claim-transition contact frames, enlarged source documents/silent-demo/changed frames and source dense frame sheets. Not a continuous playback or subjective listening review.",
+  "observations": [
+    "Four chapters separate ability, transfer, human assistance and bounded verdict; 30 renders over 169.57s allow more breathing than the reference first-minute median 2.28s information chunks. These are different measured units, not an aesthetic score.",
+    "Two original community captures preserve author/context and label early-model discussion; hypotheses are not called failure tests.",
+    "Metric cards attribute 9%/56% to manufacturer evaluation; voice limits tasks and distinguishes later evidence from older discussion.",
+    "7-second source-silent action window follows an explicit viewing prompt and precedes qualification; main title/subtitles/music yield.",
+    "WSJ operator and dishwasher clips labeled historical site visit; NEO advertising not counted as independent testing.",
+    "Both setup montages now visibly labeled pre-test, not failure/intervention, source-accelerated and cropped.",
+    "13 unique source files are from 3 video authors (Figure, 1X, WSJ), not 13 independent tests. Two comment authors provide discussion, not additional experiments."
+  ],
+  "repair_evidence": [
+    "rendered/review/15.jpg",
+    "rendered/review/25.jpg"
+  ],
+  "cache_recovery": {
+    "total": 30,
+    "hits": 27,
+    "changed_shots": [
+      16,
+      27,
+      28
+    ]
+  },
+  "motion": {
+    "same_capture_cut_gate": "not_applicable: no adjacent same-capture cuts in this film",
+    "screenshots": "two distinct original captures; configured fixed-size 3% push-in, no motion threshold weakened",
+    "limitation": "sampled frames do not certify every-frame perceptual motion smoothness"
+  },
+  "subjective_listening_verified": false,
+  "known_remaining": [
+    "One three-minute example does not establish arbitrary-topic or eight-minute stability",
+    "No actual listening review; voice passion/naturalness not certified",
+    "No semantic cross-encoding duplicate detector",
+    "Research and visual/semantic jobs require a host Agent"
+  ]
+}

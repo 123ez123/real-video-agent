@@ -1,0 +1,96 @@
+{
+  "reviewed_at": "2026-11-13T15:03:42.254268+00:00",
+  "reviewer": "independent_agent_visual_and_editorial_review",
+  "final_sha256": "ef1746166e47cb3c969d1d570b62ea945ca1f96d5281c09795b2fbbe981c9d15",
+  "final_sha256_recomputed": "ef1746166e47cb3c969d1d570b62ea945ca1f96d5281c09795b2fbbe981c9d15",
+  "status": "needs_changes",
+  "subjective_listening_verified": false,
+  "method": "Read complete brief narration, evidence records, shot-bank range/review metadata and rendered timeline. Actually viewed contact sheet, four full-size final frames and two original Reddit screenshots. Technical QA was not treated as editorial approval.",
+  "duration_seconds": 169.56666666666666,
+  "issues": [
+    {
+      "id": "setup-footage-implies-intervention",
+      "severity": "P2",
+      "requires_fix": true,
+      "timeline_ranges": [
+        [
+          91.0666666667,
+          96.9
+        ],
+        [
+          157.2,
+          163.2666666667
+        ]
+      ],
+      "observation": "At the first range, the heading says 看评分规则，也看人工介入 while the actual image shows people arranging bedding and toys beside waiting robots. At the second range the same reset source is paired with 让失败记录，也进入镜头 and the subtitle 而是把成功、失败和人工介入. Neither viewed final frame visibly identifies the footage as pre-test setup.",
+      "evidence": [
+        "rendered/review/15.jpg",
+        "rendered/review/25.jpg",
+        "shot-bank.json: scene reset",
+        "brief.json: beat 14 evidence_note",
+        "rendered/timeline.json: asset gen8"
+      ],
+      "source_scope": "The shot-bank explicitly describes pre-run reset, not robot failure or intervention during evaluated tasks. Beat 14 has the necessary caveat, but it is absent from rendered shot metadata and the observed screen.",
+      "impact": "Juxtaposition can make genuine setup footage look like observed task failure or a human rescuing a robot. A general official-demo disclaimer does not disambiguate this.",
+      "requested_change": "Show an explicit persistent label on both gen8 occurrences, for example 测试前布置 · 非中途接管/失败实录, or replace with footage/source-document evidence that supports the exact assertion. Verify both final frames after rerender."
+    }
+  ],
+  "observations": [
+    {
+      "area": "chapter narrative",
+      "assessment": "The argument proceeds from visible ability, to transfer, to human assistance, to three reliability questions. It acknowledges later evidence rather than using old Reddit doubts to dismiss the later model."
+    },
+    {
+      "area": "time and model scope",
+      "assessment": "Observed credits distinguish early Helix 02, Helix 2.5 / 2026-09 and the WSJ 2025-10-28 visit. Narration treats WSJ as historical evidence and does not equate it with current owner reliability."
+    },
+    {
+      "area": "community translation",
+      "assessment": "Original dbinokc screenshot praises the demonstration and requests silverware/liquid dishwasher soap; the Chinese summary preserves that intent, though 餐具 is broader than silverware. Original mojitz screenshot raises possible fixed-environment training, takes and changed handles; the narration correctly calls it a hypothesis rather than measured failure."
+    },
+    {
+      "area": "silent demonstration",
+      "assessment": "Full-size review/11.jpg visibly says 官方无声演示 · 观察动作 · 局部裁切. Narration and main title are absent in that sampled frame. No claim about having heard the audio is made."
+    },
+    {
+      "area": "manufacturer metrics scope",
+      "assessment": "Brief expressly attributes 9% and 56% to manufacturer evaluation and limits them to the tested tasks; contact sheet shows official-report headings. This is an attribution/scope observation, not independent verification of the numerical source."
+    }
+  ],
+  "limitations": [
+    "Contact sheet samples 27 positions; only four final frames were inspected at full size. This is not full-motion or every-transition playback, and cannot certify the complete bend/grasp/deposit sequence or every subtitle boundary.",
+    "No subjective listening was performed. Audio levels, silence reports or transcripts do not establish listening approval.",
+    "The supplied evidence.json has general Figure-page summaries but does not quote the exact 30-home, 9/56 percent, safety-failure-rule or publication-date passages. These factual details were not independently reread from the original web pages in this bounded local review; the root reviewer must retain its original-page verification.",
+    "Observed actual duration is about 2 minutes 50 seconds; whether that meets the requested three-minute tolerance depends on the original duration agreement."
+  ],
+  "viewed_evidence": [
+    {
+      "path": "rendered/review/contact.jpg",
+      "sha256": "f64d32d552033f49842faa68ea290cb765b8609c231c0a1b565a9b8a58c6cb95"
+    },
+    {
+      "path": "rendered/review/11.jpg",
+      "sha256": "aed3fc194846695e644d2f51e9cca411c018a411a7170cd3e9aafce8a708853f"
+    },
+    {
+      "path": "rendered/review/15.jpg",
+      "sha256": "efa0b283b41555a53b1bd023090b89f4523ee202017eb913b7a480d9d1de81b2"
+    },
+    {
+      "path": "rendered/review/16.jpg",
+      "sha256": "3754b419cd53363312670b7c9480dd016fa92db7c369f919a20d8b034041ce31"
+    },
+    {
+      "path": "rendered/review/25.jpg",
+      "sha256": "e9fc7e80b2e7351368400a1378c9f22d561d12af4390b083fd3ca78d42e98eee"
+    },
+    {
+      "path": "research/community/dbinokc.png",
+      "sha256": "65b492f1393699600338fbcce86f2db8edbe3c1411ce87ae169dbaacc5a2b311"
+    },
+    {
+      "path": "research/community/mojitz.png",
+      "sha256": "e8117f162f349aa60bf91419bb4d5af56a86dd6f43f5c4e07c6f818d8d3e043d"
+    }
+  ]
+}

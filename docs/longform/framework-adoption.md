@@ -5,8 +5,7 @@
 Use the external kit as a source of workflow ideas only. Keep this repository's
 implementation independent and focused on evidence-based, real-footage films.
 The current measured suite baseline is **751 passed, 14 skipped, 83 subtests
-passed**. This does not certify a three-minute film: that deliverable is still
-unfinished.
+passed**. This was the pre-change baseline. The completed film and final 825-test result are recorded in delivery.json.
 
 ## Different starting material
 
@@ -53,6 +52,33 @@ not the current default contract.
 ## Current boundary
 
 The immediate target is a three-minute film. The repository has chapter
-planning and cache primitives, but the current three-minute production is not
-complete. An eight-minute workflow has not been implemented or validated; do
+planning and cache primitives, and one 169.57-second production is now complete. An eight-minute workflow has not been implemented or validated; do
 not claim support for it based on the external package.
+
+
+## Mechanism-to-implementation review
+
+| External approach examined | Existing project gap | Independent adaptation | Evidence |
+| --- | --- | --- | --- |
+| Film-wide narrative plan before chapter work | Short briefs lacked explicit chapter questions | `longform_plan.py` validates ordered chapters, answers and handoffs | 3-minute target now binds 26 beats to four chapters |
+| Audio as the shared production clock | Already implemented for sentences and source sound | Extend the existing frame clock to chapter boundaries; no second timing engine | `research/chapter-timeline.json` |
+| Bounded parallel production with a whole-film owner | Independent tasks can lose factual consistency | Delegate inventory/tests/review, keep narrative and source decisions with host | Separate independent-review report; common evidence/brief |
+| Pilot and full-film review | Technical pass can conceal semantic errors | Retain visual rejection → archive → repair loop | First assembled film rejected for setup/intervention ambiguity |
+| Durable handoff and resumption | Long renders previously repeat unnecessary work | Hash-bound per-shot cache, validated before reuse | Real repair reused 27/30 renders; final composition/QA still reruns |
+| Consistent style/world | Existing electric-lime design already matches preference | Preserve one style, add chapters and reviewed crop for wide panels | Final frame evidence; no external design files copied |
+
+The external package starts from supplied narration, while ours must still perform
+keyword research, evidence selection and narration drafting. Its renderer and
+review gates are not a replacement for our source checks. Source count, author
+independence, clip usability and argument quality remain separate concerns.
+
+## Eight-minute readiness gate
+
+Do not raise the 180-second limit solely because one longer render succeeded.
+Before eight minutes: run another distinct three-minute topic; exercise interrupted
+resumption and a real material gap; review cross-chapter repetition and all claim
+transitions; confirm disk/encode budget and source diversity. Subjective listening
+still needs an actual listening channel. A host Agent remains necessary for
+research, semantic inspection and final judgement; the CLI is a durable controller,
+not an unattended reasoning service. Larger duration also requires adapting global
+screenshot and source budgets rather than simply increasing one limit.

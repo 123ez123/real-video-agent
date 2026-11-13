@@ -1,0 +1,100 @@
+{
+  "reviewed_at": "2026-11-13T15:07:17.483519+00:00",
+  "reviewer": "independent_agent_targeted_visual_recheck",
+  "status": "targeted_revision_pass",
+  "final_sha256": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c",
+  "previous_final_sha256": "ef1746166e47cb3c969d1d570b62ea945ca1f96d5281c09795b2fbbe981c9d15",
+  "parent_review": "research/independent-review-v1.json",
+  "parent_review_sha256": "b5a2b1d62602fd90688bf7e30013e8adeae96e8ffdb39787c0e1c054938df199",
+  "scope": "Targeted recheck of the two previously flagged gen8 setup-footage occurrences; not a new full-film review.",
+  "checks": {
+    "requested_final_hash_matches": true,
+    "qa_bound_to_current_final": true,
+    "qa_report_passed": true,
+    "first_setup_label_visually_verified": true,
+    "second_setup_label_visually_verified": true,
+    "headings_visually_verified": true
+  },
+  "resolved_issues": [
+    {
+      "id": "setup-footage-implies-intervention",
+      "previous_severity": "P2",
+      "status": "resolved_in_viewed_final_frames",
+      "timeline_ranges": [
+        [
+          91.0666666667,
+          96.9
+        ],
+        [
+          157.2,
+          163.2666666667
+        ]
+      ],
+      "observations": [
+        {
+          "frame": "rendered/review/15.jpg",
+          "visible_heading": "评分规则：人工介入即失败",
+          "visible_label": "评测前布置 · 非失败/接管 · 源片加速 · 局部裁切",
+          "assessment": "Actually viewed at full size. The frame visibly separates the scoring rule from the pictured pre-test arrangement. Label is complete, readable and not clipped."
+        },
+        {
+          "frame": "rendered/review/25.jpg",
+          "visible_heading": "完整公开：成功、失败与接管",
+          "visible_label": "评测前布置 · 非失败/接管 · 源片加速 · 局部裁切",
+          "assessment": "Actually viewed at full size. The heading now requests complete disclosure, while the persistent label expressly says the pictured footage is setup, not a failure/takeover record. Label is complete and not clipped."
+        }
+      ],
+      "resolution": "The explicit stage, non-failure/non-takeover and source-speed disclosure resolves the previously observed visual attribution risk in both sampled occurrences."
+    }
+  ],
+  "issues": [],
+  "inherited_observations": [
+    {
+      "area": "chapter narrative",
+      "assessment": "The argument proceeds from visible ability, to transfer, to human assistance, to three reliability questions. It acknowledges later evidence rather than using old Reddit doubts to dismiss the later model."
+    },
+    {
+      "area": "time and model scope",
+      "assessment": "Observed credits distinguish early Helix 02, Helix 2.5 / 2026-09 and the WSJ 2025-10-28 visit. Narration treats WSJ as historical evidence and does not equate it with current owner reliability."
+    },
+    {
+      "area": "community translation",
+      "assessment": "Original dbinokc screenshot praises the demonstration and requests silverware/liquid dishwasher soap; the Chinese summary preserves that intent, though 餐具 is broader than silverware. Original mojitz screenshot raises possible fixed-environment training, takes and changed handles; the narration correctly calls it a hypothesis rather than measured failure."
+    },
+    {
+      "area": "silent demonstration",
+      "assessment": "Full-size review/11.jpg visibly says 官方无声演示 · 观察动作 · 局部裁切. Narration and main title are absent in that sampled frame. No claim about having heard the audio is made."
+    },
+    {
+      "area": "manufacturer metrics scope",
+      "assessment": "Brief expressly attributes 9% and 56% to manufacturer evaluation and limits them to the tested tasks; contact sheet shows official-report headings. This is an attribution/scope observation, not independent verification of the numerical source."
+    }
+  ],
+  "inherited_limitations": [
+    "Contact sheet samples 27 positions; only four final frames were inspected at full size. This is not full-motion or every-transition playback, and cannot certify the complete bend/grasp/deposit sequence or every subtitle boundary.",
+    "No subjective listening was performed. Audio levels, silence reports or transcripts do not establish listening approval.",
+    "The supplied evidence.json has general Figure-page summaries but does not quote the exact 30-home, 9/56 percent, safety-failure-rule or publication-date passages. These factual details were not independently reread from the original web pages in this bounded local review; the root reviewer must retain its original-page verification.",
+    "Observed actual duration is about 2 minutes 50 seconds; whether that meets the requested three-minute tolerance depends on the original duration agreement."
+  ],
+  "additional_limitations": [
+    "Other passages were not rewatched in this targeted revision. Their v1 sampled observations and limitations are retained, not newly certified.",
+    "QA pass was read and hash-bound, not rerun, and was not substituted for actual visual inspection."
+  ],
+  "subjective_listening_verified": false,
+  "qa_evidence": {
+    "path": "rendered/qa.json",
+    "sha256": "c838195ec77082e69afa07554c3773a4fe1778eecc6345d4f4d838850a5d6738",
+    "duration_seconds": 169.566667,
+    "silent_demo_seconds": 7.0
+  },
+  "viewed_evidence": [
+    {
+      "path": "rendered/review/15.jpg",
+      "sha256": "5ccdf3c2da41dce624d90442a35d9dde4f0d73aa70c526d52ff6121241a6f910"
+    },
+    {
+      "path": "rendered/review/25.jpg",
+      "sha256": "f2c9a0350699966819be53120d39f4c7ea4baf9d63965de6e340e7b83fa708a3"
+    }
+  ]
+}

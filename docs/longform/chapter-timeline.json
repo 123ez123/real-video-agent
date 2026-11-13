@@ -1,0 +1,62 @@
+{
+  "target_seconds": 180.0,
+  "actual_seconds": 169.56666666666666,
+  "chapters": [
+    {
+      "id": "show",
+      "title": "会做，不等于可靠",
+      "question": "演示证明了什么？",
+      "answer": "连续动作有进展，但短片不等于长期可靠。",
+      "transition": "社区的疑问需要后续测试回答。",
+      "target_seconds": 42.0,
+      "start_frame": 0,
+      "end_frame": 1160,
+      "start_seconds": 0.0,
+      "end_seconds": 38.666666666666664,
+      "duration_seconds": 38.666666666666664,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "transfer",
+      "title": "换个家，还行吗",
+      "question": "陌生环境能否迁移？",
+      "answer": "官方报告了泛化进展，同时仍有失败与范围边界。",
+      "transition": "另一个问题是背后有没有人接手。",
+      "target_seconds": 67.0,
+      "start_frame": 1160,
+      "end_frame": 3100,
+      "start_seconds": 38.666666666666664,
+      "end_seconds": 103.33333333333333,
+      "duration_seconds": 64.66666666666666,
+      "original_audio_seconds": 7.0
+    },
+    {
+      "id": "human",
+      "title": "谁在替它收尾",
+      "question": "看起来会做，是否靠远程人类？",
+      "answer": "NEO公开保留专家协助；历史到访展示人类操作。",
+      "transition": "把能力和可靠性拆开判断。",
+      "target_seconds": 40.0,
+      "start_frame": 3100,
+      "end_frame": 4266,
+      "start_seconds": 103.33333333333333,
+      "end_seconds": 142.2,
+      "duration_seconds": 38.86666666666666,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "verdict",
+      "title": "给可靠性设门槛",
+      "question": "消费者还缺哪些证据？",
+      "answer": "完整成功、换家迁移、接管和失败记录。",
+      "transition": "用透明记录追踪进步。",
+      "target_seconds": 31.0,
+      "start_frame": 4266,
+      "end_frame": 5087,
+      "start_seconds": 142.2,
+      "end_seconds": 169.56666666666666,
+      "duration_seconds": 27.366666666666674,
+      "original_audio_seconds": 0
+    }
+  ]
+}

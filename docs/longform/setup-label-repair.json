@@ -1,0 +1,7 @@
+{
+  "previous_sha256": "ef1746166e47cb3c969d1d570b62ea945ca1f96d5281c09795b2fbbe981c9d15",
+  "problem": "Setup footage could be mistaken for evaluated-task intervention; source montage speed not disclosed",
+  "fix": "Visible stage and source-speed label in both uses; precise headlines",
+  "generic_rule": ".dao/skills/real-footage-editorial/SKILL.md step 6",
+  "audio_unchanged": true
+}

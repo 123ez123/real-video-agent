@@ -1,6 +1,6 @@
 {
   "stage": "three-minute first production",
-  "complete": false,
+  "complete": true,
   "fixes": [
     {
       "problem": "Official direct MP4 rejected before download",
@@ -31,5 +31,6 @@
       "regression": "Mixed float/Path command input added; 5 cache tests pass"
     }
   ],
-  "test_scope": "Framework full suite 791 passed before later fixes; targeted tests above are actual later checks, not a new whole-suite count."
+  "test_scope": "Final whole suite: 825 passed, 14 skipped, 83 subtests; see final-tests.json.",
+  "final_output_sha256": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c"
 }

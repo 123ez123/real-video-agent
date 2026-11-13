@@ -16,8 +16,7 @@ python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 ### 三分钟章节长片契约
 
 三分钟目标使用 `editorial_workflow start`，显式设置 `--target-duration 180`
-（不可与固定分钟旧入口混用）。这只是制作目标，当前三分钟影片仍未完成，
-不得因计划或测试通过而报完成。新长片必须提供 3–8 个章节；每个
+（不可与固定分钟旧入口混用）。已有一条 169.57 秒新主题完成，见 `docs/longform/delivery.json`；单次成功不等于任意主题稳定。新长片必须提供 3–8 个章节；每个
 `brief.chapters` 项包含 `id`、`title`、`question`、`answer`、`transition`、
 `target_seconds`。各章节目标秒数总和应接近 180 秒并由结构校验。每个 beat
 写 `chapter_id`，章节顺序连续且至少各有两个 beat。素材预算至少按目标时长

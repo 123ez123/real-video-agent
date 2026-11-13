@@ -1,0 +1,40 @@
+{
+  "topic": "家务机器人：会做，还是可靠？",
+  "status": "complete",
+  "duration_seconds": 169.566667,
+  "resolution": "1920x1080",
+  "final_sha256": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c",
+  "final_bytes": 67283831,
+  "local_final": "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\one-minute-final.mp4",
+  "evidence_archive": "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\delivery\\home-robots-three-minute-evidence.zip",
+  "archive_sha256": "c55733057edc13408f4dce912f8dc8c2630255fd3016c41de7d5241b4d104693",
+  "archive_files": 120,
+  "unique_video_files": 13,
+  "video_authors": [
+    "Figure",
+    "1X",
+    "WSJ"
+  ],
+  "community_authors": [
+    "dbinokc",
+    "mojitz"
+  ],
+  "chapters": 4,
+  "source_interval_repeat_seconds": 0,
+  "global_voice_tempo_ratio": 1.0,
+  "silent_demo_seconds": 7,
+  "original_audio_seconds": 0,
+  "subjective_listening_verified": false,
+  "full_tests": {
+    "passed": 825,
+    "skipped": 14,
+    "subtests_passed": 83
+  },
+  "revision_cache": {
+    "hits": 27,
+    "total": 30
+  },
+  "eight_minute_verified": false,
+  "standalone_unattended_cli": false,
+  "private_github_archive": true
+}

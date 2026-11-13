@@ -1,0 +1,77 @@
+{
+  "reviewed_at": "2026-11-13T15:06:14.959647+00:00",
+  "status": "technical_pass",
+  "passed": true,
+  "final_path": "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\one-minute-final.mp4",
+  "checks": {
+    "current_pcm_audit": true,
+    "final_aac_format": true,
+    "final_duration": true,
+    "original_windows_signal_preserved": true,
+    "inputs_unchanged": true
+  },
+  "windows": [
+    {
+      "asset": "gen5",
+      "mode": "silent_demo",
+      "page_url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+      "source_sha256": "3f47efdbe61a908a985ffd57b0243dadcfcec715edef230f59b3148dbe8574b2",
+      "source_start": 17.0,
+      "source_end": 24.0,
+      "timeline_start": 65.86666666666666,
+      "timeline_end": 72.86666666666666,
+      "duration_seconds": 7.0,
+      "narration_pcm_nonzero_samples": 0,
+      "added_music_pcm_nonzero_samples": 0,
+      "final_aac_interior_peak": 0.0,
+      "aac_boundary_excluded_seconds": 0.1,
+      "signal_check": "near_silence",
+      "technical_pass": true,
+      "silent_peak_limit": 1e-06
+    }
+  ],
+  "subjective_listening_verified": false,
+  "aac_interpretation": "PCM voice/music must be exactly zero inside original windows. Sound-window interiors are compared with verified source PCM; silent_demo interiors must have peak <= 1e-6. Codec boundary ringing is excluded for 100 ms at most.",
+  "limits": [
+    "Technical signal, identity and duration checks only; no actual listening.",
+    "Correlation > 0.98 and relative RMS error < 0.20 are engineering checks, not a perceptual quality score.",
+    "The original source may contain its own speech or music; only added narration/music is muted."
+  ],
+  "final_sha256": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c",
+  "duration_seconds": 169.56666666666666,
+  "original_audio_seconds": 0,
+  "silent_demo_seconds": 7.0,
+  "stem_sha256": {
+    "source-bed.wav": "dbd473a80f5e8b2fea9f515b683dea86b94c88ba2cf03708c5278bfeb4411ead",
+    "narration-bed.wav": "bf81c937217d57f36da96093728b7f4a146a38efe782f26996de1d94d33604bb",
+    "music-bed.wav": "5940d1afed2c3bfef7711b1d44315333e509d424aeb4983c95ef7bbde5483a8c",
+    "mix.wav": "b2cf31a169d2b4e642daae035d98e79f98a1ca448584e28d3b431e749edad9c1"
+  },
+  "pcm_audit_checks": {
+    "audio_duration_bound": true,
+    "audio_windows_bound": true,
+    "audio_sources_current": true,
+    "audio_stems_current": true,
+    "audio_pcm_format_and_length": true,
+    "audio_original_reconstructed": true,
+    "audio_narration_reconstructed": true,
+    "audio_music_reconstructed": true,
+    "audio_original_windows_silent": true,
+    "audio_mix_reconstructed": true,
+    "audio_inputs_stable": true
+  },
+  "decoded_audio_samples": 8139200,
+  "input_sha256": {
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\one-minute-final.mp4": "c2cf6b8d1b1530a819fc0c162b67462ad5d55c6119bd873854af2fa0e81aa84c",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\timeline.json": "7bd0b54cf1ccaaa6d4820c3ab8ba03952c68676daab7d16417f21e0a25232ccb",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\source-audio.json": "aab48ecc405993d18c26b2cf7bf0f6a74dba136992a20943609389c3e50dc0a2",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\acquisition-auto-003\\002\\source.mp4": "3f47efdbe61a908a985ffd57b0243dadcfcec715edef230f59b3148dbe8574b2",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\source-bed.wav": "dbd473a80f5e8b2fea9f515b683dea86b94c88ba2cf03708c5278bfeb4411ead",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\narration-bed.wav": "bf81c937217d57f36da96093728b7f4a146a38efe782f26996de1d94d33604bb",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\music-bed.wav": "5940d1afed2c3bfef7711b1d44315333e509d424aeb4983c95ef7bbde5483a8c",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\mix.wav": "b2cf31a169d2b4e642daae035d98e79f98a1ca448584e28d3b431e749edad9c1",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\voice\\timing.json": "ef87e5cca9ed61f03f48211e41e35b88f0bedb0cdfe3e9e9029ed5f41526c11f",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\voice\\narration.wav": "86c7b8873c1a9b9f968c50caf62a414d7ae33fa88657422c701e3b59be3361a5",
+    "D:\\自动自媒体\\real-video-agent-runs\\home-robots-three-minute\\rendered\\music-original.wav": "122b35fd4aaf4c160bfa9854941704e52ed066da00451e48bdc6efb2f9eff645"
+  }
+}
