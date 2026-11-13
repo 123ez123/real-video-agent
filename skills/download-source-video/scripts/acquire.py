@@ -4,6 +4,11 @@ import argparse,datetime,hashlib,json,pathlib,subprocess,sys,urllib.request,urll
 from real_video_agent.download_support import write_json, digest, classify_failure, run_logged, artifact_inventory, media_identity_matches
 
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def format_selector(max_height):
+ if max_height is None:return 'bv*+ba/b'
+ # The '?' filter modifier also admits unknown heights; actual dimensions are
+ # still checked by ffprobe after download. Known over-cap formats stay excluded.
+ return f'bv*[height<=?{max_height}]+ba/b[height<=?{max_height}]'
 def url(s):
  u=urllib.parse.urlparse(s)
  if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (None,443): raise ValueError('Only public HTTPS URLs without credentials or custom ports are accepted')
@@ -53,7 +58,7 @@ def main():
      if n>a.max_bytes:raise RuntimeError('Maximum download bytes exceeded')
      target.write(chunk)
   else:
-   fmt='bv*+ba/b' if a.max_height is None else f'bv*[height<={a.max_height}]+ba/b[height<={a.max_height}]'
+   fmt=format_selector(a.max_height)
    cmd=[sys.executable,'-m','yt_dlp','--ignore-config','--compat-options','no-certifi','--no-playlist','--no-overwrites','--no-progress','--socket-timeout','20','--retries','1','--fragment-retries','1','--max-filesize',str(a.max_bytes),'--write-info-json','--restrict-filenames','--merge-output-format','mp4','-f',fmt,'-o',str(out/'source.%(ext)s'),'--',a.url]
    if shutil.which('node'):cmd[3:3]=['--js-runtimes','node']
    inspect=cmd[:];inspect[3:3]=['--simulate','--dump-single-json']

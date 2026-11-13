@@ -51,6 +51,47 @@ def test_shortage_runs_discovery_and_requests_new_sources(tmp_path,monkeypatch):
     assert s['pending']['payload']['reason']['usable_seconds_upper_bound']==30
 
 
+@pytest.mark.parametrize(('target','usable','expected_required','shortage'),[
+    (180,215,216,True),
+    (180,216,216,False),
+    (60,72,72,False),
+])
+def test_acquisition_coverage_scales_with_explicit_target(tmp_path,monkeypatch,target,usable,expected_required,shortage):
+    begin(tmp_path);stage(tmp_path,'acquire')
+    write_json(tmp_path/'research/selection.json',{'selected':{'search_query':'new topic'}})
+    write_json(tmp_path/'episode.json',dict(keywords='new topic',target_duration_seconds=target,max_source_seconds=24))
+    monkeypatch.setattr(flow.episode,'acquire',lambda r:{'new_candidates':3})
+    rows=[dict(source_id=f's{i}',sha256=f'{i:064x}',record=f'{i}.json',duration_seconds=24) for i in range(usable//24)]
+    if usable%24:rows.append(dict(source_id='tail',sha256='f'*64,record='tail.json',duration_seconds=usable%24))
+    monkeypatch.setattr(flow,'inventory',lambda r:rows)
+    monkeypatch.setattr(flow,'inspect_packet',lambda r,assets:{'assets':assets})
+    monkeypatch.setattr(flow.episode,'discover',lambda r,q,limit:{'status':'ok','results':[]})
+    s=flow.advance(tmp_path)
+    assert s['history'][-2]['required_usable_seconds']==expected_required
+    if shortage:
+        assert s['pending']['kind']=='supplement'
+        assert s['pending']['payload']['reason']['required']==expected_required
+    else:
+        assert s['pending']['kind']=='inspect'
+
+
+def test_inventory_counts_only_unique_verified_media_sha(tmp_path):
+    (tmp_path/'research').mkdir()
+    media=tmp_path/'clip.mp4';media.write_bytes(b'verified clip fixture')
+    sha=digest(media)
+    write_json(tmp_path/'episode.json',{})
+    write_json(tmp_path/'research/evidence.json',{'sources':[
+        dict(id='s1',url='https://example.org/1',author='a',title='1',kind='primary',summary='x',retrieved_at='today',tool_reference='x',original_page_read=True,video_url='https://video.example/1'),
+        dict(id='s2',url='https://example.org/2',author='b',title='2',kind='primary',summary='x',retrieved_at='today',tool_reference='x',original_page_read=True,video_url='https://video.example/2')
+    ]})
+    write_json(tmp_path/'research/selection.json',{'selected':{'source_ids':['s1','s2']}})
+    for i,url in enumerate(('https://video.example/1','https://video.example/2')):
+        folder=tmp_path/f'download-{i}';folder.mkdir()
+        write_json(folder/'attempt.json',dict(status='downloaded_and_decode_verified',requested_url=url,file=str(media),sha256=sha,duration_seconds=80))
+    rows=flow.inventory(tmp_path)
+    assert len(rows)==1 and rows[0]['sha256']==sha
+
+
 def test_retry_exhaustion_never_marks_complete(tmp_path):
     s=begin(tmp_path);s['max_rounds']=1
     s=flow.request(tmp_path,s,'research',{'validation_error':'still missing evidence'})

@@ -48,6 +48,8 @@ def classify_failure(exc, stage):
         return 'network_error'
     if any(t in message for t in ('maximum', 'max-filesize', 'height cap', 'size limit', 'file is larger')):
         return 'resource_limit'
+    if 'requested format is not available' in message or 'requested format not available' in message:
+        return 'format_selection'
     if 'duration mismatch' in message or 'incomplete' in message: return 'incomplete_transfer'
     if stage in ('probe', 'decode'): return 'file_corruption'
     return 'unknown_extractor_error'

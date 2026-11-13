@@ -179,9 +179,12 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
                 text(d,(x+35,392),n,32,ACCENT,True);text(d,(x+35,478),title,55,WHITE,True);text(d,(x+35,587),detail,29,MUTED)
         else:raise ValueError('Unknown editorial card')
         text(d,(100,876),shot.get('credit','依据：Skild AI 技术说明（2026.08）  ·  本片分析'),23,MUTED)
-    # Two-segment chapter progress line, independent of source footage.
+    # Chapter marks use measured whole-film time, not a count of render pieces.
     d.rectangle((70,1054,1850,1057),fill='#2d4142')
-    d.rectangle((70,1054,70+int(1780*(index+1)/total),1057),fill=ACCENT)
+    progress=shot.get('film_progress',(index+1)/total)
+    d.rectangle((70,1054,70+int(1780*progress),1057),fill=ACCENT)
+    for mark in shot.get('chapter_marks',[]):
+        x=70+int(1780*mark);d.rectangle((x,1050,x+2,1061),fill=WHITE)
     im.save(path)
 
 
@@ -441,11 +444,17 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     if shots[0]['start_frame']!=0 or shots[-1]['end_frame']!=total_frames or any(s['end_frame']!=shots[i+1]['start_frame'] for i,s in enumerate(shots[:-1])):
         raise ValueError('Timeline must exactly cover the planned continuous frames')
     assign_motion_groups(shots)
+    for shot in shots:
+        shot['film_progress']=shot['end_frame']/total_frames
+        shot['chapter_marks']=[c['start_frame']/total_frames for c in plan.get('chapters',[])[1:]]
     for i,shot in enumerate(shots):
         shot['headline_enter']=shot['kind']=='video' and (i==0 or shot['clause']!=shots[i-1]['clause'])
     intervals=validate_ranges(shots,assets)
     out=project/'rendered';out.mkdir(exist_ok=True)
+    from .storage_budget import render_storage_check
+    write_json(out/'storage-preflight.json',render_storage_check(project,duration))
     write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
+    if plan.get('chapters'):write_json(out/'chapters.json',{'chapters':plan['chapters']})
     for i,shot in enumerate(shots):
         overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay,screenshot_layer=False,headline_layer=shot['kind']!='video')
         title_path=out/f'title-{i:03}.png'
@@ -475,7 +484,9 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
                   '-filter_complex',video_composite_filter(shot),
                   '-map','[out]','-frames:v',frames]
         args+=intermediate_video_options()+[target]
-        run(args,log=out/f'shot-{i:03}.log')
+        from .render_cache import cached_render, signature_for_command
+        cache=cached_render(target,signature_for_command(args),lambda _:run(args,log=out/f'shot-{i:03}.log'))
+        write_json(out/f'shot-{i:03}-cache-status.json',cache)
         print(f'render {i+1}/{len(shots)} ({shot["duration"]:.2f}s)',flush=True)
     (out/'concat.txt').write_text(''.join(f"file 'shot-{i:03}.mp4'\n" for i in range(len(shots))),encoding='utf-8')
     run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','picture.mp4'],cwd=out,log=out/'concat.log')

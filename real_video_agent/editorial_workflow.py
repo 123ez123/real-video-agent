@@ -74,16 +74,20 @@ def _revision_inputs(source,dest):
 
 
 def start(project, keywords, as_of_date, *, free_online=False, model_review=True,
-          max_duration_seconds=180):
+          max_duration_seconds=180, target_duration_seconds=None):
     if not isinstance(keywords,str) or not keywords.strip():raise ValueError('Keywords must be a nonempty string')
     as_of_date=_date(as_of_date);_boolean(free_online,'free_online');_boolean(model_review,'model_review')
     if isinstance(max_duration_seconds,bool) or not isinstance(max_duration_seconds,(int,float)) or not math.isfinite(max_duration_seconds) or not 5<=max_duration_seconds<=180:
         raise ValueError('Natural film duration cap must be 5..180 seconds')
+    if target_duration_seconds is not None and (isinstance(target_duration_seconds,bool) or not isinstance(target_duration_seconds,(int,float)) or not math.isfinite(target_duration_seconds) or not 30<=target_duration_seconds<=max_duration_seconds):
+        raise ValueError('Target duration must be 30 seconds or more and within the cap')
     root=_path(project,'Project');_new_destination(root,allow_empty=True)
     state=autopilot.start(root,keywords.strip(),as_of_date,free_online=free_online,model_review=model_review)
     config=autopilot.read(root/'episode.json')
     config.update(timing_mode='natural',max_duration_seconds=max_duration_seconds,
                   continuity_edit=True,evidence_design='clear',brand='真实素材 · 看懂 AI')
+    if target_duration_seconds is not None:
+        config['target_duration_seconds']=target_duration_seconds
     write_json(root/'episode.json',config)
     return state
 
@@ -115,8 +119,9 @@ def main(argv=None):
     p.add_argument('project');p.add_argument('--keywords');p.add_argument('--as-of-date');p.add_argument('--parent')
     p.add_argument('--round',type=int);p.add_argument('--objective',action='append');p.add_argument('--general',action='store_true')
     p.add_argument('--free-online',action='store_true');p.add_argument('--max-duration',type=float,default=180)
+    p.add_argument('--target-duration',type=float)
     a=p.parse_args(argv)
-    if a.action=='start':state=start(a.project,a.keywords or '',a.as_of_date,free_online=a.free_online,model_review=not a.general,max_duration_seconds=a.max_duration)
+    if a.action=='start':state=start(a.project,a.keywords or '',a.as_of_date,free_online=a.free_online,model_review=not a.general,max_duration_seconds=a.max_duration,target_duration_seconds=a.target_duration)
     elif a.action=='revise':state=revise(a.parent,a.project,round_number=a.round,objectives=a.objective,as_of_date=a.as_of_date,free_online=a.free_online)
     else:state=autopilot.advance(a.project)
     print(json.dumps({k:state.get(k) for k in ('stage','status','pending','output')},ensure_ascii=False,indent=2))

@@ -203,13 +203,16 @@ def advance(project):
         if stage=='acquire':
             result=episode.acquire(root);rows=inventory(root);config=read(root/'episode.json')
             usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
-            save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable)
-            if len(rows)<3 or usable<72:return replenish(root,state,{'kind':'material_shortage','unique_files':len(rows),'usable_seconds_upper_bound':usable,'required':72})
+            required=(config['target_duration_seconds']*1.2
+                      if 'target_duration_seconds' in config else 72)
+            save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable,
+                 required_usable_seconds=required)
+            if len(rows)<3 or usable<required:return replenish(root,state,{'kind':'material_shortage','unique_files':len(rows),'usable_seconds_upper_bound':usable,'required':required})
             return request(root,state,'inspect',inspect_packet(root,rows))
         if stage=='draft':
             config=read(root/'episode.json')
             if config.get('timing_mode')=='natural':
-                contract=(f'Write fresh brief.json from reviewed footage; 8-24 energetic, natural Chinese beats. Use measured speech duration, not a fixed character count or a one-minute target. '
+                contract=(f'Write fresh brief.json from reviewed footage; 8-24 concise beats normally, up to 60 with an explicit chapter plan. For target_duration_seconds > 90 require 3-8 chapters (id/title/question/answer/transition/target_seconds), at least 2 beats per chapter, and beat.chapter_id in contiguous chapter order. Use measured speech duration, not a fixed character count or a one-minute target. '
                     f'Total measured narration, gaps, original-sound windows and end hold must remain within {config.get("max_duration_seconds",180)} seconds; keep original narration speed (tempo ratio 1.0), rewrite or gather more footage rather than force acceleration. '
                     'Use expressive_natural delivery intents hook/evidence/turn/verdict. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. '
                     'When original_after adds an immersive or quote window, state its editorial purpose and source-bound reviewed scene/range; introduce what to watch before it and explain what the evidence means after it. '

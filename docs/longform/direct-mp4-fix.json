@@ -1,0 +1,44 @@
+{
+  "url": "https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4",
+  "environment": {
+    "python": ".venv/Scripts/python.exe",
+    "yt_dlp_version": "2026.10.26",
+    "tls_verification": "enabled; no --no-check-certificates used"
+  },
+  "root_cause": {
+    "confirmed": true,
+    "first_incorrect_state": "The generic direct-MP4 extractor returns one mp4 format with height=null. The selector bv*[height<=1080]+ba/b[height<=1080] rejects it because its unknown height cannot satisfy the filter.",
+    "old_selector": "bv*[height<=1080]+ba/b[height<=1080]",
+    "old_selector_result": "exit 1; Requested format is not available",
+    "unfiltered_selector": "bv*+ba/b",
+    "unfiltered_result": "exit 0; format_id=mp4, ext=mp4, height=null, vcodec=null; this identifies a direct generic asset, not a stream height",
+    "new_selector": "bv*[height<=?1080]+ba/b[height<=?1080]",
+    "new_selector_result": "exit 0; selected mp4 with height=null",
+    "failure_category": "format_selection"
+  },
+  "validation": {
+    "acquire_inspect_only": "metadata_inspected_not_downloaded; height=null retained in available_formats",
+    "actual_download": {
+      "status": "downloaded_and_decode_verified",
+      "height": 1080,
+      "width": 1920,
+      "duration_seconds": 24.107417,
+      "size_bytes": 24506449,
+      "sha256": "b2017189f6a4f33e6caacd48134778a4830da51658468c789244ab31e112eecb",
+      "decode": "passed"
+    },
+    "offline_yt_dlp_selector_cases": {
+      "known_2160_only": "no formats selected",
+      "unknown_height_only": "unknown-height format selected",
+      "720_and_unknown": "720 format selected"
+    },
+    "regression_test": "tests/test_download_hardening.py: 18 passed"
+  },
+  "fix": "Use yt-dlp's `?` filter modifier so unknown metadata height is eligible while known heights above the configured cap remain excluded; ffprobe still enforces the actual media cap after download. Do not disable TLS checks.",
+  "files_changed": [
+    "skills/download-source-video/scripts/acquire.py",
+    "real_video_agent/download_support.py",
+    "tests/test_download_hardening.py"
+  ],
+  "out_of_scope": "No episode.py or autopilot.py changes. Original failed historical attempt remains preserved; no access restriction was bypassed."
+}

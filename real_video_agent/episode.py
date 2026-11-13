@@ -63,8 +63,10 @@ def acquire(project):
     """Download newly researched video candidates, preserving prior failures."""
     root=Path(project).resolve();sources=evidence_map(root)
     selected=read(root/'research/selection.json')['selected'];seen=set();blocked=set()
+    implementation=digest(Path(__file__).resolve().parents[1]/'skills/download-source-video/scripts/acquire.py')
     for path in root.rglob('attempt.json'):
-        row=read(path);seen.add(row.get('requested_url'))
+        row=read(path)
+        if not retry_after_tool_fix(row,implementation):seen.add(row.get('requested_url'))
         if row.get('failure_category') in ('access_restriction','authentication_required','drm_restricted'):
             blocked.add(urlparse(row.get('requested_url','')).hostname)
     items=[];skipped=[]
@@ -85,6 +87,19 @@ def acquire(project):
         (root/f'research/auto-acquire-{index:03}.log').write_text(proc.stdout+proc.stderr,encoding='utf-8')
         batches.append({'out':str(out),'returncode':proc.returncode})
     result={'batches':batches,'skipped':skipped,'new_candidates':len(items)};write_json(root/'research/acquisition-status.json',result);return result
+
+
+def retry_after_tool_fix(attempt, implementation):
+    """Permit one retry for a diagnosed tool failure after downloader changes.
+
+    Every current-implementation attempt still enters seen, as do successes,
+    cancellations, restrictions and network errors. Historical records stay.
+    """
+    technical=attempt.get('failure_category') in ('tool_dependency','format_selection') or (
+        attempt.get('failure_category')=='unknown_extractor_error' and
+        'requested format is not available' in str(attempt.get('error','')).lower())
+    return bool(technical and attempt.get('status')=='failed_or_blocked' and
+                attempt.get('implementation_sha256') and attempt['implementation_sha256']!=implementation)
 
 
 def next_tasks(project):
@@ -144,7 +159,11 @@ def compile_brief(project):
         from .model_review import validate_review
         write_json(root/'research/model-review-check.json',validate_review(brief,selected,evidence,config))
     beats=brief['beats']
-    if not 8<=len(beats)<=24:raise ValueError('Expected 8–24 concise narration beats')
+    from .longform_plan import validate_chapters
+    chapters=validate_chapters(brief,config)
+    write_json(root/'research/chapter-plan-check.json',chapters)
+    beat_limit=60 if chapters['enabled'] else 24
+    if not 8<=len(beats)<=beat_limit:raise ValueError(f'Expected 8–{beat_limit} concise narration beats')
     for beat in beats:
         if not beat.get('text') or not beat.get('tags') or not beat.get('source_ids'):raise ValueError('Each beat needs narration, visual tags and evidence')
         if any(s not in evidence for s in beat['source_ids']):raise ValueError('Unknown evidence')
@@ -236,6 +255,11 @@ def match(project):
     preferences=[_preferred_scene_ids(beat,bank,records,root) for beat in brief['beats']]
     from .editorial_timeline import section_windows,original_shots
     windows=section_windows(timing);narration={w['clause']:w for w in windows if w['mode']=='narration'}
+    chapter_report=None
+    if brief.get('chapters'):
+        from .longform_plan import chapter_timeline
+        chapter_report=chapter_timeline(brief,timing,config)
+        write_json(root/'research/chapter-timeline.json',chapter_report)
     originals,used=original_shots(brief,bank,records,timing,root=root)
     sections=[];gaps=[];last_asset=None;matches=[];document_seconds=0;scene_last_clause={}
     for i,beat in enumerate(brief['beats']):
@@ -364,6 +388,11 @@ def match(project):
         from .shot_rhythm import coalesce_continuous_shots
         sections=coalesce_continuous_shots(sections)
     plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
+    if chapter_report:
+        plan['chapters']=chapter_report['chapters']
+        for section in sections:
+            chapter_id=brief['beats'][section['clause']]['chapter_id']
+            for shot in section['shots']:shot['chapter_id']=chapter_id
     plan['style']['evidence_design']=config.get('evidence_design','legacy')
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, ordered reviewed-scene preferences, hash/range exclusion','automatic':True,
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),

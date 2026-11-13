@@ -45,6 +45,7 @@ def test_direct_html_is_classified_and_hashed(tmp_path):
     ('Connection timed out', 'network_error'),
     ('No module named yt_dlp', 'tool_dependency'),
     ('DRM protected', 'drm_restricted'),
+    ('Requested format is not available', 'format_selection'),
     ('some new extractor error', 'unknown_extractor_error'),
 ])
 def test_classification_does_not_invent_a_root_cause(message, category):
@@ -104,6 +105,38 @@ def test_timeout_retains_partial_log(tmp_path):
         with pytest.raises(subprocess.TimeoutExpired):run_logged(['fixture'],tmp_path/'log',1)
     assert 'partial error' in (tmp_path/'log').read_text(encoding='utf-8')
     assert classify_failure(exc,'download')=='timeout'
+
+
+def test_unknown_height_format_has_bounded_preferred_fallback(tmp_path):
+    m=load('acquire')
+    assert m.format_selector(1080)=='bv*[height<=?1080]+ba/b[height<=?1080]'
+    assert m.format_selector(None)=='bv*+ba/b'
+    metadata={'id':'direct-file','title':'fixture','formats':[{'format_id':'mp4','ext':'mp4','height':None,'vcodec':None,'acodec':None}]}
+    calls=[]
+    def run_logged(cmd,logfile,timeout):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd,0,json.dumps(metadata),'')
+    argv=['acquire','--url','https://example.org/direct.mp4','--page','https://example.org/page',
+          '--author','fixture','--out',str(tmp_path/'out'),'--max-height','1080','--inspect-only']
+    with patch.object(sys,'argv',argv),patch.object(m.shutil,'which',return_value='available'),patch.object(m,'run_logged',side_effect=run_logged),contextlib.redirect_stdout(io.StringIO()):
+        assert m.main()==0
+    record=json.loads((tmp_path/'out/attempt.json').read_text(encoding='utf-8'))
+    assert record['status']=='metadata_inspected_not_downloaded'
+    assert record['available_formats'][0]['height'] is None
+    assert calls[0][calls[0].index('-f')+1]==m.format_selector(1080)
+
+
+def test_yt_dlp_selector_caps_known_height_but_allows_unknown():
+    from yt_dlp import YoutubeDL
+    m=load('acquire')
+    selector=YoutubeDL({'quiet':True}).build_format_selector(m.format_selector(1080))
+    base={'ext':'mp4','vcodec':'avc1','acodec':'mp4a','format':'fixture'}
+    ctx={'incomplete_formats':False,'has_merged_format':True}
+    def selected(formats):
+        return [row['format_id'] for row in selector({**ctx,'formats':formats})]
+    assert selected([dict(base,format_id='2160',height=2160)])==[]
+    assert selected([dict(base,format_id='unknown',height=None)])==['unknown']
+    assert selected([dict(base,format_id='unknown',height=None),dict(base,format_id='720',height=720)])==['720']
 
 
 def test_planner_bounds_and_deduplicates_without_download(tmp_path):
