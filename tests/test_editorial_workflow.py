@@ -58,7 +58,7 @@ def test_keyword_start_defaults_to_natural_clear_continuous_and_waits_for_real_h
     ({'keywords':''},'Keywords'),({'keywords':None},'Keywords'),({'keywords':123},'Keywords'),
     ({'as_of_date':None},'ISO date'),({'as_of_date':'2026-02-30'},'ISO date'),
     ({'as_of_date':'20261113'},'ISO date'),({'as_of_date':'tomorrow'},'ISO date'),
-    ({'max_duration_seconds':4.9},'duration cap'),({'max_duration_seconds':181},'duration cap'),
+    ({'max_duration_seconds':4.9},'duration cap'),({'max_duration_seconds':481},'duration cap'),
     ({'max_duration_seconds':True},'duration cap'),({'max_duration_seconds':float('nan')},'duration cap'),
     ({'max_duration_seconds':'60'},'duration cap'),({'free_online':'yes'},'boolean'),
     ({'model_review':1},'boolean'),
@@ -117,6 +117,20 @@ def test_natural_inspection_submission_requests_duration_aware_fresh_draft(tmp_p
     submitted=autopilot.submit(root,completed_job(state['pending'],'brief.json'))
     assert submitted['stage']=='compile' and submitted['status']=='running'
     assert not (root/'rendered').exists()
+
+
+def test_eight_minute_draft_contract_requests_sufficient_chaptered_beats(tmp_path):
+    root=tmp_path/'fresh';state=workflow.start(root,'New topic','2026-11-13',
+                                                max_duration_seconds=480,
+                                                target_duration_seconds=480)
+    state.update(stage='draft',pending=None,status='running')
+    write_json(root/'flow/state.json',state)
+    result=autopilot.advance(root)
+    contract=result['pending']['payload']['contract']
+    assert 'up to 90' in contract
+    assert 'about 60-90 concise beats across chapters' in contract
+    assert '3-8 chapters' in contract
+    assert '480 seconds' in contract
 
 
 def test_fixed60_draft_retains_legacy_duration_contract(tmp_path):

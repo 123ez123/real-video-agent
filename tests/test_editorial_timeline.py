@@ -52,6 +52,21 @@ def test_original_reservation_and_narration_share_exact_frame_clock(tmp_path):
     validate_ranges(shots,records)
 
 
+def test_original_audio_window_preserves_reviewed_source_label(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    bank['scenes'][1]['footage_label']='官方演示 · 非独立实测'
+    originals,_=original_shots(brief,bank,records,timing,root=tmp_path)
+    shot=originals[0]['shots'][0]
+    assert shot['footage_label']=='官方演示 · 非独立实测 · 原声保留'
+    assert '创作者原片' not in shot['footage_label']
+
+
+def test_original_audio_window_without_source_label_adds_no_source_claim(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    originals,_=original_shots(brief,bank,records,timing,root=tmp_path)
+    assert originals[0]['shots'][0]['footage_label']=='原声保留'
+
+
 @pytest.mark.parametrize('mutate',[
     lambda t:t['pause_windows'].append(copy.deepcopy(t['pause_windows'][0])),
     lambda t:t['pause_windows'][0].update(clause_index=9),

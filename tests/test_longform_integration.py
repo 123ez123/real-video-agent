@@ -12,6 +12,14 @@ def test_invalid_target_duration_does_not_create_or_mutate_project(tmp_path):
     assert not project.exists()
 
 
+def test_duration_above_eight_minute_opt_in_is_rejected(tmp_path):
+    project = tmp_path / 'too-long'
+    with pytest.raises(ValueError, match='duration cap'):
+        editorial_workflow.start(project, 'A topic', '2026-11-13',
+                                 max_duration_seconds=481)
+    assert not project.exists()
+
+
 def test_valid_180_second_target_is_persisted(tmp_path):
     project = tmp_path / 'longform'
     editorial_workflow.start(project, 'A long topic', '2026-11-13',
@@ -20,6 +28,24 @@ def test_valid_180_second_target_is_persisted(tmp_path):
     config = autopilot.read(project / 'episode.json')
     assert config['target_duration_seconds'] == 180
     assert config['max_duration_seconds'] == 180
+
+
+def test_eight_minute_target_is_explicit_opt_in_and_persisted(tmp_path):
+    project = tmp_path / 'eight-minute'
+    editorial_workflow.start(project, 'A long topic', '2026-11-13',
+                             max_duration_seconds=480,
+                             target_duration_seconds=480)
+    config = autopilot.read(project / 'episode.json')
+    assert config['target_duration_seconds'] == 480
+    assert config['max_duration_seconds'] == 480
+
+
+def test_natural_workflow_default_cap_remains_180(tmp_path):
+    project = tmp_path / 'default-cap'
+    editorial_workflow.start(project, 'A topic', '2026-11-13')
+    config = autopilot.read(project / 'episode.json')
+    assert config['max_duration_seconds'] == 180
+    assert 'target_duration_seconds' not in config
 
 
 @pytest.mark.parametrize('category,status', [

@@ -83,6 +83,11 @@ def submit(project, result):
         if review['verdict']=='pass':
             required=('claim_visual_match','source_labels','screenshots_readable','narrative_complete','no_padding')
             if not all(review.get(k) is True for k in required):raise ValueError('Review omits required visual/editorial checks')
+            if read(root/'episode.json').get('require_narrative_review'):
+                from .narrative_quality import validate_narrative_quality
+                validate_narrative_quality(read(root/'brief.json'),episode.evidence_map(root),required=True)
+                if not {'brief.json','research/evidence.json','research/narrative-check.json'}<=set(artifacts):
+                    raise ValueError('Narrative review must bind the current brief, evidence and pre-voice check')
             attribution=root/'research/attribution-check.json'
             if attribution.exists() and read(attribution).get('checks',0)>0:
                 if review.get('attribution_review') is not True:raise ValueError('Original-context attribution review is required')
@@ -213,7 +218,10 @@ def advance(project):
         if stage=='draft':
             config=read(root/'episode.json')
             if config.get('timing_mode')=='natural':
-                contract=(f'Write fresh brief.json from reviewed footage; 8-24 concise beats normally, up to 60 with an explicit chapter plan. For target_duration_seconds > 90 require 3-8 chapters (id/title/question/answer/transition/target_seconds), at least 2 beats per chapter, and beat.chapter_id in contiguous chapter order. Use measured speech duration, not a fixed character count or a one-minute target. '
+                target=config.get('target_duration_seconds',0)
+                chapter_beat_cap=90 if target>180 else 60
+                longform_rhythm=' For targets above 180 seconds, plan about 60-90 concise beats across chapters, subject to evidence and reviewed-footage coverage.' if target>180 else ''
+                contract=(f'Write fresh brief.json from reviewed footage; 8-24 concise beats normally, up to {chapter_beat_cap} with an explicit chapter plan.{longform_rhythm} For target_duration_seconds > 90 require 3-8 chapters (id/title/question/answer/transition/target_seconds), at least 2 beats per chapter, and beat.chapter_id in contiguous chapter order. Use measured speech duration, not a fixed character count or a one-minute target. '
                     f'Total measured narration, gaps, original-sound windows and end hold must remain within {config.get("max_duration_seconds",180)} seconds; keep original narration speed (tempo ratio 1.0), rewrite or gather more footage rather than force acceleration. '
                     'Use expressive_natural delivery intents hook/evidence/turn/verdict. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. '
                     'When original_after adds an immersive or quote window, state its editorial purpose and source-bound reviewed scene/range; introduce what to watch before it and explain what the evidence means after it. '
@@ -222,6 +230,8 @@ def advance(project):
             else:
                 contract='Write fresh brief.json from reviewed footage; 8-24 energetic Chinese beats, use measured speech duration instead of a fixed character target; expressive_natural delivery intents hook/evidence/turn/verdict, measured voice must be 56-60.358 seconds; rewrite rather than speed up more than 3%. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. Do not reuse prior episode script.'
             contract+=' For actor, pronoun, translation or causal claims, read the original context; mark attribution_required=true and provide fingerprint-bound attribution_checks/source attribution_statements. Do not infer human labor from an It clause or upgrade creator reports into independently verified facts.'
+            if config.get('require_narrative_review'):
+                contract+=' Read docs/narrative-methodology.md and the supplied personal expression sources. Include narrative_plan with an explicit audience basis, concrete situation, main method, honest promise and evidence-bound payoff map. Use persona source URLs for first-person identity and experience; current-film observation and proposed editorial judgment are distinct from autobiographical facts. Write conversational Chinese with concrete examples and meaningful progression, not keyword-counted warmth or invented anecdotes. Before TTS, obtain a substantive narrative_review bound with narrative_review_sha256 to this exact brief and evidence; missing, stale or revise reviews stop compilation. A machine-valid report is not a quality score.'
             return request(root,state,'draft',{'contract':contract})
         if stage=='repair':return request(root,state,'repair',{'issues':state.get('repair_issues',[]),'contract':'Fix the actual failing input or generic Agent module. Keep evidence standards; no fabricated source, loops or unchecked claims. Submit changed artifacts.'})
         if stage=='compile':

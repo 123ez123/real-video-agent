@@ -11,7 +11,7 @@ python -X utf8 -m real_video_agent.editorial_workflow start runs/NEW_EPISODE --k
 python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 ```
 
-新入口默认 `timing_mode=natural`，上限 180 秒（`--max-duration` 可缩小），按内容收尾，不要求用满上限；句内保持连续动作，证据使用亮绿清晰版式。明确要求固定一分钟时仍可用旧 `autopilot start`，不要把两种时长契约混用。
+新入口默认 `timing_mode=natural`，上限 180 秒。八分钟必须显式传入 `--max-duration 480 --target-duration 480`；默认不变。按实测内容收尾，不加速或凑空镜。句内保持连续动作，证据使用亮绿清晰版式。明确要求固定一分钟时仍可用旧 `autopilot start`，不要把两种时长契约混用。
 
 ### 三分钟章节长片契约
 
@@ -30,7 +30,7 @@ python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 
 目标时长、章节结构、缓存和本地渲染虽可由 CLI 管理，但研究、语义审核、
 段落判断与独立复审仍需 host Agent 执行并提交任务结果。单条 CLI 命令不等于
-无人值守完成。八分钟流程当前未支持或验证，不能沿用三分钟状态宣称可用。
+无人值守完成。八分钟时长路径现已支持 opt-in，成片是否通过需看本期真实交付记录；不能沿用三分钟状态宣称八分钟稳定。超过 180 秒的章节稿最多 90 个 beat，库存预算为目标时长的 1.2 倍，480 秒目标需 576 秒。可按题材显式设置每源预算 `max_source_seconds`，但必须查看真实可用区间，禁止循环或放宽语义匹配来填补缺口。
 
 ## 原片呼吸与逐轮改进
 
@@ -112,6 +112,19 @@ python -m real_video_agent episode acquire runs/NEW_EPISODE
 
 旁白写入 `brief.json`，每句必须有证据 ID、画面需求和论点类型。不要先定长篇旁白再循环凑画面。
 
+### 配音前写稿审核
+
+先读 [通用写稿方法与人设合同](docs/narrative-methodology.md)，将用户 Notion 方法论
+落实为受众与具体情境、一个主方法、主要承诺及实际句子对应的证据兑现表。
+明确用户给定事实与编辑假设，章节逐步增加理解。人设来自实际个人材料；第一人称
+可表达本片判断和共同观察，本人经历、作品资历与亲测必须有用户材料支持。
+
+新项目启用 `require_narrative_review` 时，宿主先写 `brief.narrative_plan`，再读完整稿
+与来源，提交 `brief.narrative_review`。审核写具体 beat 的观察和修改理由，覆盖观看
+关系、兑现、推进、自然口语、事实诚实及已声明的人设。审核 SHA-256 绑定当前稿件、
+计划和引用来源；修改后重审，通过后才进入 TTS。程序只验证结构和绑定，不宣称自动
+检测“人味”、预测完播率或证明写得好。旧项目缺省兼容，主动提供新合同则必须满足。
+
 ```powershell
 python -m real_video_agent episode compile runs/NEW_EPISODE
 python -m real_video_agent episode run runs/NEW_EPISODE --free-online
@@ -136,7 +149,7 @@ Fish 将 `hook / evidence / turn / verdict` 分别映射为兴奋、正常、好
 免费模型不可用、认证失败、限流、网络或时间戳错误会保留分类并进入修复任务；
 不能自动切换收费模型。真实听感仍须用户听审，时间戳和响度检查不等于听感通过。
 
-- 用结果或冲突开场，短句推进，每段解决一个问题；结尾给有边界的判断。
+- 开场从观众能理解的具体情境或问题进入，按证据选择价值关联、因果悬念、真实反差、目标阻碍、结果先行或预测验证中的一个主方法；无需强造冲突。短句推进，每段解决一个问题，结尾给有边界的判断。情绪随含义变化，口语温度来自具体动作、解释与立场，不靠口头禅或虚构亲测。
 - 默认镜头槽约 2.2 秒，beat 可用 max_shot_seconds 在 0.6–3.5 秒内设定节奏。短审核窗口按可用长度分配，避免留下不足 0.6 秒的闪切尾段。相邻连续同源片段只是渲染分段，不算新的换镜。证据截图跨句共用运动时钟；must_show_tags 按顺序指定必须看到的真实细节，无匹配就补搜。
 - 图片、截图和信息卡缓慢推近约 3%；截图是独立、固定输出尺寸的高采样画面层，标题/来源固定。同一截图按真实哈希、裁切和布局跨句共享时间线，保留原文安全边距。不要用动态 scale 改变整张透明画布尺寸。
 - 默认 expressive_natural：按 hook / evidence / turn / verdict 分配句速、音高与 0.10–0.22 秒停顿。新模式测得原长须在 56–60.358 秒，全局 atempo 为 1–1.03，超界改稿、不减速填时长。不要用固定字数替代真实测时；本次 287 字为 57.18 秒。免费在线 TTS 仍会发送旁白到服务端。激情和自然度需要实际听审，技术检查不得冒充听感结论。

@@ -110,7 +110,7 @@ def resolve_timing(script):
     if mode=='fixed' and any(pauses):raise ValueError('Original-audio pauses require natural timing mode')
     maximum=script.get('max_duration_seconds',180)
     end_hold=script.get('end_hold_seconds',.5)
-    for value,name,lo,hi in ((maximum,'Maximum duration',5,180),(end_hold,'End hold',0,3)):
+    for value,name,lo,hi in ((maximum,'Maximum duration',5,480),(end_hold,'End hold',0,3)):
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or not lo<=value<=hi:
             raise ValueError(f'{name} must be finite and {lo}..{hi} seconds')
     if sum(pauses)>maximum:raise ValueError('Requested pauses exceed maximum duration')

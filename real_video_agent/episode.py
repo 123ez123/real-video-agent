@@ -159,10 +159,14 @@ def compile_brief(project):
         from .model_review import validate_review
         write_json(root/'research/model-review-check.json',validate_review(brief,selected,evidence,config))
     beats=brief['beats']
+    from .narrative_quality import validate_narrative_quality
+    write_json(root/'research/narrative-check.json',validate_narrative_quality(
+        brief,evidence,required=config.get('require_narrative_review',False)))
     from .longform_plan import validate_chapters
     chapters=validate_chapters(brief,config)
     write_json(root/'research/chapter-plan-check.json',chapters)
-    beat_limit=60 if chapters['enabled'] else 24
+    target=config.get('target_duration_seconds',0)
+    beat_limit=(90 if chapters['enabled'] and target>180 else 60) if chapters['enabled'] else 24
     if not 8<=len(beats)<=beat_limit:raise ValueError(f'Expected 8–{beat_limit} concise narration beats')
     for beat in beats:
         if not beat.get('text') or not beat.get('tags') or not beat.get('source_ids'):raise ValueError('Each beat needs narration, visual tags and evidence')

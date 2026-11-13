@@ -3,6 +3,8 @@ import copy
 import pytest
 
 from real_video_agent.longform_plan import chapter_timeline, validate_chapters
+from real_video_agent.episode import compile_brief
+from real_video_agent.download_support import write_json
 
 
 def brief_fixture():
@@ -102,6 +104,50 @@ def test_chapter_timeline_uses_config_target_and_cap_not_chapter_sum():
     timing['total_duration_seconds'] = 180
     with pytest.raises(ValueError, match='configured maximum'):
         chapter_timeline(brief, timing, {'target_duration_seconds': 180, 'max_duration_seconds': 170})
+
+
+@pytest.mark.parametrize('actual,accepted',[(431.9,False),(432,True),(480,True),(480.001,False)])
+def test_eight_minute_measured_timeline_obeys_90_to_105_percent_and_hard_cap(actual,accepted):
+    brief=brief_fixture()
+    for chapter in brief['chapters']:
+        chapter['target_seconds']=160
+    # Six equal clauses spread across three chapters, with a complete frame clock.
+    step=actual/6
+    clauses=[dict(start=i*step+.01,end=(i+1)*step-.01) for i in range(6)]
+    timing=dict(clauses=clauses,total_duration_seconds=actual)
+    config={'target_duration_seconds':480,'max_duration_seconds':480}
+    if accepted:
+        result=chapter_timeline(brief,timing,config)
+        assert result['actual_seconds']==actual
+    else:
+        with pytest.raises(ValueError,match='duration'):
+            chapter_timeline(brief,timing,config)
+
+
+@pytest.mark.parametrize('beat_count,accepted',[(90,True),(91,False)])
+def test_eight_minute_brief_allows_up_to_90_chaptered_beats(tmp_path,beat_count,accepted):
+    research=tmp_path/'research';research.mkdir()
+    write_json(tmp_path/'episode.json',dict(keywords='topic',target_duration_seconds=480,
+        max_duration_seconds=480,timing_mode='natural',max_source_seconds=60,
+        voice='zh-CN-YunxiNeural',rate='+10%',pitch='+1Hz',gap_seconds=.12,
+        voice_profile='expressive_natural'))
+    source=dict(id='source',url='https://example.org/source',author='Author',title='Title',kind='primary',
+        summary='Summary',retrieved_at='2026-11-13',tool_reference='test fixture',original_page_read=True)
+    write_json(research/'evidence.json',dict(sources=[source]))
+    write_json(research/'selection.json',dict(selected=dict(id='topic')))
+    chapters=[dict(id=f'ch{i}',title=f'Title {i}',question=f'Question {i}',answer=f'Answer {i}',
+        transition=f'Transition {i}',target_seconds=160) for i in range(1,4)]
+    counts=[beat_count//3+(i<beat_count%3) for i in range(3)]
+    beats=[dict(chapter_id=f'ch{i+1}',text=f'Beat {n}',tags=['source'],source_ids=['source'])
+        for i,count in enumerate(counts) for n in range(count)]
+    write_json(tmp_path/'brief.json',dict(topic_id='topic',title='Title',editorial_note='Note',
+        chapters=chapters,beats=beats))
+    if accepted:
+        result=compile_brief(tmp_path)
+        assert result['clauses']==90
+    else:
+        with pytest.raises(ValueError,match='90'):
+            compile_brief(tmp_path)
 
 
 def test_chapter_timeline_rejects_mismatched_and_nonfinite_timing():

@@ -29,9 +29,17 @@ def test_natural_timing_does_not_stretch_or_shorten_any_valid_length(duration):
     assert .5<=result['total_duration_seconds']-.35-duration<.534
 
 
-@pytest.mark.parametrize('duration',[0,4.999,179.3,180,float('nan'),float('inf')])
+@pytest.mark.parametrize('duration',[0,4.999,479.9,480,float('nan'),float('inf')])
 def test_natural_duration_budget_includes_head_and_tail_hold(duration):
     with pytest.raises(ValueError):voice.retiming_plan(script(),duration)
+
+
+def test_natural_eight_minute_cap_is_supported_and_still_includes_holds():
+    assembly=voice.resolve_timing(script(max_duration_seconds=480))
+    assert assembly['max_duration_seconds']==480
+    assert voice.retiming_plan(script(max_duration_seconds=480),479.1)['total_duration_seconds']<=480
+    with pytest.raises(ValueError,match='within 480 seconds'):
+        voice.retiming_plan(script(max_duration_seconds=480),479.7)
 
 
 @pytest.mark.parametrize('extra',[
@@ -39,7 +47,7 @@ def test_natural_duration_budget_includes_head_and_tail_hold(duration):
     dict(pauses_after=[float('nan'),0]),dict(pauses_after=[float('inf'),0]),
     dict(pauses_after=[True,0]),dict(pauses_after=[-1,0]),dict(pauses_after=[61,0]),
     dict(pauses_after=[.001,0]),dict(timing_mode='fixed',pauses_after=[1,0]),
-    dict(max_duration_seconds=181),dict(max_duration_seconds=True),
+    dict(max_duration_seconds=481),dict(max_duration_seconds=True),
     dict(max_duration_seconds=10,pauses_after=[6,6]),dict(end_hold_seconds=-1),
 ])
 def test_invalid_pause_or_budget_is_rejected_before_any_network_work(extra):

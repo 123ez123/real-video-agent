@@ -12,8 +12,8 @@ def finite(value,name):
 
 def section_windows(timing):
     duration=finite(timing.get('total_duration_seconds',60),'Editorial duration')
-    if not 5<=duration<=180:
-        raise ValueError('Editorial duration must be 5..180 seconds')
+    if not 5<=duration<=480:
+        raise ValueError('Editorial duration must be 5..480 seconds')
     clauses=timing['clauses'];sections=[];pauses={}
     if not clauses:raise ValueError('Editorial timeline needs narration clauses')
     for i,clause in enumerate(clauses):
@@ -98,9 +98,12 @@ def original_shots(brief,bank,records,timing,*,root=None):
         for a,b in used.get(asset['sha256'],[]):
             if max(a,start)<min(b,start+duration)-.001:raise ValueError('Original segments repeat source intervals')
         used.setdefault(asset['sha256'],[]).append((start,start+duration))
+        scene_label=scene.get('footage_label')
+        footage_label=(SILENT_LABEL if mode=='silent_demo' else
+                       f'{scene_label.strip()} · 原声保留' if isinstance(scene_label,str) and scene_label.strip() else '原声保留')
         shot=dict(kind='video',mode=mode,asset=scene['asset'],source_start=start,duration=duration,
                   weight=window['end_frame']-window['start_frame'],scene_id=scene['id'],phase='无声演示' if mode=='silent_demo' else '原片原声',
-                  headline='',credit=scene['credit'],footage_label=SILENT_LABEL if mode=='silent_demo' else '创作者原片 · 原声保留',
+                  headline='',credit=scene['credit'],footage_label=footage_label,
                   review_note=scene['review_note'],purpose=event['purpose'],quote_evidence=event.get('quote_evidence'),
                   silent_evidence=event.get('silent_evidence'))
         for key in ('source_crop', 'source_crop_reviewed', 'background_style'):
