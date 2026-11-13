@@ -172,15 +172,37 @@ def review_packet(root, output_dir=None):
     # One frame per clause, including every screenshot/claim transition.
     groups={}
     for s in timeline['shots']:groups.setdefault((s['clause'],s.get('mode','narration')),[]).append(s)
-    sheet=Image.new('RGB',(1200,235*((len(groups)+2)//3)),'#111111');draw=ImageDraw.Draw(sheet);frames=[]
-    for i,shots in enumerate(groups.values()):
+    columns=3;cell_width=400;cell_height=235;frames=[];frame_entries=[]
+    sheet=Image.new('RGB',(columns*cell_width,cell_height*((len(groups)+columns-1)//columns)),'#111111');draw=ImageDraw.Draw(sheet)
+    for i,((clause,mode),shots) in enumerate(groups.items()):
         second=(shots[0]['start']+shots[-1]['end'])/2;p=dest/f'{i:02}.jpg'
         run(['ffmpeg','-v','error','-y','-ss',second,'-i',out/'one-minute-final.mp4','-frames:v',1,p])
-        im=Image.open(p);im.thumbnail((400,225));sheet.paste(im,(i%3*400,i//3*235));draw.text((i%3*400+5,i//3*235+4),f'{second:.2f}s',fill='yellow');frames.append(str(p.relative_to(root)))
+        with Image.open(p) as source:
+            im=source.copy();im.thumbnail((cell_width,225))
+        x=i%columns*cell_width;y=i//columns*cell_height
+        sheet.paste(im,(x,y+10));draw.text((x+5,y+3),f'C{clause+1} (idx {clause}) {second:.2f}s {mode}',fill='yellow')
+        frames.append(str(p.relative_to(root)))
+        frame_entries.append((clause,mode,second,p))
     sheet.save(dest/'contact.jpg')
+    legacy_sheet=str((dest/'contact.jpg').relative_to(root))
+    if len(frame_entries)<=12:
+        contact_sheets=[legacy_sheet]
+    else:
+        contact_sheets=[]
+        for page_index,offset in enumerate(range(0,len(frame_entries),12),start=1):
+            entries=frame_entries[offset:offset+12]
+            rows=(len(entries)+columns-1)//columns
+            page=Image.new('RGB',(columns*cell_width,cell_height*rows),'#111111');page_draw=ImageDraw.Draw(page)
+            for slot,(clause,mode,second,path) in enumerate(entries):
+                with Image.open(path) as source:
+                    im=source.copy();im.thumbnail((cell_width,225))
+                x=slot%columns*cell_width;y=slot//columns*cell_height
+                page.paste(im,(x,y+10));page_draw.text((x+5,y+3),f'C{clause+1} (idx {clause}) {second:.2f}s {mode}',fill='yellow')
+            page_path=dest/f'contact-{page_index:02}.jpg';page.save(page_path)
+            contact_sheets.append(str(page_path.relative_to(root)))
     from .review_evidence import motion_cut_review
     motion_cut_review(out,timeline['shots'])
-    return dict(sha256=digest(out/'one-minute-final.mp4'),frames=frames,contact_sheet=str((dest/'contact.jpg').relative_to(root)),
+    return dict(sha256=digest(out/'one-minute-final.mp4'),frames=frames,contact_sheet=legacy_sheet,contact_sheets=contact_sheets,
                 motion_audit=str((dest/'motion/audit.json').relative_to(root)),
                 contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Check labels, readability, narrative, padding and transition continuity. Pass needs motion_review=true for current output; revise specific issues. Never invent listening approval.')
 
