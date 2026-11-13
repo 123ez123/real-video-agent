@@ -108,11 +108,11 @@ def test_signature_for_command_hashes_each_input_and_code_identity(tmp_path):
     second = tmp_path / 'overlay.png'
     first.write_bytes(b'video input')
     second.write_bytes(b'overlay input')
-    signature = signature_for_command(['ffmpeg', '-i', first.name, '-i', second.name,
+    signature = signature_for_command(['ffmpeg', '-ss', 0.1, '-i', first.name, '-i', second.name,
                                        '-filter_complex', 'overlay', 'out.mp4'], cwd=tmp_path)
     assert [item['sha256'] for item in signature['inputs']] == [
         cache_module.digest(first), cache_module.digest(second)]
     assert set(signature['code_sha256']) == {
-        'render_cache.py', 'minute_pipeline.py', 'editorial_design.py', 'closing_design.py'}
+        'render_cache.py', 'minute_pipeline.py', 'editorial_design.py', 'closing_design.py', 'source_framing.py'}
     with pytest.raises(FileNotFoundError, match='after -i'):
         signature_for_command(['ffmpeg', '-i', 'missing.mp4'], cwd=tmp_path)

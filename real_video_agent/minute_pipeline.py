@@ -63,10 +63,11 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
     palette=THEMES.get(shot.get('theme','electric_lime'))
     if palette is None:raise ValueError('Unknown editorial theme')
     BG,WHITE,MUTED,ACCENT,TEAL=(palette[k] for k in ('bg','white','muted','accent','teal'))
-    if shot.get('mode') in ('immersive','quote'):
+    if shot.get('mode') in ('immersive','quote','silent_demo'):
         im=Image.new('RGBA',(1920,1080),(0,0,0,0));d=ImageDraw.Draw(im)
-        d.rounded_rectangle((54,38,450,80),radius=8,fill=(10,14,16,165))
-        text(d,(70,44),'原片原声 · 暂停解说',23,ACCENT,True)
+        label=shot.get('footage_label','官方无声演示 · 观察动作') if shot.get('mode')=='silent_demo' else '原片原声 · 暂停解说'
+        d.rounded_rectangle((54,38,70+d.textlength(label,font=font(23,True))+18,80),radius=8,fill=(10,14,16,165))
+        text(d,(70,44),label,23,ACCENT,True)
         text(d,(70,1004),shot['credit'],20,WHITE)
         im.save(path);return
     card=shot['kind']=='card'
@@ -400,7 +401,8 @@ def source_video_filter(shot):
 
 def video_composite_filter(shot,motion=None):
     """Keep source, fixed chrome, moving evidence and title entrance separate."""
-    graph=source_video_filter(shot)+'[v][1:v]overlay=0:0:shortest=1[b];'
+    from .source_framing import apply_reviewed_crop
+    graph=apply_reviewed_crop(source_video_filter(shot),shot)+'[v][1:v]overlay=0:0:shortest=1[b];'
     if motion:
         graph+=f'[2:v]{motion}[s];[b][s]overlay=60:330:shortest=1[base];'
         title_input=3;base='base'
@@ -525,7 +527,7 @@ def audit(project):
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
             'audio_level':mean>-30 and peak<-.1,'multiple_source_assets':len(intervals)>=3}
     sound_report=out/'source-audio.json'
-    if any(s.get('mode') in ('immersive','quote') for s in shots):
+    if any(s.get('mode') in ('immersive','quote','silent_demo') for s in shots):
         sound=json.loads(sound_report.read_text(encoding='utf-8'))
         checks['original_audio_stems_verified']=all(digest(out/name)==sha for name,sha in sound['stems'].items())
         checks['narration_yields_to_original']=sound['narration_silent_in_original_windows'] and sound['music_silent_in_original_windows']
@@ -539,7 +541,7 @@ def audit(project):
         write_json(out/'encoded-audio-review.json',encoded_audio)
         checks['final_encoded_original_audio_verified']=encoded_audio['passed']
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
-            'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
+            'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'silent_demo_seconds':sum(s['duration'] for s in shots if s.get('mode')=='silent_demo'),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,

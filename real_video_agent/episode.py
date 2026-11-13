@@ -367,6 +367,8 @@ def match(project):
                           'headline':beat['headline'],'credit':scene['credit'],'review_note':scene['review_note'],
                           'quote':beat.get('quote'),'community_capture':capture,'scene_id':scene['id']})
             parts[-1]['footage_label']=scene.get('footage_label','')
+            parts[-1]['source_crop']=scene.get('source_crop')
+            parts[-1]['source_crop_reviewed']=scene.get('source_crop_reviewed',False)
             parts[-1]['comparison_layout']=scene.get('comparison_layout')
             parts[-1]['background_style']=scene.get('background_style')
             parts[-1]['comparison_panels']=scene.get('comparison_panels')

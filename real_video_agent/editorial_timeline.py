@@ -1,6 +1,7 @@
 """Speech and uninterrupted original-footage windows share one frame clock."""
 import math
 from pathlib import Path
+from .source_audio import ORIGINAL_MODES, SILENT_LABEL
 
 
 def finite(value,name):
@@ -92,15 +93,19 @@ def original_shots(brief,bank,records,timing,*,root=None):
         if scene['source_id'] not in brief['beats'][window['clause']]['source_ids']:
             raise ValueError('Original segment does not support the preceding narration')
         mode=event.get('mode','immersive')
-        if mode not in ('immersive','quote'):raise ValueError('Unknown original-footage mode')
+        if mode not in ORIGINAL_MODES:raise ValueError('Unknown original-footage mode')
         if not isinstance(event.get('purpose'),str) or not event['purpose'].strip():raise ValueError('Original segment needs an editorial reason, not padding')
         for a,b in used.get(asset['sha256'],[]):
             if max(a,start)<min(b,start+duration)-.001:raise ValueError('Original segments repeat source intervals')
         used.setdefault(asset['sha256'],[]).append((start,start+duration))
         shot=dict(kind='video',mode=mode,asset=scene['asset'],source_start=start,duration=duration,
-                  weight=window['end_frame']-window['start_frame'],scene_id=scene['id'],phase='原片原声',
-                  headline='',credit=scene['credit'],footage_label='创作者原片 · 原声保留',
-                  review_note=scene['review_note'],purpose=event['purpose'],quote_evidence=event.get('quote_evidence'))
+                  weight=window['end_frame']-window['start_frame'],scene_id=scene['id'],phase='无声演示' if mode=='silent_demo' else '原片原声',
+                  headline='',credit=scene['credit'],footage_label=SILENT_LABEL if mode=='silent_demo' else '创作者原片 · 原声保留',
+                  review_note=scene['review_note'],purpose=event['purpose'],quote_evidence=event.get('quote_evidence'),
+                  silent_evidence=event.get('silent_evidence'))
+        for key in ('source_crop', 'source_crop_reviewed', 'background_style'):
+            if key in scene:shot[key]=scene[key]
+        if scene.get('source_crop') is not None:shot['footage_label']+=' · 局部裁切'
         shots.append({**window,'shots':[shot]})
     # Complete quotation identity/range checks happen before expensive rendering.
     from .source_audio import original_windows

@@ -1,0 +1,35 @@
+{
+  "stage": "three-minute first production",
+  "complete": false,
+  "fixes": [
+    {
+      "problem": "Official direct MP4 rejected before download",
+      "cause": "Unknown height removed by strict format filter",
+      "fix": "Unknown height allowed, actual cap enforced with ffprobe",
+      "evidence": "direct-mp4-fix.json"
+    },
+    {
+      "problem": "Insufficient C drive scratch capacity",
+      "observed_free_bytes": 5252268032,
+      "required_for_180_seconds": 9640000000,
+      "fix": "Conservative render storage guard; copy current project to D with rebased paths, original retained"
+    },
+    {
+      "problem": "Ultra-wide multi-panel official footage unreadable at fit size",
+      "fix": "Reviewed normalized source crop with explicit crop label; source time and interval accounting unchanged",
+      "tests": "15 source framing tests passed"
+    },
+    {
+      "problem": "Official videos contain silent AAC tracks",
+      "fix": "silent_demo separately measured/labeled, voice/music yields; real sound mode still rejects silence",
+      "tests": "10 new actual-media tests plus 136 existing relevant tests passed"
+    },
+    {
+      "problem": "First real render cache call rejected numeric ffmpeg arguments",
+      "exception": "TypeError: expected str, bytes or os.PathLike object, not float",
+      "fix": "Signature serializes arguments exactly like the execution wrapper, str(arg)",
+      "regression": "Mixed float/Path command input added; 5 cache tests pass"
+    }
+  ],
+  "test_scope": "Framework full suite 791 passed before later fixes; targeted tests above are actual later checks, not a new whole-suite count."
+}

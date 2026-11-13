@@ -8,7 +8,7 @@ import math
 
 
 EPSILON=1e-6
-ORIGINAL_MODES={'original','immersive','quote'}
+ORIGINAL_MODES={'original','immersive','quote','silent_demo'}
 TIMING_KEYS={'weight','duration','source_start','start','end','start_frame','end_frame',
              'coalesced_input_segments'}
 GRAPHIC_KEYS=('brand','label','theme','phase','headline','headline_accent','credit','footage_label',
@@ -144,10 +144,10 @@ def rhythm_report(timeline):
         if _mode(shot) in ORIGINAL_MODES:
             source_start=_number(shot['source_start'],'Source start')
             row=dict(start=start,end=end,duration=length,mode=_mode(shot),asset=shot.get('asset'),
-                     source_start=source_start,source_end=source_start+length,render_indices=[i],quote_evidence=shot.get('quote_evidence'))
+                     source_start=source_start,source_end=source_start+length,render_indices=[i],quote_evidence=shot.get('quote_evidence'),silent_evidence=shot.get('silent_evidence'))
             if (original and abs(original[-1]['end']-start)<=EPSILON and original[-1]['asset']==row['asset'] and
                 original[-1]['mode']==row['mode'] and abs(original[-1]['source_end']-source_start)<=EPSILON and
-                original[-1]['quote_evidence']==row['quote_evidence']):
+                original[-1]['quote_evidence']==row['quote_evidence'] and original[-1]['silent_evidence']==row['silent_evidence']):
                 original[-1].update(end=end,duration=end-original[-1]['start'],source_end=row['source_end']);original[-1]['render_indices'].append(i)
             else:original.append(row)
     expected=timeline.get('expected_original_windows');preserved=None

@@ -14,7 +14,9 @@ import numpy as np
 from .download_support import digest, write_json
 
 SAMPLE_RATE = 48000
-ORIGINAL_MODES = ('immersive', 'quote')
+ORIGINAL_MODES = ('immersive', 'quote', 'silent_demo')
+SILENT_PEAK_LIMIT = 1e-6
+SILENT_LABEL = '官方无声演示 · 观察动作'
 
 
 def _finite(value, name):
@@ -51,10 +53,39 @@ def _write_stereo(path, samples):
         stream.writeframes((np.clip(samples, -.999, .999) * 32767).astype('<i2').tobytes())
 
 
-def _probe_audio(path):
+def _probe_audio(path, *, allow_missing=False):
     probe = json.loads(_run(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', path]).stdout)
-    if not any(s.get('codec_type') == 'audio' for s in probe['streams']):
+    present = any(s.get('codec_type') == 'audio' for s in probe['streams'])
+    if not present and not allow_missing:
         raise ValueError('Original sound requested but source has no audio stream')
+    return present
+
+
+def _window_audio(path, window, count):
+    """Measure actual source PCM; silent demos never substitute for source sound."""
+    silent = window['mode'] == 'silent_demo'
+    present = _probe_audio(path, allow_missing=silent)
+    audio = (_decode(path, start=window['source_start'], duration=count/SAMPLE_RATE)
+             if present else np.zeros((count, 2), dtype=np.float32))
+    if len(audio) < count-round(.04*SAMPLE_RATE):
+        raise ValueError('Original audio decoded shorter than its reviewed passage')
+    if len(audio) < count: audio = np.pad(audio, ((0,count-len(audio)),(0,0)))
+    audio = audio[:count]
+    peak = float(np.abs(audio).max()); rms = float(np.sqrt(np.mean(audio.astype(float)**2)))
+    if silent:
+        if peak > SILENT_PEAK_LIMIT:
+            raise ValueError('silent_demo source PCM is not near silent')
+        if abs(peak-window['silent_evidence']['measured_audio_peak']) > 1e-9:
+            raise ValueError('silent_demo measured audio peak differs from actual source PCM')
+        return np.zeros_like(audio), peak, rms, 0.0, 0
+    if peak < .0001: raise ValueError('Original sound window is digitally silent')
+    gain = min(1.0, .70/max(peak, 1e-12))
+    edge = min(round(.03*SAMPLE_RATE), len(audio)//2)
+    audio *= gain
+    if edge:
+        audio[:edge] *= np.linspace(0,1,edge,dtype=np.float32)[:,None]
+        audio[-edge:] *= np.linspace(1,0,edge,dtype=np.float32)[:,None]
+    return audio, peak, rms, gain, edge
 
 
 def original_windows(shots, assets, duration):
@@ -78,16 +109,31 @@ def original_windows(shots, assets, duration):
         row = dict(mode=mode, asset=shot['asset'], start=start, end=start+length,
                    source_start=source_start, source_end=source_start+length,
                    source_sha256=asset['sha256'], page_url=asset.get('page_url'),
-                   quote_evidence=shot.get('quote_evidence'))
+                   quote_evidence=shot.get('quote_evidence'), silent_evidence=shot.get('silent_evidence'))
+        if mode == 'silent_demo' and shot.get('footage_label') not in (SILENT_LABEL, SILENT_LABEL+' · 局部裁切'):
+            raise ValueError('silent_demo requires the explicit official silent demonstration label')
         if windows and row['start'] < windows[-1]['end']-.001:
             raise ValueError('Original sound windows overlap or are unordered')
         if windows and all((windows[-1]['asset'] == row['asset'], windows[-1]['mode'] == mode,
                             abs(windows[-1]['end']-start) < .001,
                             abs(windows[-1]['source_end']-source_start) < .001,
-                            windows[-1]['quote_evidence'] == row['quote_evidence'])):
+                            windows[-1]['quote_evidence'] == row['quote_evidence'],
+                            windows[-1]['silent_evidence'] == row['silent_evidence'])):
             windows[-1].update(end=row['end'], source_end=row['source_end'])
         else: windows.append(row)
     for row in windows:
+        if row['mode'] == 'silent_demo':
+            evidence = row['silent_evidence']
+            if not isinstance(evidence, dict) or not isinstance(evidence.get('review_note'), str) or not evidence['review_note'].strip():
+                raise ValueError('silent_demo requires explicit silent_evidence and review_note')
+            if evidence.get('source_sha256') != row['source_sha256']:
+                raise ValueError('silent_demo evidence differs from source identity')
+            for key in ('source_start', 'source_end'):
+                if abs(_finite(evidence.get(key), 'Silent boundary')-row[key]) > .001:
+                    raise ValueError('silent_demo range differs from reviewed silent interval')
+            peak = _finite(evidence.get('measured_audio_peak'), 'Measured silent PCM peak')
+            if not 0 <= peak <= SILENT_PEAK_LIMIT:
+                raise ValueError('silent_demo evidence must measure near-silent source PCM')
         if row['mode'] != 'quote': continue
         evidence = row['quote_evidence'] or {}
         if not isinstance(evidence, dict): raise ValueError('Quote needs reviewed transcript evidence')
@@ -131,21 +177,8 @@ def mix_editorial_audio(project, out, timing, shots, assets, duration):
     for window in windows:
         asset = assets[window['asset']]; path = Path(asset['file'])
         if digest(path) != window['source_sha256']: raise ValueError('Original sound source changed after review')
-        _probe_audio(path)
         begin = round(window['start']*SAMPLE_RATE); end = round(window['end']*SAMPLE_RATE)
-        audio = _decode(path, start=window['source_start'], duration=(end-begin)/SAMPLE_RATE)
-        if len(audio) < end-begin-round(.04*SAMPLE_RATE):
-            raise ValueError('Original audio decoded shorter than its reviewed passage')
-        if len(audio) < end-begin: audio = np.pad(audio, ((0,end-begin-len(audio)),(0,0)))
-        audio = audio[:end-begin]
-        peak = float(np.abs(audio).max()); rms = float(np.sqrt(np.mean(audio.astype(float)**2)))
-        if peak < .0001: raise ValueError('Original sound window is digitally silent')
-        gain = min(1.0, .70/max(peak, 1e-12))  # never amplify a quiet source
-        audio *= gain
-        edge = min(ramp, len(audio)//2)
-        if edge:
-            audio[:edge] *= np.linspace(0,1,edge,dtype=np.float32)[:,None]
-            audio[-edge:] *= np.linspace(1,0,edge,dtype=np.float32)[:,None]
+        audio, peak, rms, gain, edge = _window_audio(path, window, end-begin)
         original[begin:end] = audio
         window.update(input_peak=peak, input_rms=rms, applied_gain=gain, edge_ramp_seconds=edge/SAMPLE_RATE,
                       subjective_listening_verified=False)
@@ -172,6 +205,8 @@ def mix_editorial_audio(project, out, timing, shots, assets, duration):
         _write_stereo(out/name,samples)
     report = dict(duration_seconds=count/SAMPLE_RATE,sample_rate=SAMPLE_RATE,channels=2,windows=windows,
                   source_seconds=sum(w['end']-w['start'] for w in windows),mix_gain=mix_gain,
+                  original_sound_seconds=sum(w['end']-w['start'] for w in windows if w['mode']!='silent_demo'),
+                  silent_demo_seconds=sum(w['end']-w['start'] for w in windows if w['mode']=='silent_demo'),
                   stems={name:digest(out/name) for name in ('source-bed.wav','narration-bed.wav','music-bed.wav','mix.wav')},
                   narration_silent_in_original_windows=all(w['narration_peak']==0 for w in windows),
                   music_silent_in_original_windows=all(w['added_music_peak']==0 for w in windows),

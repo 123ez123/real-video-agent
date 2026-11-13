@@ -19,7 +19,7 @@ from .download_support import digest
 
 _CACHE_VERSION = 1
 _CODE_IDENTITY_FILES = ('render_cache.py', 'minute_pipeline.py',
-                        'editorial_design.py', 'closing_design.py')
+                        'editorial_design.py', 'closing_design.py', 'source_framing.py')
 _SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
 
 
@@ -80,7 +80,9 @@ def signature_for_command(args, *, cwd=None) -> dict:
     Missing/non-file inputs fail loudly rather than producing an incomplete
     signature. ``cwd`` should match the working directory used to run argv.
     """
-    argv = [os.fspath(arg) for arg in args]
+    # Match minute_pipeline.run's actual subprocess serialization: seeking and
+    # frame limits are numbers until that boundary, while inputs may be Paths.
+    argv = [str(arg) for arg in args]
     base = Path(cwd) if cwd is not None else Path.cwd()
     inputs = []
     for index, token in enumerate(argv[:-1]):

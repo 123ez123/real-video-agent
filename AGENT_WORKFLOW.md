@@ -37,6 +37,8 @@ python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 
 先检视原视频，再在需要停下解说的 beat 写 `original_after`，包含 `scene_id`、`source_start`、`duration`、`mode=immersive` 和观看目的 `purpose`。正文要有观看引导，后一句回扣刚看到的证据。旁白、附加音乐和本片字幕在窗口内让位，保留原片自带文字与音轨；不得把无声源伪装成原声。
 
+真实无声演示可使用 `mode=silent_demo`，先明确观看动作和无声属性；`silent_evidence` 绑定源文件哈希、精确区间、实际 PCM 峰值及复核说明。程序复测该区间为零声，旁白和音乐让位，成片再次核验静音；不能将其计入“原声秒数”。
+
 人物关键台词使用 `mode=quote`，另提供 `quote_evidence`：speaker、source_url、source_sha256、source_start/source_end、transcript、boundaries_reviewed、review_method 和 review_note。审核方法为原字幕加画面上下文或真实听审；单靠 ASR 不足以认定说完。源区间必须完整，不能为了时长剪掉结尾。本次四轮只验证了真实演示原声，未宣称已验证商业人物讲话案例。
 
 用户要求同片迭代时可复用经重新核对哈希的原始输入，不能称为新下载：

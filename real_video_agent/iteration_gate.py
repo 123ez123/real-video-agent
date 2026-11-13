@@ -8,7 +8,7 @@ from PIL import Image
 
 from .audio_audit import audit_editorial_audio
 from .download_support import digest
-from .source_audio import original_windows
+from .source_audio import ORIGINAL_MODES, original_windows
 
 
 def _read(path):
@@ -32,7 +32,7 @@ def _media_facts(path):
 
 def _originals(timeline):
     # Old parents have no original sound and need no new report schema.
-    if not any(s.get('mode') in ('immersive','quote') for s in timeline['shots']):return []
+    if not any(s.get('mode') in ORIGINAL_MODES for s in timeline['shots']):return []
     return original_windows(timeline['shots'],timeline['assets'],timeline['duration_seconds'])
 
 

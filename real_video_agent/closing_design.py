@@ -4,7 +4,7 @@ import math
 from PIL import Image, ImageColor, ImageDraw
 
 
-ORIGINAL_MODES={'original','immersive','quote'}
+ORIGINAL_MODES={'original','immersive','quote','silent_demo'}
 
 
 def draw_takeaway(image,shot,font_factory,palette):
