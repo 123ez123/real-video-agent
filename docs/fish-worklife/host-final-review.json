@@ -1,0 +1,40 @@
+{
+  "sha256": "5edc9526b96145b34ec2765aa3d953c1c8934d838ca42f0bebaf89618e652f77",
+  "verdict": "pass",
+  "reviewer": "active_agent",
+  "observed": [
+    "Reviewed all 24 final contact-sheet frames and full-size repaired title and ending frames.",
+    "Local dark headline and credit backgrounds restore contrast over bright office UI.",
+    "Closing judgment occupies separate space above the full supporting demo.",
+    "Two genuine community screenshots are identified as individual reports with separate Chinese summaries.",
+    "Official demonstrations and creator tutorials are labeled; research conclusions retain sample and method limits.",
+    "New Fish B narration drives subtitle boundaries and shot durations; tempo remains 1.0.",
+    "No repeated source intervals in 34 shots using eight distinct video files."
+  ],
+  "motion_review": {
+    "reviewed": true,
+    "automatic_status": "not_applicable",
+    "applicable_cut_count": 0,
+    "scope": "Reviewed motion configuration, screenshot framing and source-change samples. Adjacent same-screenshot cut detector has no applicable cuts; no claim of comprehensive perceptual motion validation."
+  },
+  "known_minor_observations": [
+    {
+      "severity": "minor_visual",
+      "where": "final composite 00:23",
+      "issue": "The backed headline is readable but overlaps part of the source document heading (‘What is Power Platform?’). The generated document content remains visible, so this is not a blocking issue.",
+      "suggestion": "If revising further, move the plate into the top margin or use a narrower placement to preserve the source heading."
+    },
+    {
+      "severity": "minor_visual",
+      "where": "final composite 00:08",
+      "issue": "The selected Claude UI insert is tightly cropped, with some interface text extending beyond the frame. It reads as transitional product-demo B-roll rather than a legible evidence screen.",
+      "suggestion": "For future cuts, use a wider sample or shorten this insert; do not rely on it to substantiate a specific UI detail."
+    }
+  ],
+  "subjective_listening_verified": false,
+  "limits": [
+    "Provider timing is not independent forced alignment or listening approval.",
+    "No original-sound window was suitable for this evidence-led narration; this film does not validate that feature.",
+    "This 173-second result does not establish eight-minute reliability."
+  ]
+}

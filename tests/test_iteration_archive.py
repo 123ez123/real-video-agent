@@ -7,6 +7,7 @@ import pytest
 
 from real_video_agent.download_support import digest, write_json
 from real_video_agent.iteration_archive import fork_revision
+from real_video_agent.minute_voice import resolve_prosody, synthesis_config, synthesis_identity
 
 
 def read(path):return json.loads(Path(path).read_text('utf-8'))
@@ -101,3 +102,54 @@ def test_changed_cached_audio_is_skipped_not_given_a_trusted_identity(tmp_path):
     result=fork_revision(source,tmp_path/'next',2,['Improve'])
     assert result['revision']['voice_cache']==[]
     assert not (tmp_path/'next/voice/000.mp3').exists()
+
+
+def fish_parent(root):
+    source=parent(root)
+    script=dict(voice_provider='fish',fish_model='s2.1-pro-free',fish_voice_id='1'*32,
+                clauses=['看这个。'],prosody=['hook'])
+    write_json(source/'script.json',script)
+    config=synthesis_config(script,script['clauses'][0],resolve_prosody(script)[0])
+    audio=source/'voice/000-fish.wav';audio.write_bytes(b'fish cache fixture')
+    boundaries=[dict(type='WordBoundary',text='看这个',char_start=0,char_end=3,offset=800000,duration=8000000)]
+    cache=dict(identity=synthesis_identity(config),config=config,sha256=digest(audio),
+               boundaries=boundaries,boundaries_sha256=synthesis_identity(boundaries))
+    write_json(source/'voice/000.json',cache)
+    return source,cache
+
+
+def test_fork_reuses_only_the_verified_fish_audio_and_boundaries(tmp_path):
+    source,cache=fish_parent(tmp_path/'parent');dest=tmp_path/'next'
+    cache['local_private_diagnostic']='private fixture'
+    write_json(source/'voice/000.json',cache)
+    snapshots=source/'research/fish-sse';snapshots.mkdir()
+    (snapshots/'01.sse').write_bytes(b'raw service stream')
+    write_json(snapshots/'alignment.json',dict(private='provider probe'))
+    raw=source/'voice/clone-reference.wav';raw.write_bytes(b'raw clone input fixture')
+    revision=fork_revision(source,dest,1,['Improve'])['revision']
+    assert {p.name for p in (dest/'voice').iterdir()}=={'000-fish.wav','000.json'}
+    assert digest(dest/'voice/000-fish.wav')==cache['sha256']
+    assert revision['voice_cache']==[dict(index='000',identity=cache['identity'],sha256=cache['sha256'],
+        provider='fish',model='s2.1-pro-free',boundaries_sha256=cache['boundaries_sha256'])]
+    assert read(dest/'voice/000.json')=={k:v for k,v in cache.items() if k!='local_private_diagnostic'}
+    assert not (dest/'research/fish-sse').exists()
+
+
+@pytest.mark.parametrize('change',['audio','boundaries','identity','model','provider','voice','style','text'])
+def test_fork_skips_fish_cache_with_mismatched_input_or_hash(tmp_path,change):
+    source,cache=fish_parent(tmp_path/'parent');dest=tmp_path/'next'
+    if change=='audio':
+        (source/'voice/000-fish.wav').write_bytes(b'changed audio')
+    elif change=='boundaries':
+        cache['boundaries'][0]['offset']+=10
+    elif change=='identity':
+        cache['identity']='bad identity'
+    else:
+        field,value={'model':('model','s2.1-pro'),'provider':('provider','edge-tts'),
+                     'voice':('voice','2'*32),'style':('style','curious'),'text':('text','新文本。')}[change]
+        cache['config'][field]=value
+        cache['identity']=synthesis_identity(cache['config'])
+    write_json(source/'voice/000.json',cache)
+    revision=fork_revision(source,dest,1,['Improve'])['revision']
+    assert revision['voice_cache']==[]
+    assert not (dest/'voice').exists()

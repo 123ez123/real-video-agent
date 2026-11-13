@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "full_decode": true,
+    "planned_duration": true,
+    "1080p": true,
+    "no_source_interval_reuse": true,
+    "captions_in_bounds": true,
+    "captions_do_not_overlap": true,
+    "audio_level": true,
+    "multiple_source_assets": true
+  },
+  "passed": true,
+  "output": "PROJECT\\rendered\\one-minute-final.mp4",
+  "sha256": "5edc9526b96145b34ec2765aa3d953c1c8934d838ca42f0bebaf89618e652f77",
+  "duration": 173.233333,
+  "planned_duration": 173.23333333333332,
+  "original_audio_seconds": 0,
+  "silent_demo_seconds": 0,
+  "shots": 34,
+  "video_seconds": 162.73333333333335,
+  "card_seconds": 0,
+  "document_seconds": 10.5,
+  "unique_source_files": 8,
+  "repeat_seconds": 0,
+  "voice": "<FISH_VOICE_ID>",
+  "tempo_ratio": 1.0,
+  "still_motion": "fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in",
+  "community_screenshot_shots": 2,
+  "audio_mean_db": -19.1,
+  "audio_peak_db": -3.3,
+  "subjective_listening_verified": false,
+  "publication_authorized": false,
+  "published": false,
+  "limits": [
+    "Active agent researches, writes and visually annotates; no standalone arbitrary-topic reasoning service",
+    "Source interval reuse only; not semantic duplicate detection",
+    "TTS-provided word timing, not independent forced alignment",
+    "Assess independence by original author; file count is not independent evidence count",
+    "No direct listening interface; audio checks are technical only"
+  ]
+}

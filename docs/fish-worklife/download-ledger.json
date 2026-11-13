@@ -1,0 +1,216 @@
+[
+  {
+    "page_url": "https://x.com/claudeai/status/2014834616889475508",
+    "requested_url": "https://x.com/claudeai/status/2014834616889475508/video/1",
+    "observed_author": "Claude (@claudeai)",
+    "observed_title": "Claude in Excel is now available on Pro plans",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 10679751,
+    "duration_seconds": 43.818667,
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "daf4bcd9d65451bfcdb9d539a0e4cbad10b63b3e6128e0bc41bcbd83586ee956",
+    "expected_media_id": "2014834155100766212",
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://x.com/claudeai/status/2031790754637717772",
+    "requested_url": "https://x.com/claudeai/status/2031790754637717772/video/1",
+    "observed_author": "Claude (@claudeai)",
+    "observed_title": "Claude for Excel and Claude for PowerPoint sync",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 14457172,
+    "duration_seconds": 96.469333,
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "1d9c37a5cf44a7092640c632ed9a7688f9b770d48e7d84262b155d9366585866",
+    "expected_media_id": "2031775091202355200",
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://x.com/claudeai/status/2120206365759094857",
+    "requested_url": "https://x.com/claudeai/status/2120206365759094857/video/1",
+    "observed_author": "@claudeai (official)",
+    "observed_title": "Starting to roll out today: Claude Whiteboards, Claude Sheets and Claude Data",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 12888064,
+    "duration_seconds": 57.813333,
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "e118f32f59de4d5f8237d6f4d2203b1a42ff8beaad0294a54f9ff25f7e201f34",
+    "expected_media_id": "2120202847098736640",
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=7MA6VwMV-Qc",
+    "requested_url": "https://www.youtube.com/watch?v=7MA6VwMV-Qc",
+    "observed_author": "Microsoft Copilot",
+    "observed_title": "Catch Up on Long Email Threads Faster with Copilot | Microsoft 365",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 3240379,
+    "duration_seconds": 47.394,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "9cb0d29cac8febb591d2e57831d34d541da2fc302c7a638981c896522c0fe98d",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=fH-mv7L48hs",
+    "requested_url": "https://www.youtube.com/watch?v=fH-mv7L48hs",
+    "observed_author": "Microsoft Copilot",
+    "observed_title": "Microsoft 365 Copilot Demo in Excel",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 2607122,
+    "duration_seconds": 49.194,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 608,
+        "height": 1080
+      }
+    ],
+    "sha256": "75b5c2ed68d6d7c7f4c5315b4f3578f19612f3644f9306102709e488bef798af",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=FLd9djxseVI",
+    "requested_url": "https://www.youtube.com/watch?v=FLd9djxseVI",
+    "observed_author": "Microsoft Copilot (official verified channel)",
+    "observed_title": "How to Use Copilot in Outlook: Write and Summarize Emails Using AI",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 3005491,
+    "duration_seconds": 27.094,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 1920,
+        "height": 1044
+      }
+    ],
+    "sha256": "8fb126009bf865f337a248e3963029325e20e1bd5de30a4a0b8cbe31f074c7af",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=phpBb_GXITI",
+    "requested_url": "https://www.youtube.com/watch?v=phpBb_GXITI",
+    "observed_author": "Reza Dorrani (independent creator)",
+    "observed_title": "How to use COPILOT in Microsoft Word | Tutorial",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 37681177,
+    "duration_seconds": 483.374,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "c3999dd23712fef29489f5fbb7043070de52c978845d52946d8fa6797880bd1d",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=vnxPcYGtw_8",
+    "requested_url": "https://www.youtube.com/watch?v=vnxPcYGtw_8",
+    "observed_author": "Microsoft Copilot",
+    "observed_title": "Use Copilot to edit in Word: Step-by-step walkthrough",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 29578054,
+    "duration_seconds": 514.434,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "ea5d35b158388ea039cd8682d440b454fee74da7583db685a8a758c5e1d865c8",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=Y5hiAzL5_Ps",
+    "requested_url": "https://www.youtube.com/watch?v=Y5hiAzL5_Ps",
+    "observed_author": "Microsoft Helps",
+    "observed_title": "How to use the COPILOT function in Excel | Microsoft",
+    "route": "yt-dlp",
+    "status": "downloaded_and_decode_verified",
+    "failure_category": null,
+    "size_bytes": 12843273,
+    "duration_seconds": 125.394,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "4799fbc34c3688fbd1500a1646bdf84dfe2fc46d543dbd80e32151ebb86c39db",
+    "expected_media_id": null,
+    "decode_passed": true,
+    "reuse_license_cleared": false
+  },
+  {
+    "page_url": "https://www.youtube.com/watch?v=bhrzuyPIgvQ",
+    "requested_url": "https://www.youtube.com/watch?v=bhrzuyPIgvQ",
+    "observed_author": "Microsoft Learn",
+    "observed_title": "Compose and summarize documents with Microsoft 365 Copilot in Word",
+    "route": "yt-dlp",
+    "status": "failed_or_blocked",
+    "failure_category": "access_restriction",
+    "size_bytes": null,
+    "duration_seconds": null,
+    "video_streams": [],
+    "sha256": null,
+    "expected_media_id": null,
+    "decode_passed": false,
+    "reuse_license_cleared": false
+  }
+]

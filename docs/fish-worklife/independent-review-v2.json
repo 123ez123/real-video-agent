@@ -1,0 +1,122 @@
+{
+  "review_type": "independent visual and editorial review",
+  "reviewed_version": "v2 final composite",
+  "artifact": "PROJECT\\rendered\\one-minute-final.mp4",
+  "sha256": "5edc9526b96145b34ec2765aa3d953c1c8934d838ca42f0bebaf89618e652f77",
+  "verdict": "pass",
+  "reviewed_at": "2026-11-14",
+  "manual_review": {
+    "final_composite_sampled": true,
+    "frames_extracted_from_final_seconds": [
+      5,
+      8,
+      23,
+      65,
+      102,
+      170
+    ],
+    "source_contacts_compared": [
+      "research/dense/FLd9djxseVI/contact.jpg",
+      "research/dense/Y5hiAzL5_Ps/contact.jpg",
+      "research/dense/phpBb_GXITI/contact.jpg"
+    ],
+    "community_screenshots_checked": [
+      "rendered/evidence-012.png",
+      "rendered/evidence-018.png"
+    ],
+    "audio_subjectively_reviewed": false
+  },
+  "v1_findings_rechecked": [
+    {
+      "issue": "White title over white UI had poor contrast.",
+      "result": "Resolved in sampled opening, Word, and ending frames by local dark title backing. The opening and closing headlines are now readable."
+    },
+    {
+      "issue": "Source credit was hard to distinguish.",
+      "result": "Resolved in sampled frames by dark backing behind credit labels."
+    },
+    {
+      "issue": "Summary text and navigation covered essential source content.",
+      "result": "Resolved in the sampled ending frame: takeaway and navigation sit in the dark header area, while the full spreadsheet demo is contained below without the prior overlap."
+    },
+    {
+      "issue": "Chinese words broke across subtitle cue boundaries.",
+      "result": "Resolved for the prior examples in rendered/subtitles.srt: ‘七千多名知识工作者参加的 / 六个月实验发现’, ‘那一刻’, ‘因果证明’, ‘验收要求’, and ‘更轻松’ now remain intact."
+    }
+  ],
+  "minor_observations": [
+    {
+      "severity": "minor_visual",
+      "where": "final composite 00:23",
+      "issue": "The backed headline is readable but overlaps part of the source document heading (‘What is Power Platform?’). The generated document content remains visible, so this is not a blocking issue.",
+      "suggestion": "If revising further, move the plate into the top margin or use a narrower placement to preserve the source heading."
+    },
+    {
+      "severity": "minor_visual",
+      "where": "final composite 00:08",
+      "issue": "The selected Claude UI insert is tightly cropped, with some interface text extending beyond the frame. It reads as transitional product-demo B-roll rather than a legible evidence screen.",
+      "suggestion": "For future cuts, use a wider sample or shorten this insert; do not rely on it to substantiate a specific UI detail."
+    }
+  ],
+  "content_review": {
+    "factual_mismatch_found": false,
+    "notes": [
+      "The May 2025 Shifting Work Patterns version is summarized as a six-month experiment with more than 7,000 knowledge workers; the script notes meetings did not significantly change and avoids mixing version-specific hour estimates.",
+      "The UC Berkeley Haas finding is described as an eight-month qualitative observation at one roughly 200-person technology company and explicitly not causal proof for all workers.",
+      "Community posts are framed as individual experiences rather than population evidence; the selected screenshot content corresponds to the author summaries and the short takeaway overlays.",
+      "The Outlook, Excel, and Word visuals match the compared source contact sheets. Product demonstrations are identified as demonstrations, and the Word clip as a creator tutorial, not workplace research."
+    ]
+  },
+  "research_scope_and_caption_limits": [
+    "This review checks the research records, edit timeline, subtitle text, sampled final frames, community screenshots, and selected source contact sheets. It does not verify spoken audio against subtitles because no subjective listening was performed.",
+    "The subtitle timing is based on TTS-provided word timing with local phrase-boundary support; it is not independently forced-aligned. This review confirms cue text boundaries and visual readability only.",
+    "The cited workplace studies differ in method and sample: a randomized field experiment and a single-company qualitative ethnography. They do not establish a universal net workload effect.",
+    "Automated QA passed but was not treated as a substitute for this visual review."
+  ],
+  "frame_list": [
+    {
+      "seconds": 5,
+      "purpose": "opening headline readability and Word demo label"
+    },
+    {
+      "seconds": 8,
+      "purpose": "Claude UI insert crop and source label"
+    },
+    {
+      "seconds": 23,
+      "purpose": "Word demo headline readability and source overlap"
+    },
+    {
+      "seconds": 65,
+      "purpose": "Word/Copilot source demo and subtitle in the advice section; not a Reddit frame"
+    },
+    {
+      "seconds": 102,
+      "purpose": "Marketing Reddit screenshot card and attribution; not the ending"
+    },
+    {
+      "seconds": 170,
+      "purpose": "Closing spreadsheet demo with final takeaway; ending layout review"
+    },
+    {
+      "asset": "rendered/evidence-012.png",
+      "purpose": "community source text and screenshot legibility"
+    },
+    {
+      "asset": "rendered/evidence-018.png",
+      "purpose": "community source text and screenshot legibility"
+    },
+    {
+      "asset": "research/dense/FLd9djxseVI/contact.jpg",
+      "purpose": "Outlook source content correspondence"
+    },
+    {
+      "asset": "research/dense/Y5hiAzL5_Ps/contact.jpg",
+      "purpose": "Excel source content correspondence"
+    },
+    {
+      "asset": "research/dense/phpBb_GXITI/contact.jpg",
+      "purpose": "Word tutorial source content correspondence"
+    }
+  ]
+}

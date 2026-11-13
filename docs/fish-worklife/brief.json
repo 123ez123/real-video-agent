@@ -1,0 +1,842 @@
+{
+  "topic_id": "worklife",
+  "title": "AI真的让上班族变轻松了吗？",
+  "search_name": "AI office productivity verification workload",
+  "label": "AI / 效率与工作负担",
+  "editorial_note": "Research checked 2026-11-13, production completed after midnight. May 2025 paper version and February 2026 Haas qualitative report are distinct. Official demonstrations and independent tutorial illustrate workflows, not study participants or causal proof. Community reports are individual experiences. User selected Fish B style, normal speed, no subjective listening review.",
+  "chapters": [
+    {
+      "id": "gain",
+      "title": "快在哪里",
+      "question": "功能提速是否真实？",
+      "answer": "起草与整理可省时，部分办公实验提供正面证据。",
+      "transition": "交付之前还有核对与责任。",
+      "target_seconds": 50
+    },
+    {
+      "id": "check",
+      "title": "谁来核对",
+      "question": "生成以后还需要做什么？",
+      "answer": "核对、返工和验收成本必须计算。",
+      "transition": "做快之后，任务量可能变化。",
+      "target_seconds": 45
+    },
+    {
+      "id": "load",
+      "title": "为何更忙",
+      "question": "效率是否转化为轻松？",
+      "answer": "个体反馈与定性研究提示任务扩张风险，不能推广为普遍因果。",
+      "transition": "用净时间和清晰边界判断。",
+      "target_seconds": 45
+    },
+    {
+      "id": "choice",
+      "title": "守住红利",
+      "question": "怎么判断是否真正减负？",
+      "answer": "算净时间、核验关键项、谈任务边界。",
+      "transition": "工具提速不自动等于生活减负。",
+      "target_seconds": 40
+    }
+  ],
+  "beats": [
+    {
+      "chapter_id": "gain",
+      "text": "写邮件、做表格、赶汇报！AI把这些活儿干快了，为什么我们还是忙到下不了班？",
+      "headline": "AI 省时间，你省心了吗？",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "hook",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "must_show_tags": [
+        "email",
+        "excel",
+        "word"
+      ]
+    },
+    {
+      "chapter_id": "gain",
+      "text": "我最想问的，不是它能省几分钟。而是省下来的时间，最后到底归了谁。",
+      "headline": "省下的时间，归谁？",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "turn",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "claude-plan"
+      ]
+    },
+    {
+      "chapter_id": "gain",
+      "text": "先承认进步。微软的演示里，一长串邮件可以提炼要点，回复也能先给你打个草稿。",
+      "headline": "邮件：先提炼，再起草",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "FLd9djxseVI"
+      ],
+      "visual_source_ids": [
+        "FLd9djxseVI"
+      ],
+      "tags": [
+        "email"
+      ],
+      "delivery": "evidence",
+      "claim_type": "official_claim",
+      "max_shot_seconds": 3.2,
+      "must_show_tags": [
+        "summary",
+        "draft"
+      ]
+    },
+    {
+      "chapter_id": "gain",
+      "text": "独立创作者的Word教程也展示了：输入要求，生成初稿，再选中一段继续改写。",
+      "headline": "从空白页，到可修改初稿",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "phpBb_GXITI"
+      ],
+      "visual_source_ids": [
+        "phpBb_GXITI"
+      ],
+      "tags": [
+        "word"
+      ],
+      "delivery": "evidence",
+      "claim_type": "observed",
+      "max_shot_seconds": 3.2,
+      "must_show_tags": [
+        "draft",
+        "rewrite"
+      ]
+    },
+    {
+      "chapter_id": "gain",
+      "text": "这些画面说明，起步和整理能更省力。但它们是功能演示，不是提前下班的证据。",
+      "headline": "功能演示 ≠ 下班时间",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "turn",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "gain",
+      "text": "再看研究。七千多名知识工作者参加的六个月实验发现，邮件时间减少，文档完成也有所加快。",
+      "headline": "2025 研究 / 7,137 人 · 六个月",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps",
+        "workstudy"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "thread-summary"
+      ]
+    },
+    {
+      "chapter_id": "gain",
+      "text": "可会议时间没有显著变化。研究的是早期工具和特定办公人群，不能直接推广到所有岗位。",
+      "headline": "研究结论：会议用时未显著减少",
+      "phase": "01 / 快在哪里",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps",
+        "workstudy"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "claude-meeting"
+      ]
+    },
+    {
+      "chapter_id": "check",
+      "text": "所以第一个转折来了：AI省掉的，可能是动手写的时间；核对和负责，仍然留给你。",
+      "headline": "从亲手写，到亲自验",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "turn",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "word-rewrite",
+        "word-review-changes"
+      ]
+    },
+    {
+      "chapter_id": "check",
+      "text": "一位咨询从业者说：会上轻松了，会后还得核对摘要、修改行动项。",
+      "headline": "个人反馈：会后还要核对",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "productivity"
+      ],
+      "visual_source_ids": [
+        "productivity"
+      ],
+      "tags": [
+        "community"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "max_shot_seconds": 3.2,
+      "visual_mode": "source_document",
+      "community_source_id": "productivity",
+      "screenshot_summary": "会上轻松些，会后还得核对",
+      "evidence_note": "个人经历 · 未独立验证",
+      "attributed": true,
+      "attribution_required": true,
+      "attribution_checks": [
+        {
+          "source_id": "productivity",
+          "statement_id": "work-experience",
+          "statement_sha256": "9e68482d9f32e224b16c9f78bfe969abe1e76b3508978fa4a8ae548bda40bd0b",
+          "actor": "creator",
+          "scope": "creator_report",
+          "reviewed_text": "一位咨询从业者说：会上轻松了，会后还得核对摘要、修改行动项。",
+          "reviewed_summary": "会上轻松些，会后还得核对"
+        }
+      ]
+    },
+    {
+      "chapter_id": "check",
+      "text": "这只是他的个人经历。它提醒我们，判断省不省事，不能只看生成按钮按下去的那一刻。",
+      "headline": "从输入，一直算到交付",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "check",
+      "text": "比如一张看起来很整齐的表，分类口径对不对？漏没漏数据？结果能不能追溯？",
+      "headline": "整齐，不等于正确",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "excel"
+      ],
+      "delivery": "turn",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "excel-classification"
+      ]
+    },
+    {
+      "chapter_id": "check",
+      "text": "又比如一份改好的文档，关键数字和承诺有没有变？检查这些，才是交付前真正要花的功夫。",
+      "headline": "改得顺，更要核对关键项",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "review"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "word-review-changes"
+      ]
+    },
+    {
+      "chapter_id": "check",
+      "text": "如果核对加返工，比自己做还久，这次就没省到时间。反过来，熟悉的低风险任务，才更容易吃到红利。",
+      "headline": "把核对与返工算进去",
+      "phase": "02 / 谁来核对",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "verdict",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "load",
+      "text": "第二个转折更扎心：你做得快了，交付要求也可能跟着涨。省出来的空档，转眼又被填满。",
+      "headline": "效率提高，要求也会加码？",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "hook",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "claude-task-progress",
+        "claude-data"
+      ]
+    },
+    {
+      "chapter_id": "load",
+      "text": "另一位营销从业者吐槽：报告做快了，大家反而要更多版本。",
+      "headline": "个人反馈：报告版本更多了",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "marketing"
+      ],
+      "visual_source_ids": [
+        "marketing"
+      ],
+      "tags": [
+        "community"
+      ],
+      "delivery": "evidence",
+      "claim_type": "community",
+      "max_shot_seconds": 3.2,
+      "visual_mode": "source_document",
+      "community_source_id": "marketing",
+      "screenshot_summary": "生成更快，报告版本也更多",
+      "evidence_note": "个人经历 · 未独立验证",
+      "attributed": true,
+      "attribution_required": true,
+      "attribution_checks": [
+        {
+          "source_id": "marketing",
+          "statement_id": "work-experience",
+          "statement_sha256": "850969aad7a4395764ce654aa7c2d691fb6146c6f5e63dc493bf274d61bc48e9",
+          "actor": "creator",
+          "scope": "creator_report",
+          "reviewed_text": "另一位营销从业者吐槽：报告做快了，大家反而要更多版本。",
+          "reviewed_summary": "生成更快，报告版本也更多"
+        }
+      ]
+    },
+    {
+      "chapter_id": "load",
+      "text": "这不能代表所有公司。但伯克利的一项八个月观察，在一家约两百人的科技公司，也记录了任务范围扩大。",
+      "headline": "单家公司观察：任务范围扩大",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps",
+        "haas"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "load",
+      "text": "研究者还看到，工作挤进原本的休息空隙，多条任务同时推进。开始很兴奋，整天却可能更累。",
+      "headline": "更快、更多，也更密集",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps",
+        "haas"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "turn",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "claude-task-progress",
+        "claude-plan"
+      ]
+    },
+    {
+      "chapter_id": "load",
+      "text": "注意，这是单家公司的定性研究，不是AI一定让人过劳的因果证明。两套证据，回答的问题不同。",
+      "headline": "观察结果，不是普遍因果",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps",
+        "haas"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "load",
+      "text": "任务能变快，和一天能变轻松，可以同时一真一假。中间还隔着流程、任务量和验收要求。",
+      "headline": "任务提速 ≠ 整体减负",
+      "phase": "03 / 为何更忙",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "verdict",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "choice",
+      "text": "那普通上班族怎么办？我的建议是，别只记AI生成用了多久，记下从开始到交付的净时间。",
+      "headline": "第一步：算净时间",
+      "phase": "04 / 守住红利",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "verdict",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "choice",
+      "text": "提示、等待、核对、返工，全算进去。连续比较同类任务，才知道它在哪一步真帮到了你。",
+      "headline": "提示 + 核对 + 返工",
+      "phase": "04 / 守住红利",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "choice",
+      "text": "先让它处理初稿、整理和格式。涉及关键数据和对外承诺，留住核验的人，也留够核验的时间。",
+      "headline": "第二步：把关交付风险",
+      "phase": "04 / 守住红利",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "evidence",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2
+    },
+    {
+      "chapter_id": "choice",
+      "text": "团队还得谈清楚：省下时间是换更多版本，还是减少无效汇报？任务边界不变，工具才有机会真正减负。",
+      "headline": "第三步：说清任务边界",
+      "phase": "04 / 守住红利",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "verdict",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "preferred_scene_ids": [
+        "claude-plan"
+      ]
+    },
+    {
+      "chapter_id": "choice",
+      "text": "所以，AI能让工作中的一些步骤更轻松，但不会自动让上班族更轻松。效率红利，得有人替你守住。",
+      "headline": "效率红利，需要守住",
+      "phase": "04 / 守住红利",
+      "source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "visual_source_ids": [
+        "2014834155100766212",
+        "2031775091202355200",
+        "2120202847098736640",
+        "7MA6VwMV-Qc",
+        "FLd9djxseVI",
+        "phpBb_GXITI",
+        "vnxPcYGtw_8",
+        "Y5hiAzL5_Ps"
+      ],
+      "tags": [
+        "office"
+      ],
+      "delivery": "verdict",
+      "claim_type": "analysis",
+      "max_shot_seconds": 3.2,
+      "takeaway": [
+        "算净时间",
+        "核验关键项",
+        "谈清边界"
+      ]
+    }
+  ]
+}

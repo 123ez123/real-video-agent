@@ -1,0 +1,11 @@
+{
+  "failed_sha256": "2ecf3c9e3dc7e696e1caa49b647e85b7bb51345186b7e4aed07f35254b349a82",
+  "changes": [
+    "Local dark plates under video headlines and source credits",
+    "Closing takeaway places full uncropped supporting source below the text",
+    "Fish caption wrapping respects local Chinese lexical and quantity boundaries; timing remains from original measured boundaries"
+  ],
+  "tests": "61 focused passed",
+  "narration_regenerated": false,
+  "tempo_ratio": 1.0
+}

@@ -13,8 +13,8 @@ dependencies = ["espeakng-loader==0.2.4"]
 downloads = ["yt-dlp[default]==2026.10.26"]
 local-voice = ["sherpa-onnx>=1.12", "soundfile>=0.12", "numpy>=1.26,<3"]
 preview = ["numpy>=1.26,<3", "Pillow>=10,<13"]
-minute = ["edge-tts==7.3.1", "numpy>=1.26,<3", "Pillow>=10,<13"]
-test = ["pytest>=8,<10", "pytest-subtests>=0.13,<1", "numpy>=1.26,<3", "Pillow>=10,<13"]
+minute = ["edge-tts==7.3.1", "numpy>=1.26,<3", "Pillow>=10,<13", "jieba==0.42.1"]
+test = ["pytest>=8,<10", "pytest-subtests>=0.13,<1", "numpy>=1.26,<3", "Pillow>=10,<13", "jieba==0.42.1"]
 
 [project.scripts]
 real-video = "real_video_agent.cli:main"

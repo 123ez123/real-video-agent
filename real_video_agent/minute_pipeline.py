@@ -87,6 +87,9 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
     if not card:
         if headline_layer:draw_headline(d,shot)
         if not (shot.get('community_capture') and shot.get('evidence_design')=='clear'):
+            if shot['kind']=='video':
+                right=min(1850,round(font(23).getlength(shot['credit']))+88)
+                d.rounded_rectangle((60,894,right,938),radius=7,fill=(16,17,19,225))
             text(d,(72,899),shot['credit'],23,WHITE)
         if shot.get('footage_label'):
             label=shot['footage_label']
@@ -194,6 +197,11 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
 def draw_headline(draw,shot):
     palette=THEMES[shot.get('theme','electric_lime')]
     headline=shot.get('headline','')
+    if headline and shot.get('kind')=='video':
+        # A shallow full-width gradient cannot protect text over white app UIs.
+        # Bound the plate to the headline so the main footage stays visible.
+        right=min(1850,round(font(46,True).getlength(headline))+88)
+        draw.rounded_rectangle((55,101,right,173),radius=10,fill=(16,17,19,235))
     text(draw,(70,109),headline,46,palette['white'],True)
     emphasis=shot.get('headline_accent')
     if emphasis:
@@ -219,12 +227,27 @@ def stamp(s):
     ticks=round(s*100);return f'{ticks//360000}:{ticks//6000%60:02}:{ticks//100%60:02}.{ticks%100:02}'
 
 
-def caption_chunks(text_value,limit=19):
+def caption_chunks(text_value,limit=19, *, lexical=False):
     pieces=[p for p in re.split(r'(?<=[，。！？：；])',text_value) if p]
     result=[]
     for p in pieces:
         while len(p)>limit:
-            result.append(p[:limit]);p=p[limit:]
+            cut=limit
+            boundaries=None
+            if lexical:
+                import jieba
+                tokens=list(jieba.tokenize(p,HMM=False))
+                boundaries=[end for _,start,end in tokens if end<=limit]
+                cut=max(boundaries,default=limit)
+                if len(p)-cut<4:
+                    cut=max((end for end in boundaries if end<=len(p)-4),default=cut)
+            # Keep quantities such as 六个月 / 7,137人 readable as one unit.
+            quantities=r'[零〇一二两三四五六七八九十百千万亿\d]+(?:[,，.][\d]+)*(?:多|余)?(?:个)?(?:小时|分钟|秒钟|个月|月|年|天|周|名|人|次|秒|分|项|个|%)'
+            for match in re.finditer(quantities,p):
+                if match.start()<cut<match.end() and match.end()-match.start()<=limit:
+                    cut=match.start() if match.start()>0 else match.end()
+                    break
+            result.append(p[:cut]);p=p[cut:]
         if p:result.append(p)
     return result
 
@@ -250,7 +273,7 @@ def fish_caption_rows(clause,limit):
         raise ValueError('Fish subtitle is missing timestamps for spoken text')
 
     rows=[];part_start=0;candidate_end=0;word_index=0
-    for part in caption_chunks(text,limit):
+    for part in caption_chunks(text,limit,lexical=True):
         candidate_end+=len(part)
         if candidate_end<=part_start:
             continue
@@ -444,6 +467,9 @@ def source_video_filter(shot):
         prefix='[0:v]split=2[upper][lower];[upper]crop=iw:ih/2:0:0[u];[lower]crop=iw:ih/2:0:ih/2[l];[u][l]hstack=inputs=2[paired];[paired]'
     if shot.get('community_capture'):
         scale='scale=750:540:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:1100:300:color=0x101719'
+    elif shot.get('takeaway'):
+        # The closing judgment needs its own space above the supporting footage.
+        scale='scale=1760:610:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:260:color=0x101719'
     elif layout:
         scale='scale=1760:610:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:260:color=0x101719'
     else:

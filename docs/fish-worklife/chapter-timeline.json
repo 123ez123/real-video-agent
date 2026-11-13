@@ -1,0 +1,62 @@
+{
+  "target_seconds": 180.0,
+  "actual_seconds": 173.23333333333332,
+  "chapters": [
+    {
+      "id": "gain",
+      "title": "快在哪里",
+      "question": "功能提速是否真实？",
+      "answer": "起草与整理可省时，部分办公实验提供正面证据。",
+      "transition": "交付之前还有核对与责任。",
+      "target_seconds": 50.0,
+      "start_frame": 0,
+      "end_frame": 1486,
+      "start_seconds": 0.0,
+      "end_seconds": 49.53333333333333,
+      "duration_seconds": 49.53333333333333,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "check",
+      "title": "谁来核对",
+      "question": "生成以后还需要做什么？",
+      "answer": "核对、返工和验收成本必须计算。",
+      "transition": "做快之后，任务量可能变化。",
+      "target_seconds": 45.0,
+      "start_frame": 1486,
+      "end_frame": 2704,
+      "start_seconds": 49.53333333333333,
+      "end_seconds": 90.13333333333334,
+      "duration_seconds": 40.60000000000001,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "load",
+      "title": "为何更忙",
+      "question": "效率是否转化为轻松？",
+      "answer": "个体反馈与定性研究提示任务扩张风险，不能推广为普遍因果。",
+      "transition": "用净时间和清晰边界判断。",
+      "target_seconds": 45.0,
+      "start_frame": 2704,
+      "end_frame": 4017,
+      "start_seconds": 90.13333333333334,
+      "end_seconds": 133.9,
+      "duration_seconds": 43.766666666666666,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "choice",
+      "title": "守住红利",
+      "question": "怎么判断是否真正减负？",
+      "answer": "算净时间、核验关键项、谈任务边界。",
+      "transition": "工具提速不自动等于生活减负。",
+      "target_seconds": 40.0,
+      "start_frame": 4017,
+      "end_frame": 5197,
+      "start_seconds": 133.9,
+      "end_seconds": 173.23333333333332,
+      "duration_seconds": 39.333333333333314,
+      "original_audio_seconds": 0
+    }
+  ]
+}

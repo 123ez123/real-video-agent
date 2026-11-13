@@ -1,0 +1,121 @@
+{
+  "review_type": "independent visual and editorial review",
+  "reviewed_version": "v1 final render before shared renderer contrast revision",
+  "artifact": "PROJECT\\rendered\\one-minute-final.mp4",
+  "sha256": "2ecf3c9e3dc7e696e1caa49b647e85b7bb51345186b7e4aed07f35254b349a82",
+  "verdict": "revise",
+  "reviewed_at": "2026-11-14",
+  "evidence_read": [
+    "brief.json",
+    "research/evidence.json",
+    "research/evidence-base.json",
+    "research/chapter-timeline.json",
+    "rendered/timeline.json",
+    "rendered/subtitles.srt",
+    "rendered/qa.json"
+  ],
+  "manual_review": {
+    "final_composite_sampled": true,
+    "frames_extracted_from_final_seconds": [
+      5,
+      23,
+      65,
+      102,
+      170
+    ],
+    "source_contacts_compared": [
+      "research/dense/FLd9djxseVI/contact.jpg",
+      "research/dense/Y5hiAzL5_Ps/contact.jpg",
+      "research/dense/phpBb_GXITI/contact.jpg"
+    ],
+    "community_screenshots_checked": [
+      "rendered/evidence-012.png",
+      "rendered/evidence-018.png"
+    ],
+    "audio_subjectively_reviewed": false,
+    "automated_qa_treated_as_human_approval": false
+  },
+  "issues": [
+    {
+      "severity": "blocker_visual",
+      "where": "final composite 00:05; Word demo headline; also 00:23",
+      "issue": "White headline text crosses a bright white document/UI area and loses contrast. The opening question is difficult to read at a glance.",
+      "action": "Add a restrained dark backing/gradient or reposition the headline onto a reliably dark region; verify against the final composite."
+    },
+    {
+      "severity": "major_visual",
+      "where": "final composite 00:23 and 01:42; chapter summary/title overlays over office application footage",
+      "issue": "Large white chapter headlines cross bright document or spreadsheet UI. At 01:42 the chapter navigation chips also cover table/chart content, reducing readability of the source and title together.",
+      "action": "Keep the title plate in a dark, clear strip outside key content, and move/remove navigation chips when they cover cells or charts."
+    },
+    {
+      "severity": "major_visual",
+      "where": "final composite 02:50 (170s), closing statement over Excel/Copilot screen",
+      "issue": "The closing headline is layered over dense bright spreadsheet content; the conclusion competes with UI details rather than landing cleanly.",
+      "action": "Give the closing statement a stable high-contrast plate or a brief clean end card, without obscuring the core demo during evidence sections."
+    },
+    {
+      "severity": "moderate_subtitles",
+      "where": "rendered/subtitles.srt, cues 22–23, 27–28, 41–42, 76–77, 83–84, 103–104",
+      "issue": "Several Chinese words/phrases break at cue boundaries: ‘六个 / 月实验’, ‘办公人 / 群’, ‘那一 / 刻’, ‘因果证 / 明’, ‘验收 / 要求’, ‘更轻 / 松’. This reads as awkward word clipping even though cue boxes are technically within bounds.",
+      "action": "Adjust phrase grouping/line breaks so word boundaries remain intact; recheck corresponding spoken timing after the zero-duration phoneme grouping change."
+    }
+  ],
+  "content_review": {
+    "factual_mismatch_found": false,
+    "notes": [
+      "The May 2025 Shifting Work Patterns PDF is described as a six-month experiment with 7,000-plus knowledge workers; the script notes unchanged meeting time and limits generalization. It avoids mixing version-specific hour estimates, which is prudent.",
+      "The UC Berkeley Haas account is framed as an eight-month qualitative observation at one roughly 200-person technology company, not universal causal proof.",
+      "Both Reddit excerpts are labeled as individual experience/unverified rather than population evidence. The productivity and digital-marketing screenshot content matches the short summaries and the visible author accounts.",
+      "Office footage is marked as product demonstration rather than research; the Word segment is explicitly credited as a creator tutorial. Dense source contacts confirm the selected source content corresponds to the visible Outlook, Excel and Word demonstrations. No clear source-to-claim mismatch was observed in sampled shots."
+    ]
+  },
+  "research_scope_and_caption_limits": [
+    "This review checks the brief, evidence records, timeline, rendered subtitle text, and sampled images only. It does not verify spoken audio against subtitles because no subjective listening was performed.",
+    "Subtitles use TTS-provided word timing rather than independent forced alignment; visual cue boundaries alone cannot establish exact spoken synchronization.",
+    "The May 2025 research version and the in-progress Berkeley qualitative study have different samples and methods; neither demonstrates that AI universally reduces or increases total workload.",
+    "The reviewed build's technical QA reports objective media checks; those checks do not resolve the observed contrast and text-overlap problems."
+  ],
+  "frame_list": [
+    {
+      "seconds": 5,
+      "purpose": "opening/product demo headline contrast"
+    },
+    {
+      "seconds": 23,
+      "purpose": "Word source footage and headline overlap"
+    },
+    {
+      "seconds": 65,
+      "purpose": "marketing Reddit screenshot, attribution and summary"
+    },
+    {
+      "seconds": 102,
+      "purpose": "chapter overlay on Excel/Copilot source screen"
+    },
+    {
+      "seconds": 170,
+      "purpose": "closing statement over spreadsheet footage"
+    },
+    {
+      "asset": "rendered/evidence-012.png",
+      "purpose": "community screenshot legibility and source text"
+    },
+    {
+      "asset": "rendered/evidence-018.png",
+      "purpose": "community screenshot legibility and source text"
+    },
+    {
+      "asset": "research/dense/FLd9djxseVI/contact.jpg",
+      "purpose": "Outlook demo source correspondence"
+    },
+    {
+      "asset": "research/dense/Y5hiAzL5_Ps/contact.jpg",
+      "purpose": "Excel demo source correspondence"
+    },
+    {
+      "asset": "research/dense/phpBb_GXITI/contact.jpg",
+      "purpose": "Word tutorial source correspondence"
+    }
+  ]
+}
