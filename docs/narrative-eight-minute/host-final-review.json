@@ -1,0 +1,51 @@
+{
+  "sha256": "1f0464fc33378e63ed245dbef4ce9688822a86809aa439c9f2290785e2a513e4",
+  "verdict": "pass",
+  "reviewer": "root",
+  "claim_visual_match": true,
+  "source_labels": true,
+  "screenshots_readable": true,
+  "narrative_complete": true,
+  "no_padding": true,
+  "attribution_review": true,
+  "motion_review": true,
+  "subjective_listening_verified": false,
+  "continuous_playback_verified": false,
+  "observed_frames": [
+    "rendered/review/contact-01.jpg",
+    "rendered/review/contact-02.jpg",
+    "rendered/review/contact-03.jpg",
+    "rendered/review/contact-04.jpg",
+    "rendered/review/contact-05.jpg"
+  ],
+  "full_size_observed": [
+    "rendered/review/14.jpg",
+    "rendered/review/19.jpg",
+    "rendered/review/25.jpg",
+    "rendered/review/28.jpg",
+    "rendered/review/32.jpg"
+  ],
+  "observations": [
+    "Viewed all 58 narrated-claim/original-window frames on five sheets, compared with all 56 current brief clauses. Opening asks why beautiful shots do not become a film; seven chapters work through story, continuity, control, performance, cost, and a small-film checklist, returning to the opening question.",
+    "C13 hypothetical meeting is illustrated by a restaurant two-shot; C14 night-view advice now shows the two characters against a night skyline (full-size 14.jpg), replacing the rejected indoor escalator.",
+    "C29 shows labelled 3D model, C30 generated view, C31 input reference versus motion-matched generation. The narration explicitly limits ANCESTRA to a mixed live-action/AI team project, not proof of solo production.",
+    "C32 now introduces the separate Google puppet-production example and shows a hand manipulating puppet strings, with a mixed practical/AI source label (32.jpg). This replaces the rejected crocodile-layer mismatch.",
+    "Community frames 19 and 25 retain original English screenshots and authors, with a separate short Chinese summary and explicit self-report/unreplicated labels. At full size the title and relevant lines are readable; the 3-second windows support the short summary, not reading the entire post.",
+    "C28 full-size prompt visibly says sea-level camera, long focal length, midday and sunny, supporting the specific narration. Production-time claims are attributed to the official page, not presented as independently reproduced labor/cost guarantees.",
+    "C44 local-turn-change and C49 apology-story are explicitly conditional illustrations and advice, not claimed personal tests or plots of the accompanying films.",
+    "Original windows visually show the blue-glow pigeon event and the boat/action/space passage, without our narration subtitles. Current PCM and final AAC audits pass. This is not a check of source dialogue completeness or subjective audio quality.",
+    "81 rendered shots, 11 source video files, 13 seconds of original windows, 6.933 seconds of document shots; current timeline reports zero repeated source intervals. This does not establish semantic deduplication across different sources.",
+    "Screenshots are single continuous pushes with fixed presentation chrome; this film has no adjacent same-capture cut for the automated motion audit (not_applicable, 0 cuts). Sampled frames show consistent layout; no continuous-playback smoothness or whole-film per-frame approval is claimed."
+  ],
+  "limitations": [
+    "No actual listening interface; emotion, pronunciation and sound transitions still need user listening.",
+    "Per-clause frame sampling plus targeted full-size inspection, not continuous frame-by-frame viewing.",
+    "One longform sample; not proof of arbitrary-topic batch stability."
+  ],
+  "issues": [],
+  "non_blocking_followups": [
+    "The labelled ANCESTRA movement/generation example is visually abstract; future iterations should prefer equally accurate examples with more immediately legible subject and camera movement.",
+    "Reduce persistent explanatory heading density toward the reference, without hiding source/type attribution.",
+    "User listening is still needed for enthusiasm, pronunciation and naturalness."
+  ]
+}

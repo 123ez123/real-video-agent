@@ -1,0 +1,16 @@
+{
+  "sha256": "1f0464fc33378e63ed245dbef4ce9688822a86809aa439c9f2290785e2a513e4",
+  "reference_sha256": "248556d588c27335196bf7380ce653cc732a760ac11fd62ea2956c02c713d32d",
+  "reference_duration_seconds": 484.554,
+  "reference_observation": "Viewed 12 uniformly sampled frames across the supplied reference (40-second spacing); earlier first-minute notes are not substituted for a current whole-film playback.",
+  "observations": [
+    "Reference mostly gives the actual visual the frame, with compact captions and occasional large comparison graphics. Current film similarly prioritizes actual clips, using electric-lime chapter markers, compact backed headings and two evidence cards.",
+    "Current film still uses persistent explanatory headings more often than the reference. It is a coherent editorial variant, not a claim of matching the reference production level.",
+    "Two purpose-led original-audio windows create breathing space. No subjective comparison of reference and generated voice was possible."
+  ],
+  "limits": [
+    "Uniform reference sampling does not measure true cut rate.",
+    "No direct listening; enthusiasm and naturalness remain unverified.",
+    "No measured audience retention or invented quality score."
+  ]
+}

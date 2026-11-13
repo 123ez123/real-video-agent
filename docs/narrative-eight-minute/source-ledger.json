@@ -1,0 +1,314 @@
+[
+  {
+    "page_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ancestra-behind-the-scenes/",
+    "observed_author": "Google DeepMind / Google Blog",
+    "observed_title": "ANCESTRA: Baby Montage (official behind-the-scenes asset)",
+    "status": "downloaded_and_decode_verified",
+    "route": "direct-https",
+    "size_bytes": 8770576,
+    "duration_seconds": 4.962469,
+    "sha256": "2266f3607d0043ca1dbcfd2d7562be55cf4724e7269c07b988b06765244d72ac",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Google official blog public media asset; editorial candidate only, reuse permission not verified",
+    "asset": "01-ancestra-baby",
+    "used": false
+  },
+  {
+    "page_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ancestra-behind-the-scenes/",
+    "observed_author": "Google DeepMind / Google Blog",
+    "observed_title": "ANCESTRA: Behind the scenes process clip",
+    "status": "downloaded_and_decode_verified",
+    "route": "direct-https",
+    "size_bytes": 22403932,
+    "duration_seconds": 21.309425,
+    "sha256": "a73d5e83805650e65f50218ef28446c13239d381e5f0d0ee7cf0f90b6b3dd77a",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Google official blog public media asset; editorial candidate only, reuse permission not verified",
+    "asset": "02-ancestra-itb",
+    "used": true
+  },
+  {
+    "page_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ancestra-behind-the-scenes/",
+    "observed_author": "Google DeepMind / Google Blog",
+    "observed_title": "ANCESTRA: Veo compositing breakdown",
+    "status": "downloaded_and_decode_verified",
+    "route": "direct-https",
+    "size_bytes": 26624120,
+    "duration_seconds": 10.541667,
+    "sha256": "a8f60f1823c21dd3ce42faf539f9751d4f114619d37c7e762083169e37360117",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Google official blog public media asset; editorial candidate only, reuse permission not verified",
+    "asset": "03-ancestra-breakdown",
+    "used": true
+  },
+  {
+    "page_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ancestra-behind-the-scenes/",
+    "observed_author": "Google DeepMind / Google Blog",
+    "observed_title": "ANCESTRA: Combined film excerpt",
+    "status": "downloaded_and_decode_verified",
+    "route": "direct-https",
+    "size_bytes": 13928065,
+    "duration_seconds": 12.0,
+    "sha256": "b1fd88766272d7582cb37e34931cf65519e8855595d0265b412ef185242f140c",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Google official blog public media asset; editorial candidate only, reuse permission not verified",
+    "asset": "04-ancestra-combined",
+    "used": true
+  },
+  {
+    "page_url": "https://x.com/FlowbyGoogle/status/2080341958221009137",
+    "observed_author": "Google Flow (@FlowbyGoogle)",
+    "observed_title": "Henry Daubrez: AI film and filmmaking process (X original)",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 12369563,
+    "duration_seconds": 27.771066,
+    "sha256": "4b41b9b60984b6faac0d604925170c7c63ade41f94ce26aaed2ae8d96a8914c7",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Official creator/platform X post; reuse permission not verified; editorial excerpt candidate",
+    "asset": "06-flow-henry-process",
+    "used": true
+  },
+  {
+    "page_url": "https://runway.com/news/company-news/project-luxo",
+    "observed_author": "Runway / director Felipe Orozco",
+    "observed_title": "The Rogue (9:57), Project Luxo official film, 2026",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 294452656,
+    "duration_seconds": 597.397333,
+    "sha256": "ae362191d302717fc52719b53f9623c88f5fbc1f61105bab6ffc1f250622284b",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 2048,
+        "height": 878
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway official public page player; no reuse license stated; editorial excerpt only pending clearance",
+    "asset": "08-the-rogue-ytdlp",
+    "used": true
+  },
+  {
+    "page_url": "https://runway.com/news/company-news/project-luxo",
+    "observed_author": "Runway / Project Luxo creator",
+    "observed_title": "Last Night (5:28), Project Luxo official AI short film, 2026",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 124299002,
+    "duration_seconds": 324.138667,
+    "sha256": "1be7062c5fa8ad2bafbcaa604f3fe8a12b227e777c10931568d2122bbbdb83c9",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 2048,
+        "height": 878
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway official public page player; no reuse license stated; editorial excerpt only pending clearance",
+    "asset": "09-last-night",
+    "used": true
+  },
+  {
+    "page_url": "https://runway.com/news/company-news/project-luxo",
+    "observed_author": "Runway / director Felipe Orozco",
+    "observed_title": "The Making of The Rogue (official behind-the-scenes), 2026",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 68411609,
+    "duration_seconds": 165.376,
+    "sha256": "05b1814371de72c9da6be0a730056bdb3fc8d5b97b9ba736cb7c51ffc3ebea5d",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway official public page player; no reuse license stated; editorial excerpt only pending clearance",
+    "asset": "10-the-rogue-making-of",
+    "used": true
+  },
+  {
+    "page_url": "https://runway.com/news/company-news/project-luxo",
+    "observed_author": "Runway / Project Luxo creator",
+    "observed_title": "Pigeons in Time (46 seconds), Project Luxo official short-film segment, 2026",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 24832485,
+    "duration_seconds": 55.125333,
+    "sha256": "3b75959141106883f6090b0fa0383489c8bd28a45658538bc58493fc95a8de6a",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway official public page player; no reuse license stated; editorial excerpt only pending clearance",
+    "asset": "11-pigeons-in-time",
+    "used": true
+  },
+  {
+    "page_url": "https://runway.com/news/company-news/project-luxo",
+    "observed_author": "Runway / Project Luxo director and brand collaborators",
+    "observed_title": "The Watch (spec advertisement), Project Luxo official video, 2026",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 20104114,
+    "duration_seconds": 36.416,
+    "sha256": "0fc158a404f784a8f54ddbe0c8c62877369b8a0e798d616264e305060f5b4a0a",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway official public page player; no reuse license stated; editorial excerpt only pending clearance",
+    "asset": "12-the-watch-spec-ad",
+    "used": true
+  },
+  {
+    "page_url": "https://x.com/runwayml/status/2092970864916693498",
+    "observed_author": "Runway (@runwayml)",
+    "observed_title": "Rules of Horse (2:07), original Runway X short film, 2026-08-27",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 16166857,
+    "duration_seconds": 127.424,
+    "sha256": "f97557e274ca05475a9905c5d0d0dc3411aa17e8536ff518037a8b27361e5e14",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Runway original X post; reuse permission not verified; editorial excerpt only pending clearance",
+    "asset": "13-rules-of-horse-x",
+    "used": true
+  },
+  {
+    "page_url": "https://x.com/Google/status/2061567260104311275",
+    "observed_author": "Google (@Google)",
+    "observed_title": "TPU Training Day: practical puppet plus AI filmmaking process (original X post, 2026)",
+    "status": "downloaded_and_decode_verified",
+    "route": "yt-dlp",
+    "size_bytes": 39746835,
+    "duration_seconds": 178.444933,
+    "sha256": "29560bd0f026afe16478a114a8648c183656fdfcd515266f998f6f8ab9d4a81d",
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920
+      }
+    ],
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "reuse_permission": "Official Google X post; reuse permission not verified; editorial excerpt only pending clearance",
+    "asset": "15b-google-tpu-training-day-1080",
+    "used": true
+  }
+]

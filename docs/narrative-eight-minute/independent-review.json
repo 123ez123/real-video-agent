@@ -1,0 +1,75 @@
+{
+  "render_sha256": "1f0464fc33378e63ed245dbef4ce9688822a86809aa439c9f2290785e2a513e4",
+  "review_status": "pass",
+  "review_scope": "独立只读视觉与编辑性抽样复审；未改动成片输入或发布状态。",
+  "reviewed_artifacts": [
+    "rendered/review/contact-01.jpg",
+    "rendered/review/contact-02.jpg",
+    "rendered/review/contact-03.jpg",
+    "rendered/review/contact-04.jpg",
+    "rendered/review/contact-05.jpg",
+    "rendered/review/14.jpg",
+    "rendered/review/32.jpg",
+    "rendered/review/19.jpg",
+    "rendered/review/25.jpg",
+    "rendered/review/29.jpg",
+    "rendered/review/30.jpg",
+    "brief.json",
+    "script.json",
+    "edit-plan.json",
+    "rendered/timeline.json",
+    "rendered/chapters.json",
+    "rendered/qa.json"
+  ],
+  "findings": [
+    {
+      "severity": "clear",
+      "evidence": "成片哈希与委托值一致；QA记录全片解码通过、472.47秒、81镜头。",
+      "assessment": "成片身份和基本交付检查相符；仅作为校验，不替代内容审阅。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "00:00–约01:07（contact-01）、01:07–约02:11（contact-02）及后续各章节contact；画面持续使用AI生成短片/虚构作品标识和片名/作者署名。",
+      "assessment": "影像作为案例而非现实事件的整体语境清楚。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "满幅帧14.jpg（C14，约110.25秒）：Runway / Last Night署名、AI生成短片/非真实事件标识可读；夜景二人镜头与“删掉它会少交代什么/感受”的讨论匹配。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "满幅帧19.jpg（约146.05秒）：Reddit原帖署名Agreeable-Problem989，来源注明“原帖文字报告·未独立复现”；旁白限定为作者个人经验。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "满幅帧25.jpg（约190.38秒）：Reddit原帖署名ExcellentRaspberry81，截图与“没用那份预览/试了长提示词”旁白相符；画面明确标为个人报告、未独立复现，紧接旁白也指出不能据此推出分镜没用。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "contact-04，ANCESTRA画面标Google DeepMind / ANCESTRA与“官方混合制作幕后·2025”；叙述明确指出是实拍与AI结合的大团队项目，未把它说成个人独立制作证据。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "满幅帧32.jpg（约245.95秒）：Google / TPU Training Day画面注明“官方幕后·实拍木偶与AI结合”；视觉标签避免把实物布景误标为纯生成。"
+    },
+    {
+      "severity": "minor",
+      "evidence": "满幅帧29.jpg、30.jpg（分别约219.85秒、227.63秒；ANCESTRA source interval）：可见偏抽象的3D模型及大片低信息红色生成画面；来源角标正确，但这一段与其它具体幕后镜头相比辨识度弱。",
+      "recommendation": "可保留为模型运动/生成示例；若还要润色，缩短最空的红色生成段或优先换更能看清镜头运动的对照帧。本项不构成阻塞。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "script clauses 8、12–14、20–22、26–30、33–39、45–53使用“打个比方/假设/我会/比如/如果”等语气；没有包装成作者亲测的模型能力结论。案例统计段同时说明页面未披露完整工时、重试和准备时间。",
+      "assessment": "事实陈述与建议/假设的边界表达得当。"
+    },
+    {
+      "severity": "clear",
+      "evidence": "review/contact-01–05及指定满幅帧：标题、章节标识、来源署名和字幕未见越界或明显遮挡主要主体；两个社区原帖的长文本以可读页面证据呈现，核心摘要在大标题/字幕重复。"
+    }
+  ],
+  "limitations": [
+    "只审核了contact sheets和指定抽样帧，没有连续播放审片，因此不对所有转场、运动连续性或逐帧画面作保证。",
+    "未进行主观音频聆听；QA中的音频检查是技术检查，不构成听感确认。",
+    "未独立审计运动连续性；仅检查抽样静帧，运动表现不在本次审阅结论范围内。"
+  ]
+}
