@@ -15,6 +15,7 @@ from . import episode
 from .download_support import digest, write_json, media_identity_matches
 from .minute_pipeline import render, run
 from .minute_voice import prepare
+from .fish_voice import FishVoiceError
 
 
 def read(path):
@@ -230,6 +231,12 @@ def advance(project):
                     state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
                 asyncio.run(prepare(root,allow_free_online=True))
                 episode.match(root)
+            except FishVoiceError as exc:
+                issue=dict(stage='voice',provider='fish',category=exc.category,
+                           retryable=exc.retryable,message=str(exc))
+                write_json(root/'research/voice-failure.json',issue)
+                state['repair_issues']=[issue];state['stage']='repair'
+                save(root,state,'voice_rejected',**issue);continue
             except (ValueError,KeyError,FileNotFoundError) as exc:
                 gaps=root/'research/gaps.json'
                 if 'visual gaps' in str(exc) and gaps.exists():return replenish(root,state,read(gaps))

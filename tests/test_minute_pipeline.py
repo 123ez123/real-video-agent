@@ -27,3 +27,31 @@ def test_subtitles_use_provider_word_times_after_silence(tmp_path):
     rows=subtitles(timing,tmp_path)
     assert [(r['start'],r['end']) for r in rows]==[(.4,1.2),(3,4.6)]
     assert '00:00:03,000 --> 00:00:04,600' in (tmp_path/'subtitles.srt').read_text(encoding='utf-8')
+
+
+def test_fish_subtitles_keep_punctuation_with_measured_words(tmp_path):
+    text='「先看。」！？  再做。'
+    timing=dict(provider='fish',clauses=[dict(text=text,start=0,end=5,words=[
+        dict(char_start=1,char_end=3,start=.4,end=1.2),
+        dict(char_start=9,char_end=11,start=3,end=4.6)]),
+        dict(text='！？   ',start=5,end=6,words=[])])
+    rows=subtitles(timing,tmp_path,limit=4)
+    assert rows==[dict(text='「先看。」！？',start=.4,end=1.2),dict(text='再做。',start=3,end=4.6)]
+    assert '00:00:03,000 --> 00:00:04,600\n再做。' in (tmp_path/'subtitles.srt').read_text(encoding='utf-8')
+
+
+def test_fish_subtitles_never_split_a_measured_word_to_fit_caption_limit(tmp_path):
+    timing=dict(provider='fish',clauses=[dict(text='看Seedance。',start=0,end=5,words=[
+        dict(char_start=0,char_end=1,start=.4,end=1.2),
+        dict(char_start=1,char_end=9,start=1.4,end=4.6)])])
+    rows=subtitles(timing,tmp_path,limit=4)
+    assert rows==[dict(text='看Seedance。',start=.4,end=4.6)]
+
+
+@pytest.mark.parametrize('words',[[],[dict(char_start=0,char_end=1,start=.4,end=1.2)],
+                                  [dict(char_start=0,char_end=2,start=1.2,end=.4)]])
+def test_fish_subtitles_reject_missing_or_invalid_spoken_timestamps(tmp_path,words):
+    timing=dict(provider='fish',clauses=[dict(text='先看。',start=0,end=5,words=words)])
+    with pytest.raises(ValueError,match='Fish subtitle .*timestamps'):
+        subtitles(timing,tmp_path)
+    assert not (tmp_path/'subtitles.srt').exists()

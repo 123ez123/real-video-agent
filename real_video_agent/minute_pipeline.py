@@ -12,11 +12,13 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from .download_support import digest, write_json
+from .fish_voice import _text_units
 from .minute_voice import prepare, write_wav
 
 BG='#101113';WHITE='#f1f2ed';MUTED='#a5a8a5';ACCENT='#d1fe17';TEAL='#d1fe17'
@@ -227,6 +229,52 @@ def caption_chunks(text_value,limit=19):
     return result
 
 
+def fish_caption_rows(clause,limit):
+    """Keep measured words intact when placing caption breaks."""
+    text=clause['text']
+    _,spoken_offsets=_text_units(text)
+    if not spoken_offsets:
+        return []
+    words=clause.get('words',[])
+    covered=set()
+    previous_char=0
+    previous_time=clause['start']
+    for word in words:
+        char_start,char_end=word['char_start'],word['char_end']
+        start,end=word['start'],word['end']
+        if not (previous_char<=char_start<char_end<=len(text) and previous_time<=start<end<=clause['end']):
+            raise ValueError('Fish subtitle has invalid word or character timestamps')
+        covered.update(range(char_start,char_end))
+        previous_char,previous_time=char_end,end
+    if not covered.issuperset(spoken_offsets):
+        raise ValueError('Fish subtitle is missing timestamps for spoken text')
+
+    rows=[];part_start=0;candidate_end=0;word_index=0
+    for part in caption_chunks(text,limit):
+        candidate_end+=len(part)
+        if candidate_end<=part_start:
+            continue
+        part_end=candidate_end
+        first_word=word_index
+        while word_index<len(words) and words[word_index]['char_start']<part_end:
+            part_end=max(part_end,words[word_index]['char_end'])
+            word_index+=1
+        if first_word<word_index:
+            while part_end<len(text) and unicodedata.category(text[part_end]) in ('Pe','Pf'):
+                part_end+=1
+            rows.append(dict(start=words[first_word]['start'],end=words[word_index-1]['end'],
+                             text=text[part_start:part_end]))
+        elif rows:
+            if word_index<len(words):
+                part_end=next((index for index in range(part_start,part_end)
+                               if unicodedata.category(text[index]) in ('Ps','Pi')),part_end)
+            rows[-1]['text']+=text[part_start:part_end]
+        else:
+            continue
+        part_start=part_end
+    return rows
+
+
 def capture_plane(shot):
     """Opaque evidence plane, inset so a 3% push never crops original text.
 
@@ -313,6 +361,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''
     events=[];rows=[]
     for c in timing['clauses']:
+        if timing.get('provider')=='fish':
+            for row in fish_caption_rows(c,limit):
+                if rows and row['start']<rows[-1]['end']:
+                    raise ValueError('Fish subtitle timestamps overlap')
+                row['text']=row['text'].strip().replace('\\','').replace('{','').replace('}','')
+                rows.append(row)
+            continue
         parts=caption_chunks(c['text'],limit);count=sum(map(len,parts));start=c['start'];cursor=0
         for part in parts:
             end=start+(c['end']-c['start'])*len(part)/count

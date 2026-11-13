@@ -6,15 +6,18 @@ import asyncio
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 import wave
 
 import numpy as np
 
 from .download_support import digest, write_json
+from . import fish_voice
 
 
 # These are bounded delivery controls supported by the free provider, not
@@ -35,7 +38,13 @@ def resolve_prosody(script):
     texts=script['clauses']
     if not texts or any(not isinstance(t,str) or not t.strip() for t in texts):
         raise ValueError('Voice needs nonempty narration clauses')
-    if profile=='legacy':
+    provider=script.get('voice_provider','edge-tts')
+    if provider not in ('edge-tts','fish'):
+        raise ValueError('Voice provider must be edge-tts or fish')
+    fish=provider=='fish'
+    if fish:
+        fish_voice.voice_options(script)
+    if profile=='legacy' and not fish:
         if 'prosody' in script:raise ValueError('Per-clause prosody requires expressive_natural')
         return [dict(intent='legacy',rate=script['rate'],pitch=script.get('pitch','+0Hz'),
                      gap_seconds=script.get('gap_seconds',.12)) for _ in texts]
@@ -47,17 +56,23 @@ def resolve_prosody(script):
         default='hook' if index==0 else 'verdict' if index==len(texts)-1 else 'evidence'
         entry=supplied[index] if supplied is not None else default
         if isinstance(entry,str):entry={'intent':entry}
-        if not isinstance(entry,dict) or set(entry)-{'intent','rate','pitch','gap_seconds'}:
-            raise ValueError('Prosody entry needs intent and optional rate, pitch, gap_seconds')
+        fields={'intent','emphasis','gap_seconds'} if fish else {'intent','rate','pitch','gap_seconds'}
+        if not isinstance(entry,dict) or set(entry)-fields:
+            raise ValueError(f'Prosody entry has unsupported fields for {provider}')
         intent=entry.get('intent',default)
         if not isinstance(intent,str) or intent not in NATURAL_PROSODY:raise ValueError(f'Unknown prosody intent: {intent}')
-        row=dict(intent=intent,**NATURAL_PROSODY[intent]);row.update(entry)
-        rate=re.fullmatch(r'\+(\d+)%',str(row['rate']))
-        pitch=re.fullmatch(r'\+(\d+)Hz',str(row['pitch']))
-        if not rate or not 6<=int(rate[1])<=14:
-            raise ValueError('Natural voice rate must be +6% through +14%')
-        if not pitch or not 0<=int(pitch[1])<=3:
-            raise ValueError('Natural voice pitch must be +0Hz through +3Hz')
+        if fish:
+            row=dict(intent=intent, style=fish_voice.STYLES[intent], speed=1.0,
+                     gap_seconds=NATURAL_PROSODY[intent]['gap_seconds'])
+            row.update(entry)
+        else:
+            row=dict(intent=intent,**NATURAL_PROSODY[intent]);row.update(entry)
+            rate=re.fullmatch(r'\+(\d+)%',str(row['rate']))
+            pitch=re.fullmatch(r'\+(\d+)Hz',str(row['pitch']))
+            if not rate or not 6<=int(rate[1])<=14:
+                raise ValueError('Natural voice rate must be +6% through +14%')
+            if not pitch or not 0<=int(pitch[1])<=3:
+                raise ValueError('Natural voice pitch must be +0Hz through +3Hz')
         gap=row['gap_seconds']
         if isinstance(gap,bool) or not isinstance(gap,(int,float)) or not math.isfinite(gap) or not .10<=gap<=.22:
             raise ValueError('Natural voice gap must be 0.10 through 0.22 seconds')
@@ -67,6 +82,8 @@ def resolve_prosody(script):
 
 def synthesis_config(script, text, delivery):
     """Only synthesis-affecting controls enter the audio cache identity."""
+    if script.get('voice_provider')=='fish':
+        return fish_voice.synthesis_config(script,text,delivery)
     return dict(text=text,voice=script['voice'],rate=delivery['rate'],pitch=delivery['pitch'],provider='edge-tts')
 
 
@@ -114,7 +131,11 @@ def retiming_plan(script, raw_seconds):
                     tail_padding_seconds=0,total_duration_seconds=total,
                     end_hold_seconds=total-.35-raw_seconds)
     target=58.6
-    if script.get('voice_profile')=='expressive_natural':
+    if script.get('voice_provider')=='fish':
+        ratio=1.0
+        if not 56<=raw_seconds<=target:
+            raise ValueError(f'Fish narration at normal speed is {raw_seconds:.3f}s; revise the narration to fit 56.0..{target:.1f}s')
+    elif script.get('voice_profile')=='expressive_natural':
         ratio=max(1.0,raw_seconds/target)
         if raw_seconds<56 or ratio>1.03:
             action='expand the evidence-bound narration' if raw_seconds<56 else 'shorten the narration'
@@ -146,44 +167,81 @@ def write_wav(path,samples):
         f.writeframes((np.clip(samples,-.999,.999)*32767).astype('<i2').tobytes())
 
 
+def write_audio(path, audio):
+    fd, temporary=tempfile.mkstemp(prefix='.voice-',dir=path.parent)
+    try:
+        with os.fdopen(fd,'wb') as stream:
+            stream.write(audio)
+        os.replace(temporary,path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
 async def prepare(project, *, allow_free_online=False):
     if not allow_free_online: raise ValueError('This voice route requires explicit free-online selection')
-    import edge_tts
     project=Path(project).resolve(); script=json.loads((project/'script.json').read_text(encoding='utf-8'))
     delivery=resolve_prosody(script);assembly=resolve_timing(script)
+    fish=script.get('voice_provider')=='fish'
+    configs=[synthesis_config(script,text,prosody) for text,prosody in zip(script['clauses'],delivery)]
+    if not fish:
+        import edge_tts
     out=project/'voice';out.mkdir(exist_ok=True)
     chunks=[];clauses=[];pause_windows=[];position=0
-    for index,text in enumerate(script['clauses']):
-        prosody=delivery[index];config=synthesis_config(script,text,prosody)
+    for index,config in enumerate(configs):
+        text=config['text'];prosody=delivery[index]
         identity=synthesis_identity(config)
-        mp3=out/f'{index:03}.mp3';wav=out/f'{index:03}.wav';record=out/f'{index:03}.json'
+        encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
+        wav=out/f'{index:03}.wav';record=out/f'{index:03}.json'
         prior=json.loads(record.read_text(encoding='utf-8')) if record.exists() else {}
-        if not (mp3.exists() and prior.get('identity')==identity and prior.get('sha256')==digest(mp3)):
-            stream=edge_tts.Communicate(text,voice=config['voice'],rate=config['rate'],pitch=config['pitch'],boundary='WordBoundary')
-            boundaries=[]
-            with mp3.open('wb') as f:
-                async for chunk in stream.stream():
-                    if chunk['type']=='audio':f.write(chunk['data'])
-                    elif chunk['type']=='WordBoundary':boundaries.append(chunk)
-            write_json(record,{'identity':identity,'config':config,'sha256':digest(mp3),'boundaries':boundaries})
-        command(['ffmpeg','-v','error','-y','-i',mp3,'-ac','1','-ar','48000','-c:a','pcm_s16le',wav])
+        cached=encoded.exists() and prior.get('identity')==identity and prior.get('sha256')==digest(encoded)
+        if cached and fish:
+            cached=bool(prior.get('boundaries')) and prior.get('boundaries_sha256')==synthesis_identity(prior['boundaries'])
+        if not cached:
+            if fish:
+                try:
+                    audio,boundaries=await asyncio.to_thread(fish_voice.synthesize,config)
+                except fish_voice.FishVoiceError as exc:
+                    raise fish_voice.FishVoiceError(exc.category,f'Clause {index+1}: {exc.detail}',
+                                                    retryable=exc.retryable,retry_after=exc.retry_after) from None
+                write_audio(encoded,audio)
+            else:
+                stream=edge_tts.Communicate(text,voice=config['voice'],rate=config['rate'],pitch=config['pitch'],boundary='WordBoundary')
+                boundaries=[]
+                with encoded.open('wb') as f:
+                    async for chunk in stream.stream():
+                        if chunk['type']=='audio':f.write(chunk['data'])
+                        elif chunk['type']=='WordBoundary':boundaries.append(chunk)
+            prior={'identity':identity,'config':config,'sha256':digest(encoded),'boundaries':boundaries}
+            if fish:
+                prior['boundaries_sha256']=synthesis_identity(boundaries)
+            write_json(record,prior)
+        command(['ffmpeg','-v','error','-y','-i',encoded,'-ac','1','-ar','48000','-c:a','pcm_s16le',wav])
         samples=read_wav(wav)
         envelope=np.array([np.sqrt(np.mean(samples[i:i+480]**2)) for i in range(0,len(samples),480)])
+        if not len(envelope):raise ValueError('TTS returned empty audio')
         active=np.where(envelope>max(.002,float(envelope.max())*.018))[0]
         if not len(active):raise ValueError('TTS returned silence')
-        natural=script.get('voice_profile')=='expressive_natural'
+        natural=fish or script.get('voice_profile')=='expressive_natural'
         trim_start=max(0,(int(active[0])-(6 if natural else 4))*480)
-        samples=samples[trim_start:min(len(samples),(int(active[-1])+(9 if natural else 6))*480)]
+        trim_end=(int(active[-1])+(9 if natural else 6))*480
+        if fish:
+            first,last=prior['boundaries'][0],prior['boundaries'][-1]
+            trim_start=min(trim_start,math.floor(first['offset']*48000/1e7))
+            trim_end=max(trim_end,math.ceil((last['offset']+last['duration'])*48000/1e7))
+        samples=samples[trim_start:min(len(samples),trim_end)]
         length=len(samples)/48000
-        metadata=json.loads(record.read_text(encoding='utf-8'))
         words=[];cursor=0
-        for word in metadata['boundaries']:
-            at=text.find(word['text'],cursor)
-            if at<0:raise ValueError('TTS word metadata does not match script')
+        for word in prior['boundaries']:
+            at=word['char_start'] if fish else text.find(word['text'],cursor)
+            if at<cursor or text[at:at+len(word['text'])]!=word['text']:
+                raise ValueError('TTS word metadata does not match script')
             cursor=at+len(word['text'])
+            word_start=max(0,word['offset']/1e7-trim_start/48000)
+            word_end=min(length,(word['offset']+word['duration'])/1e7-trim_start/48000)
+            if fish and word_end<=word_start:
+                raise fish_voice.FishVoiceError('alignment','Timestamp falls outside the assembled audio')
             words.append({'text':word['text'],'char_start':at,'char_end':cursor,
-                          'raw_start':position+max(0,word['offset']/1e7-trim_start/48000),
-                          'raw_end':position+min(length,(word['offset']+word['duration'])/1e7-trim_start/48000)})
+                          'raw_start':position+word_start,'raw_end':position+word_end})
         gap=prosody['gap_seconds']
         if (natural or assembly['mode']=='natural') and index==len(script['clauses'])-1:gap=0
         if assembly['mode']=='natural':gap=round(gap*48000)/48000
@@ -205,9 +263,12 @@ async def prepare(project, *, allow_free_online=False):
             chunks.append(np.zeros(pause_frames*1600,dtype=np.float32));position+=pause
         print(f'voice {index+1}/{len(script["clauses"])}: {length:.2f}s',flush=True)
     raw=out/'narration-raw.wav';write_wav(raw,np.concatenate(chunks))
+    voice_info=(dict(provider='fish',model=configs[0]['model'],voice=configs[0]['voice'],rate=1.0) if fish else
+                dict(provider='edge-tts free online',voice=script['voice'],
+                     rate='per-clause' if script.get('voice_profile')=='expressive_natural' else script['rate']))
     write_json(out/'delivery-review.json',dict(voice_profile=script.get('voice_profile','legacy'),timing_mode=assembly['mode'],raw_seconds=position,
         clauses=[{k:c[k] for k in ('index','raw_seconds','delivery','applied_gap_seconds','inserted_pause_seconds','alignment_gap_seconds')} for c in clauses],
-        pause_windows=pause_windows,
+        pause_windows=pause_windows,**voice_info,
         subjective_listening_verified=False))
     retiming=retiming_plan(script,position);target=retiming['target_seconds'];ratio=retiming['tempo_ratio']
     final=out/'narration.wav'
@@ -215,6 +276,9 @@ async def prepare(project, *, allow_free_online=False):
         # Preserve exact PCM boundaries and genuinely silent original-audio
         # windows; even atempo=1 need not be applied to an unretimed track.
         shutil.copyfile(raw,final)
+    elif fish:
+        padding=np.zeros(round(retiming['tail_padding_seconds']*48000),dtype=np.float32)
+        write_wav(final,np.concatenate([*chunks,padding]))
     else:
         command(['ffmpeg','-v','error','-y','-i',raw,'-af',f'atempo={ratio:.9f},apad,atrim=duration={target}','-ac','1','-ar','48000',final])
     for clause in clauses:
@@ -225,8 +289,7 @@ async def prepare(project, *, allow_free_online=False):
             word['end']=.35+word['raw_end']/ratio
     for window in pause_windows:
         window.update(start=.35+window['raw_start']/ratio,end=.35+window['raw_end']/ratio,duration=window['duration']/ratio)
-    report={'provider':'edge-tts free online','voice':script['voice'],
-            'rate':'per-clause' if script.get('voice_profile')=='expressive_natural' else script['rate'],'raw_seconds':position,
+    report={**voice_info,'raw_seconds':position,
             'voice_profile':script.get('voice_profile','legacy'),'retiming':retiming,'timing_mode':assembly['mode'],
             'tempo_ratio':ratio,'target_speech_seconds':target,'start_offset':.35,'clauses':clauses,
             'raw_speech_seconds':sum(c['raw_seconds'] for c in clauses),
@@ -235,7 +298,9 @@ async def prepare(project, *, allow_free_online=False):
             'inserted_pause_seconds':sum(w['duration'] for w in pause_windows),
             'pause_windows':pause_windows,'speech_windows':[dict(clause_index=c['index'],start=c['start'],end=c['end']) for c in clauses],
             'total_duration_seconds':retiming['total_duration_seconds'],
-            'timing_method':'TTS WordBoundary metadata, adjusted for measured silence trim and global tempo; not human listening or independent forced alignment',
+            'timing_method':('Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. '
+                             'Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.' if fish else
+                             'TTS WordBoundary metadata, adjusted for measured silence trim and global tempo; not human listening or independent forced alignment'),
             'subjective_listening_verified':False,'sha256':digest(final)}
     write_json(out/'timing.json',report)
     return report

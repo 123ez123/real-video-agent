@@ -139,6 +139,23 @@ def test_compile_rejection_returns_actual_reason(tmp_path,monkeypatch):
     assert 'Original post' in s['pending']['payload']['issues'][0]['message']
 
 
+@pytest.mark.parametrize(('category','retryable'),[('rate_limit',True),('credentials',False),('alignment',False)])
+def test_fish_failure_is_preserved_as_repair_without_paid_fallback(tmp_path,monkeypatch,category,retryable):
+    from real_video_agent.fish_voice import FishVoiceError
+    begin(tmp_path);stage(tmp_path,'compile')
+    monkeypatch.setattr(flow.episode,'compile_brief',lambda r:None)
+    async def failure(*args,**kwargs):
+        raise FishVoiceError(category,'sanitized failure',retryable=retryable)
+    monkeypatch.setattr(flow,'prepare',failure)
+    monkeypatch.setattr(flow.episode,'match',lambda r:pytest.fail('Cannot match failed speech'))
+    monkeypatch.setattr(flow,'render',lambda r:pytest.fail('Cannot render failed speech'))
+    state=flow.advance(tmp_path)
+    assert state['pending']['kind']=='repair'
+    issue=state['pending']['payload']['issues'][0]
+    assert issue['category']==category and issue['retryable']==retryable
+    assert flow.read(tmp_path/'research/voice-failure.json')==issue
+
+
 def test_document_keeps_source_hash_and_reading_budget(tmp_path):
     p=tmp_path/'screen.png';p.write_bytes(b'screenshot fixture')
     shot=dict(kind='document',duration=5,community_capture=dict(path=str(p),sha256=digest(p)))

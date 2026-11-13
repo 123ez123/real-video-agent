@@ -175,11 +175,20 @@ def compile_brief(project):
             validate_capture(root,evidence[sid])
     from .claim_attribution import validate_attribution
     write_json(root/'research/attribution-check.json',validate_attribution(root,brief,evidence,required=config.get('require_attribution_checks',False)))
-    script={k:config[k] for k in ('voice','rate','pitch','gap_seconds')}
+    provider=config.get('voice_provider','edge-tts')
+    if provider not in ('edge-tts','fish'):
+        raise ValueError('Voice provider must be edge-tts or fish')
+    if provider=='fish':
+        from .fish_voice import voice_options
+        model,voice_id=voice_options(config)
+        script=dict(voice_provider=provider,fish_model=model,fish_voice_id=voice_id)
+    else:
+        script={k:config[k] for k in ('voice','rate','pitch','gap_seconds')}
+        if 'voice_provider' in config:script['voice_provider']=provider
     if config.get('voice_profile'):
         script['voice_profile']=config['voice_profile']
-        if config['voice_profile']=='expressive_natural':
-            script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
+    if provider=='fish' or config.get('voice_profile')=='expressive_natural':
+        script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
     if config.get('timing_mode')=='natural':
         script.update(timing_mode='natural',pauses_after=[b.get('original_after',{}).get('duration',0) for b in beats],max_duration_seconds=config.get('max_duration_seconds',180),end_hold_seconds=config.get('end_hold_seconds',.5))
     script.update(title=brief['title'],clauses=[b['text'] for b in beats],source_pages=[e['url'] for e in evidence.values()],
