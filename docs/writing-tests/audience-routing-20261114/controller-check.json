@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "path": "initial_research",
+      "kind": "research",
+      "contract_delivered": true
+    },
+    {
+      "path": "failed_selection_research_retry",
+      "kind": "research",
+      "contract_delivered": true
+    },
+    {
+      "path": "draft_dispatch_from_fixture_state",
+      "kind": "draft",
+      "contract_delivered": true,
+      "duration_contract_preserved": true
+    },
+    {
+      "path": "supplement_dispatch",
+      "kind": "supplement",
+      "contract_delivered": true,
+      "original_payload_not_mutated": true
+    },
+    {
+      "path": "repair_dispatch",
+      "kind": "repair",
+      "contract_delivered": true,
+      "original_payload_not_mutated": true
+    }
+  ],
+  "previous_script_unchanged": true,
+  "previous_script_sha256": "bdb5c141e9de2d841db47728b0442fd777b3806e11761679fb79dd767a2f7a5a",
+  "tests": "78 passed before; 78 passed after",
+  "skill_quality_check": "passed",
+  "semantic_behavior_evidence": "host dry-run only; not independent model replay",
+  "network_or_paid_model_called": false,
+  "media_generated": false
+}
