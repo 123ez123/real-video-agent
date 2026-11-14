@@ -1,0 +1,74 @@
+[
+  {
+    "name": "aihot-latest",
+    "url": "https://aihot.news/api/v1/agent/latest",
+    "retrieved_at": "2026-11-14T14:10:47.130771+00:00",
+    "status": 200,
+    "bytes": 7992,
+    "sha256": "3eaa66e292747a361f5d0bf421b99e0de7b340186415075990fff3b7c39b2309"
+  },
+  {
+    "name": "aihot-search",
+    "url": "https://aihot.news/api/v1/agent/search?q=AI%20%E8%A7%86%E9%A2%91%20%E5%88%9B%E4%BD%9C%E8%80%85%20%E6%94%B6%E5%85%A5",
+    "retrieved_at": "2026-11-14T14:10:47.131499+00:00",
+    "status": 200,
+    "bytes": 1746,
+    "sha256": "080dbc218a466e58c903da98a43db80fe3cee4070f5e0f2366fa829b422c0ff6"
+  },
+  {
+    "name": "podcast278",
+    "url": "https://www.xiaoyuzhoufm.com/episode/6af316b6b4a4e20202f7cbd2",
+    "retrieved_at": "2026-11-14T14:10:47.132050+00:00",
+    "status": 200,
+    "bytes": 196937,
+    "sha256": "22dc7f5ebbe9dacb2367cd97ec44a744fd51e1c07b4439ba78afb2e2faea8587"
+  },
+  {
+    "name": "podcast267",
+    "url": "https://www.xiaoyuzhoufm.com/episode/6a1d9e487460cabdeb597a29",
+    "retrieved_at": "2026-11-14T14:10:47.132248+00:00",
+    "status": 200,
+    "bytes": 181126,
+    "sha256": "40ab6bc6cab54848b1d8c2543d15be0d58de81f561b6745a709a7b1052528030"
+  },
+  {
+    "name": "mav-interview",
+    "url": "https://www.aol.ca/articles/left-college-ai-content-creator-093101000.html",
+    "retrieved_at": "2026-11-14T14:10:47.306305+00:00",
+    "status": 200,
+    "bytes": 493876,
+    "sha256": "7c6fbc6075e696ac742fd2cfdceee823a1c902d2794bc2c3eef5c6bb0fc53ed5"
+  },
+  {
+    "name": "mav-about",
+    "url": "https://mavgpt.ai/about",
+    "retrieved_at": "2026-11-14T14:10:47.477570+00:00",
+    "status": 200,
+    "bytes": 131058,
+    "sha256": "fb90232554b73c4aa0b65515771bcc954c8ebfe29aaacbeb827aa50cec017ad1"
+  },
+  {
+    "name": "mav-resources",
+    "url": "https://mavgpt.ai/resources",
+    "retrieved_at": "2026-11-14T14:10:47.478947+00:00",
+    "status": 200,
+    "bytes": 53845,
+    "sha256": "c9d6078cf6097ed130b1048b0c4979c1eb8fd839c3a158c952c58d85e567bf36"
+  },
+  {
+    "name": "youtube-policy",
+    "url": "https://support.google.com/youtube/answer/1311392?hl=zh-Hans",
+    "retrieved_at": "2026-11-14T14:10:48.232025+00:00",
+    "status": 200,
+    "bytes": 1668891,
+    "sha256": "62192dd67cb95fe5689a3bd72b548684922e5e84df1716bd180fc7bee3d01ed1"
+  },
+  {
+    "name": "pj-process",
+    "url": "https://pjace.beehiiv.com/p/oops-we-started-the-next-trend-7160f3eff5d53162",
+    "retrieved_at": "2026-11-14T14:10:48.973540+00:00",
+    "status": 200,
+    "bytes": 321389,
+    "sha256": "b29b50385e723376bd07ea6ab469cb0f0f716be8c4d1b7ca100966a264a640fe"
+  }
+]

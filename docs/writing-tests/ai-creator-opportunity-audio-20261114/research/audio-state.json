@@ -1,0 +1,24 @@
+{
+  "status": "awaiting_user_listening_review",
+  "seconds": 278.48435416666666,
+  "mp3_bytes": 4412924,
+  "mp3_sha256": "18ca5176598d2fd91073034e31155ecf64ec9dbb70dc09206212b255ad7a65b2",
+  "wav_sha256": "2974786d9f478c82475951b92a29eba4c6279d2c17c818482c22347e51d77bfb",
+  "tempo_ratio": 1.0,
+  "full_mp3_decode": "passed",
+  "peak_sample": 31815,
+  "clipped_samples": 0,
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "inputs": {
+    "episode.json": "f9684d7f208be76101ecca4ca2900e4ede3d07117d52dcb946f912c4005dbf4c",
+    "brief.json": "6bd0f4c0c5184c96a6fd722a529ab0bbdd7d8c09343cfdf07785fa12618b869a",
+    "research/evidence.json": "688de01e572953fe610d7eec347da0652457b7251fd45132da3bb026c37f8ed7",
+    "research/audience-questions.md": "58fe1769ee88fe5fd93c7a68d8cc5be18710fa4c5cf827059917ff7c5a9afae6",
+    "research/fact-check.md": "7d378228c37d9dc95f0955158aaa8b80bbe72cb8f11a25554ff61cbf91de73e7",
+    "research/editorial-review.md": "89635c6cb3add5d68a1e6469713c39cb5de1a22fc26f5d80e5eb5a6522c3838c",
+    "script.json": "b8c7a5d29837fb795747bb75b525808866d0787847182d2502d81a3b076a6858"
+  },
+  "audio_file": "D:\\自动自媒体\\real-video-agent-runs\\ai-creator-opportunity-audio-20261114\\delivery\\narration.mp3",
+  "editorial_checks": "Host semantic review plus machine binding checks"
+}

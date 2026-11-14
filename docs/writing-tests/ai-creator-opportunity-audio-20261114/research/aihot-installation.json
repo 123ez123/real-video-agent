@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-14",
+  "method": "Native Windows verified manifest download; no Bash available",
+  "path": "C:/Users/liurongyi/.codex/skills/aihot",
+  "files_verified": [
+    "SKILL.md",
+    "LICENSE",
+    "agents/openai.yaml"
+  ],
+  "actor_configured": true,
+  "actor_value_archived": false,
+  "command_environment_api_check": "HTTP 200",
+  "new_session_required_for_current_use": false,
+  "next_turn_discovery": "Expected per skill-installer guidance; discovery refresh not yet independently tested",
+  "scope": "Research discovery only; no private content sent",
+  "package_sha256": {
+    "SKILL.md": "dfa82adb48d5f1959485b41eeb7b3be0a2d5c7217c9cc815349353932b629630",
+    "LICENSE": "0fa36ff9f01aaa76bce32e5ebe7aa131efb315d1505822e7c11010855f218658",
+    "agents/openai.yaml": "a97af9c1f363c97ef4adced3d475516c3c9c98224d31b121f10ccb113fd7fa76"
+  }
+}

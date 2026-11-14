@@ -1,0 +1,12 @@
+{
+  "reviewer": "当前宿主Agent文本自审，非独立审核/音频听审",
+  "inputs": {
+    "episode.json": "f9684d7f208be76101ecca4ca2900e4ede3d07117d52dcb946f912c4005dbf4c",
+    "brief.json": "6bd0f4c0c5184c96a6fd722a529ab0bbdd7d8c09343cfdf07785fa12618b869a",
+    "research/evidence.json": "688de01e572953fe610d7eec347da0652457b7251fd45132da3bb026c37f8ed7",
+    "research/audience-questions.md": "58fe1769ee88fe5fd93c7a68d8cc5be18710fa4c5cf827059917ff7c5a9afae6",
+    "research/fact-check.md": "7d378228c37d9dc95f0955158aaa8b80bbe72cb8f11a25554ff61cbf91de73e7",
+    "research/editorial-review.md": "89635c6cb3add5d68a1e6469713c39cb5de1a22fc26f5d80e5eb5a6522c3838c"
+  },
+  "scope": "Host text review recorded; not independent or audio listening approval"
+}

@@ -1,0 +1,50 @@
+{
+  "podcast": {
+    "url": "https://www.xiaoyuzhoufm.com/episode/6af316b6b4a4e20202f7cbd2",
+    "author": "乱翻书 / 潘乱与小果哥哥",
+    "date": "2026-11-10",
+    "role": "原作者节目说明与可见评论；收入为自报，亲属访谈，无流水审计"
+  },
+  "podcast_old": {
+    "url": "https://www.xiaoyuzhoufm.com/episode/6a1d9e487460cabdeb597a29",
+    "author": "乱翻书",
+    "date": "2026-06-02",
+    "role": "旧访谈制作过程与社区讨论，同一作者证据链"
+  },
+  "mav": {
+    "url": "https://www.aol.ca/articles/left-college-ai-content-creator-093101000.html",
+    "author": "Agnes Applegate / Business Insider，AOL转载",
+    "date": "2026-07-31",
+    "role": "署名采访；媒体声明核对收入财务资料，本宿主未亲见凭据"
+  },
+  "about": {
+    "url": "https://mavgpt.ai/about",
+    "author": "Maverick Maltin",
+    "date": "2026-11-14",
+    "role": "本人网站，商业利益披露；首次商单自报"
+  },
+  "resources": {
+    "url": "https://mavgpt.ai/resources",
+    "author": "Maverick Maltin",
+    "date": "2026-11-14",
+    "role": "实际查看内容目录，非全部功能实测"
+  },
+  "pj": {
+    "url": "https://pjace.beehiiv.com/p/oops-we-started-the-next-trend-7160f3eff5d53162",
+    "author": "PJ Accetturo",
+    "date": "2025-07-14",
+    "role": "历史品牌项目制作自述，未用未披露金额证明利润；本稿店铺例子为EZ建议"
+  },
+  "policy": {
+    "url": "https://support.google.com/youtube/answer/1311392?hl=zh-Hans",
+    "author": "YouTube帮助",
+    "date": "2026-11-14",
+    "role": "当前规则核查；只适用于YouTube"
+  },
+  "policy_qa": {
+    "url": "https://support.google.com/youtube/blog/356734251/response-to-creator-questions-about-ypp-policies-july-2025?hl=en-BJ",
+    "author": "Sarah / TeamYouTube",
+    "date": "2025-07-10",
+    "role": "官方说明AI使用本身不排除创收"
+  }
+}

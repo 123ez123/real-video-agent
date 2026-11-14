@@ -1,0 +1,469 @@
+{
+  "provider": "fish",
+  "model": "s2.1-pro-free",
+  "voice": "41aafb356afe4d46925ab37fbb588c79",
+  "rate": 1.0,
+  "raw_seconds": 278.48435416666666,
+  "voice_profile": "expressive_natural",
+  "retiming": {
+    "target_seconds": 278.48435416666666,
+    "tempo_ratio": 1.0,
+    "speech_seconds": 278.48435416666666,
+    "tail_padding_seconds": 0,
+    "total_duration_seconds": 278.8666666666667,
+    "end_hold_seconds": 0.032312499999989086
+  },
+  "timing_mode": "natural",
+  "tempo_ratio": 1.0,
+  "target_speech_seconds": 278.48435416666666,
+  "start_offset": 0.35,
+  "raw_speech_seconds": 275.22435416666667,
+  "regular_gap_seconds": 3.26,
+  "alignment_gap_seconds": 0,
+  "inserted_pause_seconds": 0,
+  "pause_windows": [],
+  "chapter_title_windows": [],
+  "chapter_title_seconds": 0,
+  "chapter_alignment_gap_seconds": 0,
+  "speech_windows": [
+    {
+      "clause_index": 0,
+      "start": 0.35,
+      "end": 13.4460625
+    },
+    {
+      "clause_index": 1,
+      "start": 13.6260625,
+      "end": 22.356770833333336
+    },
+    {
+      "clause_index": 2,
+      "start": 22.576770833333335,
+      "end": 35.858604166666666
+    },
+    {
+      "clause_index": 3,
+      "start": 36.038604166666666,
+      "end": 50.398604166666665
+    },
+    {
+      "clause_index": 4,
+      "start": 50.578604166666665,
+      "end": 66.4334375
+    },
+    {
+      "clause_index": 5,
+      "start": 66.6534375,
+      "end": 79.6101875
+    },
+    {
+      "clause_index": 6,
+      "start": 79.7901875,
+      "end": 96.74964583333333
+    },
+    {
+      "clause_index": 7,
+      "start": 96.92964583333334,
+      "end": 111.09383333333334
+    },
+    {
+      "clause_index": 8,
+      "start": 111.31383333333333,
+      "end": 128.33533333333335
+    },
+    {
+      "clause_index": 9,
+      "start": 128.51533333333333,
+      "end": 144.42289583333334
+    },
+    {
+      "clause_index": 10,
+      "start": 144.60289583333332,
+      "end": 162.98289583333332
+    },
+    {
+      "clause_index": 11,
+      "start": 163.16289583333332,
+      "end": 176.2728958333333
+    },
+    {
+      "clause_index": 12,
+      "start": 176.45289583333332,
+      "end": 193.53666666666666
+    },
+    {
+      "clause_index": 13,
+      "start": 193.75666666666663,
+      "end": 209.64954166666664
+    },
+    {
+      "clause_index": 14,
+      "start": 209.86954166666663,
+      "end": 227.17954166666664
+    },
+    {
+      "clause_index": 15,
+      "start": 227.35954166666664,
+      "end": 246.5152083333333
+    },
+    {
+      "clause_index": 16,
+      "start": 246.6952083333333,
+      "end": 261.9275
+    },
+    {
+      "clause_index": 17,
+      "start": 262.1075,
+      "end": 278.8343541666667
+    }
+  ],
+  "total_duration_seconds": 278.8666666666667,
+  "timing_method": "Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.",
+  "subjective_listening_verified": false,
+  "sha256": "2974786d9f478c82475951b92a29eba4c6279d2c17c818482c22347e51d77bfb",
+  "clauses": [
+    {
+      "index": 0,
+      "text": "一个人用 AI 做漫剧，自报半年拿到七位数收入。另一个人教普通人用 AI，第一笔商单，两条视频，二千四百美元。看到这种故事，最让人坐不住的，大概是：我现在进场，会不会只剩下给别人点赞的份儿？",
+      "raw_start": 0,
+      "raw_end": 13.0960625,
+      "raw_seconds": 13.0960625,
+      "delivery": {
+        "intent": "hook",
+        "style": "excited",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "9a712f4a04623eb4e0b94edcab1dc3901b31b9c57282e9b0365f01ea5e5568b9",
+      "start": 0.35,
+      "end": 13.4460625
+    },
+    {
+      "index": 1,
+      "text": "我是 EZ，这次我去翻了创作者的采访和评论区。我的判断是，还有机会。接下来把钱从哪来、什么人值得试、第一条怎么做，放在一起讲清楚。",
+      "raw_start": 13.2760625,
+      "raw_end": 22.006770833333334,
+      "raw_seconds": 8.730708333333334,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "b377ee8cc91037ace53718964b3b61b7e2a5f80f4563f7d79e8b3c19174fdaab",
+      "start": 13.6260625,
+      "end": 22.356770833333336
+    },
+    {
+      "index": 2,
+      "text": "先看做漫剧的小果哥哥。十一月十日更新的《乱翻书》里，他分享了自己的账：半年十部剧，七位数收入，总投入不到十五万。这是他在哥哥潘乱的节目里公开的数字，完整流水没有展示，咱们先按作者自报的收入看。",
+      "raw_start": 22.226770833333333,
+      "raw_end": 35.508604166666665,
+      "raw_seconds": 13.281833333333333,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "eed03c6ca87cd62cf19549b8b4e722bf185ca338949f13cd96ec81d0aba64c5a",
+      "start": 22.576770833333335,
+      "end": 35.858604166666666
+    },
+    {
+      "index": 3,
+      "text": "这份账之外，节目还留下了工作的样子：挑故事、申请改编版权、改剧本、做分镜，人物动作不对就重做。他谈到过晚上八点开工，做到早上十点。看着是一个人当导演，实际还兼着编剧、剪辑和自己的催稿甲方。",
+      "raw_start": 35.688604166666664,
+      "raw_end": 50.048604166666664,
+      "raw_seconds": 14.36,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "ec80982108472fbdbb5f820f1878fd7b2af4c14b23c2b4d2febe730be1a89aaa",
+      "start": 36.038604166666666,
+      "end": 50.398604166666665
+    },
+    {
+      "index": 4,
+      "text": "评论区里，有人被成绩鼓舞，也有人提醒：他以前就做过内容，不能把刚学 AI 当成刚学创作。这个提醒对想入场的人很有用。如果你本来就会讲故事、做剪辑，AI 让你有机会把过去拍不起的想法做出来；已有的判断力，终于多了一个用武之地。",
+      "raw_start": 50.22860416666666,
+      "raw_end": 66.0834375,
+      "raw_seconds": 15.854833333333334,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "41b94985bbe1af1b7269e76b2a6913b8ba28997d87918f8273a7b423e235925f",
+      "start": 50.578604166666665,
+      "end": 66.4334375
+    },
+    {
+      "index": 5,
+      "text": "那不擅长编故事的人，机会在哪？另一条路，离日常生活更近。海外博主马弗里克，做的是 AI 教学账号。卖掉家里闲置的东西、准备面试，就是他的内容入口。观众点进来，是因为手头有一件事想办。",
+      "raw_start": 66.3034375,
+      "raw_end": 79.2601875,
+      "raw_seconds": 12.95675,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "c56e5b6706e7c496584c67fb1d5152d4d69c17ef41ae9989d40ae419f094ac55",
+      "start": 66.6534375,
+      "end": 79.6101875
+    },
+    {
+      "index": 6,
+      "text": "他在采访里说，第一笔品牌合作，两条视频收了二千四百美元。商业内幕这篇报道明确写了，查阅过支撑收入的财务资料。他当时的收入来自品牌合作，也已经请了剪辑师、签了经纪团队。这里赚的是广告业务的钱，有观众、有交付，也有人力成本。",
+      "raw_start": 79.44018750000001,
+      "raw_end": 96.39964583333334,
+      "raw_seconds": 16.959458333333334,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "8f0d3a415b67d98d2f6a3575c1e27244b5ad0c1d6c784424b11097efeff67ee1",
+      "start": 79.7901875,
+      "end": 96.74964583333333
+    },
+    {
+      "index": 7,
+      "text": "所以，这两个案例给我的启发，落在两个具体地方：你能做出让人想追的故事，或者能帮一类人把麻烦处理好。前者让观众愿意留下来，后者让观众觉得，下次遇到这事，我还来找你。钱怎么接上，要按各自的平台和生意来算。",
+      "raw_start": 96.57964583333334,
+      "raw_end": 110.74383333333334,
+      "raw_seconds": 14.1641875,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "3e765353a2d68fe365a12d044f01a2baef6c45832f86f02d8e3326783fdd4717",
+      "start": 96.92964583333334,
+      "end": 111.09383333333334
+    },
+    {
+      "index": 8,
+      "text": "落到题材，我会先看你手里有什么。如果你做过行政、销售，或者开过小店，可以从自己最熟的一个难题开始。比如我会试着做一条：用 AI 把一份乱糟糟的客户记录整理成跟进清单。拿脱敏样本演示，把它漏掉的地方也指出来，观众才知道能怎么照着用。",
+      "raw_start": 110.96383333333334,
+      "raw_end": 127.98533333333334,
+      "raw_seconds": 17.0215,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "12ca85fec6957d97f0b9593c65a9868b8cd37f0cd8c4c032931f6190fb3a3b40",
+      "start": 111.31383333333333,
+      "end": 128.33533333333335
+    },
+    {
+      "index": 9,
+      "text": "如果你有审美，平时也爱琢磨人物和包袱，我会试原创角色短故事。先让一个角色遇到一个具体麻烦，再给一个值得看完的变化。AI 可以参与画面制作，人物为什么这么做、笑点落在哪，仍然要有人拿主意。先做完一个小故事，再决定要不要扛一整部剧。",
+      "raw_start": 128.16533333333334,
+      "raw_end": 144.07289583333335,
+      "raw_seconds": 15.9075625,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "cc34321ac1a96bfefb448b072aadd000fa85f7d2e26f5d210f8841ecd2ae0fa0",
+      "start": 128.51533333333333,
+      "end": 144.42289583333334
+    },
+    {
+      "index": 10,
+      "text": "已经会拍、会剪、也愿意跟客户沟通的人，还可以把账号当作品集。举个我建议尝试的方向：给熟悉的店铺做一条产品短片，展示真实产品，再用 AI 做适合的视觉表达。把样片给店主看看，问清有没有这类需求、愿不愿意付费，下一步才有谈报价和修改次数的依据。",
+      "raw_start": 144.25289583333333,
+      "raw_end": 162.63289583333332,
+      "raw_seconds": 18.38,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "be697eb38c4de5b68cf794b6803d141c2f0b3ed4e39c5d1958b5d02a408e4cb1",
+      "start": 144.60289583333332,
+      "end": 162.98289583333332
+    },
+    {
+      "index": 11,
+      "text": "这三种里面，我更建议先从自己熟悉的领域选。你有能验证的经验，知道谁会需要，也愿意公开过程，就值得现在试。完全没经验也可以开始，把第一步缩小：先学会解决一个具体问题，拍给同样卡在这里的人看。",
+      "raw_start": 162.81289583333333,
+      "raw_end": 175.9228958333333,
+      "raw_seconds": 13.11,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "f9fc85e963725647233ea10c5806ffac1a695ef90fc4f6e82c7ad0ce5cdd51f5",
+      "start": 163.16289583333332,
+      "end": 176.2728958333333
+    },
+    {
+      "index": 12,
+      "text": "一开始最容易忽略的，其实是收款路径。生活教程可能靠相关品牌合作；作品账号可能靠客户项目；故事内容可能靠平台分成或授权。先看你准备服务的人和平台，哪条路真的存在。马弗里克的海外报价，可以解释他的生意，不能直接拿来给国内新账号定价。",
+      "raw_start": 176.10289583333332,
+      "raw_end": 193.18666666666667,
+      "raw_seconds": 17.083770833333332,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "3e9d7e0d7f759d36e3525b98e68c2a066676fb137b683be84b666f7703a03d55",
+      "start": 176.45289583333332,
+      "end": 193.53666666666666
+    },
+    {
+      "index": 13,
+      "text": "平台也会影响这笔账。拿 YouTube 来说，官方允许使用 AI 辅助创作，但高度重复、批量套模板、缺少实质价值的内容，会碰到创收限制。网上看到一个频道播放很高，还得继续查：它开了收益没有，收入是实际到账，还是别人拿播放量乘出来的。",
+      "raw_start": 193.40666666666664,
+      "raw_end": 209.29954166666664,
+      "raw_seconds": 15.892875,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "7ccfe1391145c937ec49c1b7a087d867619b24bea7baa01b92c4188e49744356",
+      "start": 193.75666666666663,
+      "end": 209.64954166666664
+    },
+    {
+      "index": 14,
+      "text": "如果是我今天从零起步，我会先给自己安排一次小试验：只选一类观众、一个问题，做三条内容。比如面向刚入职的人，围绕同一份会议记录，分别讲怎么整理行动项、怎么检查遗漏、怎么写跟进邮件。每条都给一个看得见的结果。三条是试验规模，不是什么流量密码。",
+      "raw_start": 209.51954166666664,
+      "raw_end": 226.82954166666664,
+      "raw_seconds": 17.31,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "34bd98c0720eb28e4ecc68416b6137b47f12a5ce9aa79906402f56b647c27551",
+      "start": 209.86954166666663,
+      "end": 227.17954166666664
+    },
+    {
+      "index": 15,
+      "text": "做的时候，把花的钱、用的时间和返工次数顺手记下来。发出后，除了看播放，我更想看有没有具体追问：这个步骤怎么做，换成我的情况怎么办。有人问得细，就沿着他的困惑做下一条；没人回应，先改问题和开头，再看变化。别一口气开十个号，把同一个没想清楚的问题复制十遍。",
+      "raw_start": 227.00954166666665,
+      "raw_end": 246.1652083333333,
+      "raw_seconds": 19.155666666666665,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "6eb176059c3aeda049cc212a2caeb83adffd1ee0f26fb8d34cbd4c3f0fbe89fb",
+      "start": 227.35954166666664,
+      "end": 246.5152083333333
+    },
+    {
+      "index": 16,
+      "text": "工具也跟着问题买。先用手头能用的，卡在哪，再补哪一个。工具订阅开齐，很像锅碗瓢盆买了一屋子，饭店还没开灶。给这次尝试设一个自己能承受的时间和费用上限，试完再决定加不加投入，会比盯着别人的收入截图踏实。",
+      "raw_start": 246.34520833333332,
+      "raw_end": 261.5775,
+      "raw_seconds": 15.232291666666667,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "065648911e3211f6eb40dc7c131eca42b987a4a8ade54c60cefe8d46ee0231a0",
+      "start": 246.6952083333333,
+      "end": 261.9275
+    },
+    {
+      "index": 17,
+      "text": "所以，我觉得现在仍然值得试，尤其是已经有一门经验、愿意把它讲明白的人。先让一个陌生人看完以后，觉得这个人帮到了我，或者这个故事我还想看。你如果现在开一个账号，最熟、最能帮别人省点事的领域是什么？把它留在评论区，这个答案，可能就是你的第一条选题。",
+      "raw_start": 261.7575,
+      "raw_end": 278.48435416666666,
+      "raw_seconds": 16.726854166666666,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.0,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "37e92d447cd3b5cc27dff27ded95e4eaabc64019e8ebd500eeb774864f98fa4a",
+      "start": 262.1075,
+      "end": 278.8343541666667
+    }
+  ],
+  "scope": "Compact archive only; full measured word alignment remains at local project voice/timing.json."
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "docs integration, research, script and audio; no video",
+  "production_code_changed": false,
+  "text_self_review": "completed with three concrete revisions",
+  "narrative_binding_checks": "passed before synthesis",
+  "aihot_package_checks": "three SHA-256 values match published manifest",
+  "aihot_api_from_normal_shell": "HTTP200, certificate verification enabled",
+  "secret_scan": "No API credential or actor value matched in archive",
+  "new_tests_written": false,
+  "test_reason": "Documentation-only workflow integration; actual new audio entry validates current inputs. No broad regression suite claimed.",
+  "listening_verified": false,
+  "final_audio": {
+    "status": "awaiting_user_listening_review",
+    "seconds": 278.48435416666666,
+    "tempo_ratio": 1.0,
+    "full_mp3_decode": "passed",
+    "clipped_samples": 0,
+    "mp3_sha256": "18ca5176598d2fd91073034e31155ecf64ec9dbb70dc09206212b255ad7a65b2"
+  },
+  "recovery": {
+    "failures": [
+      "clause9 zero-duration timestamp neighbor validation",
+      "clause13 TLS category",
+      "clause15 zero-duration timestamp neighbor validation"
+    ],
+    "completed_on_attempt": 4,
+    "cache_reused": true,
+    "validation_or_tls_settings_changed": false,
+    "exact_root_cause": "Not established: original bad payload/SSL exception not persisted by provider wrapper. Same-config retries produced valid remaining segments. No claim of an unattended stability fix."
+  }
+}

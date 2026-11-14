@@ -1,0 +1,379 @@
+{
+  "title": "现在用AI做自媒体，还来得及吗？两种真实收入路径与普通人的第一步",
+  "beats": [
+    {
+      "text": "一个人用 AI 做漫剧，自报半年拿到七位数收入。另一个人教普通人用 AI，第一笔商单，两条视频，二千四百美元。看到这种故事，最让人坐不住的，大概是：我现在进场，会不会只剩下给别人点赞的份儿？",
+      "source_ids": [
+        "podcast",
+        "mav"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "hook",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "我是 EZ，这次我去翻了创作者的采访和评论区。我的判断是，还有机会。接下来把钱从哪来、什么人值得试、第一条怎么做，放在一起讲清楚。",
+      "source_ids": [
+        "podcast",
+        "mav"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      }
+    },
+    {
+      "text": "先看做漫剧的小果哥哥。十一月十日更新的《乱翻书》里，他分享了自己的账：半年十部剧，七位数收入，总投入不到十五万。主持人潘乱是他哥哥，这是一份亲属访谈里的自述，我没有拿到流水，所以这里说收入，不把它包装成净赚。",
+      "source_ids": [
+        "podcast"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "这份账之外，节目还留下了工作的样子：挑故事、申请改编版权、改剧本、做分镜，人物动作不对就重做。他谈到过晚上八点开工，做到早上十点。看着是一个人当导演，实际还兼着编剧、剪辑和自己的催稿甲方。",
+      "source_ids": [
+        "podcast"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "评论区里，有人被成绩鼓舞，也有人提醒：他以前就做过内容，不能把刚学 AI 当成刚学创作。这个提醒对想入场的人很有用。如果你本来就会讲故事、做剪辑，AI 让你有机会把过去拍不起的想法做出来；已有的判断力，终于多了一个用武之地。",
+      "source_ids": [
+        "podcast",
+        "podcast_old"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "turn",
+        "gap_seconds": 0.22
+      }
+    },
+    {
+      "text": "那不擅长编故事的人，机会在哪？另一条路，离日常生活更近。海外博主马弗里克，专门给普通人讲 AI 怎么用。卖掉家里闲置的东西、准备面试，这些就是他的内容入口。观众点进来，是因为手头有一件事想办。",
+      "source_ids": [
+        "mav",
+        "resources"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "turn",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "他在采访里说，第一笔品牌合作，两条视频收了二千四百美元。商业内幕这篇报道明确写了，查阅过支撑收入的财务资料。他当时的收入来自品牌合作，也已经请了剪辑师、签了经纪团队。这里赚的是广告业务的钱，有观众、有交付，也有人力成本。",
+      "source_ids": [
+        "mav",
+        "about"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "所以，这两个案例给我的启发，落在两个具体地方：你能做出让人想追的故事，或者能帮一类人把麻烦处理好。前者让观众愿意留下来，后者让观众觉得，下次遇到这事，我还来找你。钱怎么接上，要按各自的平台和生意来算。",
+      "source_ids": [
+        "podcast",
+        "mav"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.22
+      }
+    },
+    {
+      "text": "落到题材，我会先看你手里有什么。如果你做过行政、销售，或者开过小店，可以从自己最熟的一个难题开始。比如我会试着做一条：用 AI 把一份乱糟糟的客户记录整理成跟进清单。拿脱敏样本演示，把它漏掉的地方也指出来，观众才知道能怎么照着用。",
+      "source_ids": [
+        "mav",
+        "resources"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "如果你有审美，平时也爱琢磨人物和包袱，我会试原创角色短故事。先让一个角色遇到一个具体麻烦，再给一个值得看完的变化。AI 可以参与画面制作，人物为什么这么做、笑点落在哪，仍然要有人拿主意。先做完一个小故事，再决定要不要扛一整部剧。",
+      "source_ids": [
+        "podcast",
+        "podcast_old"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "已经会拍、会剪、也愿意跟客户沟通的人，还可以把账号当作品集。举个起步方向：给熟悉的店铺做一条产品短片，展示真实产品，再用 AI 做适合的视觉表达。有人询价，才继续谈需求、报价和修改次数。这是我建议测试的业务路径，不能把发出作品直接算成接到订单。",
+      "source_ids": [
+        "pj"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "这三种里面，我更建议先从自己熟悉的领域选。你有能验证的经验，知道谁会需要，也愿意公开过程，就值得现在试。完全没经验也可以开始，把第一步缩小：先学会解决一个具体问题，拍给同样卡在这里的人看。",
+      "source_ids": [
+        "mav",
+        "podcast"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "一开始最容易忽略的，其实是收款路径。生活教程可能靠相关品牌合作；作品账号可能靠客户项目；故事内容可能靠平台分成或授权。先看你准备服务的人和平台，哪条路真的存在。马弗里克的海外报价，可以解释他的生意，不能直接拿来给国内新账号定价。",
+      "source_ids": [
+        "mav",
+        "pj",
+        "policy"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      }
+    },
+    {
+      "text": "平台也会影响这笔账。拿 YouTube 来说，官方允许使用 AI 辅助创作，但高度重复、批量套模板、缺少实质价值的内容，会碰到创收限制。网上看到一个频道播放很高，还得继续查：它开了收益没有，收入是实际到账，还是别人拿播放量乘出来的。",
+      "source_ids": [
+        "policy",
+        "policy_qa"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      }
+    },
+    {
+      "text": "如果是我今天从零起步，我会先给自己安排一次小试验：只选一类观众、一个问题，做三条内容。比如面向刚入职的人，围绕同一份会议记录，分别讲怎么整理行动项、怎么检查遗漏、怎么写跟进邮件。每条都给一个看得见的结果。三条是试验规模，不是什么流量密码。",
+      "source_ids": [
+        "mav",
+        "resources"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "做的时候，把花的钱、用的时间和返工次数顺手记下来。发出后，除了看播放，我更想看有没有具体追问：这个步骤怎么做，换成我的情况怎么办。有人问得细，就沿着他的困惑做下一条；没人回应，先改问题和开头，再看变化。别一口气开十个号，把同一个没想清楚的问题复制十遍。",
+      "source_ids": [
+        "mav",
+        "policy"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "turn",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "工具也跟着问题买。先用手头能用的，卡在哪，再补哪一个。工具订阅开齐，很像锅碗瓢盆买了一屋子，饭店还没开灶。给这次尝试设一个自己能承受的时间和费用上限，试完再决定加不加投入，会比盯着别人的收入截图踏实。",
+      "source_ids": [
+        "podcast",
+        "mav"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "所以，我觉得现在仍然值得试，尤其是已经有一门经验、愿意把它讲明白的人。先让一个陌生人看完以后，觉得这个人帮到了我，或者这个故事我还想看。你如果现在开一个账号，最熟、最能帮别人省点事的领域是什么？把它留在评论区，这个答案，可能就是你的第一条选题。",
+      "source_ids": [
+        "mav",
+        "podcast"
+      ],
+      "claim_type": "editorial_advice",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.22
+      }
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "known",
+      "description": "想了解AI自媒体是否值得尝试的普通中文观众",
+      "basis_note": "用户明确要求真实赚钱案例、题材、适合的人和普通人起步；没有账号后台统计"
+    },
+    "situation": "看到收入故事，担心错过机会，又分不清自己能复制哪一步。",
+    "main_promise": "用有归属的收入案例解释机会与条件，再给出三种能力匹配方向及小规模起步动作。",
+    "main_method": "value_relevance",
+    "payoffs": [
+      {
+        "question": "谁已经获得什么收入？",
+        "setup_beat": 0,
+        "answer_beats": [
+          2,
+          6
+        ],
+        "source_ids": [
+          "podcast",
+          "mav"
+        ]
+      },
+      {
+        "question": "什么题材适合什么人？",
+        "setup_beat": 1,
+        "answer_beats": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "source_ids": [
+          "mav",
+          "podcast",
+          "pj"
+        ]
+      },
+      {
+        "question": "普通人怎样起步？",
+        "setup_beat": 1,
+        "answer_beats": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "source_ids": [
+          "policy",
+          "mav",
+          "podcast"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "从别人的收入，找到自己的能力和观众，再用小试验验证。",
+      "sections": [
+        {
+          "id": "opening",
+          "beat_indices": [
+            0,
+            1
+          ],
+          "question": "现在还值得开始吗？",
+          "contribution": "用两种收入来源引出按条件判断"
+        },
+        {
+          "id": "story",
+          "beat_indices": [
+            2,
+            3,
+            4
+          ],
+          "question": "故事生产的机会落在哪？",
+          "contribution": "收入自报、实际劳动与已有经验"
+        },
+        {
+          "id": "utility",
+          "beat_indices": [
+            5,
+            6,
+            7
+          ],
+          "question": "不做剧情的人怎样获得价值？",
+          "contribution": "生活问题与广告业务的联系"
+        },
+        {
+          "id": "fit",
+          "beat_indices": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "question": "我该做什么、钱从哪来？",
+          "contribution": "三条能力匹配路径与收款机制"
+        },
+        {
+          "id": "trial",
+          "beat_indices": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "question": "普通人怎样做第一轮？",
+          "contribution": "平台边界、小试验、反馈和投入上限"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "opening",
+          "to_section": "story",
+          "boundary_beats": [
+            1,
+            2
+          ],
+          "relation": "progression",
+          "handoff": "用本期承诺引出第一个人的账本",
+          "reason_to_continue": "收入自报、实际劳动与已有经验"
+        },
+        {
+          "from_section": "story",
+          "to_section": "utility",
+          "boundary_beats": [
+            4,
+            5
+          ],
+          "relation": "contrast",
+          "handoff": "从故事创作经验换到解决生活任务的案例",
+          "reason_to_continue": "生活问题与广告业务的联系"
+        },
+        {
+          "from_section": "utility",
+          "to_section": "fit",
+          "boundary_beats": [
+            7,
+            8
+          ],
+          "relation": "progression",
+          "handoff": "把两个案例的发现落实为观众可选的题材",
+          "reason_to_continue": "三条能力匹配路径与收款机制"
+        },
+        {
+          "from_section": "fit",
+          "to_section": "trial",
+          "boundary_beats": [
+            12,
+            13
+          ],
+          "relation": "progression",
+          "handoff": "从收入机制进一步检查平台限制与第一轮验证",
+          "reason_to_continue": "平台边界、小试验、反馈和投入上限"
+        }
+      ]
+    }
+  }
+}
