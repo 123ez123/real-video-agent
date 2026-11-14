@@ -9,6 +9,7 @@ export type EzIntroProps = {
 export const ezIntroDefaults: EzIntroProps = {durationSeconds: 3.4};
 
 const fontFamily = '-apple-system, BlinkMacSystemFont, Segoe UI, Microsoft YaHei UI, sans-serif';
+const accent = '#d1fe17';
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const settle = {...clamp, easing: Easing.bezier(0.2, 0.8, 0.2, 1)};
 
@@ -20,7 +21,7 @@ export function ezIntroMetadata(props: EzIntroProps) {
 }
 
 function PlaceholderAvatar() {
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 32% 21%, #f6ffd4, #d1fe17 63%, #9dc30a)'}}>
+  return <AbsoluteFill style={{background: `radial-gradient(circle at 32% 21%, #f6ffd4, ${accent} 63%, #9dc30a)`}}>
     <div style={{position: 'absolute', top: 29, left: 47, width: 44, height: 44, borderRadius: '50%',
       background: 'linear-gradient(150deg, #4d6618, #1a230e)', boxShadow: 'inset 0 1px 1px #efffb64a'}} />
     <div style={{position: 'absolute', top: 78, left: 26, width: 86, height: 51, borderRadius: '48px 48px 29px 29px',
@@ -36,41 +37,43 @@ export const EzIntroOverlay: React.FC<EzIntroProps> = ({avatarSrc}) => {
   const exit = interpolate(t, [exitAt, exitAt + 0.38], [0, 1], settle);
   const appear = interpolate(t, [0.02, 0.18], [0, 1], settle);
   const expand = interpolate(t, [0.14, 0.72], [0, 1], settle);
-  const wording = interpolate(t, [0.33, 0.68], [0, 1], settle);
+  const wording = interpolate(t, [0.31, 0.68], [0, 1], settle);
   const pop = interpolate(t, [0.02, 0.23, 0.42], [0.58, 1.065, 1], settle);
-  const sweep = interpolate(t, [0.53, 1.23], [-220, 840], clamp);
-  const sweepOpacity = interpolate(t, [0.53, 0.65, 1.14, 1.23], [0, 0.8, 0.8, 0], clamp);
+  const sweep = interpolate(t, [0.57, 1.48], [-0.22, 1.22], clamp);
+  const sweepOpacity = interpolate(t, [0.57, 0.79, 1.24, 1.48], [0, 1, 1, 0], clamp);
+  const cardOpacity = interpolate(expand, [0, 0.36], [0, 1], clamp);
 
   return <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', fontFamily}}>
     <div style={{position: 'relative', width: 590, height: 204,
       opacity: appear * (1 - exit), transform: `translateY(${(1 - appear) * 34 + exit * -27}px) scale(${1 - exit * 0.12})`,
       filter: `blur(${exit * 7}px)`}}>
       <div style={{position: 'absolute', inset: `0 ${193 * (1 - expand)}px`, borderRadius: 104,
-        opacity: interpolate(expand, [0, 0.36], [0, 1], clamp),
-        boxShadow: 'inset 0 1px 0 #ffffffde',
-        background: 'linear-gradient(155deg, #fffffff8 0%, #f1f2f0f0 52%, #d8daddf4 100%)',
-        border: '1px solid #ffffffbd', overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: sweep, top: -25, width: 140, height: 270,
-          opacity: sweepOpacity, transform: 'skewX(-22deg)',
-          background: 'linear-gradient(90deg, transparent, #ffffffba, transparent)'}} />
+        opacity: cardOpacity, overflow: 'hidden', border: '1.5px solid #d1fe1774',
+        boxShadow: 'inset 0 1px 0 #f7ffe25c, inset 0 -14px 32px #060d0a70, 0 26px 64px #000a, 0 0 28px #d1fe1729',
+        background: 'radial-gradient(ellipse at 16% -6%, #5a802c7a, transparent 57%), linear-gradient(155deg, #354336f5, #17211dee 54%, #101612f7)'}}>
+        <div style={{position: 'absolute', inset: 0, opacity: sweepOpacity,
+          background: `radial-gradient(ellipse 122px 57px at ${sweep * 100}% 0%, #d1fe1752, transparent 94%)`}} />
+        <div style={{position: 'absolute', left: `calc(${sweep * 100}% - 75px)`, top: 0, width: 150, height: 2,
+          opacity: sweepOpacity, background: 'linear-gradient(90deg, transparent, #f4ffcb, transparent)',
+          boxShadow: '0 0 18px #d1fe1790'}} />
       </div>
-
-      <div style={{position: 'absolute', inset: 0, borderRadius: 104,
-        boxShadow: '0 26px 76px #02080560, 0 0 46px #d1fe1721',
-        opacity: expand * 0.68}} />
 
       <div style={{position: 'absolute', left: 34 + 192 * (1 - expand), top: 33, width: 138, height: 138,
         borderRadius: '50%', overflow: 'hidden', transform: `scale(${pop})`,
-        boxShadow: '0 6px 19px #293b1c36, 0 0 0 1px #ffffff94', background: '#cee966'}}>
+        boxShadow: '0 7px 20px #0009, 0 0 0 1px #edffa775, 0 0 24px #d1fe1740', background: accent}}>
         {avatarSrc ? <Img src={avatarSrc} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <PlaceholderAvatar />}
         <div style={{position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: 'inset 0 0 0 1px #ffffff66'}} />
       </div>
 
-      <div style={{position: 'absolute', left: 220, top: 43, width: 330, height: 116,
+      <div style={{position: 'absolute', left: 218, right: 54, top: 43, height: 116,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', columnGap: 24,
         clipPath: `inset(0 ${(1 - wording) * 36}% 0 0)`, opacity: wording,
         transform: `translateX(${(1 - wording) * -36}px)`, filter: `blur(${(1 - wording) * 9}px)`,
-        color: '#181b18', fontSize: 83, lineHeight: '116px', fontWeight: 650, letterSpacing: '-5px', whiteSpace: 'nowrap'}}>
-        我是<span style={{marginLeft: 19, fontWeight: 800, fontSize: 98, letterSpacing: '-6px'}}>EZ</span>
+        lineHeight: 1, whiteSpace: 'nowrap'}}>
+        <span style={{fontFamily: 'Microsoft YaHei UI, PingFang SC, sans-serif', color: '#f2f5ef', fontSize: 73,
+          fontWeight: 400, letterSpacing: 1}}>我是</span>
+        <span style={{fontFamily: 'Inter, Segoe UI, sans-serif', color: '#e7ffa3', fontSize: 76,
+          fontWeight: 500, letterSpacing: 4, textShadow: '0 0 19px #d1fe172f'}}>EZ</span>
       </div>
     </div>
   </AbsoluteFill>;
@@ -81,8 +84,8 @@ export const EzIntroPreview: React.FC<EzIntroProps> = (props) => {
   const {durationInFrames} = useVideoConfig();
   const drift = frame / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0b100e'}}>
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${26 + drift * 10}% 34%, #253715, transparent 57%),
-      radial-gradient(ellipse at 80% ${72 - drift * 9}%, #1d2826, transparent 57%), #0b100e`}} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${26 + drift * 10}% 34%, #283b16, transparent 57%),
+      radial-gradient(ellipse at 80% ${72 - drift * 9}%, #203126, transparent 57%), #090e0b`}} />
     <EzIntroOverlay {...props} />
   </AbsoluteFill>;
 };
