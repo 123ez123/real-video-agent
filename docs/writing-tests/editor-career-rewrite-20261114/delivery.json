@@ -1,5 +1,5 @@
 {
-  "status": "for_user_review",
+  "status": "needs_revision",
   "research_date": "2026-11-14",
   "script_sha256": "98a6fb91a17ad35fa22e433a85328d5a472ce044b508f19819aa247a83648a38",
   "writer": "/root/editor_career_writer",
@@ -11,5 +11,7 @@
   "subjective_listening_verified": false,
   "tts_calls": 0,
   "video_rendered": false,
-  "code_changed": false
+  "code_changed": false,
+  "revision_reason": "用户反馈讲道理、工具解释过多；需同行聊天语气、具体案例与低负担建议，加入适当调侃和比喻。",
+  "style_self_review": "research/conversational-review.md"
 }
