@@ -1,0 +1,15 @@
+{
+  "topic": "AI时代，剪辑师哪些活会被替代，接下来怎么转型？",
+  "mode": "script_only",
+  "research_date": "2026-11-14",
+  "audience": "正在从业或准备入行的中文剪辑师；基于用户明确纠偏，不冒充受众调研",
+  "main_question": "现在什么能交给机器、下一批承压任务是什么、不同业务的剪辑师具体怎么调整服务与作品集？",
+  "structure": ["当前可自动化的具体任务及交付边界", "连贯工作流带来的风险及证据限制", "不同剪辑师的行动与小规模验证"],
+  "worker": "/root/editor_career_writer",
+  "reviewer": "/root",
+  "workflow": "docs/spoken-editorial-workflow.md",
+  "parent": "../editor-career-20261114/script.md",
+  "persona_basis": "已有资料确认职业剪辑、略懂Python、探索AIGC；不添加未经确认的项目、客户和从业年限",
+  "constraints": ["不配音", "不做视频", "不下载素材", "不付费调用", "不虚构实测", "不将厂商客户案例当独立统计", "不预测具体失业年份", "预测明确标注为判断"],
+  "duration_target_seconds": null
+}

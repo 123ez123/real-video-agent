@@ -1,0 +1,15 @@
+{
+  "status": "for_user_review",
+  "research_date": "2026-11-14",
+  "script_sha256": "98a6fb91a17ad35fa22e433a85328d5a472ce044b508f19819aa247a83648a38",
+  "writer": "/root/editor_career_writer",
+  "editor": "/root",
+  "facts_checked_against_read_sources": true,
+  "vendor_customer_case_independently_verified": false,
+  "product_performance_tested_this_round": false,
+  "audience_validation": false,
+  "subjective_listening_verified": false,
+  "tts_calls": 0,
+  "video_rendered": false,
+  "code_changed": false
+}
