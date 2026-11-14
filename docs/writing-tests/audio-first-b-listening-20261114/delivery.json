@@ -1,0 +1,28 @@
+{
+  "status": "awaiting_user_listening_review",
+  "date": "2026-11-14",
+  "voice_style": "user-selected B",
+  "voice_reference_matches_original_B": true,
+  "model": "s2.1-pro-free",
+  "synthesis_speed": 1.0,
+  "tempo_ratio": 1.0,
+  "wav_seconds": 59.60039583333333,
+  "mp3_seconds": 59.600396,
+  "mp3_bytes": 792020,
+  "mp3_sha256": "ffdd030f7da6ee1c4112c4b8530a1263482b795ec4c2443f11cd1aeaea24305e",
+  "wav_sha256": "3f025656b2188a06b23bb90a6ed5020da8b755c2babb7b4fdff895719c0ba9ed",
+  "decode": "passed full MP3 decode",
+  "sample_rate": 48000,
+  "peak_sample": 31130,
+  "clipped_sample_count": 0,
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "source_kind": "existing read sources from 2026-11-14; no new product test",
+  "provider_alignment_retry": {
+    "failed_clause": 7,
+    "failure": "zero-duration timestamp without a neighboring measured interval",
+    "previous_six_clauses_reused": true,
+    "final_timestamp_validation": "passed"
+  },
+  "topic_transition_seconds": 20.35
+}
