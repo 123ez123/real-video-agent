@@ -6,6 +6,10 @@ use `python -m real_video_agent.audio_workflow start/check/reviewed/generate` an
 the legacy one-minute path for a new narration task. Research and prose review
 remain host duties; audio delivery stays awaiting real user listening.
 
+For script-only work, read `docs/spoken-editorial-workflow.md` and stop before TTS.
+For new EZ-hosted scripts follow its sourced hook, natural identity and specific
+closing invitation guidance; review the actual connected passages, not a slogan checklist.
+
 For a user request to make a video from a topic or keywords, read
 `.dao/skills/real-footage-editorial/SKILL.md` for the chapter/evidence/recovery contract and
 `AGENT_WORKFLOW.md` and use `editorial_workflow start` for natural-length films,

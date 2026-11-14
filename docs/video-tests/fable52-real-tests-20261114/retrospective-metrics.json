@@ -1,0 +1,71 @@
+{
+  "video_sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "duration_seconds": 217.3,
+  "source_types": {
+    "video": {
+      "count": 25,
+      "seconds": 84.33333333333333,
+      "percent": 38.809633379352654
+    },
+    "browser_screenshot": {
+      "count": 21,
+      "seconds": 89.26666666666667,
+      "percent": 41.07992023316459
+    },
+    "original_attached_image": {
+      "count": 11,
+      "seconds": 43.699999999999996,
+      "percent": 20.110446387482742
+    }
+  },
+  "mean_shot_seconds": 3.812280701754386,
+  "median_shot_seconds": 3.5,
+  "continuous_still_runs": [
+    {
+      "start": 136.0,
+      "end": 197.1,
+      "seconds": 61.099999999999994
+    },
+    {
+      "start": 66.5,
+      "end": 97.2,
+      "seconds": 30.700000000000003
+    },
+    {
+      "start": 109.5,
+      "end": 122.1,
+      "seconds": 12.599999999999994
+    },
+    {
+      "start": 205.4,
+      "end": 217.3,
+      "seconds": 11.900000000000006
+    },
+    {
+      "start": 56.766666666666666,
+      "end": 62.4,
+      "seconds": 5.633333333333333
+    },
+    {
+      "start": 42.5,
+      "end": 47.5,
+      "seconds": 5.0
+    },
+    {
+      "start": 5.7,
+      "end": 9.2,
+      "seconds": 3.499999999999999
+    },
+    {
+      "start": 22.966666666666665,
+      "end": 25.5,
+      "seconds": 2.533333333333335
+    }
+  ],
+  "approved_audio_inputs_unchanged": {
+    "script.json": "2800452ee6ac5ac7243b88579a06b94f111d7a3a1c6a35bd8470de2ed7ac5839",
+    "voice/timing.json": "04eac47b9c530be5f75aad271d38ed26f1fd60243072660ac8682a3f475e6a08",
+    "voice/narration.wav": "7e135b2c03661e3ae6f065a106445bcefd1635ab091b9da8719e14e8e3192837"
+  },
+  "scope": "Timeline measurement and sampled visual self-review; no listening or new render"
+}

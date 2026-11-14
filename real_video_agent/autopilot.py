@@ -35,6 +35,17 @@ AUDIENCE_EDITORIAL_CONTRACT = (
     'and explain each story contribution; inspect every adjacent spoken boundary, allowing honest parallel '
     'news sections rather than invented causation. Required continuity plans and checks bind actual beat indices '
     'and spoken excerpts. Do not turn unresolved continuity issues into passing reviews.'
+    ' For new EZ-hosted scripts, follow the EZ opening/identity/closing section in '
+    'docs/spoken-editorial-workflow.md: a sourced concrete hook, a brief topic-connected '
+    '我是 EZ introduction after the hook, then immediate evidence; pay off the promise before '
+    'one specific easy-to-answer comment invitation. These are editorial choices, not fixed lines '
+    'or automatic TTS insertions. Respect a different requested host and preserve approved audio. '
+    'In research/editorial-review.md review actual opening-to-evidence and conclusion-to-invitation '
+    'excerpts; compare recent approved scripts for formulaic repetition when available. '
+    'Do not invent personal tests, daily publishing or promised follow-up work.'
+    ' For Chinese viewers follow docs/visual-copy.md on foreign-language evidence: prefer genuine '
+    'browser-translated screenshots, retain originals and attribution, verify critical meaning, '
+    'label browser translation, and do not count translated copies as new evidence.'
 )
 
 

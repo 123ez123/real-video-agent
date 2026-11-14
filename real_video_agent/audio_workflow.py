@@ -17,6 +17,7 @@ from .fish_voice import voice_options
 from .minute_voice import prepare, resolve_prosody, resolve_timing
 from .narrative_quality import validate_narrative_quality
 from .voice_selection import selected_voice_config
+from .autopilot import AUDIENCE_EDITORIAL_CONTRACT
 from .editorial_gates import audio_packet, AUDIO_INPUTS
 
 REVIEW_FILES = ('research/audience-questions.md', 'research/fact-check.md',
@@ -64,7 +65,8 @@ def start(project, keywords, as_of_date, *, max_duration_seconds=480):
             'required':['brief.json','research/evidence.json',*REVIEW_FILES],
             'contract':'Use fresh sources, current release status, audience-led cases and spoken transitions. '
                        'A host must separately review facts and prose. No length quota. '
-                       'Run generate only after current text review; delivery remains awaiting listening.'}
+                       'Run generate only after current text review; delivery remains awaiting listening. '
+                       + AUDIENCE_EDITORIAL_CONTRACT}
 
 
 def compile_brief(project):
