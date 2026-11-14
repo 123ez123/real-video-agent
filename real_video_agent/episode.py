@@ -527,6 +527,11 @@ def match(project):
     plan['style']['evidence_design']=config.get('evidence_design','legacy')
     if 'intro_overlay' in config:
         plan['intro_overlay'] = config['intro_overlay']
+    if 'source_breakdown_url' in config:
+        url=config['source_breakdown_url']
+        if url not in {row['url'] for row in evidence.values()}:
+            raise ValueError('Source breakdown must point to an inspected evidence page')
+        plan['source_breakdown_url']=url
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'automatic semantic scene matching for ordinary beats plus host-authored reviewed_visual_sequence items; source hashes/ranges and still crops validated','automatic':True,
         'explicit_reviewed_sequence_matches':sum(m.get('matching_method')=='host-authored reviewed_visual_sequence referencing shot-bank scene' or m.get('matching_method')=='host-authored reviewed_visual_sequence' for m in matches),
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),

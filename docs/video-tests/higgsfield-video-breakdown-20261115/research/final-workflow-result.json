@@ -1,0 +1,42 @@
+{
+  "job_id": "002",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "brief.json",
+    "research/evidence.json",
+    "research/narrative-check.json",
+    "rendered/qa.json",
+    "rendered/timeline.json",
+    "rendered/review/motion/audit.json",
+    "research/final-visual-review.json",
+    "research\\final-frames\\contact-1.jpg",
+    "research\\final-frames\\contact-2.jpg",
+    "research\\final-frames\\contact-3.jpg",
+    "research\\final-frames\\contact-4.jpg"
+  ],
+  "summary": "Actual encoded frames, source attribution, current audio/timing and review binding checked.",
+  "review": {
+    "sha256": "f796f2d23d4c2f85c263de1679567d969f1a8d2a557e5ea0cdbcff6da2fc0190",
+    "verdict": "pass",
+    "claim_visual_match": true,
+    "source_labels": true,
+    "screenshots_readable": true,
+    "narrative_complete": true,
+    "no_padding": true,
+    "motion_review": true
+  },
+  "artifact_sha256": {
+    "brief.json": "d680dea4af256dc74c5265be23b6ad7278d64bae7b1f9bc4bb4270f1b68d7b70",
+    "research/evidence.json": "9f3f783afac4d963a5fb81eb29d05cb702ef9795e613759f9ac56dab62f4ab21",
+    "research/narrative-check.json": "d7284b72c2faa9af3fa600601ad009525090877009cbe9a26355e0eef51a97a6",
+    "rendered/qa.json": "4d06fa76fb9b7946febe981d110edba8ec3f1dd8c7bd2dd0f7aca8d7624638a0",
+    "rendered/timeline.json": "7faffff865bc53e08c53f25291f9398423a974f701e7db44954c644a2a34232f",
+    "rendered/review/motion/audit.json": "a14d7b9686edc0ace7016a0b10c1870d740aca13b0d3f49ff468fb1741a20817",
+    "research/final-visual-review.json": "454480c9d76e3e4a7e4700a740862d9008e48278f834534b1830ce04c5af4b2b",
+    "research\\final-frames\\contact-1.jpg": "e350f5620d9425f819a98370784f1fa6095cc26f8030460dba61052525db08a5",
+    "research\\final-frames\\contact-2.jpg": "09f455a2e68d0adc5731c93d87995f66df2c043a062b1b5959590836549c355f",
+    "research\\final-frames\\contact-3.jpg": "4d1cfe78caf9d80b11c807237ad7c2dd0171b5a1f1ebbd9a86d98a4e4ac7aedf",
+    "research\\final-frames\\contact-4.jpg": "a1cffb0299728b42e89d3873c2e20abbaf067974df7bb98ae34a43914faa8057"
+  }
+}

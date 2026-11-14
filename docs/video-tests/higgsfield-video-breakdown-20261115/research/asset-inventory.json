@@ -1,0 +1,428 @@
+[
+  {
+    "node": 6,
+    "kind": "file",
+    "title": "higgsfield-prompt-engine.skill",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/2fdf02c9-3da2-469f-ba95-cdd2ecd72f38.skill"
+  },
+  {
+    "node": 8,
+    "kind": "file",
+    "title": "higgsfield-fight-scene.skill",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/a1b84928-0dab-46a4-990a-2dd0d51d7a59.skill"
+  },
+  {
+    "node": 10,
+    "kind": "file",
+    "title": "higgsfield-acting-skill.skill",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/ae7ddefb-e26d-4d65-9f3a-ee35f7bc041e.skill"
+  },
+  {
+    "node": 12,
+    "kind": "file",
+    "title": "Anamorphic skill.md",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/ee157cc6-2e45-48e6-8ccd-02d48d7688ca.md"
+  },
+  {
+    "node": 22,
+    "kind": "image",
+    "title": "View image — Adam — curly hair",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/27a37920-ef73-4153-b7e6-87dcb7c02d23.png"
+  },
+  {
+    "node": 26,
+    "kind": "image",
+    "title": "View image — Adam — straight hair",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/3f4355d3-6c49-4af3-b84c-a838eea660a1.png"
+  },
+  {
+    "node": 32,
+    "kind": "image",
+    "title": "View image — Hair texture",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/714e04e8-e4b0-4735-9dcd-c3ae78eec97e.jpg",
+    "caption": "Hair texture"
+  },
+  {
+    "node": 32,
+    "kind": "image",
+    "title": "View image — Skin texture",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/cfad70e6-5af0-4436-9a61-fe45c46d514d.jpg",
+    "caption": "Skin texture"
+  },
+  {
+    "node": 32,
+    "kind": "image",
+    "title": "View image — Background",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/78b4425a-6385-4eac-abec-55240d40547b.png",
+    "caption": "Background"
+  },
+  {
+    "node": 32,
+    "kind": "image",
+    "title": "View image — T-shirt fabric",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/96651fc7-4a5e-4761-b35d-7c49f4468048.webp",
+    "caption": "T-shirt fabric"
+  },
+  {
+    "node": 35,
+    "kind": "image",
+    "title": "View image — Adam — after deslop",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/96c46e99-7bd2-419c-a186-a35927e396d0.png"
+  },
+  {
+    "node": 41,
+    "kind": "image",
+    "title": "View image — Victor — selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/9dbd5abc-3ac6-47c0-b404-0dde991aacbe.png"
+  },
+  {
+    "node": 44,
+    "kind": "image",
+    "title": "View image — Ron — option 4 / selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/fe90a361-e777-45e7-a227-b2396700fcb7.png"
+  },
+  {
+    "node": 51,
+    "kind": "video",
+    "title": "Watch video — Adam — video character sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/47cf5fc0-5a46-4e80-a1e8-5679c814e74d.mp4"
+  },
+  {
+    "node": 55,
+    "kind": "video",
+    "title": "Watch video — Viktor - video char sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b4bfaa9a-0048-4a88-931a-243ef29749fb.mp4"
+  },
+  {
+    "node": 59,
+    "kind": "video",
+    "title": "Watch video — Ron — video character sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b9d8067e-f857-4c68-9135-e83c2483e66c.mp4"
+  },
+  {
+    "node": 65,
+    "kind": "image",
+    "title": "View image — Alley — final",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d2c19afc-d18c-4472-9870-3726adcc4528.png"
+  },
+  {
+    "node": 69,
+    "kind": "image",
+    "title": "View image — Ron’s office — final",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/1c5c2754-6301-41d0-98c4-71337ec4213f.png"
+  },
+  {
+    "node": 73,
+    "kind": "image",
+    "title": "View image — Club — option 4 · selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d30a1a67-2c07-4949-b77e-2a2d8a537e6b.png"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Prop_motorcycle",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/34b5cc6e-e945-4006-94af-fd4e8a8521a9.png",
+    "caption": "Motorcycle"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Loc_bridge",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/879ee989-ac70-4a01-811d-46a276ae1ea5.webp",
+    "caption": "Bridge"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Loc_club_exterior",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d72c66bd-bc2d-41a8-9c0e-8e62d8e7f268.webp",
+    "caption": "Club exterior"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Loc_club_dancefloor",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/50442140-5aaf-4fcf-ad2f-b749a475b7e5.png",
+    "caption": "Club dancefloor"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Char_dj",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/7cc3755f-cafb-455f-9b27-903360e015d0.png",
+    "caption": "DJ"
+  },
+  {
+    "node": 78,
+    "kind": "image",
+    "title": "View image — Prop_adam_pistol",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/8e462cb3-993b-4771-84f5-c8907cdae56e.png",
+    "caption": "Pistol"
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Opening — retain Adam’s first shot",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/9b4a1a4a-ade2-42b9-8a33-ecbe0ba9d644.mp4",
+    "caption": "Opening — retain Adam’s first shot"
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Retain Ron’s performance",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/44d2db73-da6f-4b07-8693-71d7957cbc20.mp4",
+    "caption": "Retain Ron’s performance"
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Hang-up",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/43aa57c1-5c4d-4428-ae7c-ef2735261d94.mp4",
+    "caption": "Hang-up"
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Motorcycle departure",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d9faaac0-c1bd-42c7-8e99-3691e6c83fe0.mp4",
+    "caption": "Motorcycle departure"
+  },
+  {
+    "node": 88,
+    "kind": "video",
+    "title": "Watch video — Bridge",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/eb2d57bd-cca4-4515-9b23-cad6aefb5f6f.mp4"
+  },
+  {
+    "node": 92,
+    "kind": "video",
+    "title": "Watch video — Club arrival and entrance corridor",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/3ae35f6e-6e81-42a3-a166-58868bbe1d91.mp4"
+  },
+  {
+    "node": 96,
+    "kind": "video",
+    "title": "Watch video — Selected entrance — retain the first two shots",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/77c8689d-ec38-4d71-8f99-7faf2b1d6bdb.mp4"
+  },
+  {
+    "node": 100,
+    "kind": "video",
+    "title": "Watch video — Selected B-roll — retain the woman dancing and the two men drinking",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b620c7a4-41e1-48d5-b4c9-f04f91f47ab8.mp4"
+  },
+  {
+    "node": 104,
+    "kind": "video",
+    "title": "Watch video — Retain the walking shot",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/8b970fd3-cfbd-4832-a65f-722b30d6e88b.mp4"
+  },
+  {
+    "node": 108,
+    "kind": "video",
+    "title": "Watch video — Selected look-back passage",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/4a33894d-bb8f-4c75-9320-76fa82856659.mp4"
+  },
+  {
+    "node": 112,
+    "kind": "video",
+    "title": "Watch video — Guards’ introduction and electric baton",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/8fba6f17-4043-4ef5-affc-eb352127a4c7.mp4"
+  },
+  {
+    "node": 116,
+    "kind": "video",
+    "title": "Watch video — Selected club fight — used in full",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/192febf4-11c2-47cb-bfe5-15be122cf0ab.mp4"
+  },
+  {
+    "node": 121,
+    "kind": "image",
+    "title": "View image — Corridor — selected location",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/5397ab06-10af-4bec-8fb1-e6a9bbd5e126.png"
+  },
+  {
+    "node": 125,
+    "kind": "image",
+    "title": "View image — Soul cinema extras corridor",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/4e7a5abb-37cb-4ba3-84cb-b86a13a99270.png"
+  },
+  {
+    "node": 129,
+    "kind": "video",
+    "title": "Watch video — Guards’ conversation",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/8bdc89dc-0c6e-482c-be1f-1581c4546d58.mp4"
+  },
+  {
+    "node": 134,
+    "kind": "video",
+    "title": "Watch video — Entrance and fight opening",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/a7e31619-4802-4c6c-9d88-aa4d50763e34.mp4",
+    "caption": "Entrance and fight opening"
+  },
+  {
+    "node": 134,
+    "kind": "video",
+    "title": "Watch video — Fight continuation",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/16f29f4c-976f-49e2-817e-73e5d08924fc.mp4",
+    "caption": "Fight continuation"
+  },
+  {
+    "node": 139,
+    "kind": "video",
+    "title": "Watch video — Coat adjustment, walk, and gun reveal",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/0cb15ae1-baa5-44ea-8946-6972e21a932e.mp4"
+  },
+  {
+    "node": 144,
+    "kind": "image",
+    "title": "View image — Cold office — used for relighting",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b47082fa-458e-429f-b55d-d8f261212877.png"
+  },
+  {
+    "node": 148,
+    "kind": "image",
+    "title": "View image — Office — warm lighting · selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/e28ec4a0-986f-42a6-bc0b-7fd1a1fa3c9d.png"
+  },
+  {
+    "node": 152,
+    "kind": "image",
+    "title": "View image — Reverse angle — selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/5fd9d799-8545-44d0-8c99-52f96c6b1a56.png"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 1 — 0–3s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d6cd1d2f-7b87-49f5-88d2-e098e1481a17.mp4",
+    "caption": "Shot 1 — 0–3s"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 2 — 3–7s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/dcf2a647-747f-4983-8425-6832521a6239.mp4",
+    "caption": "Shot 2 — 3–7s"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 3 — 8–11s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/440376a2-aca8-45e8-90be-7cfa5fa62ae0.mp4",
+    "caption": "Shot 3 — 8–11s"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 4 — 15–18s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/af5a396c-ccff-4d2d-986c-a7621c5e6dae.mp4",
+    "caption": "Shot 4 — 15–18s"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 5 — 12–19s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/21e51021-a30a-4260-bcda-c080387a61f5.mp4",
+    "caption": "Shot 5 — 12–19s"
+  },
+  {
+    "node": 157,
+    "kind": "video",
+    "title": "Watch video — Shot 6 — 20–29s",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/4b5c505c-0ae7-4f1b-8e20-0a6b22c69a0f.mp4",
+    "caption": "Shot 6 — 20–29s"
+  },
+  {
+    "node": 164,
+    "kind": "image",
+    "title": "View image — Spent bullet — shape reference",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/e65e6386-10fa-4c9f-a38a-6e922d4b5549.png",
+    "caption": "Spent bullet — shape reference"
+  },
+  {
+    "node": 164,
+    "kind": "image",
+    "title": "View image — Reference image",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/197e36f7-b696-4488-8320-ea52b4c82dc5.png",
+    "caption": "Wound — placement reference"
+  },
+  {
+    "node": 168,
+    "kind": "video",
+    "title": "Watch video — Wound and bullet references",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/a39308f4-4dd3-4f95-94b4-077fdc37ae45.mp4"
+  },
+  {
+    "node": 173,
+    "kind": "video",
+    "title": "Watch video — Transformation timing",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/ba590d81-50da-475e-a7e2-d42e56917936.mp4"
+  },
+  {
+    "node": 177,
+    "kind": "video",
+    "title": "Watch video — Office — room views",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/f4a57b14-cd13-46e2-a3d2-ce5e4dc89f0e.mp4"
+  },
+  {
+    "node": 182,
+    "kind": "image",
+    "title": "View image — Blocking — Canvas diagram",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/6eba186b-1b8f-4859-ac92-028520f75088.jpg"
+  },
+  {
+    "node": 186,
+    "kind": "video",
+    "title": "Watch video — Selected base fight",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/bd72041d-72e1-4dd9-8997-f4958a1d4367.mp4"
+  },
+  {
+    "node": 191,
+    "kind": "video",
+    "title": "Watch video — C — new angle take 2",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/5930b3cd-0c59-4f3c-ab6a-44790abd2100.mp4",
+    "caption": "C — new angle take 2"
+  },
+  {
+    "node": 191,
+    "kind": "video",
+    "title": "Watch video — C — new angle take 3",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b651f66d-97fd-498e-8c62-1c25452db80a.mp4",
+    "caption": "C — new angle take 3"
+  },
+  {
+    "node": 191,
+    "kind": "video",
+    "title": "Watch video — C — new angle take 4",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/373124b2-f3e8-4b94-859b-430f1f5305bf.mp4",
+    "caption": "C — new angle take 4"
+  },
+  {
+    "node": 191,
+    "kind": "video",
+    "title": "Watch video — C — new angle take 5",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/e1bcfac5-5422-4c0f-ad0d-580c026feb86.mp4",
+    "caption": "C — new angle take 5"
+  },
+  {
+    "node": 196,
+    "kind": "video",
+    "title": "Watch video — Completed Forward Extend result",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/f95844ec-ac21-4de8-a61e-a4607865485c.mp4"
+  },
+  {
+    "node": 201,
+    "kind": "video",
+    "title": "Watch video — Finale — take matching the supplied full prompt",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/321cd790-7a8d-47ef-b743-c4b57e3feeb3.mp4",
+    "caption": "Finale — selected take"
+  },
+  {
+    "node": 201,
+    "kind": "image",
+    "title": "View image — Opening frame reference",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/3f9dc931-5c39-467e-b1ad-9389660b12b3.png",
+    "caption": "Opening frame reference"
+  }
+]

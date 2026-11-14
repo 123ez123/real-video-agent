@@ -1,0 +1,17 @@
+{
+  "sha256": "f796f2d23d4c2f85c263de1679567d969f1a8d2a557e5ea0cdbcff6da2fc0190",
+  "verdict": "pass",
+  "claim_visual_match": true,
+  "source_labels": true,
+  "screenshots_readable": true,
+  "narrative_complete": true,
+  "no_padding": true,
+  "motion_review": true,
+  "observations": [
+    "片头使用原生成样片及配套过场，随后展示指定视频简介和作者文章。两者属于同一来源。",
+    "作者原图和原始生成素材分别展示定妆、房间冷暖、反向参考、俯视站位和电话候选。",
+    "原教程摘取选片、换机位和续接的证据；作者工期作为自述。"
+  ],
+  "review_method": "精确帧号的逐镜联系表和关键窗口；独立复核实际导出画面",
+  "subjective_listening_verified": false
+}

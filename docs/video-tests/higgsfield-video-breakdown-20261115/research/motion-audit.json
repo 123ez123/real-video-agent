@@ -1,0 +1,9 @@
+{
+  "sha256": "f796f2d23d4c2f85c263de1679567d969f1a8d2a557e5ea0cdbcff6da2fc0190",
+  "cuts": [],
+  "passed": true,
+  "method": "Decoded screenshot ROI mean plus strongest 5% pixel MAD, each compared with immediate neighbors; no subjective motion approval",
+  "applicable_cut_count": 0,
+  "status": "not_applicable",
+  "coverage": "Adjacent same-capture motion groups only; source changes require visual review"
+}

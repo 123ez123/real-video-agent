@@ -1,0 +1,578 @@
+{
+  "assets": {
+    "talk": "media/talk-attempt.json",
+    "finished": "media/finished-attempt.json",
+    "adam": "media/adam-attempt.json",
+    "bridge": "media/bridge-attempt.json",
+    "tour": "media/tour-attempt.json",
+    "extend": "media/extend-attempt.json",
+    "end": "media/end-attempt.json",
+    "take1": "media/take1-attempt.json",
+    "take2": "media/take2-attempt.json",
+    "take3": "media/take3-attempt.json",
+    "take4": "media/take4-attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "shot-0-0",
+      "asset": "take3",
+      "source_id": "blog",
+      "start": 0.2,
+      "end": 3.9000000000000004,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "bb5fc60b25c87dbaba0cc40183e2abace8b4dd0fd1f784a0c46c925e2b69f539",
+      "frame_evidence": [
+        "research\\shot-0-0.jpg"
+      ],
+      "review_note": "同一个白发角色",
+      "credit": "Adil",
+      "footage_label": "作者电话候选 · 03"
+    },
+    {
+      "id": "shot-0-1",
+      "asset": "bridge",
+      "source_id": "blog",
+      "start": 0.2,
+      "end": 2.7,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "c842ed1e8f3a2cee8b83615205fe4c7deb5b9626f8a3253ea3adf0ce8dc4545a",
+      "frame_evidence": [
+        "research\\shot-0-1.jpg"
+      ],
+      "review_note": "作者素材 · 摩托车过场",
+      "credit": "Adil",
+      "footage_label": "作者素材 · 摩托车过场"
+    },
+    {
+      "id": "shot-0-2",
+      "asset": "finished",
+      "source_id": "video",
+      "start": 1094.65,
+      "end": 1096.8500000000001,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-0-2.jpg"
+      ],
+      "review_note": "夜店里的同一角色",
+      "credit": "Higgsfield AI",
+      "footage_label": "作者成片 · AI 生成"
+    },
+    {
+      "id": "shot-0-3",
+      "asset": "finished",
+      "source_id": "video",
+      "start": 1148,
+      "end": 1151.9666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-0-3.jpg"
+      ],
+      "review_note": "四个镜头，一部短片",
+      "credit": "Higgsfield AI",
+      "footage_label": "作者成片 · AI 生成"
+    },
+    {
+      "id": "shot-2-2",
+      "asset": "bridge",
+      "source_id": "blog",
+      "start": 5.2,
+      "end": 9.9,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "c842ed1e8f3a2cee8b83615205fe4c7deb5b9626f8a3253ea3adf0ce8dc4545a",
+      "frame_evidence": [
+        "research\\shot-2-2.jpg"
+      ],
+      "review_note": "配套文章里的过场",
+      "credit": "Adil",
+      "footage_label": "作者素材 · 摩托车过场"
+    },
+    {
+      "id": "shot-3-0",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 102,
+      "end": 105.56666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-3-0.jpg"
+      ],
+      "review_note": "卷发与直发",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-3-1",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 124,
+      "end": 126.93333333333334,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-3-1.jpg"
+      ],
+      "review_note": "初版质感",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-3-3",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 154,
+      "end": 157.56666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-3-3.jpg"
+      ],
+      "review_note": "看前后差别",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-4-1",
+      "asset": "adam",
+      "source_id": "blog",
+      "start": 0.4,
+      "end": 5.300000000000001,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "8f23b33809fdd008caf8c9e5916c3f0b547cf8f3abfcd7f6c91d0d8e892aa01b",
+      "frame_evidence": [
+        "research\\shot-4-1.jpg"
+      ],
+      "review_note": "同一角色的动作参考",
+      "credit": "Adil",
+      "footage_label": "作者角色参考 · AI 生成"
+    },
+    {
+      "id": "shot-4-2",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 244,
+      "end": 246.06666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-4-2.jpg"
+      ],
+      "review_note": "声音与角色归档",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-5-3",
+      "asset": "finished",
+      "source_id": "video",
+      "start": 1163.55,
+      "end": 1167.4833333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-5-3.jpg"
+      ],
+      "review_note": "门与沙发的位置",
+      "credit": "Higgsfield AI",
+      "footage_label": "作者成片 · AI 生成"
+    },
+    {
+      "id": "shot-6-1",
+      "asset": "tour",
+      "source_id": "blog",
+      "start": 6,
+      "end": 9.266666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "4784605804a249ab1e7d37f91bd1f82993013ccbd743abb7d8e3b6a15d30f32e",
+      "frame_evidence": [
+        "research\\shot-6-1.jpg"
+      ],
+      "review_note": "房间空间参考",
+      "credit": "Adil",
+      "footage_label": "作者素材 · 房间参考"
+    },
+    {
+      "id": "shot-7-0",
+      "asset": "take1",
+      "source_id": "blog",
+      "start": 0.3,
+      "end": 1.6666666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "68a1749616a2aa0410ef6c5de904aa7c19e64ffe4665280a8428b52e6c4efc96",
+      "frame_evidence": [
+        "research\\shot-7-0.jpg"
+      ],
+      "review_note": "作者电话候选 · 01",
+      "credit": "Adil",
+      "footage_label": "作者电话候选 · 01"
+    },
+    {
+      "id": "shot-7-1",
+      "asset": "take2",
+      "source_id": "blog",
+      "start": 0.3,
+      "end": 1.6666666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "339b902cfdf9c333510f84505feff0164ad04d97e73b7457ccc2a3ff5becca34",
+      "frame_evidence": [
+        "research\\shot-7-1.jpg"
+      ],
+      "review_note": "作者电话候选 · 02",
+      "credit": "Adil",
+      "footage_label": "作者电话候选 · 02"
+    },
+    {
+      "id": "shot-7-2",
+      "asset": "take3",
+      "source_id": "blog",
+      "start": 10.4,
+      "end": 11.766666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "bb5fc60b25c87dbaba0cc40183e2abace8b4dd0fd1f784a0c46c925e2b69f539",
+      "frame_evidence": [
+        "research\\shot-7-2.jpg"
+      ],
+      "review_note": "作者电话候选 · 03",
+      "credit": "Adil",
+      "footage_label": "作者电话候选 · 03"
+    },
+    {
+      "id": "shot-7-3",
+      "asset": "take4",
+      "source_id": "blog",
+      "start": 25.9,
+      "end": 27.599999999999998,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "62fab35bf6de0a377f6c55f3982cf76231be45cb35534f2312e35f7af3bb069d",
+      "frame_evidence": [
+        "research\\shot-7-3.jpg"
+      ],
+      "review_note": "作者电话候选 · 04",
+      "credit": "Adil",
+      "footage_label": "作者电话候选 · 04"
+    },
+    {
+      "id": "shot-7-4",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 424,
+      "end": 426.4,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-7-4.jpg"
+      ],
+      "review_note": "先试草稿",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-7-5",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 455,
+      "end": 457.6333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-7-5.jpg"
+      ],
+      "review_note": "选中后生成高清",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-8-0",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 849,
+      "end": 851.2666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-8-0.jpg"
+      ],
+      "review_note": "从六次生成挑对白",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-8-1",
+      "asset": "finished",
+      "source_id": "video",
+      "start": 1169,
+      "end": 1171.7333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-8-1.jpg"
+      ],
+      "review_note": "同一空间的表演",
+      "credit": "Higgsfield AI",
+      "footage_label": "作者成片 · AI 生成"
+    },
+    {
+      "id": "shot-8-2",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 710,
+      "end": 713.6,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-8-2.jpg"
+      ],
+      "review_note": "运动中藏切口",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-8-3",
+      "asset": "finished",
+      "source_id": "video",
+      "start": 1126,
+      "end": 1128.5,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-8-3.jpg"
+      ],
+      "review_note": "走廊段 · 成片",
+      "credit": "Higgsfield AI",
+      "footage_label": "作者成片 · AI 生成"
+    },
+    {
+      "id": "shot-9-0",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 972,
+      "end": 974.2,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-9-0.jpg"
+      ],
+      "review_note": "已有镜头做参考",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-9-1",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 985,
+      "end": 987.0,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-9-1.jpg"
+      ],
+      "review_note": "换角度试拍",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-9-2",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 1005,
+      "end": 1007.6333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-9-2.jpg"
+      ],
+      "review_note": "给片尾延长",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-9-3",
+      "asset": "extend",
+      "source_id": "blog",
+      "start": 34,
+      "end": 36.5,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "c9b3012386bae3ceb3c2b71702ddc9e43d6928cd1e01b21551a8047ac411a35c",
+      "frame_evidence": [
+        "research\\shot-9-3.jpg"
+      ],
+      "review_note": "作者原始续接输出",
+      "credit": "Adil",
+      "footage_label": "作者素材 · 续接输出"
+    },
+    {
+      "id": "shot-10-0",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 373,
+      "end": 376.06666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-10-0.jpg"
+      ],
+      "review_note": "Claude 整理镜头要求",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-10-1",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 392,
+      "end": 394.5,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-10-1.jpg"
+      ],
+      "review_note": "引用已定的素材",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-10-2",
+      "asset": "end",
+      "source_id": "blog",
+      "start": 12,
+      "end": 15.433333333333334,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "e96baa7e245a31d38e8e975fa19cdefa142dc257359cff514af1fd930fbdb694",
+      "frame_evidence": [
+        "research\\shot-10-2.jpg"
+      ],
+      "review_note": "取舍留给剪辑",
+      "credit": "Adil",
+      "footage_label": "作者文章补充镜头 · AI 生成"
+    },
+    {
+      "id": "shot-10-3",
+      "asset": "talk",
+      "source_id": "video",
+      "start": 35,
+      "end": 37.03333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "45c0b617d8a4ef806ae1a220f181f668f0026f934738184aee63cc0c11a5172c",
+      "frame_evidence": [
+        "research\\shot-10-3.jpg"
+      ],
+      "review_note": "两天 · 作者自述",
+      "credit": "Higgsfield AI",
+      "footage_label": "Higgsfield AI · 原教程"
+    },
+    {
+      "id": "shot-11-0",
+      "asset": "adam",
+      "source_id": "blog",
+      "start": 6.55,
+      "end": 9.783333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "8f23b33809fdd008caf8c9e5916c3f0b547cf8f3abfcd7f6c91d0d8e892aa01b",
+      "frame_evidence": [
+        "research\\shot-11-0.jpg"
+      ],
+      "review_note": "先定一个人",
+      "credit": "Adil",
+      "footage_label": "作者角色参考 · AI 生成"
+    },
+    {
+      "id": "shot-11-1",
+      "asset": "tour",
+      "source_id": "blog",
+      "start": 0.3,
+      "end": 3.7666666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "4784605804a249ab1e7d37f91bd1f82993013ccbd743abb7d8e3b6a15d30f32e",
+      "frame_evidence": [
+        "research\\shot-11-1.jpg"
+      ],
+      "review_note": "一个房间",
+      "credit": "Adil",
+      "footage_label": "作者素材 · 房间参考"
+    },
+    {
+      "id": "shot-11-2",
+      "asset": "end",
+      "source_id": "blog",
+      "start": 25.6,
+      "end": 29.06666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "e96baa7e245a31d38e8e975fa19cdefa142dc257359cff514af1fd930fbdb694",
+      "frame_evidence": [
+        "research\\shot-11-2.jpg"
+      ],
+      "review_note": "三个镜头能接上吗？",
+      "credit": "Adil",
+      "footage_label": "作者文章补充镜头 · AI 生成"
+    }
+  ]
+}

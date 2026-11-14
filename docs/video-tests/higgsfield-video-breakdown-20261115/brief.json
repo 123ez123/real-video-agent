@@ -1,0 +1,906 @@
+{
+  "topic_id": "higgsfield",
+  "title": "一张好看的 AI 图，怎么接成同一部电影？",
+  "label": "拆解 Higgsfield 作者短片",
+  "editorial_note": "原作者教程与素材属于同一来源；不把作者自述两天当复现保证。",
+  "beats": [
+    {
+      "text": "看这段。电话亭里是这个白发男人，后来骑车到夜店的还是他。现在把镜头切到另一个房间，他的脸和衣服也对得上。对 AI 短片来说，四张画面都好看容易，四张像同一部片，才真费工。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "先看结果",
+      "delivery": "hook",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-0-0",
+          "source_start": 0.2,
+          "duration_frames": 111,
+          "headline": "同一个白发角色"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-0-1",
+          "source_start": 0.2,
+          "duration_frames": 75,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-0-2",
+          "source_start": 1094.65,
+          "duration_frames": 66,
+          "headline": "夜店里的同一角色"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-0-3",
+          "source_start": 1148,
+          "duration_frames": 119,
+          "headline": "四个镜头，一部短片"
+        }
+      ]
+    },
+    {
+      "text": "你好，我是 EZ。",
+      "source_ids": [
+        "video"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "先看结果",
+      "delivery": "turn",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\youtube-description.jpg",
+            "sha256": "36604798e7f71e1051f1fd66c798fd28bca3a815383e43d973cd1455d0bdee12",
+            "page_url": "https://www.youtube.com/watch?v=wFbgrPmVXb0",
+            "author": "Higgsfield AI",
+            "evidence_type": "browser_screenshot",
+            "translation": "original",
+            "purpose": "YouTube 视频简介",
+            "crop": [
+              0.011548556430446194,
+              0.397196261682243,
+              0.6797900262467191,
+              0.3679906542056075
+            ],
+            "host_review_binding": {
+              "review_id": "shot-1-0",
+              "reviewed_beat_id": "beat-2",
+              "reviewed_text_sha256": "d7c837a94bbf54d67a17edcb785266e4574adf4e7c82a7662887151a6d3c733b",
+              "reviewed_at": "2026-11-15"
+            }
+          },
+          "footage_label": "YouTube 视频简介",
+          "duration_frames": 32,
+          "headline": ""
+        }
+      ]
+    },
+    {
+      "text": "我点开视频简介，发现作者阿迪尔把做片用的材料也发了出来。角色长什么样，场景该怎么拍，哪些镜头没选中，都有例子。还有教程没细讲的那段摩托车过场。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "先看结果",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\youtube-description.jpg",
+            "sha256": "36604798e7f71e1051f1fd66c798fd28bca3a815383e43d973cd1455d0bdee12",
+            "page_url": "https://www.youtube.com/watch?v=wFbgrPmVXb0",
+            "author": "Higgsfield AI",
+            "evidence_type": "browser_screenshot",
+            "translation": "original",
+            "purpose": "YouTube 视频简介",
+            "crop": [
+              0.008398950131233596,
+              0.25116822429906543,
+              0.6929133858267716,
+              0.3130841121495327
+            ],
+            "host_review_binding": {
+              "review_id": "shot-2-0",
+              "reviewed_beat_id": "beat-3",
+              "reviewed_text_sha256": "332619c8b401c3bd18acf6c84fc1ab05c7168f36fd45498412806c4388c52eaf",
+              "reviewed_at": "2026-11-15"
+            }
+          },
+          "footage_label": "YouTube 视频简介",
+          "duration_frames": 73,
+          "headline": "简介里的素材包"
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+            "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "browser_screenshot",
+            "translation": "original",
+            "purpose": "作者工作流原文",
+            "crop": [
+              0.30551181102362207,
+              0.19158878504672897,
+              0.4818897637795276,
+              0.32710280373831774
+            ],
+            "host_review_binding": {
+              "review_id": "shot-2-1",
+              "reviewed_beat_id": "beat-3",
+              "reviewed_text_sha256": "332619c8b401c3bd18acf6c84fc1ab05c7168f36fd45498412806c4388c52eaf",
+              "reviewed_at": "2026-11-15"
+            }
+          },
+          "footage_label": "作者工作流原文",
+          "duration_frames": 73,
+          "headline": "顺着简介找作者原文"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-2-2",
+          "source_start": 5.2,
+          "duration_frames": 141,
+          "headline": "配套文章里的过场"
+        }
+      ]
+    },
+    {
+      "text": "先看这个男人。作者用自己的照片做角色，试了卷发和直发。定妆图看着还行，一动，皮肤和头发就有点像塑料。他把皮肤、头发和衣服各自找参考，再做一版，你看，人物质感才稳下来。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "定人物",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-3-0",
+          "source_start": 102,
+          "duration_frames": 107,
+          "headline": "卷发与直发"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-3-1",
+          "source_start": 124,
+          "duration_frames": 88,
+          "headline": "初版质感"
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\adam-refined.png",
+            "sha256": "eb1c700f33820ccf5b3b59fa2165b2d4d61ddda75091c06885f13fd8da991789",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "补充细节后的定妆图",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-3-2",
+              "reviewed_beat_id": "beat-4",
+              "reviewed_text_sha256": "7bac767efbcfafd8c36a882497138282595e6e278ea05dc8bacc6e8f282f82ce",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "补充细节后的定妆图",
+          "duration_frames": 85,
+          "headline": "细化皮肤与布料"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-3-3",
+          "source_start": 154,
+          "duration_frames": 107,
+          "headline": "看前后差别"
+        }
+      ]
+    },
+    {
+      "text": "更有意思的是，最后跟着角色走的还有一段短视频。脸长什么样，看图就行。怎么说话，怎么动，拿一小段演出来的素材作参考，模型才有东西可跟。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "定人物",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\adam-still.png",
+            "sha256": "d51cc8cc6d939990232e69e283e045f3b61ebac4f264916d7d89327aa2a735f7",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "早期角色定妆图",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-4-0",
+              "reviewed_beat_id": "beat-5",
+              "reviewed_text_sha256": "c897afc9ed9eef38dd721248af7bb235cc2be95ca3a85244a2557c62c09a507f",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "早期角色定妆图",
+          "duration_frames": 91,
+          "headline": "静态参考"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-4-1",
+          "source_start": 0.4,
+          "duration_frames": 147,
+          "headline": "同一角色的动作参考"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-4-2",
+          "source_start": 244,
+          "duration_frames": 62,
+          "headline": "声音与角色归档"
+        }
+      ]
+    },
+    {
+      "text": "再看房间。办公室可以打冷光，也可以打暖光。作者还专门做了房间另一头的图。镜头切过去，门和沙发的位置不能乱，否则两个人就像在不同的房间说话。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "定空间",
+      "delivery": "turn",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\office-cold.png",
+            "sha256": "4c19df79ac200e47755383773ac1c6e3bff61a57edc6a3ecb4c1a8e01fa97182",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "办公室冷光",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-5-0",
+              "reviewed_beat_id": "beat-6",
+              "reviewed_text_sha256": "eeda23e3d0ba6a998c8bd2f38e1201d58f527c480d3950a3a259bc7bab9ccb08",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "办公室冷光",
+          "duration_frames": 62,
+          "headline": "冷光"
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\office-warm.png",
+            "sha256": "d5025fb97c2f7f127997df4228e1962b7382d5115f73735428e32238cfc16c08",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "同一办公室暖光",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-5-1",
+              "reviewed_beat_id": "beat-6",
+              "reviewed_text_sha256": "eeda23e3d0ba6a998c8bd2f38e1201d58f527c480d3950a3a259bc7bab9ccb08",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "同一办公室暖光",
+          "duration_frames": 62,
+          "headline": "暖光"
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\office-reverse.png",
+            "sha256": "c5c7481deb7216c09a73122a46aca7b67c42d7202605cc963c460e4296d1c63c",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "办公室反方向参考",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-5-2",
+              "reviewed_beat_id": "beat-6",
+              "reviewed_text_sha256": "eeda23e3d0ba6a998c8bd2f38e1201d58f527c480d3950a3a259bc7bab9ccb08",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "办公室反方向参考",
+          "duration_frames": 71,
+          "headline": "反方向参考"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-5-3",
+          "source_start": 1163.55,
+          "duration_frames": 118,
+          "headline": "门与沙发的位置"
+        }
+      ]
+    },
+    {
+      "text": "作者甚至画了个俯视图，点出两个人各站在哪儿。这张图一点都不炫，但它管的是最要命的事，下一镜谁在左边，谁在右边。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "定空间",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\media\\blocking-diagram.jpg",
+            "sha256": "19b344193de3eeb0cb3a1d0a272faf7ac9250fc61087345bbe9cb72d1c9d3cb3",
+            "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+            "author": "Adil",
+            "evidence_type": "original_attached_image",
+            "translation": "original",
+            "purpose": "作者用圆点标出站位",
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "host_review_binding": {
+              "review_id": "shot-6-0",
+              "reviewed_beat_id": "beat-7",
+              "reviewed_text_sha256": "62c271e9ce0a6af4290a67bc43af12ac03b1a8b781218091e5e0c76e3e93ecf8",
+              "reviewed_at": "2026-11-15"
+            },
+            "capture_context": {
+              "path": "D:\\自动自媒体\\real-video-agent-runs\\ez-higgsfield-explainer-20261115\\research\\higgsfield-guide.jpg",
+              "sha256": "ca2910acca04ae288ff6a88ccbcc850ce34c7f69538c2ca19ddd82bb1dc41db6",
+              "page_url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+              "method": "browser_screenshot"
+            }
+          },
+          "footage_label": "作者用圆点标出站位",
+          "duration_frames": 150,
+          "headline": "从上方看站位"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-6-1",
+          "source_start": 6,
+          "duration_frames": 98,
+          "headline": "房间空间参考"
+        }
+      ]
+    },
+    {
+      "text": "接下来看片子怎么选镜头。电话亭这一段，在配套文章里就有四条候选。同一句话，一条靠近脸，一条从远处看。作者先用低清草稿试方向，选中的镜头再做高清版本。",
+      "source_ids": [
+        "video",
+        "blog",
+        "docs"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "选镜头与剪接",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-7-0",
+          "source_start": 0.3,
+          "duration_frames": 41,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-1",
+          "source_start": 0.3,
+          "duration_frames": 41,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-2",
+          "source_start": 10.4,
+          "duration_frames": 41,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-3",
+          "source_start": 25.9,
+          "duration_frames": 51,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-4",
+          "source_start": 424,
+          "duration_frames": 72,
+          "headline": "先试草稿"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-5",
+          "source_start": 455,
+          "duration_frames": 79,
+          "headline": "选中后生成高清"
+        }
+      ]
+    },
+    {
+      "text": "到办公室对白，他说自己用了六次生成，从里面挑能接上的表演。走廊也是一样，一个快速甩镜头正好把两条素材的接缝藏起来。剪辑选在哪儿切，观众真的看得出来。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "选镜头与剪接",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-8-0",
+          "source_start": 849,
+          "duration_frames": 68,
+          "headline": "从六次生成挑对白"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-8-1",
+          "source_start": 1169,
+          "duration_frames": 82,
+          "headline": "同一空间的表演"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-8-2",
+          "source_start": 710,
+          "duration_frames": 108,
+          "headline": "运动中藏切口"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-8-3",
+          "source_start": 1126,
+          "duration_frames": 75,
+          "headline": "走廊段 · 成片"
+        }
+      ]
+    },
+    {
+      "text": "如果缺一个角度，他就拿已有的视频当参考，试一个新的机位。要是动作做到一半就停了，他会再接一小段。补的画面能不能用，放回剪辑里一看就知道。",
+      "source_ids": [
+        "video",
+        "blog",
+        "model"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "选镜头与剪接",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-9-0",
+          "source_start": 972,
+          "duration_frames": 66,
+          "headline": "已有镜头做参考"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-9-1",
+          "source_start": 985,
+          "duration_frames": 60,
+          "headline": "换角度试拍"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-9-2",
+          "source_start": 1005,
+          "duration_frames": 79,
+          "headline": "给片尾延长"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-9-3",
+          "source_start": 34,
+          "duration_frames": 75,
+          "headline": "作者原始续接输出"
+        }
+      ]
+    },
+    {
+      "text": "这套流程里，作者让 Claude 帮他整理镜头要求，让视频模型出候选。人物设定、站位、挑表演和最后下刀，还是他自己决定。视频说用了两天，我把它当这位作者的制作记录。",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "选镜头与剪接",
+      "delivery": "verdict",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-10-0",
+          "source_start": 373,
+          "duration_frames": 92,
+          "headline": "Claude 整理镜头要求"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-10-1",
+          "source_start": 392,
+          "duration_frames": 75,
+          "headline": "引用已定的素材"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-10-2",
+          "source_start": 12,
+          "duration_frames": 103,
+          "headline": "取舍留给剪辑"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-10-3",
+          "source_start": 35,
+          "duration_frames": 61,
+          "headline": "两天 · 作者自述"
+        }
+      ]
+    },
+    {
+      "text": "如果我拿这个方法练手，会先拍一个人走进房间，坐下，说完一句话。三镜能接上，再加人和场景。你最想先攻克的是人物老变脸，还是两个镜头怎么都接不上？",
+      "source_ids": [
+        "video",
+        "blog"
+      ],
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "选镜头与剪接",
+      "delivery": "verdict",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-11-0",
+          "source_start": 6.55,
+          "duration_frames": 97,
+          "headline": "先定一个人"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-11-1",
+          "source_start": 0.3,
+          "duration_frames": 104,
+          "headline": "一个房间"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-11-2",
+          "source_start": 25.6,
+          "duration_frames": 104,
+          "headline": "三个镜头能接上吗？"
+        }
+      ]
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "assumed",
+      "description": "对 AI 短片好奇的普通观众和新手",
+      "basis_note": "用看片和拍三镜的经验进入"
+    },
+    "situation": "单张画面好看，但连起来人物和空间常变",
+    "main_promise": "还原成片背后的人物、空间和剪接决定",
+    "main_method": "result_first",
+    "payoffs": [
+      {
+        "question": "怎样让单个镜头连成同一部短片",
+        "setup_beat": 0,
+        "answer_beats": [
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "source_ids": [
+          "video",
+          "blog"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "人物和空间连续，候选镜头才有得剪",
+      "sections": [
+        {
+          "id": "hook",
+          "beat_indices": [
+            0,
+            1,
+            2
+          ],
+          "question": "四个镜头怎样像同一部片",
+          "contribution": "用成片和简介资源进入"
+        },
+        {
+          "id": "identity",
+          "beat_indices": [
+            3,
+            4
+          ],
+          "question": "脸和动作怎么接得上",
+          "contribution": "比较初版与参考短片"
+        },
+        {
+          "id": "space",
+          "beat_indices": [
+            5,
+            6
+          ],
+          "question": "镜头反过来还是同一间房吗",
+          "contribution": "从房间冷暖到俯视站位"
+        },
+        {
+          "id": "edit",
+          "beat_indices": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "question": "怎么从候选剪到完成",
+          "contribution": "看真实候选、切口和补镜，给普通人练习场景"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "hook",
+          "to_section": "identity",
+          "relation": "progression",
+          "boundary_beats": [
+            2,
+            3
+          ],
+          "handoff": "脸和动作怎么接得上",
+          "reason_to_continue": "比较初版与参考短片"
+        },
+        {
+          "from_section": "identity",
+          "to_section": "space",
+          "relation": "progression",
+          "boundary_beats": [
+            4,
+            5
+          ],
+          "handoff": "镜头反过来还是同一间房吗",
+          "reason_to_continue": "从房间冷暖到俯视站位"
+        },
+        {
+          "from_section": "space",
+          "to_section": "edit",
+          "relation": "progression",
+          "boundary_beats": [
+            6,
+            7
+          ],
+          "handoff": "怎么从候选剪到完成",
+          "reason_to_continue": "看真实候选、切口和补镜，给普通人练习场景"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "reviewer": "host",
+    "verdict": "pass",
+    "issues": [],
+    "sha256": "93e28104aede2894159f26c99ae0ba142dc63ad11064f4821b000315f1340e22",
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          11
+        ],
+        "observation": "先看到同一个人，再给房间坐下说话的生活化练习。"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "observation": "直接比较人物、反打、电话候选与对白剪接。"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          2,
+          4,
+          6,
+          9
+        ],
+        "observation": "从看到资源到如何用，重点转到实际能接上的素材。"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          6,
+          11
+        ],
+        "observation": "用同一间屋和三镜的例子，说人话且不给术语抢镜。"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          2,
+          7,
+          10
+        ],
+        "observation": "作者原始配套文章与发布方能力范围区分；两天明确是自述。"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "hook",
+        "to_section": "identity",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "我点开视频简介，发现作者阿迪尔把做片用的材料也发了出来。角色长什么样，场景该怎么拍，哪些镜头没选中，都有例子。还有教程没细讲的那段摩托车过场。",
+          "先看这个男人。作者用自己的照片做角色，试了卷发和直发。定妆图看着还行，一动，皮肤和头发就有点像塑料。他把皮肤、头发和衣服各自找参考，再做一版，你看，人物质感才稳下来。"
+        ],
+        "verdict": "pass",
+        "observation": "简介的角色素材直接转入白发人物。"
+      },
+      {
+        "from_section": "identity",
+        "to_section": "space",
+        "boundary_beats": [
+          4,
+          5
+        ],
+        "spoken_excerpt": [
+          "更有意思的是，最后跟着角色走的还有一段短视频。脸长什么样，看图就行。怎么说话，怎么动，拿一小段演出来的素材作参考，模型才有东西可跟。",
+          "再看房间。办公室可以打冷光，也可以打暖光。作者还专门做了房间另一头的图。镜头切过去，门和沙发的位置不能乱，否则两个人就像在不同的房间说话。"
+        ],
+        "verdict": "pass",
+        "observation": "角色确定后看同一个人的空间反打。"
+      },
+      {
+        "from_section": "space",
+        "to_section": "edit",
+        "boundary_beats": [
+          6,
+          7
+        ],
+        "spoken_excerpt": [
+          "作者甚至画了个俯视图，点出两个人各站在哪儿。这张图一点都不炫，但它管的是最要命的事，下一镜谁在左边，谁在右边。",
+          "接下来看片子怎么选镜头。电话亭这一段，在配套文章里就有四条候选。同一句话，一条靠近脸，一条从远处看。作者先用低清草稿试方向，选中的镜头再做高清版本。"
+        ],
+        "verdict": "pass",
+        "observation": "场景可辨认后再选择多个候选镜头。"
+      }
+    ]
+  }
+}

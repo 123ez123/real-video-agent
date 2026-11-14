@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "id": "video",
+      "url": "https://www.youtube.com/watch?v=wFbgrPmVXb0",
+      "author": "Higgsfield AI",
+      "title": "指定原片，成片示例、镜头过程与作者复盘",
+      "summary": "指定原片，成片示例、镜头过程与作者复盘",
+      "kind": "primary",
+      "video_url": "https://www.youtube.com/watch?v=wFbgrPmVXb0",
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "original page and project assets checked"
+    },
+    {
+      "id": "blog",
+      "url": "https://higgsfield.ai/@adilinthewildtempo/blogs/make-a-cinematic-ai-short-film-with-higgsfield-the-workflow",
+      "author": "Adil",
+      "title": "作者公开素材、提示、电话桥段、办公室与未在教程讲到的结尾",
+      "summary": "作者公开素材、提示、电话桥段、办公室与未在教程讲到的结尾",
+      "kind": "primary",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "original page and project assets checked"
+    },
+    {
+      "id": "docs",
+      "url": "https://higgsfield.ai/creator-hub/changelog",
+      "author": "Higgsfield",
+      "title": "Draft Mode 官方说明，480p 预览再选择最终成片",
+      "summary": "Draft Mode 官方说明，480p 预览再选择最终成片",
+      "kind": "primary",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "original page and project assets checked"
+    },
+    {
+      "id": "model",
+      "url": "https://seed.bytedance.com/zh/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+      "author": "ByteDance Seed",
+      "title": "模型功能来源，独立于作者工作流",
+      "summary": "模型功能来源，独立于作者工作流",
+      "kind": "primary",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "original page and project assets checked"
+    }
+  ]
+}

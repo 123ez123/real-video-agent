@@ -597,7 +597,8 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},
         'reviewed_stills':[s['reviewed_visual'] for s in shots if s['kind']=='reviewed_still'],
         'source_repeated_seconds':0,'review':'agent visual sampling, not human approval',
-        **({'intro_overlay': intro} if intro is not None else {})})
+        **({'intro_overlay': intro} if intro is not None else {}),
+        **({'source_breakdown_url':plan['source_breakdown_url']} if 'source_breakdown_url' in plan else {})})
     if plan.get('chapters'):write_json(out/'chapters.json',{'chapters':plan['chapters']})
     for i,shot in enumerate(shots):
         if shot['kind']=='chapter_title':
@@ -711,13 +712,19 @@ def audit(project):
     volume=run(['ffmpeg','-hide_banner','-i',target,'-vn','-af','volumedetect','-f','null','-'],log=out/'volume.log').stderr
     mean=float(re.search(r'mean_volume: ([-\d.]+)',volume).group(1));peak=float(re.search(r'max_volume: ([-\d.]+)',volume).group(1))
     v=next(s for s in media['streams'] if s['codec_type']=='video')
+    source_pages={a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}
+    source_pages.update(s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still')
     checks={'full_decode':not dec.stderr.strip(),'planned_duration':abs(float(media['format']['duration'])-duration)<.08,
             '1080p':(v['width'],v['height'])==(1920,1080),'no_source_interval_reuse':True,
             'captions_in_bounds':all(0<=c['start']<c['end']<=duration for c in captions),
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
-            'audio_level':mean>-30 and peak<-.1,
-            'multiple_source_assets':len({a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}|
-                {s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still'})>=3}
+            'audio_level':mean>-30 and peak<-.1}
+    if anchor:=timeline.get('source_breakdown_url'):
+        checks['source_breakdown_anchor_and_supplement']=(
+            any(a.get('page_url')==anchor and a.get('sha256') in intervals for a in assets.values())
+            and len(source_pages)>=2 and len(intervals)>=2)
+    else:
+        checks['multiple_source_assets']=len(source_pages)>=3
     if 'intro_overlay' in timeline:
         intro_overlay_input(project, timeline['intro_overlay'], round(duration * 30))
         checks['intro_overlay_input_verified'] = True
@@ -741,7 +748,8 @@ def audit(project):
             'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'silent_demo_seconds':sum(s['duration'] for s in shots if s.get('mode')=='silent_demo'),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'chapter_title_seconds':sum(s['duration'] for s in shots if s['kind']=='chapter_title'),
             'unique_source_files':len(set(intervals)|{s['reviewed_visual']['sha256'] for s in shots if s['kind']=='reviewed_still'}),
-            'unique_referenced_source_identities':len({a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}|{s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still'}),
+            'unique_referenced_source_identities':len(source_pages),
+            **({'source_breakdown_url':anchor} if anchor else {}),
             'reviewed_still_seconds':sum(s['duration'] for s in shots if s['kind']=='reviewed_still'),
             'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),

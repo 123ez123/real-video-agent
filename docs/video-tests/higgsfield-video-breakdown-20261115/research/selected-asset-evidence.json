@@ -1,0 +1,400 @@
+[
+  {
+    "node": 26,
+    "kind": "image",
+    "title": "View image — Adam — straight hair",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/3f4355d3-6c49-4af3-b84c-a838eea660a1.png",
+    "local_file": "adam-still.png",
+    "status": "downloaded_and_decoded",
+    "size": 12027796,
+    "sha256": "d51cc8cc6d939990232e69e283e045f3b61ebac4f264916d7d89327aa2a735f7",
+    "detail": {
+      "size": [
+        3504,
+        2336
+      ]
+    }
+  },
+  {
+    "node": 35,
+    "kind": "image",
+    "title": "View image — Adam — after deslop",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/96c46e99-7bd2-419c-a186-a35927e396d0.png",
+    "local_file": "adam-refined.png",
+    "status": "downloaded_and_decoded",
+    "size": 7189449,
+    "sha256": "eb1c700f33820ccf5b3b59fa2165b2d4d61ddda75091c06885f13fd8da991789",
+    "detail": {
+      "size": [
+        2720,
+        1536
+      ]
+    }
+  },
+  {
+    "node": 51,
+    "kind": "video",
+    "title": "Watch video — Adam — video character sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/47cf5fc0-5a46-4e80-a1e8-5679c814e74d.mp4",
+    "local_file": "adam-reference.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 20199120,
+    "sha256": "8f23b33809fdd008caf8c9e5916c3f0b547cf8f3abfcd7f6c91d0d8e892aa01b",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.050000"
+      }
+    }
+  },
+  {
+    "node": 55,
+    "kind": "video",
+    "title": "Watch video — Viktor - video char sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b4bfaa9a-0048-4a88-931a-243ef29749fb.mp4",
+    "local_file": "victor-reference.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 3840491,
+    "sha256": "0afa137366efa6bcc8e4113c7f7d694a868bdbd55887cf699bfac980758dc6d4",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.050000"
+      }
+    }
+  },
+  {
+    "node": 59,
+    "kind": "video",
+    "title": "Watch video — Ron — video character sheet",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b9d8067e-f857-4c68-9135-e83c2483e66c.mp4",
+    "local_file": "ron-reference.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 13423095,
+    "sha256": "347a6079b0aa00100bf946ee8d86d7eafa1bdec38bd21296daaefc6ed9c505ba",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.050000"
+      }
+    }
+  },
+  {
+    "node": 88,
+    "kind": "video",
+    "title": "Watch video — Bridge",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/eb2d57bd-cca4-4515-9b23-cad6aefb5f6f.mp4",
+    "local_file": "motorcycle-bridge.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 33431580,
+    "sha256": "c842ed1e8f3a2cee8b83615205fe4c7deb5b9626f8a3253ea3adf0ce8dc4545a",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "16.050000"
+      }
+    }
+  },
+  {
+    "node": 144,
+    "kind": "image",
+    "title": "View image — Cold office — used for relighting",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/b47082fa-458e-429f-b55d-d8f261212877.png",
+    "local_file": "office-cold.png",
+    "status": "downloaded_and_decoded",
+    "size": 5977143,
+    "sha256": "4c19df79ac200e47755383773ac1c6e3bff61a57edc6a3ecb4c1a8e01fa97182",
+    "detail": {
+      "size": [
+        4096,
+        1728
+      ]
+    }
+  },
+  {
+    "node": 148,
+    "kind": "image",
+    "title": "View image — Office — warm lighting · selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/e28ec4a0-986f-42a6-bc0b-7fd1a1fa3c9d.png",
+    "local_file": "office-warm.png",
+    "status": "downloaded_and_decoded",
+    "size": 4797782,
+    "sha256": "d5025fb97c2f7f127997df4228e1962b7382d5115f73735428e32238cfc16c08",
+    "detail": {
+      "size": [
+        3120,
+        1328
+      ]
+    }
+  },
+  {
+    "node": 152,
+    "kind": "image",
+    "title": "View image — Reverse angle — selected",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/5fd9d799-8545-44d0-8c99-52f96c6b1a56.png",
+    "local_file": "office-reverse.png",
+    "status": "downloaded_and_decoded",
+    "size": 2449617,
+    "sha256": "c5c7481deb7216c09a73122a46aca7b67c42d7202605cc963c460e4296d1c63c",
+    "detail": {
+      "size": [
+        2624,
+        1120
+      ]
+    }
+  },
+  {
+    "node": 177,
+    "kind": "video",
+    "title": "Watch video — Office — room views",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/f4a57b14-cd13-46e2-a3d2-ce5e4dc89f0e.mp4",
+    "local_file": "office-tour.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 7031130,
+    "sha256": "4784605804a249ab1e7d37f91bd1f82993013ccbd743abb7d8e3b6a15d30f32e",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.050000"
+      }
+    }
+  },
+  {
+    "node": 182,
+    "kind": "image",
+    "title": "View image — Blocking — Canvas diagram",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/6eba186b-1b8f-4859-ac92-028520f75088.jpg",
+    "local_file": "blocking-diagram.jpg",
+    "status": "downloaded_and_decoded",
+    "size": 214440,
+    "sha256": "19b344193de3eeb0cb3a1d0a272faf7ac9250fc61087345bbe9cb72d1c9d3cb3",
+    "detail": {
+      "size": [
+        2206,
+        946
+      ]
+    }
+  },
+  {
+    "node": 196,
+    "kind": "video",
+    "title": "Watch video — Completed Forward Extend result",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/f95844ec-ac21-4de8-a61e-a4607865485c.mp4",
+    "local_file": "forward-extend.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 29614343,
+    "sha256": "c9b3012386bae3ceb3c2b71702ddc9e43d6928cd1e01b21551a8047ac411a35c",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "42.083333"
+      }
+    }
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Opening — retain Adam’s first shot",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/9b4a1a4a-ade2-42b9-8a33-ecbe0ba9d644.mp4",
+    "caption": "Opening — retain Adam’s first shot",
+    "local_file": "call-take-1.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 38108604,
+    "sha256": "68a1749616a2aa0410ef6c5de904aa7c19e64ffe4665280a8428b52e6c4efc96",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "30.050000"
+      }
+    }
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Retain Ron’s performance",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/44d2db73-da6f-4b07-8693-71d7957cbc20.mp4",
+    "caption": "Retain Ron’s performance",
+    "local_file": "call-take-2.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 33888154,
+    "sha256": "339b902cfdf9c333510f84505feff0164ad04d97e73b7457ccc2a3ff5becca34",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "30.050000"
+      }
+    }
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Hang-up",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/43aa57c1-5c4d-4428-ae7c-ef2735261d94.mp4",
+    "caption": "Hang-up",
+    "local_file": "call-take-3.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 36311388,
+    "sha256": "bb5fc60b25c87dbaba0cc40183e2abace8b4dd0fd1f784a0c46c925e2b69f539",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "30.050000"
+      }
+    }
+  },
+  {
+    "node": 83,
+    "kind": "video",
+    "title": "Watch video — Motorcycle departure",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/d9faaac0-c1bd-42c7-8e99-3691e6c83fe0.mp4",
+    "caption": "Motorcycle departure",
+    "local_file": "call-take-4.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 37630280,
+    "sha256": "62fab35bf6de0a377f6c55f3982cf76231be45cb35534f2312e35f7af3bb069d",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "30.050000"
+      }
+    }
+  },
+  {
+    "node": 201,
+    "kind": "video",
+    "title": "Watch video — Finale — take matching the supplied full prompt",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3D7pF85eDDrXn3u1fyXTHtGiEuM/321cd790-7a8d-47ef-b743-c4b57e3feeb3.mp4",
+    "caption": "Finale — selected take",
+    "local_file": "finale.mp4",
+    "status": "downloaded_and_decoded",
+    "size": 43112359,
+    "sha256": "e96baa7e245a31d38e8e975fa19cdefa142dc257359cff514af1fd930fbdb694",
+    "detail": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "width": 2206,
+          "height": 946
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "30.050000"
+      }
+    }
+  }
+]

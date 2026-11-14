@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "semantic_quality_verified_by_program": false,
+  "limits": [
+    "Only structure and review bindings are checked; the host must judge meaning, warmth, and evidence honesty."
+  ],
+  "sha256": "93e28104aede2894159f26c99ae0ba142dc63ad11064f4821b000315f1340e22",
+  "main_method": "result_first",
+  "payoffs": 1,
+  "host_review_current": true,
+  "continuity": {
+    "enabled": true,
+    "boundaries": [
+      {
+        "from_section": "hook",
+        "to_section": "identity",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "我点开视频简介，发现作者阿迪尔把做片用的材料也发了出来。角色长什么样，场景该怎么拍，哪些镜头没选中，都有例子。还有教程没细讲的那段摩托车过场。",
+          "先看这个男人。作者用自己的照片做角色，试了卷发和直发。定妆图看着还行，一动，皮肤和头发就有点像塑料。他把皮肤、头发和衣服各自找参考，再做一版，你看，人物质感才稳下来。"
+        ]
+      },
+      {
+        "from_section": "identity",
+        "to_section": "space",
+        "boundary_beats": [
+          4,
+          5
+        ],
+        "spoken_excerpt": [
+          "更有意思的是，最后跟着角色走的还有一段短视频。脸长什么样，看图就行。怎么说话，怎么动，拿一小段演出来的素材作参考，模型才有东西可跟。",
+          "再看房间。办公室可以打冷光，也可以打暖光。作者还专门做了房间另一头的图。镜头切过去，门和沙发的位置不能乱，否则两个人就像在不同的房间说话。"
+        ]
+      },
+      {
+        "from_section": "space",
+        "to_section": "edit",
+        "boundary_beats": [
+          6,
+          7
+        ],
+        "spoken_excerpt": [
+          "作者甚至画了个俯视图，点出两个人各站在哪儿。这张图一点都不炫，但它管的是最要命的事，下一镜谁在左边，谁在右边。",
+          "接下来看片子怎么选镜头。电话亭这一段，在配套文章里就有四条候选。同一句话，一条靠近脸，一条从远处看。作者先用低清草稿试方向，选中的镜头再做高清版本。"
+        ]
+      }
+    ],
+    "host_review_current": true,
+    "semantic_quality_verified_by_program": false
+  },
+  "reviewer": "host",
+  "observations": 5
+}
