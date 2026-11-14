@@ -137,6 +137,19 @@ def test_review_rejection_archives_and_routes_to_repair(tmp_path):
     assert digest(tmp_path/f'flow/revisions/{job["id"]}/one-minute-final.mp4')==sha
 
 
+def test_promoted_audio_visual_repair_resumes_matching(tmp_path):
+    job, sha = review_job(tmp_path)
+    config = flow.read(tmp_path/'episode.json')
+    config['audio_promoted'] = True
+    write_json(tmp_path/'episode.json', config)
+    flow.submit(tmp_path, result(tmp_path, job, review=dict(
+        sha256=sha, verdict='revise', issues=[dict(stage='layout', message='Remove overlapping headline')],
+    )))
+    repair = flow.advance(tmp_path)['pending']
+    assert repair['kind'] == 'repair'
+    assert flow.submit(tmp_path, result(tmp_path, repair))['stage'] == 'match'
+
+
 def test_review_cannot_pass_stale_qa(tmp_path):
     job,sha=review_job(tmp_path)
     write_json(tmp_path/'rendered/qa.json',dict(passed=True,sha256='old film'))

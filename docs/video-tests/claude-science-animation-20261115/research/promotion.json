@@ -1,0 +1,22 @@
+{
+  "schema": "approved-audio-video-promotion/v1",
+  "source_project": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-audio-20261115-ez-greeting",
+  "audio_packet_sha256": "c62d6eb11d231f9951cc9fbf8426c507c960d3eadd536df613f846c2ca8a3e8e",
+  "audio_input_sha256": {
+    "script.json": "e212ab6cd9194bced49f6c6ddf697724c466be62fe5d5b104f37a89a78e8dd3d",
+    "voice/timing.json": "6738506d1e97af8d86f667d97a765bc28af4f87e7eb9b81d5263be06a8d413b2",
+    "voice/narration.wav": "d5fc1c4a39b5e97646ae8179cbd93c103467361048c71ad95abbf63d11171abd"
+  },
+  "measured_duration_seconds": 178.0,
+  "source_ids": [
+    "thread",
+    "timing",
+    "artist",
+    "moon",
+    "making",
+    "nasa",
+    "film"
+  ],
+  "speech_immutable": true,
+  "tts_skipped": true
+}

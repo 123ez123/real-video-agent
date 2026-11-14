@@ -1,0 +1,676 @@
+{
+  "assets": {
+    "scale": "acquisition\\scale\\attempt.json",
+    "arrow": "acquisition\\arrow\\attempt.json",
+    "map": "acquisition\\map\\attempt.json",
+    "galaxy": "acquisition\\galaxy\\attempt.json",
+    "impact": "acquisition\\impact\\attempt.json",
+    "apollo": "acquisition\\apollo\\attempt.json",
+    "explain": "acquisition\\explain\\attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "01-02-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 10.3,
+      "end": 14.166666666666668,
+      "tags": [
+        "thread"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\01-02-scale.jpg"
+      ],
+      "review_note": "可观测宇宙",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "01-03-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 116.5,
+      "end": 119.76666666666667,
+      "tags": [
+        "thread"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\01-03-scale.jpg"
+      ],
+      "review_note": "缩进微观",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "02-02-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 72.1,
+      "end": 76.6,
+      "tags": [
+        "thread"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\02-02-scale.jpg"
+      ],
+      "review_note": "镜头怎样继续缩放",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "03-01-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 36.9,
+      "end": 39.666666666666664,
+      "tags": [
+        "thread"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\03-01-scale.jpg"
+      ],
+      "review_note": "原作者演示",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "04-01-map",
+      "asset": "map",
+      "source_id": "map",
+      "start": 8.4,
+      "end": 13.733333333333334,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "503fc9fdc9e89dcb808019a1218d9eb7a372fbb23b952e8b54d54d72e49781aa",
+      "frame_evidence": [
+        "research\\captures\\04-01-map.jpg"
+      ],
+      "review_note": "地图缩放类比",
+      "credit": "NASA / GSFC",
+      "footage_label": "地图缩放资料画面"
+    },
+    {
+      "id": "04-02-galaxy",
+      "asset": "galaxy",
+      "source_id": "galaxy",
+      "start": 12.3,
+      "end": 17.833333333333336,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "9ef40a44e0cf26471544d105cf2170be9aea8cc18d014b4cd4250fb457ff211f",
+      "frame_evidence": [
+        "research\\captures\\04-02-galaxy.jpg"
+      ],
+      "review_note": "由远到近",
+      "credit": "NASA / GSFC",
+      "footage_label": "银河系概念动画"
+    },
+    {
+      "id": "04-03-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 51.3,
+      "end": 54.4,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\04-03-scale.jpg"
+      ],
+      "review_note": "不同尺度的查看位置",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "04-04-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 0.2,
+      "end": 4.666666666666667,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\04-04-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "05-03-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 86.0,
+      "end": 89.3,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\05-03-scale.jpg"
+      ],
+      "review_note": "作者发布的自动缩放演示",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "05-04-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 27.6,
+      "end": 32.2,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\05-04-scale.jpg"
+      ],
+      "review_note": "由星系群到银河系",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "05-05-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 8.2,
+      "end": 11.533333333333333,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\05-05-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "06-01-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 59.2,
+      "end": 62.13333333333333,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\06-01-scale.jpg"
+      ],
+      "review_note": "从镜头进入天体",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "06-02-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 94.1,
+      "end": 97.89999999999999,
+      "tags": [
+        "motion"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\06-02-arrow.jpg"
+      ],
+      "review_note": "碎片怎么飞？",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "07-01-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 20.6,
+      "end": 23.8,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\07-01-arrow.jpg"
+      ],
+      "review_note": "《时间之箭》",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "07-02-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 85.9,
+      "end": 90.10000000000001,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\07-02-arrow.jpg"
+      ],
+      "review_note": "作者的太空短片",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "07-03-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 99.7,
+      "end": 105.06666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\07-03-arrow.jpg"
+      ],
+      "review_note": "两颗星球相撞",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "07-04-impact",
+      "asset": "impact",
+      "source_id": "impact",
+      "start": 10.25,
+      "end": 12.65,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "39ba0ca4b86192b2de55a44549432e0caecd330dc6ccc1e5cc838dacfc3ef8ce",
+      "frame_evidence": [
+        "research\\captures\\07-04-impact.jpg"
+      ],
+      "review_note": "月球起源假说 · 另一组模拟",
+      "credit": "NASA Ames / Durham University",
+      "footage_label": "另一组月球起源模拟"
+    },
+    {
+      "id": "07-05-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 16.2,
+      "end": 20.733333333333334,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\07-05-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "07-06-impact",
+      "asset": "impact",
+      "source_id": "impact",
+      "start": 0.4,
+      "end": 4.333333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "39ba0ca4b86192b2de55a44549432e0caecd330dc6ccc1e5cc838dacfc3ef8ce",
+      "frame_evidence": [
+        "research\\captures\\07-06-impact.jpg"
+      ],
+      "review_note": "另一组物理模拟，供对照",
+      "credit": "NASA Ames / Durham University",
+      "footage_label": "另一组月球起源模拟"
+    },
+    {
+      "id": "07-07-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 24.1,
+      "end": 29.133333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\07-07-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "08-01-impact",
+      "asset": "impact",
+      "source_id": "impact",
+      "start": 5.3,
+      "end": 9.633333333333333,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "39ba0ca4b86192b2de55a44549432e0caecd330dc6ccc1e5cc838dacfc3ef8ce",
+      "frame_evidence": [
+        "research\\captures\\08-01-impact.jpg"
+      ],
+      "review_note": "模拟给出碎片轨迹",
+      "credit": "NASA Ames / Durham University",
+      "footage_label": "另一组月球起源模拟"
+    },
+    {
+      "id": "08-02-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 106.35,
+      "end": 111.01666666666667,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\08-02-arrow.jpg"
+      ],
+      "review_note": "动画选择机位和光线",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "08-03-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 111.5,
+      "end": 116.4,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\08-03-arrow.jpg"
+      ],
+      "review_note": "跳到更晚的时间",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "08-04-apollo",
+      "asset": "apollo",
+      "source_id": "apollo",
+      "start": 0.35,
+      "end": 4.316666666666666,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "72906a05efa0380afbff22777e5b83673209676bf7537bb0c86219ae7a8f3005",
+      "frame_evidence": [
+        "research\\captures\\08-04-apollo.jpg"
+      ],
+      "review_note": "后来的月球 · NASA 资料画面",
+      "credit": "NASA / GSFC",
+      "footage_label": "LRO 登月点可视化"
+    },
+    {
+      "id": "09-01-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 230.1,
+      "end": 234.29999999999998,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\09-01-arrow.jpg"
+      ],
+      "review_note": "阿波罗 11 号 · 程序画面",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "09-02-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 235.4,
+      "end": 239.1,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\09-02-arrow.jpg"
+      ],
+      "review_note": "原片此处使用 NASA 通话录音",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "09-03-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 32.2,
+      "end": 37.233333333333334,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\09-03-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "09-04-apollo",
+      "asset": "apollo",
+      "source_id": "apollo",
+      "start": 31.6,
+      "end": 34.833333333333336,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "72906a05efa0380afbff22777e5b83673209676bf7537bb0c86219ae7a8f3005",
+      "frame_evidence": [
+        "research\\captures\\09-04-apollo.jpg"
+      ],
+      "review_note": "LRO 数据可视化",
+      "credit": "NASA / GSFC",
+      "footage_label": "LRO 登月点可视化"
+    },
+    {
+      "id": "10-01-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 166.3,
+      "end": 170.16666666666669,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\10-01-arrow.jpg"
+      ],
+      "review_note": "剪影段落",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "10-02-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 173.15,
+      "end": 178.75,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\10-02-arrow.jpg"
+      ],
+      "review_note": "先让动作读得懂",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "10-03-arrow",
+      "asset": "arrow",
+      "source_id": "film",
+      "start": 181.4,
+      "end": 184.73333333333335,
+      "tags": [
+        "film"
+      ],
+      "source_sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "frame_evidence": [
+        "research\\captures\\10-03-arrow.jpg"
+      ],
+      "review_note": "人物与环境剪影",
+      "credit": "Abhishek Pradhan / CC BY 4.0",
+      "footage_label": "《时间之箭》原片"
+    },
+    {
+      "id": "11-01-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 32.45,
+      "end": 35.78333333333334,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\11-01-scale.jpg"
+      ],
+      "review_note": "回应评论 · 可多留一拍",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "11-02-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 23.5,
+      "end": 27.166666666666668,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\11-02-scale.jpg"
+      ],
+      "review_note": "连续缩放",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "11-03-galaxy",
+      "asset": "galaxy",
+      "source_id": "galaxy",
+      "start": 5.3,
+      "end": 8.566666666666666,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "9ef40a44e0cf26471544d105cf2170be9aea8cc18d014b4cd4250fb457ff211f",
+      "frame_evidence": [
+        "research\\captures\\11-03-galaxy.jpg"
+      ],
+      "review_note": "银河系示意",
+      "credit": "NASA / GSFC",
+      "footage_label": "银河系概念动画"
+    },
+    {
+      "id": "11-04-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 101.0,
+      "end": 104.66666666666667,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\11-04-scale.jpg"
+      ],
+      "review_note": "从熟悉物体开始",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "11-05-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 108.8,
+      "end": 112.46666666666667,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\11-05-scale.jpg"
+      ],
+      "review_note": "放大叶片看变化",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "11-06-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 12.2,
+      "end": 14.766666666666666,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\11-06-explain.jpg"
+      ],
+      "review_note": "本片解释示意",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    },
+    {
+      "id": "12-01-scale",
+      "asset": "scale",
+      "source_id": "thread",
+      "start": 127.4,
+      "end": 131.76666666666668,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "frame_evidence": [
+        "research\\captures\\12-01-scale.jpg"
+      ],
+      "review_note": "从课本图到动态演示",
+      "credit": "Various-Affect4841",
+      "footage_label": "原作者演示"
+    },
+    {
+      "id": "12-02-explain",
+      "asset": "explain",
+      "source_id": "explain",
+      "start": 40.3,
+      "end": 44.699999999999996,
+      "tags": [
+        "close"
+      ],
+      "source_sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "frame_evidence": [
+        "research\\captures\\12-02-explain.jpg"
+      ],
+      "review_note": "哪张课本图最想看它动起来？",
+      "credit": "本片绘制",
+      "footage_label": "本片解释示意"
+    }
+  ]
+}

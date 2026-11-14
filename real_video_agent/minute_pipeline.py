@@ -507,6 +507,25 @@ def intermediate_video_options():
     return ['-an','-c:v','libx264','-preset','veryfast','-crf','0','-threads','4']
 
 
+def intro_overlay_input(project, overlay, total_frames):
+    path = (project / overlay['path']).resolve()
+    if not path.is_relative_to(project) or not path.is_file() or digest(path) != overlay['sha256']:
+        raise ValueError('Intro overlay is missing or changed')
+    start_frame = overlay['start_frame']
+    frames = overlay['duration_frames']
+    if type(start_frame) is not int or type(frames) is not int or not 0 <= start_frame < start_frame + frames <= total_frames:
+        raise ValueError('Intro overlay is outside the film timeline')
+    media = probe(path)
+    video = next((stream for stream in media['streams'] if stream['codec_type'] == 'video'), {})
+    if (len(media['streams']) != 1 or video.get('codec_name') != 'vp9'
+            or video.get('tags', {}).get('ALPHA_MODE') != '1'
+            or (video.get('width'), video.get('height')) != (1920, 1080)
+            or video.get('r_frame_rate') != '30/1'
+            or abs(float(media['format']['duration']) - frames / 30) > .02):
+        raise ValueError('Intro overlay must be a silent 1080p30 VP9 clip with alpha and matching duration')
+    return path
+
+
 def render(project, *, synthesize=False, acquire=False, free_online=False):
     project=Path(project).resolve();project.mkdir(exist_ok=True)
     if acquire:
@@ -555,9 +574,12 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     out=project/'rendered';out.mkdir(exist_ok=True)
     from .storage_budget import render_storage_check
     write_json(out/'storage-preflight.json',render_storage_check(project,duration))
+    intro = plan.get('intro_overlay')
+    intro_path = intro_overlay_input(project, intro, total_frames) if intro is not None else None
     write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},
         'reviewed_stills':[s['reviewed_visual'] for s in shots if s['kind']=='reviewed_still'],
-        'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
+        'source_repeated_seconds':0,'review':'agent visual sampling, not human approval',
+        **({'intro_overlay': intro} if intro is not None else {})})
     if plan.get('chapters'):write_json(out/'chapters.json',{'chapters':plan['chapters']})
     for i,shot in enumerate(shots):
         if shot['kind']=='chapter_title':
@@ -627,7 +649,19 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     from .source_audio import mix_editorial_audio
     mix_editorial_audio(project,out,timing,shots,assets,duration)
     target=out/'one-minute-final.mp4'
-    run(['ffmpeg','-v','error','-y','-i','picture.mp4','-i','mix.wav','-map','0:v','-map','1:a','-vf','ass=subtitles.ass','-t',str(duration),'-c:v','libx264','-preset','medium','-crf','19','-threads','4','-c:a','aac','-b:a','192k','-movflags','+faststart',target.name],cwd=out,log=out/'final-render.log')
+    args = ['ffmpeg','-v','error','-y','-i','picture.mp4','-i','mix.wav']
+    if intro_path is not None:
+        start = intro['start_frame'] / 30
+        end = (intro['start_frame'] + intro['duration_frames']) / 30
+        graph = (f'[2:v]setpts=PTS-STARTPTS+{start:.9f}/TB[intro];'
+                 f"[0:v][intro]overlay=eof_action=pass:repeatlast=0:enable='gte(t,{start:.9f})*lt(t,{end:.9f})',"
+                 'ass=subtitles.ass[out]')
+        args += ['-c:v','libvpx-vp9','-i',intro_path,'-filter_complex',graph,'-map','[out]']
+    else:
+        args += ['-map','0:v','-vf','ass=subtitles.ass']
+    args += ['-map','1:a','-t',str(duration),'-c:v','libx264','-preset','medium','-crf','19','-threads','4',
+             '-c:a','aac','-b:a','192k','-movflags','+faststart',target.name]
+    run(args,cwd=out,log=out/'final-render.log')
     return audit(project)
 
 
@@ -658,6 +692,9 @@ def audit(project):
             'audio_level':mean>-30 and peak<-.1,
             'multiple_source_assets':len({a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}|
                 {s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still'})>=3}
+    if 'intro_overlay' in timeline:
+        intro_overlay_input(project, timeline['intro_overlay'], round(duration * 30))
+        checks['intro_overlay_input_verified'] = True
     from .chapter_motion import title_audio_checks
     checks.update(title_audio_checks(project,timing,captions,shots))
     sound_report=out/'source-audio.json'

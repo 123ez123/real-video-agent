@@ -1,0 +1,46 @@
+{
+  "sha256": "d86e99b63a29a976dee5ac6003ca541a59001a209f5784f39c2785b46ebc146c",
+  "verdict": "pass",
+  "claim_visual_match": true,
+  "source_labels": true,
+  "screenshots_readable": true,
+  "narrative_complete": true,
+  "no_padding": true,
+  "motion_review": true,
+  "frames": [
+    "research/final-frames/contact-1.jpg",
+    "research/final-frames/contact-2.jpg",
+    "research/final-frames/contact-3.jpg",
+    "research/final-frames/contact-4.jpg"
+  ],
+  "final_verified_with_full_resolution_frames": true,
+  "previous_sha256": "58c27205c598e1575080cea55842178c1176c60b23373f272064445305303892",
+  "shot_mids_reviewed": 44,
+  "shot_source_overlap_seconds": 0,
+  "intro": {
+    "frame_start": 769,
+    "frame_count": 102,
+    "observed": "Bright lime EZ mark over creator footage, clears at map transition."
+  },
+  "visual_details": [
+    "0–21s. Genuine Reddit post, same creator demonstration, original comment, and build notes. English retained with brief Chinese labels.",
+    "Five screenshot shots ease forward with no reset across a same-capture cut; no adjacent same-capture cuts were scheduled.",
+    "80.97–86.33s. The Arrow of Time collision; NASA comparison and actual code follow with separately visible labels.",
+    "116.13–120.10s. Removed the redundant headline that covered NASA source lettering. Retained NASA GSFC and LRO attribution.",
+    "120.10–128.00s. Separately credited programmed landing, with the source film’s use of historical audio described in a dedicated label.",
+    "The changing wide-to-close diagram is a callback with two stages; all clip source intervals are disjoint."
+  ],
+  "independent_review": {
+    "first_export_sampled": 44,
+    "corrected_lunar_frame_rechecked": true,
+    "role": "separate editor context"
+  },
+  "subjective_listening_verified": false,
+  "reference_review": "Opening visual samples only",
+  "limitations": [
+    "The interactive artifact did not initialize. The embedded author demonstration was acquired and independently decoded.",
+    "Screenshot motion audit property covers adjacent same-capture cuts only. This edit had none; individual push-ins were sampled.",
+    "Audio checked technically, not auditioned by the reviewing agents. Approved WAV, script and timing remain byte-identical.",
+    "The two source text strips at 47–56s and persistent chapter progress remain denser than the reference visual opening."
+  ]
+}

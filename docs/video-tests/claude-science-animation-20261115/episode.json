@@ -1,0 +1,28 @@
+{
+  "keywords": "Claude 做的科普动画，真能全靠代码？",
+  "duration": 178.0,
+  "target_duration_seconds": 178.0,
+  "max_duration_seconds": 240,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "max_source_seconds": 24,
+  "timing_mode": "natural",
+  "continuity_edit": true,
+  "evidence_design": "clear",
+  "acquisition_strategy": "evidence_first",
+  "require_audio_review": true,
+  "audio_promoted": true,
+  "require_narrative_review": false,
+  "require_continuity_review": false,
+  "published": false,
+  "free_online": false,
+  "as_of_date": "2026-11-15",
+  "brand": "EZ",
+  "theme": "electric_lime",
+  "intro_overlay": {
+    "path": "media/ez-intro-overlay.webm",
+    "sha256": "8c3f7fd02d517e509b9637d6e0c17d8a9fc6a4c6e455e6f2f2c444ddc08dd13e",
+    "start_frame": 769,
+    "duration_frames": 102
+  }
+}

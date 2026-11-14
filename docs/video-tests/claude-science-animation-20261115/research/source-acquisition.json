@@ -1,0 +1,141 @@
+{
+  "sources": [
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\scale-720.mp4",
+      "sha256": "54cd2f9ec95f3f041750f5351328397842c5b98f5c7880c59530eddf1a06f70d",
+      "requested_url": "https://v.redd.it/9jj4gnr15grh1/CMAF_720.mp4",
+      "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+      "author": "Various-Affect4841",
+      "title": "原作者演示",
+      "bytes": 33490323,
+      "duration_seconds": 170.0,
+      "width": 1212,
+      "height": 720,
+      "full_decode": "passed",
+      "method": "public Reddit player CMAF file from playlist"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\arrow.mp4",
+      "sha256": "258100206bac58f02f0739ba97135ce082d5b2790374a1d78c7f6fcc20d36fd9",
+      "requested_url": "https://github.com/abhishekpradhan/the-arrow-of-time/releases/download/v1.1/the-arrow-of-time-720p.mp4",
+      "page_url": "https://github.com/abhishekpradhan/the-arrow-of-time",
+      "author": "Abhishek Pradhan / CC BY 4.0",
+      "title": "《时间之箭》原片",
+      "bytes": 26844467,
+      "duration_seconds": 372.0,
+      "width": 1280,
+      "height": 720,
+      "full_decode": "passed",
+      "method": "existing GitHub Release download with verified author checksum"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\nasa-map.webm",
+      "sha256": "503fc9fdc9e89dcb808019a1218d9eb7a372fbb23b952e8b54d54d72e49781aa",
+      "requested_url": "https://svs.gsfc.nasa.gov/vis/a000000/a000700/a000794/a000794.webmhd.webm",
+      "page_url": "https://svs.gsfc.nasa.gov/794/",
+      "author": "NASA / GSFC",
+      "title": "地图缩放资料画面",
+      "bytes": 5684735,
+      "duration_seconds": 17.5,
+      "width": 720,
+      "height": 480,
+      "full_decode": "passed",
+      "method": "first-party direct download"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\nasa-galaxy.mp4",
+      "sha256": "9ef40a44e0cf26471544d105cf2170be9aea8cc18d014b4cd4250fb457ff211f",
+      "requested_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020406/iMAP_Shot_1-2_30fps_1080_h264_wStars_v02.mp4",
+      "page_url": "https://svs.gsfc.nasa.gov/20406/",
+      "author": "NASA / GSFC",
+      "title": "银河系概念动画",
+      "bytes": 57784797,
+      "duration_seconds": 45.7,
+      "width": 1920,
+      "height": 1080,
+      "full_decode": "passed",
+      "method": "first-party direct download"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\nasa-impact.mp4",
+      "sha256": "39ba0ca4b86192b2de55a44549432e0caecd330dc6ccc1e5cc838dacfc3ef8ce",
+      "requested_url": "https://science.nasa.gov/wp-content/uploads/2023/06/moon-formation-ames-visualization-for-homepage.mp4",
+      "page_url": "https://www.nasa.gov/solar-system/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "author": "NASA Ames / Durham University",
+      "title": "另一组月球起源模拟",
+      "bytes": 10275974,
+      "duration_seconds": 12.958333,
+      "width": 1280,
+      "height": 720,
+      "full_decode": "passed",
+      "method": "first-party direct download"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\nasa-apollo.mp4",
+      "sha256": "72906a05efa0380afbff22777e5b83673209676bf7537bb0c86219ae7a8f3005",
+      "requested_url": "https://svs.gsfc.nasa.gov/vis/a010000/a011600/a011679/4185-540-MASTER_high.mp4",
+      "page_url": "https://svs.gsfc.nasa.gov/11679/",
+      "author": "NASA / GSFC",
+      "title": "LRO 登月点可视化",
+      "bytes": 9410989,
+      "duration_seconds": 59.833333,
+      "width": 960,
+      "height": 540,
+      "full_decode": "passed",
+      "method": "first-party direct download"
+    },
+    {
+      "status": "downloaded_and_decode_verified",
+      "file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-video-20261115\\media\\editorial-examples.mp4",
+      "sha256": "44dc555d6135d8dd72dd2a2f3350de05272fa1f20d8311001217b716f13af3a4",
+      "requested_url": null,
+      "page_url": "https://www.remotion.dev/docs/timing",
+      "author": "本片绘制",
+      "title": "本片解释示意",
+      "bytes": 2371787,
+      "duration_seconds": 48.0,
+      "width": 1280,
+      "height": 720,
+      "full_decode": "passed",
+      "method": "locally rendered illustration",
+      "origin": "original editorial graphic, not external footage"
+    }
+  ],
+  "attempts": [
+    {
+      "channel": "Reddit page extractor",
+      "status": "failed",
+      "reason": "HTTP 403; extractor suggested account authentication. Public browser playback verified separately."
+    },
+    {
+      "channel": "Reddit player HLS via FFmpeg",
+      "status": "rejected",
+      "reason": "Partial 4-second file and malformed frames. Replaced by fully decoded public CMAF media file."
+    },
+    {
+      "channel": "Claude Artifact",
+      "status": "loading",
+      "reason": "Public shell opened, interactive content did not initialize. Creator post and original video used for the relevant claims."
+    },
+    {
+      "channel": "NASA SVS via curl",
+      "status": "failed",
+      "reason": "Windows Schannel handshake failed. Verified HTTPS via Python succeeded."
+    }
+  ],
+  "community_capture": {
+    "post_score": 554,
+    "comments": 32,
+    "comment_score": 30,
+    "captured_on": "2026-11-15",
+    "original_post": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+    "comment_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/comment/pbqv02m/",
+    "language": "original with Chinese editorial summaries"
+  }
+}

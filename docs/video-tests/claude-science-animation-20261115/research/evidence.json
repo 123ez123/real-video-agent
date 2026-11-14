@@ -1,0 +1,149 @@
+{
+  "sources": [
+    {
+      "author": "Various-Affect4841 和 Reddit 评论者",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+      "finding": "2026-09-24 原帖快照 +552 分，作者自述制作与交互。Forti22 希望宇宙尺度段放慢。",
+      "id": "thread",
+      "title": "Various-Affect4841 和 Reddit 评论者 · 原始出处",
+      "kind": "community",
+      "summary": "2026-09-24 原帖快照 +552 分，作者自述制作与交互。Forti22 希望宇宙尺度段放慢。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true,
+      "video_url": "https://v.redd.it/9jj4gnr15grh1/CMAF_720.mp4"
+    },
+    {
+      "author": "Remotion",
+      "url": "https://www.remotion.dev/docs/timing",
+      "finding": "图形内容按时间定位。稿中手机地图是假设类比。",
+      "id": "timing",
+      "title": "Remotion · 原始出处",
+      "kind": "primary",
+      "summary": "图形内容按时间定位。稿中手机地图是假设类比。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true
+    },
+    {
+      "author": "usertheone / 《时间之箭》作者",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1wssfic/the_arrow_of_time/",
+      "finding": "作者报告 Claude Code、反馈迭代及多用人类剪影的取舍。",
+      "id": "artist",
+      "title": "usertheone / 《时间之箭》作者 · 原始出处",
+      "kind": "community",
+      "summary": "作者报告 Claude Code、反馈迭代及多用人类剪影的取舍。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true
+    },
+    {
+      "author": "Abhishek Pradhan",
+      "url": "https://github.com/abhishekpradhan/the-arrow-of-time/blob/v1.1/film/shots/moon.ts",
+      "finding": "镜头读取模拟资源，位置与温度用于绘制。",
+      "id": "moon",
+      "title": "Abhishek Pradhan · 原始出处",
+      "kind": "primary",
+      "summary": "镜头读取模拟资源，位置与温度用于绘制。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true
+    },
+    {
+      "author": "Abhishek Pradhan",
+      "url": "https://github.com/abhishekpradhan/the-arrow-of-time/blob/v1.1/docs/making-of.md",
+      "finding": "制作资料区分撞击模拟与更晚的月亮镜头。",
+      "id": "making",
+      "title": "Abhishek Pradhan · 原始出处",
+      "kind": "primary",
+      "summary": "制作资料区分撞击模拟与更晚的月亮镜头。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true
+    },
+    {
+      "author": "NASA Science",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "finding": "大撞击为月球起源的主要解释，历史进程来自模型与证据。",
+      "id": "nasa",
+      "title": "NASA Science · 原始出处",
+      "kind": "primary",
+      "summary": "大撞击为月球起源的主要解释，历史进程来自模型与证据。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true
+    },
+    {
+      "author": "Abhishek Pradhan",
+      "url": "https://github.com/abhishekpradhan/the-arrow-of-time",
+      "finding": "成片、渲染流程、历史通话和第三方素材的归属。",
+      "id": "film",
+      "title": "Abhishek Pradhan · 原始出处",
+      "kind": "primary",
+      "summary": "成片、渲染流程、历史通话和第三方素材的归属。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "原文核查与制作记录",
+      "original_page_read": true,
+      "video_url": "https://github.com/abhishekpradhan/the-arrow-of-time/releases/download/v1.1/the-arrow-of-time-720p.mp4"
+    },
+    {
+      "id": "map",
+      "url": "https://svs.gsfc.nasa.gov/794/",
+      "title": "地图缩放资料画面",
+      "author": "NASA / GSFC",
+      "kind": "primary",
+      "summary": "地图缩放资料画面",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "公开原页与直接媒体",
+      "original_page_read": true,
+      "video_url": "https://svs.gsfc.nasa.gov/vis/a000000/a000700/a000794/a000794.webmhd.webm"
+    },
+    {
+      "id": "galaxy",
+      "url": "https://svs.gsfc.nasa.gov/20406/",
+      "title": "银河系概念动画",
+      "author": "NASA / GSFC",
+      "kind": "primary",
+      "summary": "银河系概念动画",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "公开原页与直接媒体",
+      "original_page_read": true,
+      "video_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020406/iMAP_Shot_1-2_30fps_1080_h264_wStars_v02.mp4"
+    },
+    {
+      "id": "impact",
+      "url": "https://www.nasa.gov/solar-system/collision-may-have-formed-the-moon-in-mere-hours-simulations-reveal/",
+      "title": "另一组月球起源模拟",
+      "author": "NASA Ames / Durham University",
+      "kind": "primary",
+      "summary": "另一组月球起源模拟",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "公开原页与直接媒体",
+      "original_page_read": true,
+      "video_url": "https://science.nasa.gov/wp-content/uploads/2023/06/moon-formation-ames-visualization-for-homepage.mp4"
+    },
+    {
+      "id": "apollo",
+      "url": "https://svs.gsfc.nasa.gov/11679/",
+      "title": "LRO 登月点可视化",
+      "author": "NASA / GSFC",
+      "kind": "primary",
+      "summary": "LRO 登月点可视化",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "公开原页与直接媒体",
+      "original_page_read": true,
+      "video_url": "https://svs.gsfc.nasa.gov/vis/a010000/a011600/a011679/4185-540-MASTER_high.mp4"
+    },
+    {
+      "id": "explain",
+      "url": "https://www.remotion.dev/docs/timing",
+      "title": "本片解释示意",
+      "author": "本片绘制",
+      "kind": "illustration",
+      "summary": "本片解释示意",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "本期制作的图解，链接为机制参考",
+      "original_page_read": true
+    }
+  ]
+}

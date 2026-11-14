@@ -128,7 +128,7 @@ def submit(project, result):
     next_stage={'research':'promoted_select' if promoted else 'select',
                 'supplement':'promoted_select' if promoted else 'select',
                 'inspect':('match' if promoted else 'draft' if not (root/'brief.json').exists() else 'compile'),
-                'draft':'compile','repair':'compile'}
+                'draft':'compile','repair':'match' if promoted else 'compile'}
     if job['kind']=='audio_review':
         from .editorial_gates import AUDIO_INPUTS, validate_audio_review
         review=result.get('review',{})

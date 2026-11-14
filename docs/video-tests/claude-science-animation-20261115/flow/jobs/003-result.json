@@ -1,0 +1,38 @@
+{
+  "job_id": "003",
+  "worker": "active_agent",
+  "status": "done",
+  "summary": "Reviewed all 44 current encoded shot midpoints, checked final EZ and lunar transition at full resolution, and confirmed approved narration hashes and no source overlaps.",
+  "artifacts": [
+    "rendered/qa.json",
+    "rendered/timeline.json",
+    "rendered/review/motion/audit.json",
+    "research/final-visual-review.json",
+    "research/final-frames/revision-check.json",
+    "research/final-frames/contact-1.jpg",
+    "research/final-frames/contact-2.jpg",
+    "research/final-frames/contact-3.jpg",
+    "research/final-frames/contact-4.jpg"
+  ],
+  "review": {
+    "sha256": "d86e99b63a29a976dee5ac6003ca541a59001a209f5784f39c2785b46ebc146c",
+    "verdict": "pass",
+    "claim_visual_match": true,
+    "source_labels": true,
+    "screenshots_readable": true,
+    "narrative_complete": true,
+    "no_padding": true,
+    "motion_review": true
+  },
+  "artifact_sha256": {
+    "rendered/qa.json": "bf8430969c3417ccc3ff838800b45034576ef7c36e56f2f9ebc17c27f0c55118",
+    "rendered/timeline.json": "83bf422a1840123a0d2ce658f62d9342a7118e880a47d3d9c116fa526885b813",
+    "rendered/review/motion/audit.json": "9bd84f0bf6e4f662732a49693f241f1a67bd30a58efdc84b83a193a33088a3c6",
+    "research/final-visual-review.json": "d5843a16a7df420182c0e1741693f7c9494d6b3c63a135d53604326f69abd673",
+    "research/final-frames/revision-check.json": "4de5a4336d1714f368d989b0088517562829bfc379afe4b560e79d2a9f82b17c",
+    "research/final-frames/contact-1.jpg": "3ddde92073d19d67b362bfecd10144919c75375f662c5f8fbf9654c5bcdd7cef",
+    "research/final-frames/contact-2.jpg": "b2225b4533254a17c6f4f90c640fc25baf74ce22ca99924e5e6dac955c8277a2",
+    "research/final-frames/contact-3.jpg": "248022d22e31fde9accfdc807846772c8d7f622cd7a4586b73c86133a9d80040",
+    "research/final-frames/contact-4.jpg": "86d5027e9cfb707ac8d66877038fc032669fc706afe7ecf86408f4390487d895"
+  }
+}

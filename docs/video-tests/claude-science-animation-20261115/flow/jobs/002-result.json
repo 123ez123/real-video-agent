@@ -1,0 +1,14 @@
+{
+  "job_id": "002",
+  "worker": "active_agent",
+  "status": "done",
+  "summary": "Removed the conflicting on-screen headline. NASA GSFC credit and LRO source label remain; exact audio and visual source windows are unchanged.",
+  "artifacts": [
+    "brief.json",
+    "build_edit.py"
+  ],
+  "artifact_sha256": {
+    "brief.json": "c28bef8cbc2f2e50a55eae7b11572663d286a83f237988a75fb42af61877ac98",
+    "build_edit.py": "03e266e836c8cd6727431a237473f96e90b106e9a3c55b8fcb0a0f4b86dd9f6f"
+  }
+}

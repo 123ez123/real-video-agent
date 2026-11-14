@@ -1,0 +1,62 @@
+{
+  "target_seconds": 178.0,
+  "actual_seconds": 178.0,
+  "chapters": [
+    {
+      "id": "thread",
+      "title": "热帖里的宇宙",
+      "question": "网友在看什么",
+      "answer": "同一条帖子的作品与评论",
+      "transition": "从要慢一点过渡到控制镜头",
+      "target_seconds": 28.6,
+      "start_frame": 0,
+      "end_frame": 858,
+      "start_seconds": 0.0,
+      "end_seconds": 28.6,
+      "duration_seconds": 28.6,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "motion",
+      "title": "代码怎么画",
+      "question": "镜头怎么动",
+      "answer": "地图和逐帧动画解释镜头时序",
+      "transition": "追问撞出去的物质怎么动",
+      "target_seconds": 44.96666666666667,
+      "start_frame": 858,
+      "end_frame": 2207,
+      "start_seconds": 28.6,
+      "end_seconds": 73.56666666666666,
+      "duration_seconds": 44.96666666666666,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "film",
+      "title": "碎片怎么飞",
+      "question": "代码从哪得到画面素材",
+      "answer": "看原片、模拟、源码与历史录音",
+      "transition": "回到观众能否看懂",
+      "target_seconds": 75.5,
+      "start_frame": 2207,
+      "end_frame": 4472,
+      "start_seconds": 73.56666666666666,
+      "end_seconds": 149.06666666666666,
+      "duration_seconds": 75.5,
+      "original_audio_seconds": 0
+    },
+    {
+      "id": "close",
+      "title": "把变化讲明白",
+      "question": "科普动画应该停在哪里",
+      "answer": "可控节奏和一个具体变化",
+      "transition": "用课本图邀请观众举例",
+      "target_seconds": 28.933333333333334,
+      "start_frame": 4472,
+      "end_frame": 5340,
+      "start_seconds": 149.06666666666666,
+      "end_seconds": 178.0,
+      "duration_seconds": 28.933333333333337,
+      "original_audio_seconds": 0
+    }
+  ]
+}

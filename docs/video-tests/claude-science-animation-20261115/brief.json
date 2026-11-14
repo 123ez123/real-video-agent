@@ -1,0 +1,972 @@
+{
+  "title": "Claude 做的科普动画，真能全靠代码？",
+  "beats": [
+    {
+      "text": "Reddit 上有一条 Claude 动画的帖子，拿了五百多分。作者做了个可以一路缩放的宇宙，从可观测宇宙的边缘，一直缩到肉眼看不见的尺度。有人夸它做得过瘾，还有人看完给了条特别像剪辑审片的反馈。银河系那段太快了，他想多看一会儿。",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "hook",
+      "tags": [
+        "thread"
+      ],
+      "headline": "",
+      "phase": "热帖里的宇宙",
+      "chapter_id": "thread",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 102,
+          "headline": "五百多分的原帖",
+          "kind": "reviewed_still",
+          "footage_label": "Reddit 原帖",
+          "reviewed_visual": {
+            "path": "research\\captures\\reddit-post.jpg",
+            "sha256": "7a6433ab9ac6a8627cb4c9fe22a00909ebc7e7c160768b3333c4be84df920c5c",
+            "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+            "author": "Various-Affect4841",
+            "translation": "original",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原帖标题、作者和作品",
+            "crop": [
+              0.258498023715415,
+              0.10955056179775281,
+              0.4632411067193676,
+              0.7303370786516854
+            ],
+            "host_review_binding": {
+              "review_id": "claude-0-0",
+              "reviewed_beat_id": "beat-1",
+              "reviewed_text_sha256": "a5e8fcd90571dc30af147e5c70d9ebc47951f59def59f2efb9c82c7b163cac88",
+              "reviewed_at": "2026-11-15"
+            }
+          }
+        },
+        {
+          "duration_frames": 116,
+          "headline": "可观测宇宙",
+          "kind": "video",
+          "scene_id": "01-02-scale",
+          "source_start": 10.3,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 98,
+          "headline": "缩进微观",
+          "kind": "video",
+          "scene_id": "01-03-scale",
+          "source_start": 116.5,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 171,
+          "headline": "银河系那段太快了",
+          "kind": "reviewed_still",
+          "footage_label": "中文摘要",
+          "reviewed_visual": {
+            "path": "research\\captures\\reddit-comment.jpg",
+            "sha256": "ff6830161789ca0d86b5940e0bd9018d270f1dec4938c4380e129e9ebada84d1",
+            "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+            "author": "Forti22",
+            "translation": "original",
+            "evidence_type": "browser_screenshot",
+            "purpose": "对银河系节奏的原文评论",
+            "crop": [
+              0.2592885375494071,
+              0.32303370786516855,
+              0.4616600790513834,
+              0.22191011235955055
+            ],
+            "host_review_binding": {
+              "review_id": "claude-0-3",
+              "reviewed_beat_id": "beat-1",
+              "reviewed_text_sha256": "a5e8fcd90571dc30af147e5c70d9ebc47951f59def59f2efb9c82c7b163cac88",
+              "reviewed_at": "2026-11-15"
+            }
+          }
+        }
+      ],
+      "visual_source_ids": [
+        "thread"
+      ]
+    },
+    {
+      "text": "按作者的说法，这些画面靠电脑照着代码画出来，项目里没放图片或视频。那画面到底是怎么动起来的？要改刚才那个镜头，Claude 又得改什么？",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "thread"
+      ],
+      "headline": "",
+      "phase": "热帖里的宇宙",
+      "chapter_id": "thread",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 153,
+          "headline": "作者自述 · 画面由代码绘制",
+          "kind": "reviewed_still",
+          "footage_label": "中文摘要",
+          "reviewed_visual": {
+            "path": "research\\captures\\reddit-build.jpg",
+            "sha256": "c91d3d0cc99ab6c1c25636e6499be70bab492d77a784d62d93f4981c7c994a63",
+            "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+            "author": "Various-Affect4841",
+            "translation": "original",
+            "evidence_type": "browser_screenshot",
+            "purpose": "无图像或视频素材的作者说明与帖子分数",
+            "crop": [
+              0.2592885375494071,
+              0.33707865168539325,
+              0.4592885375494071,
+              0.2148876404494382
+            ],
+            "host_review_binding": {
+              "review_id": "claude-1-0",
+              "reviewed_beat_id": "beat-2",
+              "reviewed_text_sha256": "6548fa6588a7f6f9a0fb97469df990c40ee8301a841d1e769596b8ee258afc85",
+              "reviewed_at": "2026-11-15"
+            }
+          }
+        },
+        {
+          "duration_frames": 135,
+          "headline": "镜头怎样继续缩放",
+          "kind": "video",
+          "scene_id": "02-02-scale",
+          "source_start": 72.1,
+          "footage_label": "原作者演示"
+        }
+      ],
+      "visual_source_ids": [
+        "thread"
+      ]
+    },
+    {
+      "text": "你好，我是 EZ。咱们先从这个“慢点”拆起。",
+      "source_ids": [],
+      "delivery": "evidence",
+      "tags": [
+        "thread"
+      ],
+      "headline": "",
+      "phase": "热帖里的宇宙",
+      "chapter_id": "thread",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 83,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "03-01-scale",
+          "source_start": 36.9,
+          "footage_label": "原作者演示"
+        }
+      ],
+      "visual_source_ids": [
+        "thread"
+      ]
+    },
+    {
+      "text": "想一下你在手机地图上缩放。你一拉，街道变短，原来看不见的城区露出来。做这种动画，代码也能给镜头安排一条路线。什么时候看到整片星空，什么时候凑近看一颗星，经过某个地方多停一会儿，都是能改的设置。电脑根据当前时间画出画面，再把一张张画面连起来，这就是渲染。",
+      "source_ids": [
+        "timing"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "motion"
+      ],
+      "headline": "",
+      "phase": "代码怎么画",
+      "chapter_id": "motion",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 160,
+          "headline": "地图缩放类比",
+          "kind": "video",
+          "scene_id": "04-01-map",
+          "source_start": 8.4,
+          "footage_label": "地图缩放资料画面"
+        },
+        {
+          "duration_frames": 166,
+          "headline": "由远到近",
+          "kind": "video",
+          "scene_id": "04-02-galaxy",
+          "source_start": 12.3,
+          "footage_label": "银河系概念动画"
+        },
+        {
+          "duration_frames": 93,
+          "headline": "不同尺度的查看位置",
+          "kind": "video",
+          "scene_id": "04-03-scale",
+          "source_start": 51.3,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 134,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "04-04-explain",
+          "source_start": 0.2,
+          "footage_label": "本片解释示意"
+        }
+      ],
+      "visual_source_ids": [
+        "map",
+        "galaxy",
+        "thread",
+        "explain"
+      ]
+    },
+    {
+      "text": "那条热帖的作者还提供了一个可以自己控制缩放的页面。按他的介绍，Claude Code 把不同场景分开做，生成预览图检查，再装进同一个网页里。你可以自动播放，也可以自己滚动探索。对作者来说，评论里那句“银河系慢点”，就可以变成一个很具体的修改要求：把这几层留久一点，让人看清自己从哪儿到了哪儿。",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "motion"
+      ],
+      "headline": "",
+      "phase": "代码怎么画",
+      "chapter_id": "motion",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 107,
+          "headline": "作者说明 · 自由探索",
+          "kind": "reviewed_still",
+          "footage_label": "中文摘要",
+          "reviewed_visual": {
+            "path": "research\\captures\\reddit-build.jpg",
+            "sha256": "c91d3d0cc99ab6c1c25636e6499be70bab492d77a784d62d93f4981c7c994a63",
+            "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+            "author": "Various-Affect4841",
+            "translation": "original",
+            "evidence_type": "browser_screenshot",
+            "purpose": "作者提供自动播放和自由探索入口",
+            "crop": [
+              0.2592885375494071,
+              0.10112359550561797,
+              0.45849802371541504,
+              0.09691011235955056
+            ],
+            "host_review_binding": {
+              "review_id": "claude-4-0",
+              "reviewed_beat_id": "beat-5",
+              "reviewed_text_sha256": "73631c838f02ffe3d0b5c1f33155b061e8c6c096d6877cfae17cc2a26a381ca3",
+              "reviewed_at": "2026-11-15"
+            }
+          }
+        },
+        {
+          "duration_frames": 150,
+          "headline": "分场景制作，再装进网页",
+          "kind": "reviewed_still",
+          "footage_label": "中文摘要",
+          "reviewed_visual": {
+            "path": "research\\captures\\reddit-build.jpg",
+            "sha256": "c91d3d0cc99ab6c1c25636e6499be70bab492d77a784d62d93f4981c7c994a63",
+            "page_url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+            "author": "Various-Affect4841",
+            "translation": "original",
+            "evidence_type": "browser_screenshot",
+            "purpose": "作者自述分场景和检查缩帧",
+            "crop": [
+              0.2592885375494071,
+              0.2050561797752809,
+              0.45849802371541504,
+              0.12640449438202248
+            ],
+            "host_review_binding": {
+              "review_id": "claude-4-1",
+              "reviewed_beat_id": "beat-5",
+              "reviewed_text_sha256": "73631c838f02ffe3d0b5c1f33155b061e8c6c096d6877cfae17cc2a26a381ca3",
+              "reviewed_at": "2026-11-15"
+            }
+          }
+        },
+        {
+          "duration_frames": 99,
+          "headline": "作者发布的自动缩放演示",
+          "kind": "video",
+          "scene_id": "05-03-scale",
+          "source_start": 86.0,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 138,
+          "headline": "由星系群到银河系",
+          "kind": "video",
+          "scene_id": "05-04-scale",
+          "source_start": 27.6,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 100,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "05-05-explain",
+          "source_start": 8.2,
+          "footage_label": "本片解释示意"
+        }
+      ],
+      "visual_source_ids": [
+        "thread",
+        "explain"
+      ]
+    },
+    {
+      "text": "镜头节奏有了，接下来还有个更有意思的问题。星球怎么画可以写进代码，那撞出去的碎片怎么飞，谁决定？",
+      "source_ids": [],
+      "delivery": "turn",
+      "tags": [
+        "motion"
+      ],
+      "headline": "",
+      "phase": "代码怎么画",
+      "chapter_id": "motion",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 88,
+          "headline": "从镜头进入天体",
+          "kind": "video",
+          "scene_id": "06-01-scale",
+          "source_start": 59.2,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 114,
+          "headline": "碎片怎么飞？",
+          "kind": "video",
+          "scene_id": "06-02-arrow",
+          "source_start": 94.1,
+          "footage_label": "《时间之箭》原片"
+        }
+      ],
+      "visual_source_ids": [
+        "thread",
+        "film"
+      ]
+    },
+    {
+      "text": "我去找了另一部有公开源码的短片，叫《时间之箭》。作者说，他用 Claude Code 做了这部片，前后给过几轮反馈。里面有一幕，两颗发亮的星球擦过去，碎片像一条橙色的尾巴甩了出去。它在讲一种月球起源的假说。翻开源码，那条尾巴还真有一份专门的数据文件。按制作记录，先用物理模拟软件算出撞击后碎片的位置和温度。画这段镜头的程序再读这些数据，决定碎片出现在什么地方、看起来有多亮。",
+      "source_ids": [
+        "artist",
+        "moon",
+        "making",
+        "nasa"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "碎片怎么飞",
+      "chapter_id": "film",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 96,
+          "headline": "《时间之箭》",
+          "kind": "video",
+          "scene_id": "07-01-arrow",
+          "source_start": 20.6,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 126,
+          "headline": "作者的太空短片",
+          "kind": "video",
+          "scene_id": "07-02-arrow",
+          "source_start": 85.9,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 161,
+          "headline": "两颗星球相撞",
+          "kind": "video",
+          "scene_id": "07-03-arrow",
+          "source_start": 99.7,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 72,
+          "headline": "月球起源假说 · 另一组模拟",
+          "kind": "video",
+          "scene_id": "07-04-impact",
+          "source_start": 10.25,
+          "footage_label": "另一组月球起源模拟"
+        },
+        {
+          "duration_frames": 136,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "07-05-explain",
+          "source_start": 16.2,
+          "footage_label": "本片解释示意"
+        },
+        {
+          "duration_frames": 118,
+          "headline": "另一组物理模拟，供对照",
+          "kind": "video",
+          "scene_id": "07-06-impact",
+          "source_start": 0.4,
+          "footage_label": "另一组月球起源模拟"
+        },
+        {
+          "duration_frames": 151,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "07-07-explain",
+          "source_start": 24.1,
+          "footage_label": "本片解释示意"
+        }
+      ],
+      "visual_source_ids": [
+        "film",
+        "explain",
+        "impact"
+      ]
+    },
+    {
+      "text": "所以你看到的这几秒，里面有两份工作。模拟负责碎片在这组假设下怎么飞。动画程序负责选镜头、打光，把那些数字变成你看得明白的画面。至于片里月亮后来出现的那个镜头，制作说明也交代了，那是跳到更晚的时间做的演示。动画把两个阶段接得很顺，讲解还是得把这次时间跳跃交代清楚。",
+      "source_ids": [
+        "moon",
+        "making"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "碎片怎么飞",
+      "chapter_id": "film",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 130,
+          "headline": "模拟给出碎片轨迹",
+          "kind": "video",
+          "scene_id": "08-01-impact",
+          "source_start": 5.3,
+          "footage_label": "另一组月球起源模拟"
+        },
+        {
+          "duration_frames": 140,
+          "headline": "动画选择机位和光线",
+          "kind": "video",
+          "scene_id": "08-02-arrow",
+          "source_start": 106.35,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 147,
+          "headline": "跳到更晚的时间",
+          "kind": "video",
+          "scene_id": "08-03-arrow",
+          "source_start": 111.5,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 119,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "08-04-apollo",
+          "source_start": 0.35,
+          "footage_label": "LRO 登月点可视化"
+        }
+      ],
+      "visual_source_ids": [
+        "impact",
+        "film",
+        "apollo"
+      ]
+    },
+    {
+      "text": "再往后，同一部片演到阿波罗十一号，登月舱的画面是程序做的，通话却用的是 NASA 的历史录音。到这里，“全用代码”就好理解了。你可以用代码做镜头，也可以用代码把真实录音、地图、模拟数据放进同一部片。要知道 Claude 做了什么，得顺着一个镜头去看它用了什么。",
+      "source_ids": [
+        "film"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "碎片怎么飞",
+      "chapter_id": "film",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 126,
+          "headline": "阿波罗 11 号 · 程序画面",
+          "kind": "video",
+          "scene_id": "09-01-arrow",
+          "source_start": 230.1,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 111,
+          "headline": "原片此处使用 NASA 通话录音",
+          "kind": "video",
+          "scene_id": "09-02-arrow",
+          "source_start": 235.4,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 151,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "09-03-explain",
+          "source_start": 32.2,
+          "footage_label": "本片解释示意"
+        },
+        {
+          "duration_frames": 97,
+          "headline": "LRO 数据可视化",
+          "kind": "video",
+          "scene_id": "09-04-apollo",
+          "source_start": 31.6,
+          "footage_label": "LRO 登月点可视化"
+        }
+      ],
+      "visual_source_ids": [
+        "film",
+        "explain",
+        "apollo"
+      ]
+    },
+    {
+      "text": "作者还提到一个挺实在的取舍。三维人物做出来效果不理想，他就让更多人物以剪影出现。一个讲早期人类的镜头，观众能认出人物的动作就够了。脸上多画几道纹理，对理解这段历史未必有帮助。",
+      "source_ids": [
+        "artist"
+      ],
+      "delivery": "evidence",
+      "tags": [
+        "film"
+      ],
+      "headline": "",
+      "phase": "碎片怎么飞",
+      "chapter_id": "film",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 116,
+          "headline": "剪影段落",
+          "kind": "video",
+          "scene_id": "10-01-arrow",
+          "source_start": 166.3,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 168,
+          "headline": "先让动作读得懂",
+          "kind": "video",
+          "scene_id": "10-02-arrow",
+          "source_start": 173.15,
+          "footage_label": "《时间之箭》原片"
+        },
+        {
+          "duration_frames": 100,
+          "headline": "人物与环境剪影",
+          "kind": "video",
+          "scene_id": "10-03-arrow",
+          "source_start": 181.4,
+          "footage_label": "《时间之箭》原片"
+        }
+      ],
+      "visual_source_ids": [
+        "film"
+      ]
+    },
+    {
+      "text": "这也解释了我为什么喜欢热帖里那条嫌节奏太快的评论。一个镜头能连着缩放很远，已经挺酷。观众愿意跟着看，但他还想看清银河系和下一层到底差多大。如果是我做，我会先挑一个原来用嘴很难讲清的变化，拿可靠的资料，把这个变化做成一段能停、能改的动画。别人看完能说出来发生了什么，再做下一段。",
+      "source_ids": [
+        "thread",
+        "moon"
+      ],
+      "delivery": "verdict",
+      "tags": [
+        "close"
+      ],
+      "headline": "",
+      "phase": "把变化讲明白",
+      "chapter_id": "close",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 100,
+          "headline": "回应评论 · 可多留一拍",
+          "kind": "video",
+          "scene_id": "11-01-scale",
+          "source_start": 32.45,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 110,
+          "headline": "连续缩放",
+          "kind": "video",
+          "scene_id": "11-02-scale",
+          "source_start": 23.5,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 98,
+          "headline": "银河系示意",
+          "kind": "video",
+          "scene_id": "11-03-galaxy",
+          "source_start": 5.3,
+          "footage_label": "银河系概念动画"
+        },
+        {
+          "duration_frames": 110,
+          "headline": "从熟悉物体开始",
+          "kind": "video",
+          "scene_id": "11-04-scale",
+          "source_start": 101.0,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 110,
+          "headline": "放大叶片看变化",
+          "kind": "video",
+          "scene_id": "11-05-scale",
+          "source_start": 108.8,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 77,
+          "headline": "",
+          "kind": "video",
+          "scene_id": "11-06-explain",
+          "source_start": 12.2,
+          "footage_label": "本片解释示意"
+        }
+      ],
+      "visual_source_ids": [
+        "thread",
+        "galaxy",
+        "explain"
+      ]
+    },
+    {
+      "text": "你小时候有没有遇到过一张课本图，盯半天也搞不清它是怎么动的？把那张图讲的东西留在评论区，我想看看哪一个问题最值得做成动画。",
+      "source_ids": [],
+      "delivery": "verdict",
+      "tags": [
+        "close"
+      ],
+      "headline": "",
+      "phase": "把变化讲明白",
+      "chapter_id": "close",
+      "reviewed_visual_sequence": [
+        {
+          "duration_frames": 131,
+          "headline": "从课本图到动态演示",
+          "kind": "video",
+          "scene_id": "12-01-scale",
+          "source_start": 127.4,
+          "footage_label": "原作者演示"
+        },
+        {
+          "duration_frames": 132,
+          "headline": "哪张课本图最想看它动起来？",
+          "kind": "video",
+          "scene_id": "12-02-explain",
+          "source_start": 40.3,
+          "footage_label": "本片解释示意"
+        }
+      ],
+      "visual_source_ids": [
+        "thread",
+        "explain"
+      ]
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "known",
+      "description": "关心 Claude 动画、未必熟悉渲染的普通观众",
+      "basis_note": "用户要求从社区热帖与熟悉的观看体验进入"
+    },
+    "situation": "看完热帖的太空缩放动画，想知道代码如何修改镜头",
+    "main_promise": "用实际作品解释代码画了什么、动画用了什么数据和外部素材",
+    "main_method": "mystery_causal",
+    "payoffs": [
+      {
+        "question": "镜头如何动，哪里能改",
+        "setup_beat": 1,
+        "answer_beats": [
+          3,
+          4
+        ],
+        "source_ids": [
+          "timing",
+          "thread"
+        ]
+      },
+      {
+        "question": "碎片运动由谁决定，代码与成片素材如何配合",
+        "setup_beat": 5,
+        "answer_beats": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "source_ids": [
+          "moon",
+          "making",
+          "film",
+          "artist"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "慢一点的社区反馈引出代码如何控制镜头，再查动画所需的数据与人的取舍，最后回到观众理解",
+      "sections": [
+        {
+          "id": "post",
+          "beat_indices": [
+            0,
+            1,
+            2
+          ],
+          "question": "大家具体在讨论什么",
+          "contribution": "以热帖中希望放慢的反馈提出问题"
+        },
+        {
+          "id": "movement",
+          "beat_indices": [
+            3,
+            4,
+            5
+          ],
+          "question": "如何改镜头的运动与停留",
+          "contribution": "地图类比和原帖作者自述回答如何改镜头，再追问碎片运动"
+        },
+        {
+          "id": "impact",
+          "beat_indices": [
+            6,
+            7
+          ],
+          "question": "画面运动依赖哪类数据",
+          "contribution": "用另一部公开作品与撞击代码建立画面和模拟的关系"
+        },
+        {
+          "id": "inputs",
+          "beat_indices": [
+            8,
+            9
+          ],
+          "question": "成片还含哪些外部输入与人的取舍",
+          "contribution": "历史录音和人物剪影回应制作分工"
+        },
+        {
+          "id": "viewer",
+          "beat_indices": [
+            10,
+            11
+          ],
+          "question": "动画怎样让观众看懂",
+          "contribution": "回扣节奏反馈并邀请观众说一张课本图"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "post",
+          "to_section": "movement",
+          "boundary_beats": [
+            2,
+            3
+          ],
+          "relation": "progression",
+          "handoff": "从慢点的反馈接到地图缩放，随后解释镜头的可调时间",
+          "reason_to_continue": "如何改镜头的运动与停留"
+        },
+        {
+          "from_section": "movement",
+          "to_section": "impact",
+          "boundary_beats": [
+            5,
+            6
+          ],
+          "relation": "cause",
+          "handoff": "碎片运动的提问在下一段用公开代码和物理模拟回答，两部作品身份清楚",
+          "reason_to_continue": "画面运动依赖哪类数据"
+        },
+        {
+          "from_section": "impact",
+          "to_section": "inputs",
+          "boundary_beats": [
+            7,
+            8
+          ],
+          "relation": "progression",
+          "handoff": "仍在同一部片内，从模拟数据推进到登月录音，让外部输入具体可辨",
+          "reason_to_continue": "成片还含哪些外部输入与人的取舍"
+        },
+        {
+          "from_section": "inputs",
+          "to_section": "viewer",
+          "boundary_beats": [
+            9,
+            10
+          ],
+          "relation": "return",
+          "handoff": "剪影取舍说明细节要服务理解，接回开头观众想多看一会的评论",
+          "reason_to_continue": "动画怎样让观众看懂"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "sha256": "04e722aec9fdc62e55f9e28cd9223b53fefe44a78977d76841514da09c767412",
+    "reviewer": "host-self-review",
+    "verdict": "pass",
+    "issues": [],
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          3
+        ],
+        "observation": "实际评论和手机地图让非技术观众能跟上"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "撞击代码、模拟数据和外部录音回答标题问题"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "observation": "镜头节奏到物理来源再回到理解，首尾呼应"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          2,
+          10,
+          11
+        ],
+        "observation": "沿用短句和自然身份介绍，保留评论体验与可参与的结尾"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "observation": "社区贴制作方法归作者，第二部作品才有下载和代码核对。附出处不念"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "post",
+        "to_section": "movement",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "你好，我是 EZ。咱们先从这个“慢点”拆起。",
+          "想一下你在手机地图上缩放。你一拉，街道变短，原来看不见的城区露出来。做这种动画，代码也能给镜头安排一条路线。什么时候看到整片星空，什么时候凑近看一颗星，经过某个地方多停一会儿，都是能改的设置。电脑根据当前时间画出画面，再把一张张画面连起来，这就是渲染。"
+        ],
+        "verdict": "pass",
+        "observation": "从慢点的反馈接到地图缩放，随后解释镜头的可调时间"
+      },
+      {
+        "from_section": "movement",
+        "to_section": "impact",
+        "boundary_beats": [
+          5,
+          6
+        ],
+        "spoken_excerpt": [
+          "镜头节奏有了，接下来还有个更有意思的问题。星球怎么画可以写进代码，那撞出去的碎片怎么飞，谁决定？",
+          "我去找了另一部有公开源码的短片，叫《时间之箭》。作者说，他用 Claude Code 做了这部片，前后给过几轮反馈。里面有一幕，两颗发亮的星球擦过去，碎片像一条橙色的尾巴甩了出去。它在讲一种月球起源的假说。翻开源码，那条尾巴还真有一份专门的数据文件。按制作记录，先用物理模拟软件算出撞击后碎片的位置和温度。画这段镜头的程序再读这些数据，决定碎片出现在什么地方、看起来有多亮。"
+        ],
+        "verdict": "pass",
+        "observation": "碎片运动的提问在下一段用公开代码和物理模拟回答，两部作品身份清楚"
+      },
+      {
+        "from_section": "impact",
+        "to_section": "inputs",
+        "boundary_beats": [
+          7,
+          8
+        ],
+        "spoken_excerpt": [
+          "所以你看到的这几秒，里面有两份工作。模拟负责碎片在这组假设下怎么飞。动画程序负责选镜头、打光，把那些数字变成你看得明白的画面。至于片里月亮后来出现的那个镜头，制作说明也交代了，那是跳到更晚的时间做的演示。动画把两个阶段接得很顺，讲解还是得把这次时间跳跃交代清楚。",
+          "再往后，同一部片演到阿波罗十一号，登月舱的画面是程序做的，通话却用的是 NASA 的历史录音。到这里，“全用代码”就好理解了。你可以用代码做镜头，也可以用代码把真实录音、地图、模拟数据放进同一部片。要知道 Claude 做了什么，得顺着一个镜头去看它用了什么。"
+        ],
+        "verdict": "pass",
+        "observation": "仍在同一部片内，从模拟数据推进到登月录音，让外部输入具体可辨"
+      },
+      {
+        "from_section": "inputs",
+        "to_section": "viewer",
+        "boundary_beats": [
+          9,
+          10
+        ],
+        "spoken_excerpt": [
+          "作者还提到一个挺实在的取舍。三维人物做出来效果不理想，他就让更多人物以剪影出现。一个讲早期人类的镜头，观众能认出人物的动作就够了。脸上多画几道纹理，对理解这段历史未必有帮助。",
+          "这也解释了我为什么喜欢热帖里那条嫌节奏太快的评论。一个镜头能连着缩放很远，已经挺酷。观众愿意跟着看，但他还想看清银河系和下一层到底差多大。如果是我做，我会先挑一个原来用嘴很难讲清的变化，拿可靠的资料，把这个变化做成一段能停、能改的动画。别人看完能说出来发生了什么，再做下一段。"
+        ],
+        "verdict": "pass",
+        "observation": "剪影取舍说明细节要服务理解，接回开头观众想多看一会的评论"
+      }
+    ]
+  },
+  "label": "Claude 做的科普动画，真能全靠代码？",
+  "chapters": [
+    {
+      "id": "thread",
+      "title": "热帖里的宇宙",
+      "question": "网友在看什么",
+      "answer": "同一条帖子的作品与评论",
+      "transition": "从要慢一点过渡到控制镜头",
+      "target_seconds": 28.6
+    },
+    {
+      "id": "motion",
+      "title": "代码怎么画",
+      "question": "镜头怎么动",
+      "answer": "地图和逐帧动画解释镜头时序",
+      "transition": "追问撞出去的物质怎么动",
+      "target_seconds": 44.96666666666667
+    },
+    {
+      "id": "film",
+      "title": "碎片怎么飞",
+      "question": "代码从哪得到画面素材",
+      "answer": "看原片、模拟、源码与历史录音",
+      "transition": "回到观众能否看懂",
+      "target_seconds": 75.5
+    },
+    {
+      "id": "close",
+      "title": "把变化讲明白",
+      "question": "科普动画应该停在哪里",
+      "answer": "可控节奏和一个具体变化",
+      "transition": "用课本图邀请观众举例",
+      "target_seconds": 28.933333333333334
+    }
+  ]
+}

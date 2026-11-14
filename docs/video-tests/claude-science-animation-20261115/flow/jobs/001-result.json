@@ -1,0 +1,26 @@
+{
+  "job_id": "001",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "research/revision-01-frames/contact-3.jpg",
+    "research/revision-01-frames/final-sha256.txt",
+    "rendered/qa.json"
+  ],
+  "summary": "Independent review and host reproduced the left headline obscuring a baked-in NASA source title at 116.13–120.10 seconds.",
+  "review": {
+    "sha256": "58c27205c598e1575080cea55842178c1176c60b23373f272064445305303892",
+    "verdict": "revise",
+    "issues": [
+      {
+        "stage": "visual_copy",
+        "message": "Remove the added upper-left headline on shot 29 while retaining the LRO badge and NASA credit."
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "research/revision-01-frames/contact-3.jpg": "015ab2f1e0adff49a365291e1aa0841ffb33f6beece21d54b9290afc5a064cfa",
+    "research/revision-01-frames/final-sha256.txt": "a01fb1ade20c96117af2040bd6a641c11511142297c6758e25810e25f66a160a",
+    "rendered/qa.json": "aa0d691f190250770447e306b79a4bf9736b8cfd8c7f4df321e835194d42c2cb"
+  }
+}

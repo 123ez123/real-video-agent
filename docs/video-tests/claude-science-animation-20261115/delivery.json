@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "delivery_name": "Claude科普动画-完整成片.mp4",
+  "duration_seconds": 178,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "file_bytes": 97653188,
+  "sha256": "d86e99b63a29a976dee5ac6003ca541a59001a209f5784f39c2785b46ebc146c",
+  "shots": 44,
+  "subtitle_burned_in": true,
+  "independent_subtitle": "Claude科普动画-字幕.srt",
+  "source_credits": "Claude科普动画-素材来源.md",
+  "published": false,
+  "source_repeated_seconds": 0,
+  "narration_regenerated": false,
+  "voice_tempo_ratio": 1.0,
+  "subjective_listening_verified": false,
+  "technical_qa": "rendered/qa.json",
+  "visual_review": "research/final-visual-review.json"
+}

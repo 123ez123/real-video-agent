@@ -307,8 +307,11 @@ def match(project):
                     scene=scenes_by_id.get(item.get('scene_id'))
                     if not scene or not scene.get('review_note') or not scene.get('frame_evidence'):
                         raise ValueError('Reviewed video sequence item must identify a visually reviewed shot-bank scene')
-                    if scene['source_id'] not in beat['source_ids'] or (beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']):
+                    allowed_visual_ids = beat.get('visual_source_ids') or beat['source_ids']
+                    if scene['source_id'] not in allowed_visual_ids or scene['source_id'] not in evidence:
                         raise ValueError('Reviewed video sequence scene is outside the beat source bindings')
+                    if scene['source_id'] not in beat['source_ids'] and not item.get('footage_label', scene.get('footage_label')):
+                        raise ValueError('Supplemental illustration needs a visible source label')
                     if scene.get('source_sha256')!=records[scene['asset']]['sha256']:
                         raise ValueError('Reviewed video sequence scene has stale source evidence')
                     start=item.get('source_start',scene['start']);seconds=item['duration_frames']/30
@@ -500,6 +503,8 @@ def match(project):
                     title=title_by_chapter[chapter_id]
                     shot['phase']=f'{title["number"]:02} / {title["title"]}'
     plan['style']['evidence_design']=config.get('evidence_design','legacy')
+    if 'intro_overlay' in config:
+        plan['intro_overlay'] = config['intro_overlay']
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'automatic semantic scene matching for ordinary beats plus host-authored reviewed_visual_sequence items; source hashes/ranges and still crops validated','automatic':True,
         'explicit_reviewed_sequence_matches':sum(m.get('matching_method')=='host-authored reviewed_visual_sequence referencing shot-bank scene' or m.get('matching_method')=='host-authored reviewed_visual_sequence' for m in matches),
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),
