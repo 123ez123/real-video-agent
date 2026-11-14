@@ -1,0 +1,58 @@
+{
+  "voice_provider": "fish",
+  "fish_model": "s2.1-pro-free",
+  "fish_voice_id": "41aafb356afe4d46925ab37fbb588c79",
+  "voice_profile": "expressive_natural",
+  "title": "B版纯音频：AI省事以后，还要操什么心？",
+  "clauses": [
+    "AI现在能帮我们省事了吗？我看了两个案例，答案有点意思。",
+    "开发者西蒙家里有个东西隔一阵就响，听得见，找不着。他让AI写工具，用手机、平板和电脑一起听，最后找到了一个该换电池的旧报警器。",
+    "不过，这可不是说句话就搞定。他还得手动调设备位置，拍手测试。",
+    "那不想折腾工具，只想让AI帮忙检查一篇文章呢？总该省心了吧。",
+    "有位写作工具开发者真测了：在一篇英文故事里埋进九十处错误，让新模型分四项检查，找出了八十四处。",
+    "可有个矛盾漏了：前面说相伴二十年，后面变成三十年。好家伙，十年就这么多出来了。",
+    "所以，如果是工作报告，我会再问一句：你觉得哪两句话有矛盾？把原句摆出来，我自己核对。否则一句检查完成，听着放心，错在哪里还是不知道。这个英文测试也不能替中文打包票。AI替你干了多少，剩下哪些活要自己接手，得看清楚。"
+  ],
+  "prosody": [
+    {
+      "intent": "hook",
+      "gap_seconds": 0.22
+    },
+    {
+      "intent": "evidence",
+      "gap_seconds": 0.18
+    },
+    {
+      "intent": "turn",
+      "gap_seconds": 0.22
+    },
+    {
+      "intent": "turn",
+      "gap_seconds": 0.22
+    },
+    {
+      "intent": "evidence",
+      "gap_seconds": 0.18
+    },
+    {
+      "intent": "evidence",
+      "gap_seconds": 0.22
+    },
+    {
+      "intent": "verdict",
+      "gap_seconds": 0.12
+    }
+  ],
+  "timing_mode": "natural",
+  "max_duration_seconds": 90,
+  "end_hold_seconds": 0.5,
+  "pauses_after": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
