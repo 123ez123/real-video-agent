@@ -1,0 +1,18 @@
+{
+  "status": "text_draft_awaiting_user_review",
+  "reviewer": "active_host_self_review",
+  "previous_audio": "fable52-gpt62-audio-20261114",
+  "user_feedback": "自问自驳、反驳预设多，要求更多真实测试的新信息",
+  "voice_selection_changed": false,
+  "audio_generated": false,
+  "video_generated": false,
+  "model_tests_run_by_host": false,
+  "host_visual_inspection": "Code Bear still-life v1/v2 public rendered images only",
+  "inputs": {
+    "script.md": "1bfc3fb13e58948526a840a45e4369226a030716abfd171006dfc50ecdefbd45",
+    "recording-script.txt": "5e533e3f6901abc44f7aa35e609325d3f7a2760e78588a1988b3429b0eb562fb",
+    "research\\audience-questions.md": "ec7360ff500e05ae1a8850d473b3dd280f2293845f65d321332f363b415bf7ae",
+    "research\\editorial-review.md": "17da134cadd25b16a54c2ad52537ab09b9970ca89116e42628bea304eb950409",
+    "research\\fact-check.md": "8c2813f48c87aee3129c88a5aca5ae6cabd23f53b9e6f754ee37ca47896a1651"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/realcodebear/blender-fable-5.2/main/img/s1_v1.jpg",
+    "file": "s1_v1.jpg",
+    "bytes": 188036,
+    "sha256": "cb18fc3c1681db87f9ca02c167d01f08f183588eace4153f122999e3786c4b38"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/realcodebear/blender-fable-5.2/main/img/s1_v2.jpg",
+    "file": "s1_v2.jpg",
+    "bytes": 298184,
+    "sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c"
+  }
+]
