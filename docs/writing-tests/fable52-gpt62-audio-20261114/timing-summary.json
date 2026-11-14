@@ -159,7 +159,7 @@
   "raw_timing_sha256": "d2310a60ad220a766ec64c633859f1286a63c08be3b10a720fbdc83f3fe0db56",
   "raw_timing_location": "runs/fable52-gpt62-audio-20261114/voice/timing.json",
   "clause_count": 25,
-  "word_count": 0,
+  "word_count": 2459,
   "clauses": [
     {
       "index": 0,
