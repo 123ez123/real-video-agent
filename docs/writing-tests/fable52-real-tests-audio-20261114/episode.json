@@ -1,0 +1,16 @@
+{
+  "schema": "reviewed-audio/v1",
+  "scope": "audio_only",
+  "keywords": "Fable 5.2 四组真实测试：将用户要求的最新重写稿原文配音",
+  "as_of_date": "2026-11-14",
+  "timing_mode": "natural",
+  "max_duration_seconds": 480,
+  "require_narrative_review": true,
+  "require_continuity_review": true,
+  "require_audio_review": true,
+  "published": false,
+  "voice_provider": "fish",
+  "fish_model": "s2.1-pro-free",
+  "fish_voice_id": "41aafb356afe4d46925ab37fbb588c79",
+  "voice_profile": "expressive_natural"
+}

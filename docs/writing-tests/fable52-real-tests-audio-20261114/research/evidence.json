@@ -1,0 +1,32 @@
+{
+  "office": {
+    "author": "Benjamín Cordero",
+    "url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+    "scope": "Author report; office only; inferred dimensions; not rerun by host",
+    "read_date": "2026-11-14"
+  },
+  "scene": {
+    "author": "Code Bear",
+    "url": "https://github.com/realcodebear/blender-fable-5.2",
+    "scope": "Same-model v1/v2 workflow; public project files; not rerun",
+    "read_date": "2026-11-14"
+  },
+  "scene_detail": {
+    "author": "Code Bear",
+    "url": "https://github.com/realcodebear/blender-fable-5.2/blob/main/index.html",
+    "scope": "Multiple variables including effort, agents and feedback; still-life images v1/v2 actually viewed in prior text revision",
+    "read_date": "2026-11-14"
+  },
+  "material": {
+    "author": "u/Delicious-Shower8401",
+    "url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+    "scope": "Author process report; external image model and human selection retained; no cost claims; not rerun",
+    "read_date": "2026-11-14"
+  },
+  "chart": {
+    "author": "Ardit Sulce",
+    "url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+    "scope": "First-output chart case; missing April and possible June typo, not automatic correction or overall ranking",
+    "read_date": "2026-11-14"
+  }
+}
