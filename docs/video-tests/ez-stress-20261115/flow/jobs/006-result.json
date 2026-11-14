@@ -1,0 +1,40 @@
+{
+  "job_id": "006",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "brief.json",
+    "research/evidence.json",
+    "research/narrative-check.json",
+    "rendered/qa.json",
+    "rendered/timeline.json",
+    "rendered/review/motion/audit.json",
+    "research/final-visual-review.json",
+    "research\\final-frames\\contact-1.jpg",
+    "research\\final-frames\\contact-2.jpg",
+    "research\\final-frames\\contact-3.jpg"
+  ],
+  "summary": "Actual encoded frames, source attribution, current audio/timing and review binding checked.",
+  "review": {
+    "sha256": "b094f61f4f4469b4f71415d2e3e6041fda3610b72a48b45d0c90143d3b81d0de",
+    "verdict": "pass",
+    "claim_visual_match": true,
+    "source_labels": true,
+    "screenshots_readable": true,
+    "narrative_complete": true,
+    "no_padding": true,
+    "motion_review": true
+  },
+  "artifact_sha256": {
+    "brief.json": "300b285653b65be05a7a4849b7b40b6bc4fa8d7cc57c4b1d9e5ce1d0a68b75fc",
+    "research/evidence.json": "824fdf24fe7a41c764c1d050f5a42838d312cfcd98c88c3d34dd42615cdbaf82",
+    "research/narrative-check.json": "ed60b0ad21d998ab6859745bb2549fbb30f13785debe163a6e3cc4420558a479",
+    "rendered/qa.json": "8736ceafede891482f3d13110acd4e1f7132e4e6b3e22a84730a4b0f93138e00",
+    "rendered/timeline.json": "51658fe375e599d4df3a0ca5f04ffaa6f59a91c1ab4989fc50208737b69e53e8",
+    "rendered/review/motion/audit.json": "37bf3e32b2a76768cdc1d62d1b6eed156c8d6ce6a8491259dbcc1bcee1a64819",
+    "research/final-visual-review.json": "797cde3d340ac7e8b55fa948208a293d1b425ca4eafab37e15da05bb5ac418c3",
+    "research\\final-frames\\contact-1.jpg": "39a3d07139975118076f69ec9d92b2b829c68271e3200cc753a262e71ff2ac11",
+    "research\\final-frames\\contact-2.jpg": "44771c45ada031e0e490d093a1cc47a18c052c17ea6ce7aeca6438b70a460f9e",
+    "research\\final-frames\\contact-3.jpg": "bd7824c5d20b11103cc89703b6f4828fadebffe1ca2018fdc840022d283b2925"
+  }
+}

@@ -73,6 +73,24 @@ def test_shortage_runs_discovery_and_requests_new_sources(tmp_path,monkeypatch):
     assert s['pending']['payload']['reason']['usable_seconds_upper_bound']==30
 
 
+def test_missing_reviewed_clip_runs_targeted_discovery(tmp_path, monkeypatch):
+    begin(tmp_path)
+    stage(tmp_path, 'match')
+    write_json(tmp_path/'research/selection.json', {'selected': {'search_query': 'repair'}})
+    missing={'asset':'cover', 'scene_ids':['lift'], 'source_ids':['original'], 'query':'Framework input cover lift'}
+
+    def match_with_missing_file(_):
+        raise flow.episode.UnavailableVisualAsset([missing])
+
+    monkeypatch.setattr(flow.episode, 'match', match_with_missing_file)
+    monkeypatch.setattr(flow.episode, 'discover', lambda root, query, limit: {'status':'ok','query':query})
+    state=flow.advance(tmp_path)
+    job=state['pending']
+    assert job['kind']=='supplement'
+    assert job['payload']['video_discovery']['query']==missing['query']
+    assert flow.read(tmp_path/'research/gaps.json')['gaps']==[missing]
+
+
 @pytest.mark.parametrize(('target','usable','expected_required','shortage'),[
     (180,215,216,True),
     (180,216,216,False),

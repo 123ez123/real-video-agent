@@ -1,0 +1,18 @@
+{
+  "job_id": "001",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "brief.json",
+    "shot-bank.json",
+    "research/evidence.json",
+    "research/alternative-contact.jpg"
+  ],
+  "summary": "Equivalent input cover lifting footage manually verified, original repair author still attributed separately; timing and quotation unchanged.",
+  "artifact_sha256": {
+    "brief.json": "c7f5c7f0c7f9b65beb21c3c1ede6f57ce0277a64dd3092887f5916a7a269f170",
+    "shot-bank.json": "c18e9dfe8c2cb4d22999d1eb1c9c74dff18a031d5278b434971b55721add975a",
+    "research/evidence.json": "824fdf24fe7a41c764c1d050f5a42838d312cfcd98c88c3d34dd42615cdbaf82",
+    "research/alternative-contact.jpg": "9b9e0ea754a6547a94d03c2bdf74d6be5c882aca683ad130ad8d78647b7a193c"
+  }
+}

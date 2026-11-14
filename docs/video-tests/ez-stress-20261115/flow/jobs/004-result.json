@@ -1,0 +1,21 @@
+{
+  "job_id": "004",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "rendered/qa.json"
+  ],
+  "summary": "The post-quote iFixit close-up is of the trackpad, not the keyboard.",
+  "review": {
+    "sha256": "0f286d85c03d96dcdf051cf8f6600b858e60505dcbf7554517513323e19ff2e1",
+    "verdict": "revise",
+    "issues": [
+      {
+        "message": "Match the fastener by its actual role, use the original community keyboard operation."
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "rendered/qa.json": "cbd587ac194bbbbce3c2f36839065dabc36959603f3879717ab5bde378a7a3d6"
+  }
+}

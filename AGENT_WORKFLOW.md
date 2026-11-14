@@ -44,6 +44,8 @@ python -X utf8 -m real_video_agent autopilot status runs/NEW_EPISODE
 
 人物关键台词使用 `mode=quote`，另提供 `quote_evidence`：speaker、source_url、source_sha256、source_start/source_end、transcript、boundaries_reviewed、review_method 和 review_note。审核方法为原字幕加画面上下文或真实听审；单靠 ASR 不足以认定说完。源区间必须完整，不能为了时长剪掉结尾。本次四轮只验证了真实演示原声，未宣称已验证商业人物讲话案例。
 
+人物引语前后都检查实际画面，重点防止原作者已经切到下一对象，或接回旁白时用错相似零件。引语尾部出现无关源片切镜时，可在 `original_after` 设 `tail_picture_hold_frames`，最多 24 帧，以最后一个相关画面覆盖短尾部，保留原声音频及其时间。`quote_evidence.translation` 可选一至两行短译文，由宿主对照来源字幕复核。
+
 用户要求同片迭代时可复用经重新核对哈希的原始输入，不能称为新下载：
 
 ```powershell

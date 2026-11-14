@@ -431,6 +431,12 @@ def replenish(root,state,reason):
         contract='Search original sources using available web tools, verify versions and dates; add sources to evidence and selected candidate. Download is automatic after submit. Preserve prior failures.'))
 
 
+def replenish_unavailable_visual(root, state, error):
+    reason={'kind':'unavailable_visual_asset','gaps':error.gaps}
+    write_json(root/'research/gaps.json',reason)
+    return replenish(root,state,reason)
+
+
 def advance(project):
     root=Path(project).resolve();state=read(root/'flow/state.json')
     pending=state.get('pending')
@@ -477,6 +483,8 @@ def advance(project):
                     except (ValueError,FileNotFoundError):
                         return request(root,state,'audio_review',audio_packet(root))
                 try:coverage=promoted_visual_coverage(root)
+                except episode.UnavailableVisualAsset as exc:
+                    return replenish_unavailable_visual(root,state,exc)
                 except (ValueError,KeyError,FileNotFoundError) as exc:
                     return _reviewed_visual_repair(root,state,exc,phase='acquire')
                 save(root,state,'acquired_with_reviewed_visual_coverage',result=result,
@@ -544,6 +552,8 @@ def advance(project):
                 coverage=None
                 if has_complete_promoted_visual_plan(root):
                     try:coverage=promoted_visual_coverage(root)
+                    except episode.UnavailableVisualAsset:
+                        raise
                     except (ValueError,KeyError,FileNotFoundError) as exc:
                         return _reviewed_visual_repair(root,state,exc,phase='match')
                     save(root,state,'reviewed_visual_coverage_reaccepted',report='research/visual-coverage.json',
@@ -556,6 +566,8 @@ def advance(project):
                     if len(rows)<3 or usable<required:
                         return replenish(root,state,{'kind':'measured_material_shortage','usable_seconds_upper_bound':usable,'required':required,'phase':'after_voice'})
                 if not coverage:episode.match(root)
+            except episode.UnavailableVisualAsset as exc:
+                return replenish_unavailable_visual(root,state,exc)
             except (ValueError,KeyError,FileNotFoundError) as exc:
                 gaps=root/'research/gaps.json'
                 if 'visual gaps' in str(exc) and gaps.exists():return replenish(root,state,read(gaps))

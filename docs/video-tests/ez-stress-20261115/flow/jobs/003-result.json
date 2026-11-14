@@ -1,0 +1,14 @@
+{
+  "job_id": "003",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "brief.json",
+    "shot-bank.json"
+  ],
+  "summary": "Removed unrelated baked-in source cut around the bridge without changing audio bytes or time bounds.",
+  "artifact_sha256": {
+    "brief.json": "4d1daa86c3b129699abf6053eb728f1456106317097e6d096dc5a36dab78d69f",
+    "shot-bank.json": "8d72596bd6f6154c7e567e9b3024a811c5b01a78fe4282118c3230c593e05f2a"
+  }
+}

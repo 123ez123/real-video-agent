@@ -1,0 +1,16 @@
+{
+  "job_id": "005",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "brief.json",
+    "shot-bank.json",
+    "research\\shot-4-0.jpg"
+  ],
+  "summary": "The authored source identifies the exact 50-minute action as keyboard screw removal; using an earlier similar visual detail would have been ambiguous.",
+  "artifact_sha256": {
+    "brief.json": "300b285653b65be05a7a4849b7b40b6bc4fa8d7cc57c4b1d9e5ce1d0a68b75fc",
+    "shot-bank.json": "11ba06709da92276894c550256de935a629e2f01b95754b370b65305fabcb68a",
+    "research\\shot-4-0.jpg": "cbafe0f84e042c166437cbb9a42f1178630979d56fc5e737cad5fab4d1f0d73f"
+  }
+}

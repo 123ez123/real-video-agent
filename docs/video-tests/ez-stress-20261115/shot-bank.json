@@ -1,0 +1,418 @@
+{
+  "assets": {
+    "forum": "media/forum-attempt.json",
+    "ifixit": "media/ifixit-attempt.json",
+    "alt": "media/alt-attempt.json",
+    "flow": "media/flow-attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "quote",
+      "asset": "ifixit",
+      "source_id": "ifixit",
+      "start": 287.14,
+      "end": 295.17333333333335,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+      "frame_evidence": [
+        "research\\quote.jpg"
+      ],
+      "review_note": "完整句，从前一字幕结束到下一句之前；匹配官方英文字幕",
+      "credit": "iFixit",
+      "footage_label": "iFixit 实拍 · 早期 Framework 13"
+    },
+    {
+      "id": "shot-0-0",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 3780,
+      "end": 3782.4333333333334,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-0-0.jpg"
+      ],
+      "review_note": "一颗拧花的螺丝",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-2-0",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 30,
+      "end": 32.666666666666664,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-2-0.jpg"
+      ],
+      "review_note": "作者的维修记录",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-2-1",
+      "asset": "alt",
+      "source_id": "alt",
+      "start": 92.8,
+      "end": 96.6,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "1b3370a1db5624ed520ad2c943def77aedf7fbf39d54ba73cb601337e7ed0f95",
+      "frame_evidence": [
+        "research\\shot-2-1.jpg"
+      ],
+      "review_note": "掀开上盖",
+      "credit": "SellBroke",
+      "footage_label": "SellBroke · 同系列拆机实拍"
+    },
+    {
+      "id": "shot-3-0",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 3693,
+      "end": 3695.733333333333,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-3-0.jpg"
+      ],
+      "review_note": "逐颗拆卸",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-3-1",
+      "asset": "ifixit",
+      "source_id": "ifixit",
+      "start": 283.4,
+      "end": 286.8666666666666,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+      "frame_evidence": [
+        "research\\shot-3-1.jpg"
+      ],
+      "review_note": "另一台 Framework 13 实拍",
+      "credit": "iFixit",
+      "footage_label": "iFixit 实拍 · 早期 Framework 13"
+    },
+    {
+      "id": "shot-4-0",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 3030.1,
+      "end": 3032.866666666667,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-4-0.jpg"
+      ],
+      "review_note": "社区视频明示 50:00 后为键盘螺丝；此处该段拆卸动作。",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-4-1",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 2395,
+      "end": 2397.5666666666666,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-4-1.jpg"
+      ],
+      "review_note": "小螺丝很费工",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-5-0",
+      "asset": "flow",
+      "source_id": "flow",
+      "start": 0.4,
+      "end": 2.433333333333333,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "a27c318bf78d1079ee73c791a6c37894edacc025e79aa6c8b72ad389f25ed2cb",
+      "frame_evidence": [
+        "research\\shot-5-0.jpg"
+      ],
+      "review_note": "本片流程示意",
+      "credit": "EZ",
+      "footage_label": "本片流程示意"
+    },
+    {
+      "id": "shot-5-1",
+      "asset": "alt",
+      "source_id": "alt",
+      "start": 97.5,
+      "end": 101.5,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "1b3370a1db5624ed520ad2c943def77aedf7fbf39d54ba73cb601337e7ed0f95",
+      "frame_evidence": [
+        "research\\shot-5-1.jpg"
+      ],
+      "review_note": "上盖仍连着排线",
+      "credit": "SellBroke",
+      "footage_label": "SellBroke · 同系列拆机实拍"
+    },
+    {
+      "id": "shot-5-2",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 1042,
+      "end": 1044.7333333333333,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-5-2.jpg"
+      ],
+      "review_note": "继续翻看上盖",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-6-0",
+      "asset": "flow",
+      "source_id": "flow",
+      "start": 9.166666666666666,
+      "end": 11.266666666666666,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "a27c318bf78d1079ee73c791a6c37894edacc025e79aa6c8b72ad389f25ed2cb",
+      "frame_evidence": [
+        "research\\shot-6-0.jpg"
+      ],
+      "review_note": "本片流程示意",
+      "credit": "EZ",
+      "footage_label": "本片流程示意"
+    },
+    {
+      "id": "shot-6-1",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 1767.8,
+      "end": 1770.7666666666667,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-6-1.jpg"
+      ],
+      "review_note": "拆键盘支架",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-6-2",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 2000,
+      "end": 2003.3,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-6-2.jpg"
+      ],
+      "review_note": "两类螺丝要分开",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-7-0",
+      "asset": "flow",
+      "source_id": "flow",
+      "start": 17.533333333333335,
+      "end": 19.400000000000002,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "a27c318bf78d1079ee73c791a6c37894edacc025e79aa6c8b72ad389f25ed2cb",
+      "frame_evidence": [
+        "research\\shot-7-0.jpg"
+      ],
+      "review_note": "本片流程示意",
+      "credit": "EZ",
+      "footage_label": "本片流程示意"
+    },
+    {
+      "id": "shot-7-1",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 10570,
+      "end": 10574.433333333332,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-7-1.jpg"
+      ],
+      "review_note": "装回后实际按键",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-7-2",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 4070,
+      "end": 4074.3333333333335,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-7-2.jpg"
+      ],
+      "review_note": "前面卡住的螺丝",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-8-0",
+      "asset": "alt",
+      "source_id": "alt",
+      "start": 111.4,
+      "end": 115.46666666666667,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "1b3370a1db5624ed520ad2c943def77aedf7fbf39d54ba73cb601337e7ed0f95",
+      "frame_evidence": [
+        "research\\shot-8-0.jpg"
+      ],
+      "review_note": "直接换整个上盖",
+      "credit": "SellBroke",
+      "footage_label": "SellBroke · 同系列拆机实拍"
+    },
+    {
+      "id": "shot-8-1",
+      "asset": "alt",
+      "source_id": "alt",
+      "start": 104.7,
+      "end": 109.26666666666667,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "1b3370a1db5624ed520ad2c943def77aedf7fbf39d54ba73cb601337e7ed0f95",
+      "frame_evidence": [
+        "research\\shot-8-1.jpg"
+      ],
+      "review_note": "键盘和触控板在同一总成",
+      "credit": "SellBroke",
+      "footage_label": "SellBroke · 同系列拆机实拍"
+    },
+    {
+      "id": "shot-9-0",
+      "asset": "ifixit",
+      "source_id": "ifixit",
+      "start": 84.2,
+      "end": 89.0,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+      "frame_evidence": [
+        "research\\shot-9-0.jpg"
+      ],
+      "review_note": "抬起输入盖",
+      "credit": "iFixit",
+      "footage_label": "iFixit 实拍 · 早期 Framework 13"
+    },
+    {
+      "id": "shot-9-1",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 6500,
+      "end": 6504.766666666666,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-9-1.jpg"
+      ],
+      "review_note": "单换键盘需要进一步拆开",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-10-0",
+      "asset": "alt",
+      "source_id": "alt",
+      "start": 119,
+      "end": 122.4,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "1b3370a1db5624ed520ad2c943def77aedf7fbf39d54ba73cb601337e7ed0f95",
+      "frame_evidence": [
+        "research\\shot-10-0.jpg"
+      ],
+      "review_note": "上盖与机器分离",
+      "credit": "SellBroke",
+      "footage_label": "SellBroke · 同系列拆机实拍"
+    },
+    {
+      "id": "shot-10-1",
+      "asset": "forum",
+      "source_id": "forum",
+      "start": 10700,
+      "end": 10703.033333333333,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "47062c2e5cfbbb164a83ba896022f39366f96113ac781ed38878b7ac42bf6758",
+      "frame_evidence": [
+        "research\\shot-10-1.jpg"
+      ],
+      "review_note": "实际按键",
+      "credit": "林博仁 Buo-ren Lin",
+      "footage_label": "社区作者实拍 · 节选"
+    },
+    {
+      "id": "shot-10-2",
+      "asset": "ifixit",
+      "source_id": "ifixit",
+      "start": 300.8,
+      "end": 303.5,
+      "tags": [
+        "repair"
+      ],
+      "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+      "frame_evidence": [
+        "research\\shot-10-2.jpg"
+      ],
+      "review_note": "你会选哪条维修路？",
+      "credit": "iFixit",
+      "footage_label": "iFixit 实拍 · 早期 Framework 13"
+    }
+  ]
+}

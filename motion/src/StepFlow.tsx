@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 
 type Step = {label: string; headline: string; detail: string; narration: string; at: number};
-type FlowProps = {title: string; subtitle: string; brand: string; steps: Step[]; finishAt: number; durationSeconds: number};
+type FlowProps = {title: string; subtitle: string; brand: string; steps: Step[]; finishAt: number; durationSeconds: number; minimal?: boolean};
 const lime = '#d1fe17';
 const ease = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const, easing: Easing.bezier(.16,1,.3,1)};
 
@@ -24,11 +24,11 @@ export function validateFlow(p: FlowProps) {
   if(!Number.isFinite(p.durationSeconds)||!Number.isFinite(p.finishAt)||p.finishAt>=p.durationSeconds) throw new Error('Invalid flow end times');
   p.steps.forEach((s,i)=>{
     if(!Number.isFinite(s.at)||s.at<0||s.at>=p.finishAt||(i>0&&s.at<=p.steps[i-1].at)) throw new Error('Step cues must increase before finishAt');
-    if(!s.label||s.label.length>8||!s.headline||s.headline.length>24||s.detail.length>44||s.narration.length>45) throw new Error('Flow text exceeds layout limits');
+    if(!s.label||s.label.length>(p.minimal?4:8)||(!p.minimal&&!s.headline)||s.headline.length>24||s.detail.length>44||s.narration.length>45) throw new Error('Flow text exceeds layout limits');
   });
 }
 
-const FlowDiagram: React.FC<FlowProps> = ({steps,finishAt}) => {
+const FlowDiagram: React.FC<FlowProps> = ({steps,finishAt,minimal}) => {
   const frame=useCurrentFrame();const {fps}=useVideoConfig(); const t=frame/fps;
   const current=steps.reduce((last,s,i)=>t>=s.at?i:last,-1); const finished=t>=finishAt;
   const width=(1720-(steps.length-1)*62)/steps.length;
@@ -45,14 +45,14 @@ const FlowDiagram: React.FC<FlowProps> = ({steps,finishAt}) => {
     {steps.map((s,i)=>{
       const active=i===current&&!finished;const done=i<current||finished;
       const next=steps[i+1]?.at??finishAt;
-      const focus=interpolate(t,[s.at,s.at+.3,next-.05,next+.25],[0,1,1,0],ease);
+      const focus=interpolate(t,[s.at,s.at+Math.min(.3,(next-s.at)/2),next],[0,1,1],ease);
       return <Interactive.Div key={i} name={`Step ${i+1}`} style={{position:'absolute',left:100+i*(width+62),top:376,width,height:188,
         borderRadius:22,background:active?lime:'#111c17',border:`2px solid ${active?lime:done?'#708b35':'#2c3a32'}`,
         color:active?'#101807':done?'#e2eccc':'#829087',boxShadow:active?'0 16px 64px #caff1820':'none',
         scale:1+focus*.025,translate:`0px ${focus*-8}px`,
         opacity:interpolate(frame,[i*3,i*3+18],[0,1],ease)}}>
         <div style={{position:'absolute',left:26,top:23,fontFamily:'Arial',fontSize:27,fontWeight:700,letterSpacing:2}}>{String(i+1).padStart(2,'0')}</div>
-        <div style={{position:'absolute',right:24,top:23,fontSize:23}}>{done?'✓':active?'正在讲述':'·'}</div>
+        <div style={{position:'absolute',right:24,top:23,fontSize:23}}>{done?'✓':active&&!minimal?'正在讲述':'·'}</div>
         <div style={{position:'absolute',left:26,bottom:35,fontSize:steps.length>5?35:42,fontWeight:800,letterSpacing:1}}>{s.label}</div>
         {active&&<div style={{position:'absolute',left:26,right:26,bottom:18,height:3,background:'#15301424'}}><div style={{height:3,background:'#16210c',width:`${interpolate(t,[s.at,next],[0,100],ease)}%`}}/></div>}
       </Interactive.Div>;
@@ -81,8 +81,10 @@ const ActiveExplanation: React.FC<FlowProps> = ({steps,finishAt}) => {
 export const StepFlow: React.FC<FlowProps> = (props) => <AbsoluteFill style={{background:'#08110d',color:'#f0f4ea',fontFamily:'Microsoft YaHei, sans-serif',overflow:'hidden'}}>
   <div style={{position:'absolute',inset:0,backgroundImage:'radial-gradient(ellipse at 80% 0%, #d1fe170c, transparent 65%)'}}/>
   <div style={{position:'absolute',left:100,top:57,color:'#adbdaf',fontSize:24,letterSpacing:2}}>{props.brand}</div>
-  <div style={{position:'absolute',right:100,top:60,color:lime,fontSize:23,letterSpacing:4}}>一步一步，讲清楚</div>
-  <Interactive.Div name="Flow headline" style={{position:'absolute',left:96,top:137,fontSize:88,fontWeight:900,letterSpacing:-2}}>{props.title}</Interactive.Div>
-  <div style={{position:'absolute',left:100,top:263,fontSize:30,color:'#93a697'}}>{props.subtitle}</div>
-  <FlowDiagram {...props}/><ActiveExplanation {...props}/>
+  {!props.minimal&&<>
+    <div style={{position:'absolute',right:100,top:60,color:lime,fontSize:23,letterSpacing:4}}>一步一步，讲清楚</div>
+    <Interactive.Div name="Flow headline" style={{position:'absolute',left:96,top:137,fontSize:88,fontWeight:900,letterSpacing:-2}}>{props.title}</Interactive.Div>
+    <div style={{position:'absolute',left:100,top:263,fontSize:30,color:'#93a697'}}>{props.subtitle}</div>
+  </>}
+  <FlowDiagram {...props}/>{!props.minimal&&<ActiveExplanation {...props}/>}
 </AbsoluteFill>;

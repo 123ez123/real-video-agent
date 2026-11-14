@@ -1,0 +1,31 @@
+{
+  "minimal": true,
+  "title": "",
+  "subtitle": "",
+  "brand": "EZ",
+  "durationSeconds": 30,
+  "finishAt": 29.6,
+  "steps": [
+    {
+      "label": "掀上盖",
+      "headline": "",
+      "detail": "",
+      "narration": "",
+      "at": 0.43333333333333335
+    },
+    {
+      "label": "拆键盘",
+      "headline": "",
+      "detail": "",
+      "narration": "",
+      "at": 9.2
+    },
+    {
+      "label": "装回测试",
+      "headline": "",
+      "detail": "",
+      "narration": "",
+      "at": 17.6
+    }
+  ]
+}

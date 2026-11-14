@@ -1,0 +1,638 @@
+{
+  "topic_id": "repair",
+  "title": "换个笔记本键盘，怎么修了三个小时？",
+  "label": "Framework 13 实拍拆解",
+  "editorial_note": "论坛用户实拍、iFixit 早期机型拆解和官方维修文档分别署名；不是完整维修教程。",
+  "beats": [
+    {
+      "text": "这台笔记本，厂商把键盘做成了能单换的零件。结果有位用户本来以为半小时能搞定，最后修了快三个小时。",
+      "source_ids": [
+        "forum",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "hook",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-0-0",
+          "source_start": 3780,
+          "duration_frames": 73,
+          "headline": "一颗拧花的螺丝"
+        },
+        {
+          "kind": "reviewed_still",
+          "footage_label": "社区原帖",
+          "reviewed_visual": {
+            "path": "research/forum.jpg",
+            "sha256": "84f9b784b0c4db70deb6d96e88ea82918375ff39a63d4d265e9a0ee46ba8617c",
+            "page_url": "https://community.frame.work/t/how-not-to-do-a-framework-laptop-13-keyboard-replacement/83114",
+            "author": "brlin",
+            "evidence_type": "browser_screenshot",
+            "translation": "original",
+            "crop": [
+              0.14698162729658792,
+              0.10416666666666667,
+              0.44724409448818897,
+              0.6228070175438597
+            ],
+            "purpose": "核对原作者维修时间和视频",
+            "host_review_binding": {
+              "review_id": "post-0",
+              "reviewed_beat_id": "beat-1",
+              "reviewed_text_sha256": "25d2709bb776b274f75d08cc0e9f17d79c7d6089fc27ae1047dca9892652c380",
+              "reviewed_at": "2026-11-15"
+            }
+          },
+          "duration_frames": 156,
+          "headline": "半小时，修了快三小时"
+        }
+      ],
+      "visual_source_ids": [
+        "forum",
+        "guide"
+      ]
+    },
+    {
+      "text": "你好，我是 EZ。",
+      "source_ids": [
+        "forum"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "turn",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "footage_label": "社区原帖",
+          "reviewed_visual": {
+            "path": "research/forum.jpg",
+            "sha256": "84f9b784b0c4db70deb6d96e88ea82918375ff39a63d4d265e9a0ee46ba8617c",
+            "page_url": "https://community.frame.work/t/how-not-to-do-a-framework-laptop-13-keyboard-replacement/83114",
+            "author": "brlin",
+            "evidence_type": "browser_screenshot",
+            "translation": "original",
+            "crop": [
+              0.16272965879265092,
+              0.18640350877192982,
+              0.3858267716535433,
+              0.44956140350877194
+            ],
+            "purpose": "核对原作者维修时间和视频",
+            "host_review_binding": {
+              "review_id": "post-1",
+              "reviewed_beat_id": "beat-2",
+              "reviewed_text_sha256": "d7c837a94bbf54d67a17edcb785266e4574adf4e7c82a7662887151a6d3c733b",
+              "reviewed_at": "2026-11-15"
+            }
+          },
+          "duration_frames": 32,
+          "headline": ""
+        }
+      ],
+      "visual_source_ids": [
+        "forum"
+      ]
+    },
+    {
+      "text": "他把整个过程传上网。掀开上盖的时候，键盘跟着一起起来了。看到这里，你可能以为，再一撬就能换。",
+      "source_ids": [
+        "forum",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-2-0",
+          "source_start": 30,
+          "duration_frames": 80,
+          "headline": "作者的维修记录"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-2-1",
+          "source_start": 92.8,
+          "duration_frames": 114,
+          "headline": "掀开上盖"
+        }
+      ],
+      "visual_source_ids": [
+        "forum",
+        "guide",
+        "alt"
+      ]
+    },
+    {
+      "text": "偏偏最费劲的活儿还在后面。这个反差，拆机团队 iFixit 在另一次实拍里一句话说透了。",
+      "source_ids": [
+        "ifixit",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "turn",
+      "original_after": {
+        "scene_id": "quote",
+        "source_start": 287.14,
+        "duration": 8.04,
+        "mode": "quote",
+        "purpose": "听清 iFixit 对可换但螺丝多的完整判断",
+        "quote_evidence": {
+          "speaker": "iFixit 影片解说员",
+          "source_url": "https://www.ifixit.com/News/51614/framework-laptop-teardown-10-10-but-is-it-perfect",
+          "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+          "source_start": 287.14,
+          "source_end": 295.17333333333335,
+          "transcript": "At this point you probably won’t be surprised to learn that this is all modular—the keyboard is held down by at least 50 screws, but it can be replaced!",
+          "translation": "这台机器的零件都能拆。键盘至少有五十颗螺丝固定，\n但它确实能换。",
+          "boundaries_reviewed": true,
+          "review_method": "original_caption_and_visual_context",
+          "review_note": "原作者英文字幕 04:47.250–04:55.120，上一词组结束于 04:47.120，下一句 Hint hint, Apple 不在该句内。"
+        },
+        "tail_picture_hold_frames": 15
+      },
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-3-0",
+          "source_start": 3693,
+          "duration_frames": 82,
+          "headline": "逐颗拆卸"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-3-1",
+          "source_start": 283.4,
+          "duration_frames": 104,
+          "headline": "另一台 Framework 13 实拍"
+        }
+      ],
+      "visual_source_ids": [
+        "ifixit",
+        "guide",
+        "forum"
+      ]
+    },
+    {
+      "text": "听见没？他说的是可以换，但键盘底下密密麻麻都是螺丝。咱们把维修动作拆开看。",
+      "source_ids": [
+        "ifixit",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "turn",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-4-0",
+          "source_start": 3030.1,
+          "duration_frames": 83,
+          "headline": "键盘固定螺丝"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-4-1",
+          "source_start": 2395,
+          "duration_frames": 77,
+          "headline": "小螺丝很费工"
+        }
+      ],
+      "visual_source_ids": [
+        "ifixit",
+        "guide",
+        "forum"
+      ]
+    },
+    {
+      "text": "先看上盖。它和下面的机器还有排线连着。这个时候先别急着一把扯下来。上盖能掀起来，只说明你进了门，真正固定键盘的东西还在背面。",
+      "source_ids": [
+        "forum",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-5-0",
+          "source_start": 0.4,
+          "duration_frames": 61,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-5-1",
+          "source_start": 97.5,
+          "duration_frames": 120,
+          "headline": "上盖仍连着排线"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-5-2",
+          "source_start": 1042,
+          "duration_frames": 82,
+          "headline": "继续翻看上盖"
+        }
+      ],
+      "visual_source_ids": [
+        "forum",
+        "guide",
+        "flow",
+        "alt"
+      ]
+    },
+    {
+      "text": "第二步，拆键盘。支架和键盘用不同的螺丝，拿下来要分开放。还有一颗，你从上面根本看不见，它藏在背光排线下面。",
+      "source_ids": [
+        "forum",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-6-0",
+          "source_start": 9.166666666666666,
+          "duration_frames": 63,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-6-1",
+          "source_start": 1767.8,
+          "duration_frames": 89,
+          "headline": "拆键盘支架"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-6-2",
+          "source_start": 2000,
+          "duration_frames": 99,
+          "headline": "两类螺丝要分开"
+        }
+      ],
+      "visual_source_ids": [
+        "forum",
+        "guide",
+        "flow"
+      ]
+    },
+    {
+      "text": "最后装回去，再实际按键验证。这位用户把新键盘装上了，但那颗拧花的螺丝，折腾好几轮也没有取下来。维修里最花时间的，有时就是这种看着最不起眼的小东西。",
+      "source_ids": [
+        "forum",
+        "guide"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-7-0",
+          "source_start": 17.533333333333335,
+          "duration_frames": 56,
+          "headline": ""
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-1",
+          "source_start": 10570,
+          "duration_frames": 133,
+          "headline": "装回后实际按键"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-7-2",
+          "source_start": 4070,
+          "duration_frames": 130,
+          "headline": "前面卡住的螺丝"
+        }
+      ],
+      "visual_source_ids": [
+        "forum",
+        "guide",
+        "flow"
+      ]
+    },
+    {
+      "text": "官方还给了另一条路。直接换整个上盖，键盘和触控板一起换。这下不用逐颗拆螺丝，代价是换的零件更多。",
+      "source_ids": [
+        "guide",
+        "cover"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "verdict",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-8-0",
+          "source_start": 111.4,
+          "duration_frames": 122,
+          "headline": "直接换整个上盖"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-8-1",
+          "source_start": 104.7,
+          "duration_frames": 137,
+          "headline": "键盘和触控板在同一总成"
+        }
+      ],
+      "visual_source_ids": [
+        "guide",
+        "cover",
+        "alt"
+      ]
+    },
+    {
+      "text": "这两个办法怎么选？官方文档给的取舍很直白，整套换得快，但是零件更贵。特别是你只有一个键坏了，买之前值得先看一眼拆装步骤。",
+      "source_ids": [
+        "guide",
+        "cover"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "evidence",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-9-0",
+          "source_start": 84.2,
+          "duration_frames": 144,
+          "headline": "抬起输入盖"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-9-1",
+          "source_start": 6500,
+          "duration_frames": 143,
+          "headline": "单换键盘需要进一步拆开"
+        }
+      ],
+      "visual_source_ids": [
+        "guide",
+        "cover",
+        "ifixit",
+        "forum"
+      ]
+    },
+    {
+      "text": "所以我下次看一台电脑好不好修，会先看换一个小件要拆到哪一层。如果是你，愿意多拧一堆螺丝省个零件钱，还是直接换总成？",
+      "source_ids": [
+        "guide",
+        "cover",
+        "questions"
+      ],
+      "tags": [
+        "repair"
+      ],
+      "headline": "",
+      "phase": "Framework 13",
+      "delivery": "verdict",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "shot-10-0",
+          "source_start": 119,
+          "duration_frames": 102,
+          "headline": "上盖与机器分离"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-10-1",
+          "source_start": 10700,
+          "duration_frames": 91,
+          "headline": "实际按键"
+        },
+        {
+          "kind": "video",
+          "scene_id": "shot-10-2",
+          "source_start": 300.8,
+          "duration_frames": 81,
+          "headline": "你会选哪条维修路？"
+        }
+      ],
+      "visual_source_ids": [
+        "guide",
+        "cover",
+        "questions",
+        "alt",
+        "forum",
+        "ifixit"
+      ]
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "assumed",
+      "description": "普通笔记本用户",
+      "basis_note": "从键盘坏了该换什么入手"
+    },
+    "situation": "用户本以为换一个小零件很快",
+    "main_promise": "从拆机过程看清难点和另一条维修路径",
+    "main_method": "real_contrast",
+    "payoffs": [
+      {
+        "question": "为什么难修，另一条路省在哪",
+        "setup_beat": 0,
+        "answer_beats": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "source_ids": [
+          "guide",
+          "forum",
+          "cover"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "从掀开上盖到底下螺丝，再到整套上盖路线",
+      "sections": [
+        {
+          "id": "hook",
+          "beat_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "question": "原以为简单，难在哪",
+          "contribution": "用个案和拆解原声揭开结构"
+        },
+        {
+          "id": "process",
+          "beat_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "question": "要拆哪几层",
+          "contribution": "辨认上盖、固定件与复装测试"
+        },
+        {
+          "id": "choice",
+          "beat_indices": [
+            8,
+            9,
+            10
+          ],
+          "question": "有没有更少步骤的选择",
+          "contribution": "同机形的上盖路线对比"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "hook",
+          "to_section": "process",
+          "relation": "progression",
+          "boundary_beats": [
+            3,
+            4
+          ],
+          "handoff": "要拆哪几层",
+          "reason_to_continue": "辨认上盖、固定件与复装测试"
+        },
+        {
+          "from_section": "process",
+          "to_section": "choice",
+          "relation": "progression",
+          "boundary_beats": [
+            7,
+            8
+          ],
+          "handoff": "有没有更少步骤的选择",
+          "reason_to_continue": "同机形的上盖路线对比"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "reviewer": "host",
+    "verdict": "pass",
+    "issues": [],
+    "sha256": "2871d82287c9ed5a92ed86b887be8d41e452ffae36663176eef330ef19251846",
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          8
+        ],
+        "observation": "用换电脑键盘这件小事进入，落回两种维修选择。"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          6,
+          7,
+          8
+        ],
+        "observation": "解释螺丝和排线，对比整套上盖为什么省步骤。"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          2,
+          4,
+          8
+        ],
+        "observation": "看到上盖被掀起，才有原声反差和逐层拆解。"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          2,
+          5,
+          10
+        ],
+        "observation": "用再一撬、进了门和二选一把拆机动作说成口语。"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          3,
+          7,
+          8
+        ],
+        "observation": "三小时只属网友自述，早期 iFixit 与本次社区记录分开。"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "hook",
+        "to_section": "process",
+        "boundary_beats": [
+          3,
+          4
+        ],
+        "spoken_excerpt": [
+          "偏偏最费劲的活儿还在后面。这个反差，拆机团队 iFixit 在另一次实拍里一句话说透了。",
+          "听见没？他说的是可以换，但键盘底下密密麻麻都是螺丝。咱们把维修动作拆开看。"
+        ],
+        "verdict": "pass",
+        "observation": "原声给出螺丝反差，旁白复述其含义再进入动作分解。"
+      },
+      {
+        "from_section": "process",
+        "to_section": "choice",
+        "boundary_beats": [
+          7,
+          8
+        ],
+        "spoken_excerpt": [
+          "最后装回去，再实际按键验证。这位用户把新键盘装上了，但那颗拧花的螺丝，折腾好几轮也没有取下来。维修里最花时间的，有时就是这种看着最不起眼的小东西。",
+          "官方还给了另一条路。直接换整个上盖，键盘和触控板一起换。这下不用逐颗拆螺丝，代价是换的零件更多。"
+        ],
+        "verdict": "pass",
+        "observation": "单件卡住以后自然出现省去逐颗拆卸的上盖方案。"
+      }
+    ]
+  }
+}

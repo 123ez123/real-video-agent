@@ -1,0 +1,18 @@
+{
+  "sha256": "b094f61f4f4469b4f71415d2e3e6041fda3610b72a48b45d0c90143d3b81d0de",
+  "verdict": "pass",
+  "claim_visual_match": true,
+  "source_labels": true,
+  "screenshots_readable": true,
+  "narrative_complete": true,
+  "no_padding": true,
+  "motion_review": true,
+  "observations": [
+    "亮绿 EZ 保持锐利，底层原帖与工作台短暂失焦，保留可读字幕。",
+    "21.3667–29.4 秒完整引语；源文件、原字幕和最终 AAC 相似检查通过。返工只在结尾用 15 帧画面停驻，保留同一原声音轨；接回社区键盘画面。",
+    "三次流程高亮来自正式旁白的实际句首；节点与掀盖、拆键盘和装后按键的实拍交替。",
+    "真实本地素材失效触发素材补搜，宿主核验 SellBroke 独立拆机、标注来源并重新匹配。"
+  ],
+  "review_method": "精确帧号的逐镜联系表和关键窗口；独立复核实际导出画面",
+  "subjective_listening_verified": false
+}

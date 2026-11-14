@@ -1,0 +1,23 @@
+{
+  "job_id": "002",
+  "worker": "active_agent",
+  "status": "done",
+  "artifacts": [
+    "rendered/qa.json",
+    "research/quote-source-contact.jpg"
+  ],
+  "summary": "Independent actual-frame review found an Apple article cut inside the original iFixit quote tail and return shot.",
+  "review": {
+    "sha256": "2089d4be825649f15ed7514f4bd49e7da0e36d442005e56da21cb2fdd236ce4c",
+    "verdict": "revise",
+    "issues": [
+      {
+        "message": "Preserve the exact original audio; hold the last matching keyboard frame over the last 0.4s and cut back to keyboard fastener close-up."
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "rendered/qa.json": "4f523ac1e86002cff050ea9c973eec2d0dc97c2bfdf5c9643702f9344bf1814e",
+    "research/quote-source-contact.jpg": "2b7b6aa6c3fedf7d9bf56fccda0c66dd9484269487b824c648718902b9bc62e3"
+  }
+}

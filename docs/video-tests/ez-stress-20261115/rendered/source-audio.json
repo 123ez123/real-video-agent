@@ -1,0 +1,54 @@
+{
+  "duration_seconds": 89.83333333333333,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows": [
+    {
+      "mode": "quote",
+      "asset": "ifixit",
+      "start": 21.366666666666667,
+      "end": 29.4,
+      "source_start": 287.14,
+      "source_end": 295.17333333333335,
+      "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+      "page_url": "https://www.ifixit.com/News/51614/framework-laptop-teardown-10-10-but-is-it-perfect",
+      "quote_evidence": {
+        "speaker": "iFixit 影片解说员",
+        "source_url": "https://www.ifixit.com/News/51614/framework-laptop-teardown-10-10-but-is-it-perfect",
+        "source_sha256": "abce00c43e369a8e767d2bbd46788e8507ebfba4504501c6b07c4c1044eddb23",
+        "source_start": 287.14,
+        "source_end": 295.17333333333335,
+        "transcript": "At this point you probably won’t be surprised to learn that this is all modular—the keyboard is held down by at least 50 screws, but it can be replaced!",
+        "translation": "这台机器的零件都能拆。键盘至少有五十颗螺丝固定，\n但它确实能换。",
+        "boundaries_reviewed": true,
+        "review_method": "original_caption_and_visual_context",
+        "review_note": "原作者英文字幕 04:47.250–04:55.120，上一词组结束于 04:47.120，下一句 Hint hint, Apple 不在该句内。"
+      },
+      "silent_evidence": null,
+      "input_peak": 0.6335266828536987,
+      "input_rms": 0.10106851448437376,
+      "applied_gain": 1.0,
+      "edge_ramp_seconds": 0.03,
+      "subjective_listening_verified": false,
+      "narration_peak": 0.0,
+      "added_music_peak": 0.0
+    }
+  ],
+  "source_seconds": 8.033333333333331,
+  "mix_gain": 1.0,
+  "original_sound_seconds": 8.033333333333331,
+  "silent_demo_seconds": 0,
+  "stems": {
+    "source-bed.wav": "4435d029c69f3851d0d5f04d812b430f5c81c20c0163cec856f63bd481ea11f9",
+    "narration-bed.wav": "0253239e425b09cf1e8e123afbee6404b635fdfe8001439fb43028f6c17ef739",
+    "music-bed.wav": "85e96c2927666d28b1fb0f67cd38149f39cca2578a619e28f817d8d2ca887f45",
+    "mix.wav": "80a9377f8219568073c08763bdb9d9bf91aef5f1a6b57c8bea496948599b84a7"
+  },
+  "narration_silent_in_original_windows": true,
+  "music_silent_in_original_windows": true,
+  "subjective_listening_verified": false,
+  "limits": [
+    "Boundary approval is supplied evidence, not automated speech comprehension",
+    "Signal and timing checks do not replace actual listening"
+  ]
+}

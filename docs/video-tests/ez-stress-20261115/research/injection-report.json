@@ -1,0 +1,40 @@
+{
+  "initial_missing_asset": "lift",
+  "verified_segment_sha256": "9d644803a9aee21dd11a197c566e112037918eb5c725c9e30d8d82ed1fdbf018",
+  "actual_local_failure": "verified segment moved to quarantine before matching",
+  "request": {
+    "reason": {
+      "kind": "unavailable_visual_asset",
+      "gaps": [
+        {
+          "asset": "lift",
+          "scene_ids": [
+            "lift-cover"
+          ],
+          "source_ids": [
+            "forum"
+          ],
+          "query": "Framework 13 Laptop disassembly remove palmrest input cover keyboard How FixIT f1tTVfVoelM"
+        }
+      ]
+    },
+    "query": "Framework 13 Laptop disassembly remove palmrest input cover keyboard How FixIT f1tTVfVoelM",
+    "video_discovery": {
+      "query": "Framework 13 Laptop disassembly remove palmrest input cover keyboard How FixIT f1tTVfVoelM",
+      "status": "ok",
+      "results": [
+        {
+          "id": "f1tTVfVoelM",
+          "title": "Framework 13 Laptop disassembly. DIY Easy Fix repair upgrade: memory RAM SSD Motherboard LCD Battery",
+          "url": "https://www.youtube.com/watch?v=f1tTVfVoelM",
+          "channel": "SellBroke",
+          "duration": 721
+        }
+      ],
+      "identity_verified": false,
+      "note": "Discovery only; no downloaded media or visual verification implied"
+    },
+    "remaining_gap_queries": [],
+    "contract": "Search original sources using available web tools, verify versions and dates; add sources to evidence and selected candidate. Download is automatic after submit. Preserve prior failures. Before drafting a new topic, follow docs/topic-research.md: broad discovery, original-source and substantive-comment inspection, then selection and synthesis for ordinary viewers. Record source-linked engagement observations with collection times, marketing/conflict screening, same-origin deduplication, exclusions, unresolved gaps and the audience payoff in research/audience-questions.md. Main community cases need verifiable discussion signals; primary fact-check sources need not be popular. Fame and engagement do not verify claims. Supplement or change the angle when research is insufficient; do not draft first and backfill links. Review the research handoff in research/editorial-review.md; never invent metrics or consensus. Read docs/spoken-editorial-workflow.md before choosing sources or rewriting narration. Resolve the intended viewers from the current request and confirmed audience context; the creator persona, repository and earlier technical topics do not define the viewers. For public-facing AI news without an explicit specialist audience, provisionally use general viewers; preserve explicitly requested professional or developer audiences. Record that choice in research/audience-questions.md. Before outlining, record a recognizable person/product, task or observed scene, the sourced change, the question it raises and the cases that will explain it. State the evidence or assumption for audience familiarity. A familiar public event can be the entry; do not force every explainer into a subscription purchase or tutorial. For task stories, show what the person supplied or did, the observable result, remaining human work and access limits. Introduce unfamiliar mechanisms only when needed to explain the case, then return to that case and what the viewer now understands. Research categories are not the narration outline. Familiar brand names, rankings and API prices alone do not establish audience relevance. Review actual opening and section excerpts for recognizable context, motivated terminology, continued case progression and a conclusion that returns to the opening; repair selection or outline when these fail, not merely wording. A visual montage cannot supply context missing from the narration. Verify dates and benchmark categories before implying successive leaderboard winners. Missing case evidence requires more research, a different candidate or a narrower claim, never an invented success story. Keep community test conditions, expert attribution and data provenance. When reviewing content, audience mismatch requires substantive revision even if every fact is sourced; record the decision in research/editorial-review.md. These are host editorial duties, not automatic semantic checks. For narration-first work read docs/audio-first-editorial.md. Before full drafting select a throughline and explain each story contribution; inspect every adjacent spoken boundary, allowing honest parallel news sections rather than invented causation. Required continuity plans and checks bind actual beat indices and spoken excerpts. Do not turn unresolved continuity issues into passing reviews. For new EZ-hosted scripts, follow the EZ opening/identity/closing section in docs/spoken-editorial-workflow.md: a sourced concrete hook, then greet and introduce the host in one complete sentence (“你好，我是 EZ。” or “大家好，我是 EZ。”). Continue with a topic-specific line or the first evidence. Pay off the promise before one specific easy-to-answer comment invitation. These are editorial choices, not fixed lines or automatic TTS insertions. Respect a different requested host and preserve approved audio. In research/editorial-review.md review actual opening-to-evidence and conclusion-to-invitation excerpts; compare recent approved scripts for formulaic repetition when available. Do not invent personal tests, daily publishing or promised follow-up work. For Chinese viewers follow docs/visual-copy.md on foreign-language evidence: prefer genuine browser-translated screenshots, retain originals and attribution, verify critical meaning, label browser translation, and do not count translated copies as new evidence."
+  }
+}

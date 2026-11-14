@@ -71,6 +71,16 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
         d.rounded_rectangle((54,38,70+d.textlength(label,font=font(23,True))+18,80),radius=8,fill=(10,14,16,165))
         text(d,(70,44),label,23,ACCENT,True)
         text(d,(70,1004),shot['credit'],20,WHITE)
+        translation=(shot.get('quote_evidence') or {}).get('translation')
+        if shot.get('mode')=='quote' and translation:
+            lines=translation.splitlines()
+            f=font(42,True)
+            if not 1<=len(lines)<=2 or any(not line.strip() or f.getlength(line)>1450 for line in lines):
+                raise ValueError('Original quote translation needs one or two readable lines')
+            height=62*len(lines)
+            d.rounded_rectangle((215,958-height,1705,968),radius=14,fill=(8,12,13,220))
+            for n,line in enumerate(lines):
+                d.text((960,968-height+n*62),line,font=f,fill=WHITE,anchor='mt')
         im.save(path);return
     card=shot['kind']=='card'
     im=Image.new('RGBA',(1920,1080),BG if card or shot['kind']=='document' else (0,0,0,0));d=ImageDraw.Draw(im)
@@ -494,7 +504,13 @@ def source_video_filter(shot):
 def video_composite_filter(shot,motion=None):
     """Keep source, fixed chrome, moving evidence and title entrance separate."""
     from .source_framing import apply_reviewed_crop
-    graph=apply_reviewed_crop(source_video_filter(shot),shot)+'[v][1:v]overlay=0:0:shortest=1[b];'
+    graph=apply_reviewed_crop(source_video_filter(shot),shot)
+    picture='v'
+    if hold:=shot.get('tail_picture_hold_frames'):
+        moving=shot['end_frame']-shot['start_frame']-hold
+        graph+=f'[v]trim=end_frame={moving},tpad=stop={hold}:stop_mode=clone[quote];'
+        picture='quote'
+    graph+=f'[{picture}][1:v]overlay=0:0:shortest=1[b];'
     if motion:
         graph+=f'[2:v]{motion}[s];[b][s]overlay=60:330:shortest=1[base];'
         title_input=3;base='base'
@@ -508,6 +524,8 @@ def intermediate_video_options():
 
 
 def intro_overlay_input(project, overlay, total_frames):
+    if overlay.get('background', 'source') not in ('source', 'blur', 'dark'):
+        raise ValueError('Intro background must be source, blur or dark')
     path = (project / overlay['path']).resolve()
     if not path.is_relative_to(project) or not path.is_file() or digest(path) != overlay['sha256']:
         raise ValueError('Intro overlay is missing or changed')
@@ -653,8 +671,16 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     if intro_path is not None:
         start = intro['start_frame'] / 30
         end = (intro['start_frame'] + intro['duration_frames']) / 30
+        window = f"enable='gte(t,{start:.9f})*lt(t,{end:.9f})'"
+        background = intro.get('background', 'source')
+        if background == 'blur':
+            backdrop = f'[0:v]gblur=sigma=24:{window},eq=brightness=-0.10:{window}[backdrop];'
+        elif background == 'dark':
+            backdrop = f'[0:v]drawbox=c=0x09120d:t=fill:{window}[backdrop];'
+        else:
+            backdrop = '[0:v]null[backdrop];'
         graph = (f'[2:v]setpts=PTS-STARTPTS+{start:.9f}/TB[intro];'
-                 f"[0:v][intro]overlay=eof_action=pass:repeatlast=0:enable='gte(t,{start:.9f})*lt(t,{end:.9f})',"
+                 f'{backdrop}[backdrop][intro]overlay=eof_action=pass:repeatlast=0:{window},'
                  'ass=subtitles.ass[out]')
         args += ['-c:v','libvpx-vp9','-i',intro_path,'-filter_complex',graph,'-map','[out]']
     else:

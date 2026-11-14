@@ -20,6 +20,12 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
+class UnavailableVisualAsset(ValueError):
+    def __init__(self, gaps):
+        self.gaps = gaps
+        super().__init__('Missing or changed visual source: ' + ', '.join(gap['asset'] for gap in gaps))
+
+
 def begin(project, keywords, *, model_review=False, as_of_date=None, recent_days=30):
     if model_review:
         from datetime import date
@@ -270,9 +276,25 @@ def match(project):
     if config.get('require_audio_review'):
         from .editorial_gates import require_audio_approval
         require_audio_approval(root)
-    records={k:read(root/p) for k,p in bank['assets'].items()}
-    for row in records.values():
-        if row.get('status')!='downloaded_and_decode_verified' or digest(row['file'])!=row['sha256']:raise ValueError('Unverified asset')
+    records={}
+    unavailable=[]
+    for asset, record_path in bank['assets'].items():
+        try:
+            row=read(root/record_path)
+            current=row.get('status')=='downloaded_and_decode_verified' and digest(row['file'])==row['sha256']
+        except FileNotFoundError:
+            current=False
+        if current:
+            records[asset]=row
+            continue
+        scenes=[s for s in bank['scenes'] if s['asset']==asset]
+        gap={'asset':asset,'scene_ids':[s['id'] for s in scenes],
+             'source_ids':sorted({s['source_id'] for s in scenes})}
+        query=next((s.get('replacement_query') for s in scenes if s.get('replacement_query')),None)
+        if query:gap['query']=query
+        unavailable.append(gap)
+    if unavailable:
+        raise UnavailableVisualAsset(unavailable)
     evidence=evidence_map(root)
     continuity=config.get('continuity_edit',False)
     if not isinstance(continuity,bool):raise ValueError('continuity_edit must be boolean')

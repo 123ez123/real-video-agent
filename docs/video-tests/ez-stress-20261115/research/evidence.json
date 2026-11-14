@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "id": "forum",
+      "url": "https://community.frame.work/t/how-not-to-do-a-framework-laptop-13-keyboard-replacement/83114",
+      "author": "brlin",
+      "title": "换键盘踩坑实拍与工时自述",
+      "summary": "换键盘踩坑实拍与工时自述",
+      "kind": "community",
+      "video_url": "https://www.youtube.com/watch?v=XHqrzdFIewI",
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "guide",
+      "url": "https://guides.frame.work/Guide/Keyboard+Replacement+Guide/83",
+      "author": "Framework",
+      "title": "单独换键盘、两类螺丝及隐藏螺丝",
+      "summary": "单独换键盘、两类螺丝及隐藏螺丝",
+      "kind": "primary",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "cover",
+      "url": "https://guides.frame.work/Guide/Input+Cover+Replacement+Guide/93",
+      "author": "Framework",
+      "title": "更换键盘上盖组件",
+      "summary": "更换键盘上盖组件",
+      "kind": "primary",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "ifixit",
+      "url": "https://www.ifixit.com/News/51614/framework-laptop-teardown-10-10-but-is-it-perfect",
+      "author": "iFixit",
+      "title": "早期 Framework 13 实拍拆解与完整人物原话",
+      "summary": "早期 Framework 13 实拍拆解与完整人物原话",
+      "kind": "primary",
+      "video_url": "https://www.youtube.com/watch?v=AV2umY3R0vw",
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "reddit",
+      "url": "https://www.reddit.com/r/framework/comments/1u9vks1/how_not_to_do_a_framework_laptop_13_keyboard/",
+      "author": "r/framework 讨论参与者",
+      "title": "同一位作者帖下其他用户讨论两种维修路径",
+      "summary": "同一位作者帖下其他用户讨论两种维修路径",
+      "kind": "community",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "questions",
+      "url": "https://community.frame.work/t/is-keyboard-replacement-really-that-hard/33301",
+      "author": "Framework 社区参与者",
+      "title": "独立提问：键盘难拆到底是哪个步骤",
+      "summary": "独立提问：键盘难拆到底是哪个步骤",
+      "kind": "community",
+      "video_url": null,
+      "original_page_read": true,
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "direct original source inspected"
+    },
+    {
+      "id": "alt",
+      "url": "https://www.youtube.com/watch?v=f1tTVfVoelM",
+      "author": "SellBroke",
+      "title": "Framework 13 Laptop disassembly",
+      "summary": "另一次同系列机器实拍，展示完整上盖抬起及拆离，作为同类动作的替代镜头",
+      "kind": "primary",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "original YouTube video f1tTVfVoelM; first 2 minutes source-checked",
+      "original_page_read": true
+    },
+    {
+      "id": "flow",
+      "url": "https://guides.frame.work/Guide/Keyboard+Replacement+Guide/83",
+      "author": "EZ",
+      "title": "本期流程示意",
+      "summary": "按配音实测句首驱动 Remotion 高亮",
+      "kind": "primary",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "local StepFlow composition, node order based on actual edit",
+      "original_page_read": true
+    }
+  ]
+}

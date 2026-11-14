@@ -125,6 +125,11 @@ def original_shots(brief,bank,records,timing,*,root=None):
                   headline='',credit=scene['credit'],footage_label=footage_label,
                   review_note=scene['review_note'],purpose=event['purpose'],quote_evidence=event.get('quote_evidence'),
                   silent_evidence=event.get('silent_evidence'))
+        if 'tail_picture_hold_frames' in event:
+            frames=event['tail_picture_hold_frames']
+            if mode!='quote' or type(frames) is not int or not 1<=frames<=min(24,window['end_frame']-window['start_frame']-1):
+                raise ValueError('A quote tail picture hold must be 1..24 frames within its reviewed window')
+            shot['tail_picture_hold_frames']=frames
         for key in ('source_crop', 'source_crop_reviewed', 'background_style'):
             if key in scene:shot[key]=scene[key]
         if scene.get('source_crop') is not None:shot['footage_label']+=' · 局部裁切'

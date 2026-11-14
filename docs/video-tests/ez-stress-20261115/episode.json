@@ -1,0 +1,31 @@
+{
+  "keywords": "Framework Laptop 13 keyboard replacement input cover stripped screw",
+  "as_of_date": "2026-11-15",
+  "duration": 90,
+  "target_duration_seconds": 90,
+  "max_duration_seconds": 102,
+  "max_shot_seconds": 4,
+  "max_card_seconds": 4,
+  "max_source_seconds": 70,
+  "timing_mode": "natural",
+  "continuity_edit": true,
+  "evidence_design": "clear",
+  "brand": "EZ",
+  "theme": "electric_lime",
+  "require_narrative_review": true,
+  "require_continuity_review": true,
+  "require_audio_review": false,
+  "delivery_scope": "private_preview_awaiting_user_listening",
+  "published": false,
+  "voice_provider": "fish",
+  "fish_model": "s2.1-pro-free",
+  "fish_voice_id": "41aafb356afe4d46925ab37fbb588c79",
+  "voice_profile": "expressive_natural",
+  "intro_overlay": {
+    "path": "media/ez-intro.webm",
+    "sha256": "8c3f7fd02d517e509b9637d6e0c17d8a9fc6a4c6e455e6f2f2c444ddc08dd13e",
+    "start_frame": 229,
+    "duration_frames": 102,
+    "background": "blur"
+  }
+}
