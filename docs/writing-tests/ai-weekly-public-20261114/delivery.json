@@ -1,0 +1,22 @@
+{
+  "status": "for_user_review",
+  "mode": "script_only",
+  "workflow": "host execution of docs/spoken-editorial-workflow.md",
+  "audience": "ordinary viewers explicitly requested",
+  "week_start": "2026-11-09",
+  "research_cutoff": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "writer": "/root",
+  "reviewer": "/root",
+  "review_type": "self_review",
+  "duration_target_seconds": 180,
+  "duration_measured": false,
+  "han_characters_in_body": 721,
+  "script_sha256": "32ddcfecdf796fc759d8fe82a9a9870148fe45fd373d94a0b3e07347ceabd50a",
+  "facts_checked_against_read_sources": true,
+  "community_test_reproduced": false,
+  "subjective_listening_verified": false,
+  "audience_validation": false,
+  "tts_calls": 0,
+  "video_rendered": false
+}
