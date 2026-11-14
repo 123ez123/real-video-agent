@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "790181ecf985853767e9ab0e8a8f7e0ad9fa33d4",
+  "production_changed": false,
+  "tests": {
+    "command": "python -X utf8 -m pytest -q tests/test_narrative_quality.py tests/test_chapter_pacing.py tests/test_voice_prosody.py tests/test_fish_voice.py",
+    "passed": 96,
+    "seconds": 1.13,
+    "scope": "structural and mocked-provider tests, not real synthesis or listening"
+  },
+  "bridge_probe": {
+    "fixture": "tests/test_chapter_pacing.py:brief",
+    "replacement": "接下来我们换一个完全无关的话题。",
+    "accepted": true,
+    "compiled_keys": [
+      "enabled",
+      "chapter_titles"
+    ],
+    "conclusion": "Nonempty bridge metadata alone does not validate or bind audible transitions."
+  },
+  "competitor_products_executed": false,
+  "reference_audio_listened": false,
+  "new_audio_generated": false,
+  "deployment": "provisional; diagnostic report only"
+}

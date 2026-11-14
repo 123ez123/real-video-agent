@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "method": "yt-dlp 2026.10.26; public uploaded captions; TLS verification enabled; no account cookies",
+  "download_result": "All four selected original Chinese tracks downloaded and parsed; additional automatic translation tracks encountered HTTP 429, not retried. One webpage TLS EOF recovered on normal retry. No full video download was attempted.",
+  "raw_transcripts_in_git": false,
+  "videos": [
+    {
+      "id": "aQLi9OuLd8U",
+      "title": "钱都去哪了？中国金融系统的空转游戏",
+      "channel": "正确君",
+      "channel_id": "UCibSUXxQ8HFzfGcmmI6hcGw",
+      "upload_date": "20261107",
+      "duration": 2142,
+      "webpage_url": "https://www.youtube.com/watch?v=aQLi9OuLd8U",
+      "subtitle_language": "zh-Hant",
+      "subtitle_track_kind": "uploaded subtitle track; not independently checked against audio",
+      "subtitle_bytes": 145478,
+      "subtitle_sha256": "f8c8e69d5916a0c52aa6895c335a73a14d07894b8c2da9783538023027c2f678",
+      "local_cache": ".cache/channel-audit-20261114/aQLi9OuLd8U.zh-Hant.json3",
+      "text_review": "opening, ending and sampled chapter boundaries",
+      "listening_review": false
+    },
+    {
+      "id": "q9E70MCSeuQ",
+      "title": "中国抛美债，美国就完了？美国真正的债务危机在哪里",
+      "channel": "正确君",
+      "channel_id": "UCibSUXxQ8HFzfGcmmI6hcGw",
+      "upload_date": "20261101",
+      "duration": 2244,
+      "webpage_url": "https://www.youtube.com/watch?v=q9E70MCSeuQ",
+      "subtitle_language": "zh",
+      "subtitle_track_kind": "uploaded subtitle track; not independently checked against audio",
+      "subtitle_bytes": 150421,
+      "subtitle_sha256": "2691d07674f7ff721b1f11dbaf14db2d383200ef9372df8af9e57cb9981672ae",
+      "local_cache": ".cache/channel-audit-20261114/q9E70MCSeuQ.zh.json3",
+      "text_review": "opening, ending and sampled chapter boundaries",
+      "listening_review": false
+    },
+    {
+      "id": "3Iaa3Tl_yXs",
+      "title": "AI日报：黄仁勋突然卸任，AI真要踩刹车了？恰恰相反！Gemini 4 Hydrogen、Fable 5.2 接连亮牌，这轮淘汰赛反而越跑越快！",
+      "channel": "进化中的阿陈",
+      "channel_id": "UCy5z8SJpApVkSh3tN3DOKVA",
+      "upload_date": "20261114",
+      "duration": 945,
+      "webpage_url": "https://www.youtube.com/watch?v=3Iaa3Tl_yXs",
+      "subtitle_language": "zh-Hans",
+      "subtitle_track_kind": "uploaded subtitle track; not independently checked against audio",
+      "subtitle_bytes": 49446,
+      "subtitle_sha256": "a2772c1ec944c489dd464f0a649f47f568390550ec69ea370a444a6b0226a9b2",
+      "local_cache": ".cache/channel-audit-20261114/3Iaa3Tl_yXs.zh-Hans.json3",
+      "text_review": "opening, ending and sampled chapter boundaries",
+      "listening_review": false
+    },
+    {
+      "id": "7vgixm39FbU",
+      "title": "Claude Fable 5.2硬核实测：高难3D工程与真实开销大起底！",
+      "channel": "进化中的阿陈",
+      "channel_id": "UCy5z8SJpApVkSh3tN3DOKVA",
+      "upload_date": "20261113",
+      "duration": 500,
+      "webpage_url": "https://www.youtube.com/watch?v=7vgixm39FbU",
+      "subtitle_language": "zh-Hans",
+      "subtitle_track_kind": "uploaded subtitle track; not independently checked against audio",
+      "subtitle_bytes": 26242,
+      "subtitle_sha256": "12950493a551bd91044c12767233f1459a853abb207c18dede6a9895db73f549",
+      "local_cache": ".cache/channel-audit-20261114/7vgixm39FbU.zh-Hans.json3",
+      "text_review": "full transcript",
+      "listening_review": false
+    }
+  ]
+}
