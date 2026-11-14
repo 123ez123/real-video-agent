@@ -15,6 +15,8 @@ description: 从选题或关键词制作基于真实来源的视频；适用于�
 
 ## 执行流程
 
+写稿执行 `docs/spoken-editorial-workflow.md`：先找观众实际提问，确定本期要兑现的一个主问题；事实核查、内容编辑与口语润色分别记录。不要把用户的能力/成本问题偷换成创作理论，也不要把查到出处当成已证实结论。未经检验的角度可以重选，旧稿保留对照。
+
 用户只要求规则或写稿时，停在对应交付阶段，不自动推进配音和出片。包装与写稿均先读 `docs/visual-copy.md`：每屏一个阅读重点，流程图用短节点和当前高亮，解释交给解说；必要字幕、来源和限定说明保留。旧样例字多不代表应继续沿用。
 
 1. 新主题建立新项目，用 `python -m real_video_agent.editorial_workflow start PROJECT --keywords "主题" --as-of-date YYYY-MM-DD --general --free-online --target-duration 180` 启动三分钟验证。模型发布评述省略 `--general` 并核验版本和日期。默认上限 180 秒；八分钟需显式 `--max-duration 480 --target-duration 480`，以新成片验证，不继承旧片通过结论。
