@@ -1,0 +1,128 @@
+{
+  "schema": "keyword-to-film/v1",
+  "stage": "complete",
+  "pending": null,
+  "history": [
+    {
+      "event": "promoted_from_approved_audio",
+      "at": "2026-11-14T11:50:21.521096+00:00",
+      "source": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-real-tests-audio-20261114",
+      "audio_packet_sha256": "d77003a08b86e908537949b0c04b3516f4eb29d39b8cc11f4cf1296878523124"
+    },
+    {
+      "event": "tool_job_requested",
+      "at": "2026-11-14T11:50:21.577451+00:00",
+      "job_id": "000",
+      "kind": "research"
+    },
+    {
+      "event": "tool_job_completed",
+      "at": "2026-11-14T12:11:53.500112+00:00",
+      "job_id": "000",
+      "kind": "research",
+      "artifact_sha256": {
+        "research/evidence.json": "d9c230759d9e0d47826c4deea007047320dae3a76647ed98b3fd81672ef46067",
+        "research/chapter-plan.json": "e740b3af5377f6726a00fbd0799d249b7bbd92fd31c20127c96276cb053f9906",
+        "brief.json": "da4b6bf32568e043d2eb44d424cb5ec9d7fbb46db62d8b2f0a2be2141f7644ad",
+        "shot-bank.json": "93b0214d46e3c33c7997661f2f1bed3ecb471969a0c1db2f676491a0279a8c2c",
+        "research/audience-questions.md": "ea0bc5618be4cbe7c311c9a0ec3716c26fbf651275462d3625adb4745ffcb329",
+        "research/editorial-review.md": "d414b803befc78610d6dcec88fc6995894a1e049032ca2c9c5b8ef9475d7e886",
+        "sources.txt": "2c41f4563bdb0a2078b7e2db0b23f6c17144ad32fd4974fb5b35284889200b2f"
+      },
+      "verdict": null
+    },
+    {
+      "event": "promoted_sources_selected",
+      "at": "2026-11-14T12:11:53.566608+00:00",
+      "source_ids": [
+        "office",
+        "scene",
+        "scene_detail",
+        "material",
+        "chart"
+      ]
+    },
+    {
+      "event": "acquired_with_reviewed_visual_coverage",
+      "at": "2026-11-14T12:11:56.599830+00:00",
+      "result": {
+        "batches": [],
+        "skipped": [],
+        "new_candidates": 0,
+        "deferred_until_voice": 0
+      },
+      "report": "research/visual-coverage.json",
+      "report_sha256": "b74d948f04ea955e458f103b8d93dee6c9eb3f12bdb2d124056af6fa8ad0fbb0",
+      "still_frames": 3989,
+      "video_frames": 2530,
+      "total_frames": 6519,
+      "raw_inventory_estimate_used": false
+    },
+    {
+      "event": "visual_plan_ready_for_match",
+      "at": "2026-11-14T12:11:56.621724+00:00"
+    },
+    {
+      "event": "reviewed_visual_coverage_reaccepted",
+      "at": "2026-11-14T12:12:13.317800+00:00",
+      "report": "research/visual-coverage.json",
+      "report_sha256": "b74d948f04ea955e458f103b8d93dee6c9eb3f12bdb2d124056af6fa8ad0fbb0",
+      "still_frames": 3989,
+      "video_frames": 2530,
+      "total_frames": 6519,
+      "raw_inventory_estimate_used": false
+    },
+    {
+      "event": "script_and_matching_passed",
+      "at": "2026-11-14T12:12:13.341595+00:00"
+    },
+    {
+      "event": "technical_qa_passed",
+      "at": "2026-11-14T12:24:13.564833+00:00",
+      "sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c"
+    },
+    {
+      "event": "tool_job_requested",
+      "at": "2026-11-14T12:24:17.396550+00:00",
+      "job_id": "001",
+      "kind": "review"
+    },
+    {
+      "event": "tool_job_completed",
+      "at": "2026-11-14T12:28:14.621534+00:00",
+      "job_id": "001",
+      "kind": "review",
+      "artifact_sha256": {
+        "brief.json": "da4b6bf32568e043d2eb44d424cb5ec9d7fbb46db62d8b2f0a2be2141f7644ad",
+        "shot-bank.json": "93b0214d46e3c33c7997661f2f1bed3ecb471969a0c1db2f676491a0279a8c2c",
+        "research/evidence.json": "d9c230759d9e0d47826c4deea007047320dae3a76647ed98b3fd81672ef46067",
+        "rendered/qa.json": "47e74e97d949f0e934ac6a460f6a3e5d701a5ec1680cc81d36a4dab9bc484883",
+        "rendered/timeline.json": "3f62a0b47ca73d05bdedc7fff4b7ec6ac1822c48bc41f93f7ed89cbcbabe93a1",
+        "rendered/review/motion/audit.json": "f715250d6f61700ded12bf4c61f61d42bcd2a84825e79d6f4de18b2cb3a94a91",
+        "research/final-review/index.json": "2c85bfc05658a454795e5732ce1f05afec65c28f7e112202139ed37d716e2ef3",
+        "research/final-review/host-review.json": "13efbaf3a27feba8e0aa78908cb42b40699e7e93b54a6fec631aab9f8bc7b455",
+        "research/final-review/independent-review.json": "6d32973fd7d0d3c8cfff212dd95a4e4d0a374609e7e0d98e0000ce6d8634c93d",
+        "research/final-review/motion-sample-check.json": "ae1e7df27de6f646d28050147580f7d27688d5d92f4bd7097668078859db7299",
+        "research/audio-preservation.json": "54c0c803c1c0dbbd04bb233ba1d33d309c53dbb963c4dc08b7d4013611846cf6"
+      },
+      "verdict": "pass"
+    },
+    {
+      "event": "completed",
+      "at": "2026-11-14T12:28:14.792619+00:00",
+      "sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+      "published": false
+    }
+  ],
+  "rounds": {
+    "research": 1,
+    "review": 1
+  },
+  "max_rounds": 5,
+  "free_online": false,
+  "status": "complete",
+  "keywords": "Fable 5.2 四组真实测试：将用户要求的最新重写稿原文配音",
+  "as_of_date": "2026-11-14",
+  "host_contract": "Enrich approved narration sources and add visual evidence; do not rewrite or synthesize narration",
+  "output": "D:\\自动自媒体\\real-video-agent-runs\\fable52-real-tests-video-20261114\\rendered\\one-minute-final.mp4"
+}

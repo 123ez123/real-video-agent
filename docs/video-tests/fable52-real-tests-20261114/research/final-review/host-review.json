@@ -1,0 +1,24 @@
+{
+  "sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "verdict": "pass",
+  "reviewer": "active_host_source_and_encoded_frame_review",
+  "claim_visual_match": true,
+  "source_labels": true,
+  "screenshots_readable": true,
+  "narrative_complete": true,
+  "no_padding": true,
+  "motion_review": true,
+  "issues": [],
+  "observations": [
+    "逐句核对15段已批准旁白及57个成片镜头中点；原始文章、作者附图和源片具体区间均已查看。办公室排除Codex对比与其他项目；静物细节对上台词。",
+    "材质短片标明作者成品及原片360p；接缝修复使用文字原帖，未冒充修复过程实录。图表的缺失与异常分开展示。",
+    "独立复查通过当前哈希的57帧与关键全分辨率画面。旧版本审核不继承。",
+    "同图跨段连续性检查在本片无适用边界；另对截图和全屏原图各取6个实际编码帧，像素拟合缩放与预计渐进放大一致，最大拟合误差小于0.0007。此结果不等于全片逐帧感知质量保证。"
+  ],
+  "limitations": [
+    "未直接听审混音；原始配音已由用户批准，稿件、WAV与时间轴哈希保持不变。",
+    "画面审核以镜头中点、关键细节与两段动态采样为依据，不声称观看每一帧。",
+    "部分素材原始清晰度为360p；不同裁切在讲细节及结尾回收中使用，未循环源视频。"
+  ],
+  "subjective_listening_verified": false
+}

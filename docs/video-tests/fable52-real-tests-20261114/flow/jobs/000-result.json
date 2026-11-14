@@ -1,0 +1,24 @@
+{
+  "job_id": "000",
+  "status": "done",
+  "worker": "active_agent",
+  "summary": "核对四位作者的原始页面、下载并完整解码三条原视频，保存浏览器原帖截图与作者附图；15段已批准解说保持不变。逐帧分配57段画面，排除Codex对比和其他案例区间，所有图片绑定原页、哈希及实际观察。首遍抽检发现照片面积及译文标记问题已修改通用渲染分支，第二遍待渲染。",
+  "artifacts": [
+    "research/evidence.json",
+    "research/chapter-plan.json",
+    "brief.json",
+    "shot-bank.json",
+    "research/audience-questions.md",
+    "research/editorial-review.md",
+    "sources.txt"
+  ],
+  "artifact_sha256": {
+    "research/evidence.json": "d9c230759d9e0d47826c4deea007047320dae3a76647ed98b3fd81672ef46067",
+    "research/chapter-plan.json": "e740b3af5377f6726a00fbd0799d249b7bbd92fd31c20127c96276cb053f9906",
+    "brief.json": "da4b6bf32568e043d2eb44d424cb5ec9d7fbb46db62d8b2f0a2be2141f7644ad",
+    "shot-bank.json": "93b0214d46e3c33c7997661f2f1bed3ecb471969a0c1db2f676491a0279a8c2c",
+    "research/audience-questions.md": "ea0bc5618be4cbe7c311c9a0ec3716c26fbf651275462d3625adb4745ffcb329",
+    "research/editorial-review.md": "d414b803befc78610d6dcec88fc6995894a1e049032ca2c9c5b8ef9475d7e886",
+    "sources.txt": "2c41f4563bdb0a2078b7e2db0b23f6c17144ad32fd4974fb5b35284889200b2f"
+  }
+}

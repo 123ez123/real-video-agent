@@ -1,0 +1,22 @@
+{
+  "keywords": "Fable 5.2 四组真实测试：将用户要求的最新重写稿原文配音",
+  "duration": 217.3,
+  "target_duration_seconds": 217.3,
+  "max_duration_seconds": 240,
+  "max_shot_seconds": 2.2,
+  "max_card_seconds": 2.4,
+  "max_source_seconds": 90,
+  "timing_mode": "natural",
+  "continuity_edit": true,
+  "evidence_design": "clear",
+  "acquisition_strategy": "evidence_first",
+  "require_audio_review": true,
+  "audio_promoted": true,
+  "require_narrative_review": false,
+  "require_continuity_review": false,
+  "published": false,
+  "free_online": false,
+  "as_of_date": "2026-11-14",
+  "brand": "真实测试 · 看懂 AI",
+  "theme": "electric_lime"
+}

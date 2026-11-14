@@ -1,0 +1,51 @@
+{
+  "video_sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "reviewer": "independent_encoded_frame_visual_review",
+  "verdict": "pass",
+  "scope": {
+    "frame_index": "research/final-review/index.json",
+    "encoded_midpoint_frames_reviewed": 57,
+    "contact_sheets_reviewed": 5,
+    "full_resolution_frames_individually_checked": [
+      "shot-019.jpg",
+      "shot-020.jpg",
+      "shot-021.jpg",
+      "shot-022.jpg",
+      "shot-023.jpg",
+      "shot-037.jpg",
+      "shot-043.jpg",
+      "shot-044.jpg",
+      "shot-045.jpg",
+      "shot-046.jpg",
+      "shot-047.jpg",
+      "shot-048.jpg",
+      "shot-049.jpg"
+    ],
+    "brief_beats_compared": 15
+  },
+  "checks": {
+    "supplied_video_hash_matches_current_output": true,
+    "qa_output_hash_matches_current_output": true,
+    "all_57_indexed_midpoint_frames_present": true,
+    "five_author_original_artwork_shots_render_full_bleed": true,
+    "browser_screenshots_remain_fitted_within_safe_area": true,
+    "source_labels_and_translation_labels_readable": true,
+    "headline_source_credit_and_subtitle_plates_remain_legible": true,
+    "sampled_subtitle_subject_alignment": true,
+    "no_obvious_semantic_padding_in_sampled_shots": true,
+    "no_source_interval_reuse_qa": true
+  },
+  "observations": [
+    "The five Code Bear artwork shots at beats 5 and their encoded midpoints fill the frame with the intended v1 overview, v2 book details, lamp joint, steaming coffee/glasses, and v2 overall result. Titles and subtitles do not cover the detail named in the caption.",
+    "Material workflow and failure screenshots align with the spoken sequence: 13 previews/5 selected, tool roles, material examples, seam repaint failure, then the code-based tile-period/crop/blend fix.",
+    "The chart images show the empty April position, June spike, author explanation and first-output condition in the same order as the captions. Full-resolution chart labels and the narrow same-prompt line are readable in this encode.",
+    "The office shots show the original room capture, point-cloud/plan/reconstruction and missing-measurements caveat. The closing shots recap the four tested actions without introducing a new visual claim.",
+    "Displayed provenance identifies screenshots versus original author images and marks browser-translated captures. I found no sampled midpoint where a source label or translation status contradicted its capture metadata."
+  ],
+  "limitations": [
+    "This was a visual review of one indexed midpoint per shot plus selected full-resolution stills; it does not establish that every within-shot frame is artifact-free.",
+    "No listening review was performed. Subtitle alignment was checked against the indexed narration beat and visible source content, not by listening to the encoded audio.",
+    "Distinct still regions were inspected, but perceived zoom smoothness was not measured. No cross-boundary motion-continuity claim is made.",
+    "The review checks visual correspondence and source labeling; it is not a new independent fact-check of every external source."
+  ]
+}

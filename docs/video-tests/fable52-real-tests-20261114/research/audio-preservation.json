@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "script.json": {
+      "approved_source_sha256": "2800452ee6ac5ac7243b88579a06b94f111d7a3a1c6a35bd8470de2ed7ac5839",
+      "video_project_sha256": "2800452ee6ac5ac7243b88579a06b94f111d7a3a1c6a35bd8470de2ed7ac5839",
+      "identical": true
+    },
+    "voice/timing.json": {
+      "approved_source_sha256": "04eac47b9c530be5f75aad271d38ed26f1fd60243072660ac8682a3f475e6a08",
+      "video_project_sha256": "04eac47b9c530be5f75aad271d38ed26f1fd60243072660ac8682a3f475e6a08",
+      "identical": true
+    },
+    "voice/narration.wav": {
+      "approved_source_sha256": "7e135b2c03661e3ae6f065a106445bcefd1635ab091b9da8719e14e8e3192837",
+      "video_project_sha256": "7e135b2c03661e3ae6f065a106445bcefd1635ab091b9da8719e14e8e3192837",
+      "identical": true
+    }
+  },
+  "all_identical": true,
+  "tts_regenerated": false,
+  "tempo_ratio": 1.0,
+  "final_encoding_note": "Final mix encodes AAC with background bed and level normalization; input WAV is unchanged.",
+  "direct_listening_by_host": false,
+  "approval_basis": "User approved this exact narration before video production."
+}

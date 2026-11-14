@@ -1,0 +1,25 @@
+Fable 5.2：四组真实测试（2026-11-14 核验）
+
+1. 办公室重建 — Benjamín Cordero
+原文：https://bencorde.com/blog/fable-5-2-blender-modelado-3d/
+原始视频：https://www.youtube.com/watch?v=9FsSmJXKS_A
+采用办公室相关区间；未使用影片里的飞机、手表、GPT-6 Astra 对比来证明本期办公室结果。尺寸为推算。本文作者测试，非本项目独立复现。
+
+2. 静物初稿与改稿 — Code Bear
+工程：https://github.com/realcodebear/blender-fable-5.2
+对比页：https://realcodebear.github.io/blender-fable-5.2/
+原始视频：https://www.youtube.com/watch?v=Pzni9r49_hY
+图像：img/s1_v1.jpg、img/s1_v2.jpg；本片使用局部裁切、缓慢推近，并加中文说明。
+仓库声明代码 MIT；场景、渲染、模型 CC BY 4.0。许可：https://creativecommons.org/licenses/by/4.0/
+同一模型改变思考档位、分工和反馈，不是单变量实验。
+
+3. 五种材质与接缝处理 — u/Delicious-Shower8401
+原帖：https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/
+原帖视频已下载与完整解码。公开版本为 640×360，画面标注原片360p。
+成品球体证明最终视觉效果；接缝失败和修复依据作者文字日志，不伪装成故障过程录像。人工从13个概念预览选择5个；图像生成与Blender渲染分别归属对应工具。
+
+4. 缺失月份与异常值 — Ardit Sulce / AI Shortcuts
+原文：https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against
+使用作者 Test 6 原始图表与原页截图。四月缺数据；六月151,000为待核对异常，并非已经自动纠正。保留首次输出的一次测试，不作整体排名。
+
+截图中的中文页面为浏览器译文，另有本片简短标题。图片均来自原作者网页或仓库，无重绘假截图。除已明确的CC BY 4.0资产，下载不代表取得转载/商业许可；本次仅作用户本地审片，未自动发布。

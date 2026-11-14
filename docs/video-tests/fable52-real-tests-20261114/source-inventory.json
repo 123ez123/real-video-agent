@@ -1,0 +1,86 @@
+[
+  {
+    "id": "office",
+    "page_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+    "observed_author": "Benjamín Cordero",
+    "observed_title": "Fable 5.2 con Blender: un avión, mi oficina y un reloj en 3D",
+    "source_title": "Le di Blender a Fable 5.2 y construyó un avión entero",
+    "source_author": "Benjamín Cordero",
+    "status": "downloaded_and_decode_verified",
+    "size_bytes": 290048412,
+    "duration_seconds": 822.274,
+    "video_streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+    "route": "yt-dlp",
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "footage_type": "unreviewed",
+    "reuse_permission": "not_determined"
+  },
+  {
+    "id": "scene",
+    "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+    "observed_author": "Code Bear (realcodebear; GitHub repository)",
+    "observed_title": "Blender Effort Test: medium vs max effort",
+    "source_title": "Fable 5.2 Beats every Frontier model in Blender!",
+    "source_author": "Code Bear",
+    "status": "downloaded_and_decode_verified",
+    "size_bytes": 236726928,
+    "duration_seconds": 816.634,
+    "video_streams": [
+      {
+        "codec_name": "av1",
+        "width": 2560,
+        "height": 1440
+      }
+    ],
+    "sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+    "route": "yt-dlp",
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "footage_type": "unreviewed",
+    "reuse_permission": "not_determined"
+  },
+  {
+    "id": "material",
+    "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from-prompt-to-seamless-ai-pbr-material-in-under/",
+    "observed_author": "u/Delicious-Shower8401",
+    "observed_title": "From Prompt to Seamless AI PBR Material in Under 6 Minutes for $0.79. Fable 5.2 Cooked 3D",
+    "source_title": null,
+    "source_author": null,
+    "status": "downloaded_and_decode_verified",
+    "size_bytes": 1767830,
+    "duration_seconds": 19.066667,
+    "video_streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 360
+      }
+    ],
+    "sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+    "route": "direct-https",
+    "decode": {
+      "status": "passed",
+      "returncode": 0,
+      "all_video_audio_streams": true,
+      "log": "decode.log"
+    },
+    "footage_type": "unreviewed",
+    "reuse_permission": "not_determined"
+  }
+]

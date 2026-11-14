@@ -1,0 +1,56 @@
+{
+  "job_id": "001",
+  "status": "done",
+  "worker": "active_agent",
+  "summary": "当前成片通过逐句画面、原帖来源、字幕可读性及不循环检查。独立复查已绑定当前哈希；两段编码帧渐进缩放采样通过。原批准旁白输入完整保留，未直接听审最终混音。",
+  "artifacts": [
+    "brief.json",
+    "shot-bank.json",
+    "research/evidence.json",
+    "rendered/qa.json",
+    "rendered/timeline.json",
+    "rendered/review/motion/audit.json",
+    "research/final-review/index.json",
+    "research/final-review/host-review.json",
+    "research/final-review/independent-review.json",
+    "research/final-review/motion-sample-check.json",
+    "research/audio-preservation.json"
+  ],
+  "review": {
+    "sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+    "verdict": "pass",
+    "reviewer": "active_host_source_and_encoded_frame_review",
+    "claim_visual_match": true,
+    "source_labels": true,
+    "screenshots_readable": true,
+    "narrative_complete": true,
+    "no_padding": true,
+    "motion_review": true,
+    "issues": [],
+    "observations": [
+      "逐句核对15段已批准旁白及57个成片镜头中点；原始文章、作者附图和源片具体区间均已查看。办公室排除Codex对比与其他项目；静物细节对上台词。",
+      "材质短片标明作者成品及原片360p；接缝修复使用文字原帖，未冒充修复过程实录。图表的缺失与异常分开展示。",
+      "独立复查通过当前哈希的57帧与关键全分辨率画面。旧版本审核不继承。",
+      "同图跨段连续性检查在本片无适用边界；另对截图和全屏原图各取6个实际编码帧，像素拟合缩放与预计渐进放大一致，最大拟合误差小于0.0007。此结果不等于全片逐帧感知质量保证。"
+    ],
+    "limitations": [
+      "未直接听审混音；原始配音已由用户批准，稿件、WAV与时间轴哈希保持不变。",
+      "画面审核以镜头中点、关键细节与两段动态采样为依据，不声称观看每一帧。",
+      "部分素材原始清晰度为360p；不同裁切在讲细节及结尾回收中使用，未循环源视频。"
+    ],
+    "subjective_listening_verified": false
+  },
+  "artifact_sha256": {
+    "brief.json": "da4b6bf32568e043d2eb44d424cb5ec9d7fbb46db62d8b2f0a2be2141f7644ad",
+    "shot-bank.json": "93b0214d46e3c33c7997661f2f1bed3ecb471969a0c1db2f676491a0279a8c2c",
+    "research/evidence.json": "d9c230759d9e0d47826c4deea007047320dae3a76647ed98b3fd81672ef46067",
+    "rendered/qa.json": "47e74e97d949f0e934ac6a460f6a3e5d701a5ec1680cc81d36a4dab9bc484883",
+    "rendered/timeline.json": "3f62a0b47ca73d05bdedc7fff4b7ec6ac1822c48bc41f93f7ed89cbcbabe93a1",
+    "rendered/review/motion/audit.json": "f715250d6f61700ded12bf4c61f61d42bcd2a84825e79d6f4de18b2cb3a94a91",
+    "research/final-review/index.json": "2c85bfc05658a454795e5732ce1f05afec65c28f7e112202139ed37d716e2ef3",
+    "research/final-review/host-review.json": "13efbaf3a27feba8e0aa78908cb42b40699e7e93b54a6fec631aab9f8bc7b455",
+    "research/final-review/independent-review.json": "6d32973fd7d0d3c8cfff212dd95a4e4d0a374609e7e0d98e0000ce6d8634c93d",
+    "research/final-review/motion-sample-check.json": "ae1e7df27de6f646d28050147580f7d27688d5d92f4bd7097668078859db7299",
+    "research/audio-preservation.json": "54c0c803c1c0dbbd04bb233ba1d33d309c53dbb963c4dc08b7d4013611846cf6"
+  }
+}

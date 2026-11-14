@@ -1,0 +1,101 @@
+{
+  "video_sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "method": "Decode six exact frames in each of one screenshot and one full-bleed original; fit center zoom by pixel MSE on source-only ROI against first decoded frame. This is a technical drift check, not subjective motion or listening approval.",
+  "samples": [
+    {
+      "shot": 17,
+      "roi": [
+        100,
+        470,
+        1800,
+        650
+      ],
+      "samples": [
+        {
+          "offset_frame": 21,
+          "expected_relative_scale": 1.0057675670479669,
+          "fitted_relative_scale": 1.005999999999999,
+          "mse": 5.81671772875817,
+          "scale_error": 0.00023243295203201342
+        },
+        {
+          "offset_frame": 42,
+          "expected_relative_scale": 1.0118235124483321,
+          "fitted_relative_scale": 1.0114999999999985,
+          "mse": 3.446903594771242,
+          "scale_error": 0.00032351244833361825
+        },
+        {
+          "offset_frame": 63,
+          "expected_relative_scale": 1.0178794578486976,
+          "fitted_relative_scale": 1.0184999999999977,
+          "mse": 17.035531045751632,
+          "scale_error": 0.0006205421513001408
+        },
+        {
+          "offset_frame": 84,
+          "expected_relative_scale": 1.0239354032490628,
+          "fitted_relative_scale": 1.023999999999997,
+          "mse": 2.840745506535948,
+          "scale_error": 6.459675093406503e-05
+        },
+        {
+          "offset_frame": 103,
+          "expected_relative_scale": 1.0294145919446314,
+          "fitted_relative_scale": 1.0299999999999963,
+          "mse": 12.163151552287582,
+          "scale_error": 0.0005854080553648888
+        }
+      ],
+      "passed_scale_tolerance_005": true
+    },
+    {
+      "shot": 19,
+      "roi": [
+        320,
+        230,
+        1650,
+        830
+      ],
+      "samples": [
+        {
+          "offset_frame": 40,
+          "expected_relative_scale": 1.0059381820027407,
+          "fitted_relative_scale": 1.005999999999999,
+          "mse": 1.1235232843137255,
+          "scale_error": 6.181799725824e-05
+        },
+        {
+          "offset_frame": 79,
+          "expected_relative_scale": 1.0118763640054813,
+          "fitted_relative_scale": 1.0114999999999985,
+          "mse": 1.5817749183006535,
+          "scale_error": 0.0003763640054827988
+        },
+        {
+          "offset_frame": 119,
+          "expected_relative_scale": 1.0179668070852153,
+          "fitted_relative_scale": 1.0184999999999977,
+          "mse": 1.9344852941176471,
+          "scale_error": 0.0005331929147824876
+        },
+        {
+          "offset_frame": 158,
+          "expected_relative_scale": 1.0239049890879561,
+          "fitted_relative_scale": 1.023999999999997,
+          "mse": 1.4018525326797386,
+          "scale_error": 9.501091204078271e-05
+        },
+        {
+          "offset_frame": 196,
+          "expected_relative_scale": 1.0296909100137035,
+          "fitted_relative_scale": 1.0299999999999963,
+          "mse": 1.8643831699346405,
+          "scale_error": 0.0003090899862927543
+        }
+      ],
+      "passed_scale_tolerance_005": true
+    }
+  ],
+  "passed": true
+}

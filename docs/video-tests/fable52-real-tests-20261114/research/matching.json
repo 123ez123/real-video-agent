@@ -1,0 +1,1243 @@
+{
+  "matches": [
+    {
+      "clause": 0,
+      "kind": "video",
+      "scene_id": "office-phone-a",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 412,
+      "duration": 3.1,
+      "duration_frames": 93,
+      "render_start_frame": 0,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际手机室内移动录像，画面带作者小窗及3min标签。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 0,
+      "kind": "video",
+      "scene_id": "office-top",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 440,
+      "duration": 2.6,
+      "duration_frames": 78,
+      "render_start_frame": 93,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "办公室俯视布局，有家具与门窗。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 0,
+      "kind": "reviewed_still",
+      "source_id": "office",
+      "source_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+      "source_sha256": "f4f6b8399a035ec59ef56d518dd2a055cfb44f8a455aa7d81104be9d7d059ef7",
+      "duration": 3.5,
+      "duration_frames": 105,
+      "render_start_frame": 171,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.045059288537549404,
+        0.4386317907444668,
+        0.6466403162055336,
+        0.5171026156941649
+      ],
+      "crop_pixel_bounds": [
+        57,
+        218,
+        875,
+        475
+      ],
+      "purpose": "确认作者原始文章及办公室案例",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 0,
+      "kind": "video",
+      "scene_id": "office-phone-b",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 452,
+      "duration": 1.7,
+      "duration_frames": 51,
+      "render_start_frame": 276,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "再次展示手机原始实拍，不是GPT场景。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 0,
+      "kind": "video",
+      "scene_id": "office-room",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 446,
+      "duration": 2.8666666666666667,
+      "duration_frames": 86,
+      "render_start_frame": 327,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "办公室室内渲染，书架及桌面。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 1,
+      "kind": "video",
+      "scene_id": "office-plan",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 416,
+      "duration": 4.733333333333333,
+      "duration_frames": 142,
+      "render_start_frame": 413,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "原视频平面布局与红色相机位置示意。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 1,
+      "kind": "video",
+      "scene_id": "office-early-render",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 430,
+      "duration": 2.0,
+      "duration_frames": 60,
+      "render_start_frame": 555,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "Fable 办公室白模与镜头，不是飞机或GPT对比。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 1,
+      "kind": "video",
+      "scene_id": "scene-intro",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 170,
+      "duration": 2.466666666666667,
+      "duration_frames": 74,
+      "render_start_frame": 615,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "作者页面初稿静物图，尚未讲细节时作为改图对象。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 2,
+      "kind": "reviewed_still",
+      "source_id": "office",
+      "source_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+      "source_sha256": "d468a8e9cec872e7618ef0d42cf2c2832aaf421bfa8089bbc913bd6024863526",
+      "duration": 2.533333333333333,
+      "duration_frames": 76,
+      "render_start_frame": 689,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.04980237154150197,
+        0.056338028169014086,
+        0.6181818181818182,
+        0.5070422535211268
+      ],
+      "crop_pixel_bounds": [
+        63,
+        28,
+        845,
+        280
+      ],
+      "purpose": "原文记录从录像抽帧、解算相机、294物体",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 2,
+      "kind": "video",
+      "scene_id": "office-photogrammetry",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 423,
+      "duration": 4.2,
+      "duration_frames": 126,
+      "render_start_frame": 765,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "原视频从手机录像恢复的摄影测量点云与相机位置。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 2,
+      "kind": "video",
+      "scene_id": "office-count",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 448.9,
+      "duration": 2.6,
+      "duration_frames": 78,
+      "render_start_frame": 891,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "灰色空间白模，原片写294 OBJETOS。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 2,
+      "kind": "video",
+      "scene_id": "office-animation",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 467.7,
+      "duration": 6.6,
+      "duration_frames": 198,
+      "render_start_frame": 969,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "Fable 标签后模型组合，机位进入室内后穿过窗户；排除456-467.7的Codex对比区间。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 2,
+      "kind": "video",
+      "scene_id": "office-nomeasures",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 434.5,
+      "duration": 3.6,
+      "duration_frames": 108,
+      "render_start_frame": 1167,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "作者出镜解释，屏幕写CERO MEDIDAS。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 2,
+      "kind": "reviewed_still",
+      "source_id": "office",
+      "source_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+      "source_sha256": "2cc88095dc5b90e51433dcfedf0f0f9b7086d447b23dafcff53386aefe4ed458",
+      "duration": 5.0,
+      "duration_frames": 150,
+      "render_start_frame": 1275,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.04901185770750988,
+        0.2837022132796781,
+        0.6205533596837944,
+        0.22937625754527163
+      ],
+      "crop_pixel_bounds": [
+        62,
+        141,
+        847,
+        255
+      ],
+      "purpose": "原文明确未提供实际尺寸，需验证测量",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 3,
+      "kind": "video",
+      "scene_id": "office-orbit",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 477.4,
+      "duration": 9.266666666666667,
+      "duration_frames": 278,
+      "render_start_frame": 1425,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "Fable办公室高位环绕与墙体拆解；无对比模型标签。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 4,
+      "kind": "reviewed_still",
+      "source_id": "scene",
+      "source_url": "https://github.com/realcodebear/blender-fable-5.2",
+      "source_sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+      "duration": 5.633333333333334,
+      "duration_frames": 169,
+      "render_start_frame": 1703,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.0458498023715415,
+        0.2414486921529175,
+        0.6490118577075099,
+        0.31388329979879276
+      ],
+      "crop_pixel_bounds": [
+        58,
+        120,
+        879,
+        276
+      ],
+      "purpose": "原文说明三个Blender场景同模型两轮",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 4,
+      "kind": "video",
+      "scene_id": "scene-v2-setup",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 295,
+      "duration": 4.1,
+      "duration_frames": 123,
+      "render_start_frame": 1872,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "打开Blender第二版的整体场景。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 4,
+      "kind": "reviewed_still",
+      "source_id": "scene",
+      "source_url": "https://github.com/realcodebear/blender-fable-5.2",
+      "source_sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+      "duration": 3.5,
+      "duration_frames": 105,
+      "render_start_frame": 1995,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.05217391304347826,
+        0.5633802816901409,
+        0.6316205533596838,
+        0.06639839034205232
+      ],
+      "crop_pixel_bounds": [
+        66,
+        280,
+        865,
+        313
+      ],
+      "purpose": "原文v1中等思考与一个会话",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 4,
+      "kind": "reviewed_still",
+      "source_id": "scene",
+      "source_url": "https://github.com/realcodebear/blender-fable-5.2",
+      "source_sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+      "duration": 4.1,
+      "duration_frames": 123,
+      "render_start_frame": 2100,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.05217391304347826,
+        0.6297786720321932,
+        0.6316205533596838,
+        0.06639839034205232
+      ],
+      "crop_pixel_bounds": [
+        66,
+        313,
+        865,
+        346
+      ],
+      "purpose": "原文v2三个agent分别指明v1错误",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 5,
+      "kind": "reviewed_still",
+      "source_id": "scene_detail",
+      "source_url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "source_sha256": "cb18fc3c1681db87f9ca02c167d01f08f183588eace4153f122999e3786c4b38",
+      "duration": 6.6,
+      "duration_frames": 198,
+      "render_start_frame": 2223,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "crop_pixel_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "purpose": "完整第一版，观察彩色书块和直杆灯",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 5,
+      "kind": "reviewed_still",
+      "source_id": "scene_detail",
+      "source_url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "source_sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+      "duration": 2.7,
+      "duration_frames": 81,
+      "render_start_frame": 2421,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.2604166666666667,
+        0.39814814814814814,
+        0.390625,
+        0.3907407407407407
+      ],
+      "crop_pixel_bounds": [
+        500,
+        430,
+        1250,
+        852
+      ],
+      "purpose": "第二版书名、书脊、装订与书签",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 5,
+      "kind": "reviewed_still",
+      "source_id": "scene_detail",
+      "source_url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "source_sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+      "duration": 1.4,
+      "duration_frames": 42,
+      "render_start_frame": 2502,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.13541666666666666,
+        0.037037037037037035,
+        0.5104166666666666,
+        0.5101851851851852
+      ],
+      "crop_pixel_bounds": [
+        260,
+        40,
+        1240,
+        591
+      ],
+      "purpose": "第二版台灯的铰接臂和关节",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 5,
+      "kind": "reviewed_still",
+      "source_id": "scene_detail",
+      "source_url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "source_sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+      "duration": 2.6,
+      "duration_frames": 78,
+      "render_start_frame": 2544,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.3229166666666667,
+        0.2962962962962963,
+        0.4010416666666667,
+        0.4009259259259259
+      ],
+      "crop_pixel_bounds": [
+        620,
+        320,
+        1390,
+        753
+      ],
+      "purpose": "第二版咖啡蒸汽与眼镜近景",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 5,
+      "kind": "reviewed_still",
+      "source_id": "scene_detail",
+      "source_url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "source_sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+      "duration": 5.2,
+      "duration_frames": 156,
+      "render_start_frame": 2622,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "crop_pixel_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "purpose": "完整第二版，收束主观视觉判断",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 6,
+      "kind": "reviewed_still",
+      "source_id": "scene",
+      "source_url": "https://github.com/realcodebear/blender-fable-5.2",
+      "source_sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+      "duration": 4.6,
+      "duration_frames": 138,
+      "render_start_frame": 2778,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.04743083003952569,
+        0.6941649899396378,
+        0.6316205533596838,
+        0.2977867203219316
+      ],
+      "crop_pixel_bounds": [
+        60,
+        345,
+        859,
+        493
+      ],
+      "purpose": "原页下载blend链接与文件说明",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 6,
+      "kind": "video",
+      "scene_id": "scene-v2-top",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 315,
+      "duration": 3.0,
+      "duration_frames": 90,
+      "render_start_frame": 2916,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "俯视第二版静物场景，能核对各个物体的空间关系。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 6,
+      "kind": "video",
+      "scene_id": "scene-v2-detail",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 300,
+      "duration": 5.633333333333334,
+      "duration_frames": 169,
+      "render_start_frame": 3006,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "第二版台灯关节、书、眼镜、杯子，实际界面操作。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 7,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 17.2,
+      "duration": 1.8666666666666667,
+      "duration_frames": 56,
+      "render_start_frame": 3175,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 7,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 0,
+      "duration": 1.8,
+      "duration_frames": 54,
+      "render_start_frame": 3231,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 7,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+      "duration": 4.2,
+      "duration_frames": 126,
+      "render_start_frame": 3285,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.36047774158523344,
+        0.5922421948912016,
+        0.2656532754252624,
+        0.06054872280037843
+      ],
+      "crop_pixel_bounds": [
+        996,
+        626,
+        1730,
+        690
+      ],
+      "purpose": "作者说明7messages与13个预览挑5个",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 7,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+      "duration": 4.1,
+      "duration_frames": 123,
+      "render_start_frame": 3411,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.6679280983916746,
+        0.2645674990951864,
+        0.1390728476821192
+      ],
+      "crop_pixel_bounds": [
+        997,
+        706,
+        1728,
+        853
+      ],
+      "purpose": "原帖stack记录Fable、图像、Python和Blender职责",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 8,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+      "duration": 4.3,
+      "duration_frames": 129,
+      "render_start_frame": 3534,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.40359168241965976,
+        0.2645674990951864,
+        0.08412098298676748
+      ],
+      "crop_pixel_bounds": [
+        997,
+        427,
+        1728,
+        516
+      ],
+      "purpose": "概念、basecolor与height输入输出记录",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 8,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 7.2,
+      "duration": 3.2,
+      "duration_frames": 96,
+      "render_start_frame": 3663,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 8,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 3.7,
+      "duration": 3.5,
+      "duration_frames": 105,
+      "render_start_frame": 3759,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 8,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 1.8,
+      "duration": 1.9,
+      "duration_frames": 57,
+      "render_start_frame": 3864,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 8,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 14,
+      "duration": 1.9666666666666666,
+      "duration_frames": 59,
+      "render_start_frame": 3921,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 9,
+      "kind": "video",
+      "scene_id": "material-results",
+      "asset": "material",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "source_start": 10.4,
+      "duration": 3.3333333333333335,
+      "duration_frames": 100,
+      "render_start_frame": 3980,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 9,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+      "duration": 5.0,
+      "duration_frames": 150,
+      "render_start_frame": 4080,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.5132325141776938,
+        0.26384364820846906,
+        0.043478260869565216
+      ],
+      "crop_pixel_bounds": [
+        997,
+        543,
+        1726,
+        589
+      ],
+      "purpose": "作者失败日志：返回相同图像，后来代码修复",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 9,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+      "duration": 4.8,
+      "duration_frames": 144,
+      "render_start_frame": 4230,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.4867674858223062,
+        0.26384364820846906,
+        0.027410207939508508
+      ],
+      "crop_pixel_bounds": [
+        997,
+        515,
+        1726,
+        544
+      ],
+      "purpose": "原文Seams具体代码处理步骤",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 9,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+      "duration": 4.0,
+      "duration_frames": 120,
+      "render_start_frame": 4374,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.36120159247195077,
+        0.6982024597918638,
+        0.26420557365182773,
+        0.06717123935666983
+      ],
+      "crop_pixel_bounds": [
+        998,
+        738,
+        1728,
+        809
+      ],
+      "purpose": "放大Fable和NanoBanana两行职责，区分模型功能",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 9,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+      "duration": 2.5,
+      "duration_frames": 75,
+      "render_start_frame": 4494,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.16257088846880907,
+        0.2634817227651104,
+        0.04064272211720227
+      ],
+      "crop_pixel_bounds": [
+        997,
+        172,
+        1725,
+        215
+      ],
+      "purpose": "原文Render说明位移球、贴图重复和灯光",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 10,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+      "duration": 6.166666666666667,
+      "duration_frames": 185,
+      "render_start_frame": 4569,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.3608396670285921,
+        0.3724007561436673,
+        0.2645674990951864,
+        0.19754253308128544
+      ],
+      "crop_pixel_bounds": [
+        997,
+        394,
+        1728,
+        603
+      ],
+      "purpose": "完整How one material gets made流程的回收，使用已有真实步骤，不添虚构UI",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 11,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "beb9ef62e9eb8e82fe56ed51c4f812fff6837c3eb629875532879050f5dcc2a9",
+      "duration": 6.033333333333333,
+      "duration_frames": 181,
+      "render_start_frame": 4754,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.21032056293979673,
+        0.26654740608228983,
+        0.5824863174354965,
+        0.3023255813953488
+      ],
+      "crop_pixel_bounds": [
+        269,
+        149,
+        1014,
+        318
+      ],
+      "purpose": "原作者文章身份和日期，浏览器译文",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 11,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 7.5,
+      "duration_frames": 225,
+      "render_start_frame": 4935,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.03537735849056604,
+        0.04034334763948498,
+        0.9316037735849056,
+        0.12703862660944207
+      ],
+      "crop_pixel_bounds": [
+        45,
+        47,
+        1230,
+        195
+      ],
+      "purpose": "原始输入写Apr no data与Jun151000",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 12,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 3.2,
+      "duration_frames": 96,
+      "render_start_frame": 5160,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.055031446540880505,
+        0.2575107296137339,
+        0.2751572327044025,
+        0.20772532188841203
+      ],
+      "crop_pixel_bounds": [
+        70,
+        300,
+        420,
+        542
+      ],
+      "purpose": "Fable图表April空位，保留轴标签",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 12,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 3.1,
+      "duration_frames": 93,
+      "render_start_frame": 5256,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.2830188679245283,
+        0.2609442060085837,
+        0.19261006289308177,
+        0.20429184549356222
+      ],
+      "crop_pixel_bounds": [
+        360,
+        304,
+        605,
+        542
+      ],
+      "purpose": "Fable图表June柱及150K纵轴",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 12,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "3f9b24b7d33db6bc4d934e30707ccef69916877bdf301d10e72744206ffab7c7",
+      "duration": 5.5,
+      "duration_frames": 165,
+      "render_start_frame": 5349,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.20866141732283464,
+        0.04609218436873747,
+        0.5866141732283464,
+        0.17635270541082165
+      ],
+      "crop_pixel_bounds": [
+        265,
+        23,
+        1010,
+        111
+      ],
+      "purpose": "原作者紧随图表的解释，核对异常与坐标建议",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 12,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 4.5,
+      "duration_frames": 135,
+      "render_start_frame": 5514,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.6352201257861635,
+        0.9399141630901288,
+        0.33176100628930816,
+        0.036051502145922745
+      ],
+      "crop_pixel_bounds": [
+        808,
+        1095,
+        1230,
+        1137
+      ],
+      "purpose": "附图底部Samepromptnewchatonetrypermodel的测试条件",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 13,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 4.4,
+      "duration_frames": 132,
+      "render_start_frame": 5649,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.03930817610062893,
+        0.1871244635193133,
+        0.4520440251572327,
+        0.36137339055793993
+      ],
+      "crop_pixel_bounds": [
+        50,
+        218,
+        625,
+        639
+      ],
+      "purpose": "完整Fable结果卡，空位和异常是两类问题",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 13,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "2ce82ee81bb4a2804e2198cb7b1ddf853675b52872544513a87beb67e942b6cd",
+      "duration": 4.4,
+      "duration_frames": 132,
+      "render_start_frame": 5781,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.20866141732283464,
+        0.4529058116232465,
+        0.5866141732283464,
+        0.24448897795591182
+      ],
+      "crop_pixel_bounds": [
+        265,
+        226,
+        1010,
+        348
+      ],
+      "purpose": "原作者原始输入说明，四月无数据和六月异常",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 14,
+      "kind": "video",
+      "scene_id": "scene-v2-final",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 348,
+      "duration": 3.6,
+      "duration_frames": 108,
+      "render_start_frame": 5913,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "第二版正面场景与蒸汽效果，用于结尾回收可见细节。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 14,
+      "kind": "video",
+      "scene_id": "office-early-render",
+      "asset": "office",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "source_start": 432.0,
+      "duration": 2.0,
+      "duration_frames": 60,
+      "render_start_frame": 6021,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "Fable 办公室白模与镜头，不是飞机或GPT对比。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 14,
+      "kind": "video",
+      "scene_id": "scene-v2-detail",
+      "asset": "scene",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "source_start": 307,
+      "duration": 2.7,
+      "duration_frames": 81,
+      "render_start_frame": 6081,
+      "matching_method": "host-authored reviewed_visual_sequence referencing shot-bank scene",
+      "review_note": "第二版台灯关节、书、眼镜、杯子，实际界面操作。",
+      "source_crop": null,
+      "source_crop_reviewed": false,
+      "background_style": null
+    },
+    {
+      "clause": 14,
+      "kind": "reviewed_still",
+      "source_id": "material",
+      "source_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "source_sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+      "duration": 2.3,
+      "duration_frames": 69,
+      "render_start_frame": 6162,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.36047774158523344,
+        0.3827977315689981,
+        0.26529134998190373,
+        0.2542533081285444
+      ],
+      "crop_pixel_bounds": [
+        996,
+        405,
+        1729,
+        674
+      ],
+      "purpose": "回收完整失败记录，展示问题是在工具流程中解决",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 14,
+      "kind": "reviewed_still",
+      "source_id": "chart",
+      "source_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "source_sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+      "duration": 2.5,
+      "duration_frames": 75,
+      "render_start_frame": 6231,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "original_attached_image",
+      "crop_normalized": [
+        0.040880503144654086,
+        0.24034334763948498,
+        0.4371069182389937,
+        0.22660944206008585
+      ],
+      "crop_pixel_bounds": [
+        52,
+        280,
+        608,
+        544
+      ],
+      "purpose": "收束图表输出，具体缺失月份可见",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 14,
+      "kind": "reviewed_still",
+      "source_id": "office",
+      "source_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+      "source_sha256": "d468a8e9cec872e7618ef0d42cf2c2832aaf421bfa8089bbc913bd6024863526",
+      "duration": 3.8,
+      "duration_frames": 114,
+      "render_start_frame": 6306,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.05138339920948617,
+        0.40040241448692154,
+        0.6158102766798419,
+        0.16700201207243462
+      ],
+      "crop_pixel_bounds": [
+        65,
+        199,
+        844,
+        282
+      ],
+      "purpose": "原文区分拍摄点和已解算相机帧，提醒查证流程",
+      "host_review_id": "root-visual-source-review-20261114"
+    },
+    {
+      "clause": 14,
+      "kind": "reviewed_still",
+      "source_id": "scene",
+      "source_url": "https://github.com/realcodebear/blender-fable-5.2",
+      "source_sha256": "c522d061e3d677b784583ec8fa3d6f7c7284db1d4b4fdbe719a28a64aa9c95df",
+      "duration": 3.3,
+      "duration_frames": 99,
+      "render_start_frame": 6420,
+      "matching_method": "host-authored reviewed_visual_sequence",
+      "evidence_type": "browser_screenshot",
+      "crop_normalized": [
+        0.030039525691699605,
+        0.03822937625754527,
+        0.6853754940711463,
+        0.7867203219315896
+      ],
+      "crop_pixel_bounds": [
+        38,
+        19,
+        905,
+        410
+      ],
+      "purpose": "实际仓库脚本与README入口，供观众深入查阅",
+      "host_review_id": "root-visual-source-review-20261114"
+    }
+  ],
+  "method": "automatic semantic scene matching for ordinary beats plus host-authored reviewed_visual_sequence items; source hashes/ranges and still crops validated",
+  "automatic": true,
+  "explicit_reviewed_sequence_matches": 57,
+  "continuity_edit": true,
+  "uncoalesced_render_segments": 57,
+  "render_segments": 57,
+  "continuity_note": "Contiguous source ranges and unchanged graphics may share one render job; this is not a measured improvement in visual quality"
+}

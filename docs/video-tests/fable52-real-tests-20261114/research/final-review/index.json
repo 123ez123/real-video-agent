@@ -1,0 +1,354 @@
+{
+  "video_sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "frames": [
+    {
+      "shot": 0,
+      "clause": 0,
+      "second": 1.55,
+      "path": "research\\final-review\\shot-000.jpg"
+    },
+    {
+      "shot": 1,
+      "clause": 0,
+      "second": 4.4,
+      "path": "research\\final-review\\shot-001.jpg"
+    },
+    {
+      "shot": 2,
+      "clause": 0,
+      "second": 7.449999999999999,
+      "path": "research\\final-review\\shot-002.jpg"
+    },
+    {
+      "shot": 3,
+      "clause": 0,
+      "second": 10.05,
+      "path": "research\\final-review\\shot-003.jpg"
+    },
+    {
+      "shot": 4,
+      "clause": 0,
+      "second": 12.333333333333334,
+      "path": "research\\final-review\\shot-004.jpg"
+    },
+    {
+      "shot": 5,
+      "clause": 1,
+      "second": 16.133333333333333,
+      "path": "research\\final-review\\shot-005.jpg"
+    },
+    {
+      "shot": 6,
+      "clause": 1,
+      "second": 19.5,
+      "path": "research\\final-review\\shot-006.jpg"
+    },
+    {
+      "shot": 7,
+      "clause": 1,
+      "second": 21.733333333333334,
+      "path": "research\\final-review\\shot-007.jpg"
+    },
+    {
+      "shot": 8,
+      "clause": 2,
+      "second": 24.233333333333334,
+      "path": "research\\final-review\\shot-008.jpg"
+    },
+    {
+      "shot": 9,
+      "clause": 2,
+      "second": 27.6,
+      "path": "research\\final-review\\shot-009.jpg"
+    },
+    {
+      "shot": 10,
+      "clause": 2,
+      "second": 31.0,
+      "path": "research\\final-review\\shot-010.jpg"
+    },
+    {
+      "shot": 11,
+      "clause": 2,
+      "second": 35.599999999999994,
+      "path": "research\\final-review\\shot-011.jpg"
+    },
+    {
+      "shot": 12,
+      "clause": 2,
+      "second": 40.7,
+      "path": "research\\final-review\\shot-012.jpg"
+    },
+    {
+      "shot": 13,
+      "clause": 2,
+      "second": 45.0,
+      "path": "research\\final-review\\shot-013.jpg"
+    },
+    {
+      "shot": 14,
+      "clause": 3,
+      "second": 52.13333333333333,
+      "path": "research\\final-review\\shot-014.jpg"
+    },
+    {
+      "shot": 15,
+      "clause": 4,
+      "second": 59.58333333333333,
+      "path": "research\\final-review\\shot-015.jpg"
+    },
+    {
+      "shot": 16,
+      "clause": 4,
+      "second": 64.45,
+      "path": "research\\final-review\\shot-016.jpg"
+    },
+    {
+      "shot": 17,
+      "clause": 4,
+      "second": 68.25,
+      "path": "research\\final-review\\shot-017.jpg"
+    },
+    {
+      "shot": 18,
+      "clause": 4,
+      "second": 72.05,
+      "path": "research\\final-review\\shot-018.jpg"
+    },
+    {
+      "shot": 19,
+      "clause": 5,
+      "second": 77.4,
+      "path": "research\\final-review\\shot-019.jpg"
+    },
+    {
+      "shot": 20,
+      "clause": 5,
+      "second": 82.05000000000001,
+      "path": "research\\final-review\\shot-020.jpg"
+    },
+    {
+      "shot": 21,
+      "clause": 5,
+      "second": 84.1,
+      "path": "research\\final-review\\shot-021.jpg"
+    },
+    {
+      "shot": 22,
+      "clause": 5,
+      "second": 86.1,
+      "path": "research\\final-review\\shot-022.jpg"
+    },
+    {
+      "shot": 23,
+      "clause": 5,
+      "second": 90.0,
+      "path": "research\\final-review\\shot-023.jpg"
+    },
+    {
+      "shot": 24,
+      "clause": 6,
+      "second": 94.9,
+      "path": "research\\final-review\\shot-024.jpg"
+    },
+    {
+      "shot": 25,
+      "clause": 6,
+      "second": 98.7,
+      "path": "research\\final-review\\shot-025.jpg"
+    },
+    {
+      "shot": 26,
+      "clause": 6,
+      "second": 103.01666666666667,
+      "path": "research\\final-review\\shot-026.jpg"
+    },
+    {
+      "shot": 27,
+      "clause": 7,
+      "second": 106.76666666666667,
+      "path": "research\\final-review\\shot-027.jpg"
+    },
+    {
+      "shot": 28,
+      "clause": 7,
+      "second": 108.6,
+      "path": "research\\final-review\\shot-028.jpg"
+    },
+    {
+      "shot": 29,
+      "clause": 7,
+      "second": 111.6,
+      "path": "research\\final-review\\shot-029.jpg"
+    },
+    {
+      "shot": 30,
+      "clause": 7,
+      "second": 115.75,
+      "path": "research\\final-review\\shot-030.jpg"
+    },
+    {
+      "shot": 31,
+      "clause": 8,
+      "second": 119.94999999999999,
+      "path": "research\\final-review\\shot-031.jpg"
+    },
+    {
+      "shot": 32,
+      "clause": 8,
+      "second": 123.69999999999999,
+      "path": "research\\final-review\\shot-032.jpg"
+    },
+    {
+      "shot": 33,
+      "clause": 8,
+      "second": 127.05000000000001,
+      "path": "research\\final-review\\shot-033.jpg"
+    },
+    {
+      "shot": 34,
+      "clause": 8,
+      "second": 129.75,
+      "path": "research\\final-review\\shot-034.jpg"
+    },
+    {
+      "shot": 35,
+      "clause": 8,
+      "second": 131.68333333333334,
+      "path": "research\\final-review\\shot-035.jpg"
+    },
+    {
+      "shot": 36,
+      "clause": 9,
+      "second": 134.33333333333331,
+      "path": "research\\final-review\\shot-036.jpg"
+    },
+    {
+      "shot": 37,
+      "clause": 9,
+      "second": 138.5,
+      "path": "research\\final-review\\shot-037.jpg"
+    },
+    {
+      "shot": 38,
+      "clause": 9,
+      "second": 143.4,
+      "path": "research\\final-review\\shot-038.jpg"
+    },
+    {
+      "shot": 39,
+      "clause": 9,
+      "second": 147.8,
+      "path": "research\\final-review\\shot-039.jpg"
+    },
+    {
+      "shot": 40,
+      "clause": 9,
+      "second": 151.05,
+      "path": "research\\final-review\\shot-040.jpg"
+    },
+    {
+      "shot": 41,
+      "clause": 10,
+      "second": 155.38333333333333,
+      "path": "research\\final-review\\shot-041.jpg"
+    },
+    {
+      "shot": 42,
+      "clause": 11,
+      "second": 161.48333333333335,
+      "path": "research\\final-review\\shot-042.jpg"
+    },
+    {
+      "shot": 43,
+      "clause": 11,
+      "second": 168.25,
+      "path": "research\\final-review\\shot-043.jpg"
+    },
+    {
+      "shot": 44,
+      "clause": 12,
+      "second": 173.6,
+      "path": "research\\final-review\\shot-044.jpg"
+    },
+    {
+      "shot": 45,
+      "clause": 12,
+      "second": 176.75,
+      "path": "research\\final-review\\shot-045.jpg"
+    },
+    {
+      "shot": 46,
+      "clause": 12,
+      "second": 181.05,
+      "path": "research\\final-review\\shot-046.jpg"
+    },
+    {
+      "shot": 47,
+      "clause": 12,
+      "second": 186.05,
+      "path": "research\\final-review\\shot-047.jpg"
+    },
+    {
+      "shot": 48,
+      "clause": 13,
+      "second": 190.5,
+      "path": "research\\final-review\\shot-048.jpg"
+    },
+    {
+      "shot": 49,
+      "clause": 13,
+      "second": 194.89999999999998,
+      "path": "research\\final-review\\shot-049.jpg"
+    },
+    {
+      "shot": 50,
+      "clause": 14,
+      "second": 198.89999999999998,
+      "path": "research\\final-review\\shot-050.jpg"
+    },
+    {
+      "shot": 51,
+      "clause": 14,
+      "second": 201.7,
+      "path": "research\\final-review\\shot-051.jpg"
+    },
+    {
+      "shot": 52,
+      "clause": 14,
+      "second": 204.05,
+      "path": "research\\final-review\\shot-052.jpg"
+    },
+    {
+      "shot": 53,
+      "clause": 14,
+      "second": 206.55,
+      "path": "research\\final-review\\shot-053.jpg"
+    },
+    {
+      "shot": 54,
+      "clause": 14,
+      "second": 208.95,
+      "path": "research\\final-review\\shot-054.jpg"
+    },
+    {
+      "shot": 55,
+      "clause": 14,
+      "second": 212.1,
+      "path": "research\\final-review\\shot-055.jpg"
+    },
+    {
+      "shot": 56,
+      "clause": 14,
+      "second": 215.65,
+      "path": "research\\final-review\\shot-056.jpg"
+    }
+  ],
+  "contact_sheets": [
+    "research\\final-review\\contact-01.jpg",
+    "research\\final-review\\contact-02.jpg",
+    "research\\final-review\\contact-03.jpg",
+    "research\\final-review\\contact-04.jpg",
+    "research\\final-review\\contact-05.jpg"
+  ]
+}

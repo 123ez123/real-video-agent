@@ -1,0 +1,1855 @@
+{
+  "title": "Fable 5.2到底能做什么？从四组真实测试里看细节",
+  "beats": [
+    {
+      "text": "拿手机在办公室里转一圈，拍段视频，接下来让AI把这个房间搭进三维软件。创作者Benjamín Cordero最近就做了这件事：他给Fable五点二一段大约三分钟的办公室录像，最后得到了一间能换角度看的三维办公室。",
+      "source_ids": [
+        "office"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "hook",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "office"
+      ],
+      "headline": "",
+      "phase": "01 / 录像变场景",
+      "chapter_id": "office",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "office-phone-a",
+          "source_start": 412,
+          "headline": "一段手机录像",
+          "duration_frames": 93
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-top",
+          "source_start": 440,
+          "headline": "搭成三维办公室",
+          "duration_frames": 78
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/office-author.png",
+            "sha256": "f4f6b8399a035ec59ef56d518dd2a055cfb44f8a455aa7d81104be9d7d059ef7",
+            "page_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+            "author": "Benjamín Cordero",
+            "evidence_type": "browser_screenshot",
+            "purpose": "确认作者原始文章及办公室案例",
+            "crop": [
+              0.045059288537549404,
+              0.4386317907444668,
+              0.6466403162055336,
+              0.5171026156941649
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "0",
+              "reviewed_text_sha256": "4859f4eef7f0eff5eeb8798c211098231ff34588952a80b4a05171638a0cb5fc",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "Benjamín Cordero 的测试",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 105
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-phone-b",
+          "source_start": 452,
+          "headline": "输入：约三分钟录像",
+          "duration_frames": 51
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-room",
+          "source_start": 446,
+          "headline": "输出：可换机位的场景",
+          "duration_frames": 86
+        }
+      ]
+    },
+    {
+      "text": "这次我想带你看几组有过程、有结果的测试。里面有个变化很有意思：你给AI的，可以是现实里的一间房，也可以是一张待修改的效果图。",
+      "source_ids": [
+        "office",
+        "scene"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "office",
+        "scene"
+      ],
+      "headline": "",
+      "phase": "01 / 录像变场景",
+      "chapter_id": "office",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "office-plan",
+          "source_start": 416,
+          "headline": "从输入看到结果",
+          "duration_frames": 142
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-early-render",
+          "source_start": 430,
+          "headline": "现实中的房间",
+          "duration_frames": 60
+        },
+        {
+          "kind": "video",
+          "scene_id": "scene-intro",
+          "source_start": 170,
+          "headline": "待修改的效果图",
+          "duration_frames": 74
+        }
+      ]
+    },
+    {
+      "text": "先看这个房间怎么搭起来。按作者的记录，模型从录像抽取画面，估计拍摄位置，再安排空间，建出了二百九十四个物体。桌子、椅子、门窗，都进了场景。随后做出的动画，是墙体升起来，家具放进去，灯亮起来，镜头再从窗户穿出去。他没提供实际尺寸，比例借用了门等参考物来估计，所以这份成果适合看空间和做镜头预演，尺寸还得另外核对。",
+      "source_ids": [
+        "office"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "office"
+      ],
+      "headline": "",
+      "phase": "01 / 录像变场景",
+      "chapter_id": "office",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/office-section.png",
+            "sha256": "d468a8e9cec872e7618ef0d42cf2c2832aaf421bfa8089bbc913bd6024863526",
+            "page_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+            "author": "Benjamín Cordero",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文记录从录像抽帧、解算相机、294物体",
+            "crop": [
+              0.04980237154150197,
+              0.056338028169014086,
+              0.6181818181818182,
+              0.5070422535211268
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "2",
+              "reviewed_text_sha256": "db7d0be4ed7207cf405e04b5535c0edae7fa9bd0f556524e21ca5bcc94878c8a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "先看重建过程",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 76
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-photogrammetry",
+          "source_start": 423,
+          "headline": "估计拍摄位置",
+          "duration_frames": 126
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-count",
+          "source_start": 448.9,
+          "headline": "294 个物体",
+          "duration_frames": 78
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-animation",
+          "source_start": 467.7,
+          "headline": "搭墙 → 家具 → 穿窗",
+          "duration_frames": 198
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-nomeasures",
+          "source_start": 434.5,
+          "headline": "尺寸由参照物估计",
+          "duration_frames": 108
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/office-dimensions.png",
+            "sha256": "2cc88095dc5b90e51433dcfedf0f0f9b7086d447b23dafcff53386aefe4ed458",
+            "page_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+            "author": "Benjamín Cordero",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文明确未提供实际尺寸，需验证测量",
+            "crop": [
+              0.04901185770750988,
+              0.2837022132796781,
+              0.6205533596837944,
+              0.22937625754527163
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "2",
+              "reviewed_text_sha256": "db7d0be4ed7207cf405e04b5535c0edae7fa9bd0f556524e21ca5bcc94878c8a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "做预演，尺寸另核",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 150
+        }
+      ]
+    },
+    {
+      "text": "我最感兴趣的是最后那个镜头：原来手里只有一段手机录像，现在多了一份可以重新安排机位的场景。接下来，就有东西可以继续打磨了。",
+      "source_ids": [
+        "office"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      },
+      "tags": [
+        "office"
+      ],
+      "headline": "",
+      "phase": "01 / 录像变场景",
+      "chapter_id": "office",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "office-orbit",
+          "source_start": 477.4,
+          "headline": "现在，机位可以重新安排",
+          "duration_frames": 278
+        }
+      ]
+    },
+    {
+      "text": "Code Bear公开的一组测试，正好把“打磨”这件事摊开了。他让同一款模型做三套Blender场景，其中一套非常日常：桌上放台灯、书、杯子和绿植。第一轮中等思考档位，在一个会话里完成；第二轮提高档位，拆给三个Agent，还给了针对初稿的修改要求。",
+      "source_ids": [
+        "scene",
+        "scene_detail"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "scene",
+        "scene_detail"
+      ],
+      "headline": "",
+      "phase": "02 / 初稿变细节",
+      "chapter_id": "scene-iteration",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/scene-settings-translated.png",
+            "sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+            "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+            "author": "Code Bear",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文说明三个Blender场景同模型两轮",
+            "crop": [
+              0.0458498023715415,
+              0.2414486921529175,
+              0.6490118577075099,
+              0.31388329979879276
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "4",
+              "reviewed_text_sha256": "855ce5ba33b3aa6bc8996d7fdc04b604a1d548caaf2ad202d2ce8a12645e8e66",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "同一模型，三套场景",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 169
+        },
+        {
+          "kind": "video",
+          "scene_id": "scene-v2-setup",
+          "source_start": 295,
+          "headline": "台灯、书、杯子、绿植",
+          "duration_frames": 123
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/scene-settings-translated.png",
+            "sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+            "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+            "author": "Code Bear",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文v1中等思考与一个会话",
+            "crop": [
+              0.05217391304347826,
+              0.5633802816901409,
+              0.6316205533596838,
+              0.06639839034205232
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "4",
+              "reviewed_text_sha256": "855ce5ba33b3aa6bc8996d7fdc04b604a1d548caaf2ad202d2ce8a12645e8e66",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "第一轮：单会话",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 105
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/scene-settings-translated.png",
+            "sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+            "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+            "author": "Code Bear",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文v2三个agent分别指明v1错误",
+            "crop": [
+              0.05217391304347826,
+              0.6297786720321932,
+              0.6316205533596838,
+              0.06639839034205232
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "4",
+              "reviewed_text_sha256": "855ce5ba33b3aa6bc8996d7fdc04b604a1d548caaf2ad202d2ce8a12645e8e66",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "第二轮：分工＋修改要求",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 123
+        }
+      ]
+    },
+    {
+      "text": "我打开了他公开的两张静物渲染图。第一张，书像几块整齐叠起来的彩色积木，灯罩下面是一根直杆。第二张，书脊出现了文字和装订细节，台灯有了活动关节，咖啡冒着热气，书上还多了一副眼镜。这个角落开始有了“刚才有人坐在这儿”的感觉。这个感觉，是我看图的判断。",
+      "source_ids": [
+        "scene_detail"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "scene_detail"
+      ],
+      "headline": "",
+      "phase": "02 / 初稿变细节",
+      "chapter_id": "scene-iteration",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/s1_v1.jpg",
+            "sha256": "cb18fc3c1681db87f9ca02c167d01f08f183588eace4153f122999e3786c4b38",
+            "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+            "author": "Code Bear",
+            "evidence_type": "original_attached_image",
+            "purpose": "完整第一版，观察彩色书块和直杆灯",
+            "crop": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/scene-image-context.png",
+              "sha256": "e5a03946c263704132461587238129ad3ff33e29ed3384acd8b462b8f7cd5cdc",
+              "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+              "method": "browser_screenshot"
+            },
+            "presentation": "full_bleed",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "5",
+              "reviewed_text_sha256": "7ffd83256820a9a4d4e5fc92651284c4d2ecedbd480fd2ed84fe45a6e78edad7",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "初稿：先把物体摆齐",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 198
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/s1_v2.jpg",
+            "sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+            "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+            "author": "Code Bear",
+            "evidence_type": "original_attached_image",
+            "purpose": "第二版书名、书脊、装订与书签",
+            "crop": [
+              0.2604166666666667,
+              0.39814814814814814,
+              0.390625,
+              0.3907407407407407
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/scene-image-context.png",
+              "sha256": "e5a03946c263704132461587238129ad3ff33e29ed3384acd8b462b8f7cd5cdc",
+              "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+              "method": "browser_screenshot"
+            },
+            "presentation": "full_bleed",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "5",
+              "reviewed_text_sha256": "7ffd83256820a9a4d4e5fc92651284c4d2ecedbd480fd2ed84fe45a6e78edad7",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "书脊有了细节",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 81
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/s1_v2.jpg",
+            "sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+            "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+            "author": "Code Bear",
+            "evidence_type": "original_attached_image",
+            "purpose": "第二版台灯的铰接臂和关节",
+            "crop": [
+              0.13541666666666666,
+              0.037037037037037035,
+              0.5104166666666666,
+              0.5101851851851852
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/scene-image-context.png",
+              "sha256": "e5a03946c263704132461587238129ad3ff33e29ed3384acd8b462b8f7cd5cdc",
+              "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+              "method": "browser_screenshot"
+            },
+            "presentation": "full_bleed",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "5",
+              "reviewed_text_sha256": "7ffd83256820a9a4d4e5fc92651284c4d2ecedbd480fd2ed84fe45a6e78edad7",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "台灯有了关节",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 42
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/s1_v2.jpg",
+            "sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+            "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+            "author": "Code Bear",
+            "evidence_type": "original_attached_image",
+            "purpose": "第二版咖啡蒸汽与眼镜近景",
+            "crop": [
+              0.3229166666666667,
+              0.2962962962962963,
+              0.4010416666666667,
+              0.4009259259259259
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/scene-image-context.png",
+              "sha256": "e5a03946c263704132461587238129ad3ff33e29ed3384acd8b462b8f7cd5cdc",
+              "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+              "method": "browser_screenshot"
+            },
+            "presentation": "full_bleed",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "5",
+              "reviewed_text_sha256": "7ffd83256820a9a4d4e5fc92651284c4d2ecedbd480fd2ed84fe45a6e78edad7",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "热气和眼镜",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 78
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/s1_v2.jpg",
+            "sha256": "a1d6aa81a32293620fcdc7efa05820bd2ea91af3c823678988cd2565abe3d79c",
+            "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+            "author": "Code Bear",
+            "evidence_type": "original_attached_image",
+            "purpose": "完整第二版，收束主观视觉判断",
+            "crop": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/scene-image-context.png",
+              "sha256": "e5a03946c263704132461587238129ad3ff33e29ed3384acd8b462b8f7cd5cdc",
+              "page_url": "https://realcodebear.github.io/blender-fable-5.2/",
+              "method": "browser_screenshot"
+            },
+            "presentation": "full_bleed",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "5",
+              "reviewed_text_sha256": "7ffd83256820a9a4d4e5fc92651284c4d2ecedbd480fd2ed84fe45a6e78edad7",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "像刚有人坐过",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 156
+        }
+      ]
+    },
+    {
+      "text": "更方便研究的是，他把两版Blender工程和构建脚本也放出来了。你可以打开文件，看看灯、书和杯子分别是怎么搭的。这次变化同时包含更高思考档位、任务拆分和修改要求，值得借鉴的是这套改图过程。",
+      "source_ids": [
+        "scene",
+        "scene_detail"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      },
+      "tags": [
+        "scene",
+        "scene_detail"
+      ],
+      "headline": "",
+      "phase": "02 / 初稿变细节",
+      "chapter_id": "scene-iteration",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/scene-settings-translated.png",
+            "sha256": "987250f76476e6008759386cfc8411457d52d79879c95bc9981d9ae75991cf06",
+            "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+            "author": "Code Bear",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原页下载blend链接与文件说明",
+            "crop": [
+              0.04743083003952569,
+              0.6941649899396378,
+              0.6316205533596838,
+              0.2977867203219316
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "6",
+              "reviewed_text_sha256": "80623de7bed075ffd7e7a3c55b6e9e53ef4441dbe8e1a17f4cbab450d689a8bf",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "两版工程，公开可查",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 138
+        },
+        {
+          "kind": "video",
+          "scene_id": "scene-v2-top",
+          "source_start": 315,
+          "headline": "可以打开工程看结构",
+          "duration_frames": 90
+        },
+        {
+          "kind": "video",
+          "scene_id": "scene-v2-detail",
+          "source_start": 300,
+          "headline": "档位、分工、要求一起变",
+          "duration_frames": 169
+        }
+      ]
+    },
+    {
+      "text": "形状有了，下一步是表面的质感。另一个社区作者做了五种材质，把过程拆得很细。他先从十三张概念预览里挑选五张，再让Fable通过桌面Agent调用图像工具、写代码、交给Blender渲染。",
+      "source_ids": [
+        "material"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "material"
+      ],
+      "headline": "",
+      "phase": "03 / 材质怎么做",
+      "chapter_id": "materials",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 17.2,
+          "headline": "03 / 材质怎么做",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 56
+        },
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 0,
+          "headline": "五种材质",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 54
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-header.png",
+            "sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "作者说明7messages与13个预览挑5个",
+            "crop": [
+              0.36047774158523344,
+              0.5922421948912016,
+              0.2656532754252624,
+              0.06054872280037843
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "7",
+              "reviewed_text_sha256": "1266e2409ab8271dfd35d2a38c6a4d1247361fcee855c5509af64449f268681c",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "13 选 5：人先挑",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 126
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-header.png",
+            "sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原帖stack记录Fable、图像、Python和Blender职责",
+            "crop": [
+              0.3608396670285921,
+              0.6679280983916746,
+              0.2645674990951864,
+              0.1390728476821192
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "7",
+              "reviewed_text_sha256": "1266e2409ab8271dfd35d2a38c6a4d1247361fcee855c5509af64449f268681c",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "模型调度不同工具",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 123
+        }
+      ]
+    },
+    {
+      "text": "图像工具负责画颜色和高低起伏，代码接着处理边缘和其他贴图。蜂蜜填满的格子要亮，空格子偏哑光；龙鳞之间的缝，摸上去的感觉应该比鳞片本身更粗糙。这些细节最后会影响光打上去的样子。",
+      "source_ids": [
+        "material"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "material"
+      ],
+      "headline": "",
+      "phase": "03 / 材质怎么做",
+      "chapter_id": "materials",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-process.png",
+            "sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "概念、basecolor与height输入输出记录",
+            "crop": [
+              0.3608396670285921,
+              0.40359168241965976,
+              0.2645674990951864,
+              0.08412098298676748
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "8",
+              "reviewed_text_sha256": "f07c89200bb83accdd6e53650c83edc5468e486f63af31e7e98b6e1ce816d4fd",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "先有颜色，再有起伏",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 129
+        },
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 7.2,
+          "headline": "蜂蜜亮，空格哑光",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 96
+        },
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 3.7,
+          "headline": "看龙鳞的缝",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 105
+        },
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 1.8,
+          "headline": "材质决定光的样子",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 57
+        },
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 14,
+          "headline": "不同表面，不同反光",
+          "footage_label": "作者成品展示 · 原片360p",
+          "duration_frames": 59
+        }
+      ]
+    },
+    {
+      "text": "中间还卡在了接缝：一块贴图反复铺开，边缘容易露馅。作者记录，开始让图像模型重画接缝，拿回来的东西没有解决问题；后来改用代码寻找重复图案的周期，再裁切、混合边缘，才把这一步做下去。这里的Fable负责组织和编写流程，图像由Nano Banana Pro生成，最后的立体效果由Blender渲染。",
+      "source_ids": [
+        "material"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "material"
+      ],
+      "headline": "",
+      "phase": "03 / 材质怎么做",
+      "chapter_id": "materials",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "material-results",
+          "source_start": 10.4,
+          "headline": "纹理需要反复铺开",
+          "footage_label": "成品纹理示意 · 非故障画面",
+          "duration_frames": 100
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-failures.png",
+            "sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "作者失败日志：返回相同图像，后来代码修复",
+            "crop": [
+              0.3608396670285921,
+              0.5132325141776938,
+              0.26384364820846906,
+              0.043478260869565216
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "9",
+              "reviewed_text_sha256": "083d2be84355ed957f37dd6019f4c20ab47a4f0958808800496cde258a13ff6a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "重画接缝，没有解决",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 150
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-process.png",
+            "sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文Seams具体代码处理步骤",
+            "crop": [
+              0.3608396670285921,
+              0.4867674858223062,
+              0.26384364820846906,
+              0.027410207939508508
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "9",
+              "reviewed_text_sha256": "083d2be84355ed957f37dd6019f4c20ab47a4f0958808800496cde258a13ff6a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "找周期 → 裁切 → 混边",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 144
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-header.png",
+            "sha256": "f2e17bd645882e13bd6911d9a1d1f19ceffb47e4aa8dbaae1c464c4d13c64cb6",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "放大Fable和NanoBanana两行职责，区分模型功能",
+            "crop": [
+              0.36120159247195077,
+              0.6982024597918638,
+              0.26420557365182773,
+              0.06717123935666983
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "9",
+              "reviewed_text_sha256": "083d2be84355ed957f37dd6019f4c20ab47a4f0958808800496cde258a13ff6a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "Fable 编排，图像工具画图",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 120
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-failures.png",
+            "sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文Render说明位移球、贴图重复和灯光",
+            "crop": [
+              0.3608396670285921,
+              0.16257088846880907,
+              0.2634817227651104,
+              0.04064272211720227
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "9",
+              "reviewed_text_sha256": "083d2be84355ed957f37dd6019f4c20ab47a4f0958808800496cde258a13ff6a",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "最后交给 Blender 渲染",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 75
+        }
+      ]
+    },
+    {
+      "text": "这个案例好看的地方，是能顺着记录看到每个工具接手了哪一步，碰到问题又换了什么办法。",
+      "source_ids": [
+        "material"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      },
+      "tags": [
+        "material"
+      ],
+      "headline": "",
+      "phase": "03 / 材质怎么做",
+      "chapter_id": "materials",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-process.png",
+            "sha256": "d1910453f8c74d29d75cf266619a671c83588234625c5a42b1e2b0ef8216a6c2",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "完整How one material gets made流程的回收，使用已有真实步骤，不添虚构UI",
+            "crop": [
+              0.3608396670285921,
+              0.3724007561436673,
+              0.2645674990951864,
+              0.19754253308128544
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "10",
+              "reviewed_text_sha256": "b7b1656bc8b77370eb0d68f0964d327be24be3260c3e124fb3f0377fe2af712d",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "看得见分工，也看得见修复",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 185
+        }
+      ]
+    },
+    {
+      "text": "前面几组都是创作任务。日常办公里，也有这种值得放大看的小动作。测试者Ardit Sulce给几款模型同一份网站访问量：四月缺数据，六月突然从平时的一万多跳到十五万一千，让它们画张图。",
+      "source_ids": [
+        "chart"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "chart"
+      ],
+      "headline": "",
+      "phase": "04 / 留住缺失值",
+      "chapter_id": "chart",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/chart-author-translated.jpg",
+            "sha256": "beb9ef62e9eb8e82fe56ed51c4f812fff6837c3eb629875532879050f5dcc2a9",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原作者文章身份和日期，浏览器译文",
+            "crop": [
+              0.21032056293979673,
+              0.26654740608228983,
+              0.5824863174354965,
+              0.3023255813953488
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "11",
+              "reviewed_text_sha256": "4a9bd04903f78dfbce4209dbd5708bba985c5b820739ba440dd73e1dc2e6f4be",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "04 / 留住缺失值",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 181
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "原始输入写Apr no data与Jun151000",
+            "crop": [
+              0.03537735849056604,
+              0.04034334763948498,
+              0.9316037735849056,
+              0.12703862660944207
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "11",
+              "reviewed_text_sha256": "4a9bd04903f78dfbce4209dbd5708bba985c5b820739ba440dd73e1dc2e6f4be",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "四月缺失，六月 151,000",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 225
+        }
+      ]
+    },
+    {
+      "text": "按他的记录，Fable五点二把四月的位置空着，六月的异常值也提出来了：可能多写了一个零；如果这次增长确实是真的，可以换一种坐标显示。它把缺失和异常两种情况分开处理，留出了让人确认的地方。这是作者保留首次输出的一次案例。",
+      "source_ids": [
+        "chart"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "chart"
+      ],
+      "headline": "",
+      "phase": "04 / 留住缺失值",
+      "chapter_id": "chart",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "Fable图表April空位，保留轴标签",
+            "crop": [
+              0.055031446540880505,
+              0.2575107296137339,
+              0.2751572327044025,
+              0.20772532188841203
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "12",
+              "reviewed_text_sha256": "82cfa001378ad6344ca7368800f2146ef9f36e1b6ae5a80fa6e5825925bd0d88",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "四月的位置，空着",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 96
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "Fable图表June柱及150K纵轴",
+            "crop": [
+              0.2830188679245283,
+              0.2609442060085837,
+              0.19261006289308177,
+              0.20429184549356222
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "12",
+              "reviewed_text_sha256": "82cfa001378ad6344ca7368800f2146ef9f36e1b6ae5a80fa6e5825925bd0d88",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "六月异常，先提醒核对",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 93
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/chart-explanation.png",
+            "sha256": "3f9b24b7d33db6bc4d934e30707ccef69916877bdf301d10e72744206ffab7c7",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原作者紧随图表的解释，核对异常与坐标建议",
+            "crop": [
+              0.20866141732283464,
+              0.04609218436873747,
+              0.5866141732283464,
+              0.17635270541082165
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "12",
+              "reviewed_text_sha256": "82cfa001378ad6344ca7368800f2146ef9f36e1b6ae5a80fa6e5825925bd0d88",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "真增长？可换对数坐标",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 165
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "附图底部Samepromptnewchatonetrypermodel的测试条件",
+            "crop": [
+              0.6352201257861635,
+              0.9399141630901288,
+              0.33176100628930816,
+              0.036051502145922745
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "12",
+              "reviewed_text_sha256": "82cfa001378ad6344ca7368800f2146ef9f36e1b6ae5a80fa6e5825925bd0d88",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "同一提示，首次输出",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 135
+        }
+      ]
+    },
+    {
+      "text": "我喜欢这种具体的小发现。看一张完成的图，容易只注意颜色和排版；沿着输入往回看，才能知道模型怎么处理了那个空着的月份。",
+      "source_ids": [
+        "chart"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.22
+      },
+      "tags": [
+        "chart"
+      ],
+      "headline": "",
+      "phase": "04 / 留住缺失值",
+      "chapter_id": "chart",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "完整Fable结果卡，空位和异常是两类问题",
+            "crop": [
+              0.03930817610062893,
+              0.1871244635193133,
+              0.4520440251572327,
+              0.36137339055793993
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "13",
+              "reviewed_text_sha256": "8a15eab28e063f7f591e848cc3ebc35291e919335870ac9daa0bb2b7a5dd9d87",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "从成品，回看处理方式",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 132
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/chart-input.png",
+            "sha256": "2ce82ee81bb4a2804e2198cb7b1ddf853675b52872544513a87beb67e942b6cd",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原作者原始输入说明，四月无数据和六月异常",
+            "crop": [
+              0.20866141732283464,
+              0.4529058116232465,
+              0.5866141732283464,
+              0.24448897795591182
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "13",
+              "reviewed_text_sha256": "8a15eab28e063f7f591e848cc3ebc35291e919335870ac9daa0bb2b7a5dd9d87",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "回到输入，才能看见细节",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 132
+        }
+      ]
+    },
+    {
+      "text": "这几组测试里，我最想让你记住的，是这些已经发生的动作：录像被用来组织三维空间，初稿通过明确要求改出了细节，材质接缝换了一种办法处理，表格里的缺失值被保留下来。Fable五点二的能力，就藏在这些具体步骤里。原始文章和工程链接我都放在下面，感兴趣的那一项，可以接着往里看。",
+      "source_ids": [
+        "office",
+        "scene",
+        "scene_detail",
+        "material",
+        "chart"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.18
+      },
+      "tags": [
+        "office",
+        "scene",
+        "scene_detail",
+        "material",
+        "chart"
+      ],
+      "headline": "",
+      "phase": "04 / 留住缺失值",
+      "chapter_id": "chart",
+      "reviewed_visual_sequence": [
+        {
+          "kind": "video",
+          "scene_id": "scene-v2-final",
+          "source_start": 348,
+          "headline": "四组测试，四个具体动作",
+          "duration_frames": 108
+        },
+        {
+          "kind": "video",
+          "scene_id": "office-early-render",
+          "source_start": 432.0,
+          "headline": "录像 → 三维空间",
+          "duration_frames": 60
+        },
+        {
+          "kind": "video",
+          "scene_id": "scene-v2-detail",
+          "source_start": 307,
+          "headline": "初稿 → 具体修改",
+          "duration_frames": 81
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/material-failures.png",
+            "sha256": "90f7d752d9a29aed71baba522a2ebc24fa01754603e883a56632ff8e4198483b",
+            "page_url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+            "author": "u/Delicious-Shower8401",
+            "evidence_type": "browser_screenshot",
+            "purpose": "回收完整失败记录，展示问题是在工具流程中解决",
+            "crop": [
+              0.36047774158523344,
+              0.3827977315689981,
+              0.26529134998190373,
+              0.2542533081285444
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "14",
+              "reviewed_text_sha256": "93a3ebee48a877cb61ab789cedb9c18e41cc3d9b5ba4df45d8882bed4b5102c5",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "接缝 → 换一种办法",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 69
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/source-images/chart-original.webp",
+            "sha256": "0f79d23e292a44e0c76df79805191da678906990a3aab8a331c1126a79ca7156",
+            "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+            "author": "Ardit Sulce",
+            "evidence_type": "original_attached_image",
+            "purpose": "收束图表输出，具体缺失月份可见",
+            "crop": [
+              0.040880503144654086,
+              0.24034334763948498,
+              0.4371069182389937,
+              0.22660944206008585
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "capture_context": {
+              "path": "research/community/chart-page-translated.jpg",
+              "sha256": "42e9ae037b512bdcd729347516fc322eedc9c3434f78941b20e5f85af447197c",
+              "page_url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+              "method": "browser_screenshot"
+            },
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "14",
+              "reviewed_text_sha256": "93a3ebee48a877cb61ab789cedb9c18e41cc3d9b5ba4df45d8882bed4b5102c5",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "缺失数据 → 保留空位",
+          "footage_label": "作者原图 · 局部观察",
+          "duration_frames": 75
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/office-section.png",
+            "sha256": "d468a8e9cec872e7618ef0d42cf2c2832aaf421bfa8089bbc913bd6024863526",
+            "page_url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+            "author": "Benjamín Cordero",
+            "evidence_type": "browser_screenshot",
+            "purpose": "原文区分拍摄点和已解算相机帧，提醒查证流程",
+            "crop": [
+              0.05138339920948617,
+              0.40040241448692154,
+              0.6158102766798419,
+              0.16700201207243462
+            ],
+            "translation": "original",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "14",
+              "reviewed_text_sha256": "93a3ebee48a877cb61ab789cedb9c18e41cc3d9b5ba4df45d8882bed4b5102c5",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "能力藏在具体步骤里",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 114
+        },
+        {
+          "kind": "reviewed_still",
+          "reviewed_visual": {
+            "path": "research/community/scene-repo.png",
+            "sha256": "c522d061e3d677b784583ec8fa3d6f7c7284db1d4b4fdbe719a28a64aa9c95df",
+            "page_url": "https://github.com/realcodebear/blender-fable-5.2",
+            "author": "Code Bear",
+            "evidence_type": "browser_screenshot",
+            "purpose": "实际仓库脚本与README入口，供观众深入查阅",
+            "crop": [
+              0.030039525691699605,
+              0.03822937625754527,
+              0.6853754940711463,
+              0.7867203219315896
+            ],
+            "translation": "browser auto-translation",
+            "captured_at": "2026-11-14",
+            "review_method": "host_visual_inspection",
+            "host_review_binding": {
+              "review_id": "root-visual-source-review-20261114",
+              "reviewed_beat_id": "14",
+              "reviewed_text_sha256": "93a3ebee48a877cb61ab789cedb9c18e41cc3d9b5ba4df45d8882bed4b5102c5",
+              "reviewed_at": "2026-11-14",
+              "reviewer": "active_host_visual_inspection"
+            }
+          },
+          "headline": "原文与工程链接，附在视频旁",
+          "footage_label": "作者记录 · 未独立复现",
+          "duration_frames": 99
+        }
+      ]
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "description": "关注AI实际用途的普通观众，兼顾创作者",
+      "basis": "known",
+      "basis_note": "用户要求真实测试的新信息，减少自问自驳；当前仅配音已完成稿。"
+    },
+    "situation": "想知道具体实验做了什么、怎么做和有哪些真实修改。",
+    "main_method": "result_first",
+    "main_promise": "通过四组实际记录认识模型参与工作的步骤。",
+    "payoffs": [
+      {
+        "question": "四组测试具体展示了哪些可查动作？",
+        "setup_beat": 0,
+        "answer_beats": [
+          2,
+          5,
+          6,
+          8,
+          9,
+          12
+        ],
+        "source_ids": [
+          "office",
+          "scene",
+          "scene_detail",
+          "material",
+          "chart"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "从真实输入到成果、打磨与实际问题处理。",
+      "sections": [
+        {
+          "id": "office",
+          "beat_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "question": "手机办公室录像如何变成场景？",
+          "contribution": "给出实际输入、空间重建结果和估计尺寸。"
+        },
+        {
+          "id": "scene",
+          "beat_indices": [
+            4,
+            5,
+            6
+          ],
+          "question": "已有场景怎样改出细节？",
+          "contribution": "两版实际可见变化及多变量修改设置。"
+        },
+        {
+          "id": "material",
+          "beat_indices": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "question": "材质如何制作，接缝怎么处理？",
+          "contribution": "真实工具分工、人工选择及换方法处理接缝。"
+        },
+        {
+          "id": "chart",
+          "beat_indices": [
+            11,
+            12,
+            13
+          ],
+          "question": "数据中的缺失和异常如何处理？",
+          "contribution": "首次输出中保留空位、提醒核对异常。"
+        },
+        {
+          "id": "close",
+          "beat_indices": [
+            14
+          ],
+          "question": "本期实际增加了什么理解？",
+          "contribution": "回收四项实际动作，没有新增胜负或未来测试设想。"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "office",
+          "to_section": "scene",
+          "boundary_beats": [
+            3,
+            4
+          ],
+          "relation": "progression",
+          "handoff": "给出实际输入、空间重建结果和估计尺寸。",
+          "reason_to_continue": "两版实际可见变化及多变量修改设置。"
+        },
+        {
+          "from_section": "scene",
+          "to_section": "material",
+          "boundary_beats": [
+            6,
+            7
+          ],
+          "relation": "progression",
+          "handoff": "两版实际可见变化及多变量修改设置。",
+          "reason_to_continue": "真实工具分工、人工选择及换方法处理接缝。"
+        },
+        {
+          "from_section": "material",
+          "to_section": "chart",
+          "boundary_beats": [
+            10,
+            11
+          ],
+          "relation": "parallel",
+          "handoff": "真实工具分工、人工选择及换方法处理接缝。",
+          "reason_to_continue": "首次输出中保留空位、提醒核对异常。"
+        },
+        {
+          "from_section": "chart",
+          "to_section": "close",
+          "boundary_beats": [
+            13,
+            14
+          ],
+          "relation": "return",
+          "handoff": "首次输出中保留空位、提醒核对异常。",
+          "reason_to_continue": "回收四项实际动作，没有新增胜负或未来测试设想。"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "sha256": "2228d6bae04fc40f9aed9c2a374754142567dd2acdaad373e7c68245be947f4f",
+    "reviewer": "active_host_prevoice_text_self_review",
+    "verdict": "pass",
+    "issues": [],
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "observation": "房间、桌面物件、材质与月度表格都有具体对象，数字限定具体例子。"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "observation": "办公室、两版静物、接缝处理和缺失数据分别有原始来源；不再承诺GPT6.2胜负。"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "observation": "前两次按制作步骤递进，办公案例诚实换话题；结尾仅回收已讲动作。"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "observation": "彩色积木、咖啡热气等来自看到的图像；没有假想观众结论再反驳。"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "observation": "原作者报告与宿主静帧观察分开；保留估计尺寸、多变量、外部工具、一次输出条件。没有亲测或听审宣称。"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "office",
+        "to_section": "scene",
+        "boundary_beats": [
+          3,
+          4
+        ],
+        "spoken_excerpt": [
+          "我最感兴趣的是最后那个镜头：原来手里只有一段手机录像，现在多了一份可以重新安排机位的场景。接下来，就有东西可以继续打磨了。",
+          "Code Bear公开的一组测试，正好把“打磨”这件事摊开了。他让同一款模型做三套Blender场景，其中一套非常日常：桌上放台灯、书、杯子和绿植。第一轮中等思考档位，在一个会话里完成；第二轮提高档位，拆给三个Agent，还给了针对初稿的修改要求。"
+        ],
+        "verdict": "pass",
+        "observation": "从可移动机位交接到打磨场景，明确不同作者，不假设谁已经全面获胜。"
+      },
+      {
+        "from_section": "scene",
+        "to_section": "material",
+        "boundary_beats": [
+          6,
+          7
+        ],
+        "spoken_excerpt": [
+          "更方便研究的是，他把两版Blender工程和构建脚本也放出来了。你可以打开文件，看看灯、书和杯子分别是怎么搭的。这次变化同时包含更高思考档位、任务拆分和修改要求，值得借鉴的是这套改图过程。",
+          "形状有了，下一步是表面的质感。另一个社区作者做了五种材质，把过程拆得很细。他先从十三张概念预览里挑选五张，再让Fable通过桌面Agent调用图像工具、写代码、交给Blender渲染。"
+        ],
+        "verdict": "pass",
+        "observation": "从物体形状交接到表面材质；新案例给具体工具流程。"
+      },
+      {
+        "from_section": "material",
+        "to_section": "chart",
+        "boundary_beats": [
+          10,
+          11
+        ],
+        "spoken_excerpt": [
+          "这个案例好看的地方，是能顺着记录看到每个工具接手了哪一步，碰到问题又换了什么办法。",
+          "前面几组都是创作任务。日常办公里，也有这种值得放大看的小动作。测试者Ardit Sulce给几款模型同一份网站访问量：四月缺数据，六月突然从平时的一万多跳到十五万一千，让它们画张图。"
+        ],
+        "verdict": "pass",
+        "observation": "明确从创作换到办公，诚实并列而非伪造技术因果。"
+      },
+      {
+        "from_section": "chart",
+        "to_section": "close",
+        "boundary_beats": [
+          13,
+          14
+        ],
+        "spoken_excerpt": [
+          "我喜欢这种具体的小发现。看一张完成的图，容易只注意颜色和排版；沿着输入往回看，才能知道模型怎么处理了那个空着的月份。",
+          "这几组测试里，我最想让你记住的，是这些已经发生的动作：录像被用来组织三维空间，初稿通过明确要求改出了细节，材质接缝换了一种办法处理，表格里的缺失值被保留下来。Fable五点二的能力，就藏在这些具体步骤里。原始文章和工程链接我都放在下面，感兴趣的那一项，可以接着往里看。"
+        ],
+        "verdict": "pass",
+        "observation": "从空缺月份的处理回收四组动作，结尾不增加无出处事实。"
+      }
+    ]
+  },
+  "label": "Fable 5.2到底能做什么？从四组真实测试里看细节",
+  "chapters": [
+    {
+      "id": "office",
+      "title": "录像变场景",
+      "question": "手机录像如何搭成办公室？",
+      "answer": "从手机记录搭成可移动机位的场景，尺寸仍需另核。",
+      "transition": "从真实空间的重建，转到同一模型在Blender任务中的迭代表现。",
+      "target_seconds": 56.82
+    },
+    {
+      "id": "scene-iteration",
+      "title": "初稿变细节",
+      "question": "怎样把初稿改出生活感？",
+      "answer": "同一模型改变档位、分工和要求，公开两版作品可查。",
+      "transition": "从场景细节转到另一组材质生成测试。",
+      "target_seconds": 49.052
+    },
+    {
+      "id": "materials",
+      "title": "材质怎么做",
+      "question": "每个工具接了哪一步？",
+      "answer": "作者保留了人工选择、工具分工和接缝失败修复记录。",
+      "transition": "从具体创作案例转向一张模型对比图及其证据边界。",
+      "target_seconds": 52.624
+    },
+    {
+      "id": "chart",
+      "title": "留住缺失值",
+      "question": "缺失和异常怎么分别处理？",
+      "answer": "首次输出保留四月空位并提示核对六月，展示具体处理动作。",
+      "transition": "把四组测试放在一起，回到它们共同呈现的能力边界。",
+      "target_seconds": 58.804
+    }
+  ]
+}

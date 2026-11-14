@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "output_sha256": "a474504c078f11ba132209301c33b62896479ccb45c9959f45322e44f899cd4c",
+  "output_local_path": "D:\\自动自媒体\\real-video-agent-runs\\fable52-real-tests-video-20261114\\deliverables\\Fable52-四组真实测试.mp4",
+  "duration_seconds": 217.3,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "shot_count": 57,
+  "independent_original_authors": 4,
+  "original_video_files": 3,
+  "source_interval_repeated_seconds": 0,
+  "video_seconds": 84.33333333333333,
+  "reviewed_still_seconds": 132.96666666666667,
+  "technical_qa_passed": true,
+  "visual_review": "current hash, all57shotmidpoints + detailedframes + independentreview",
+  "audio_inputs_unchanged": true,
+  "tempo_ratio": 1.0,
+  "direct_listening_performed": false,
+  "published": false,
+  "test_results": {
+    "passed": 999,
+    "skipped": 14,
+    "subtests_passed": 83
+  },
+  "known_limits": [
+    "Material source is 640x360; final is1080p and source resolution is labeled.",
+    "Frame sampling and two motion samples do not establish every-frame perfection.",
+    "Source input WAV approved by user; final mix has not received direct listening review."
+  ]
+}

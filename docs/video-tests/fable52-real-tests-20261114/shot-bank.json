@@ -1,0 +1,298 @@
+{
+  "assets": {
+    "office": "acquisition/office/attempt.json",
+    "scene": "acquisition/scene/attempt.json",
+    "material": "acquisition/material/attempt.json"
+  },
+  "scenes": [
+    {
+      "id": "office-phone-a",
+      "asset": "office",
+      "source_id": "office",
+      "start": 410,
+      "end": 416,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/412.jpg"
+      ],
+      "review_note": "实际手机室内移动录像，画面带作者小窗及3min标签。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-plan",
+      "asset": "office",
+      "source_id": "office",
+      "start": 416,
+      "end": 421,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/417.jpg"
+      ],
+      "review_note": "原视频平面布局与红色相机位置示意。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-photogrammetry",
+      "asset": "office",
+      "source_id": "office",
+      "start": 422,
+      "end": 429,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/425.jpg"
+      ],
+      "review_note": "原视频从手机录像恢复的摄影测量点云与相机位置。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-early-render",
+      "asset": "office",
+      "source_id": "office",
+      "start": 430,
+      "end": 434,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/431.jpg"
+      ],
+      "review_note": "Fable 办公室白模与镜头，不是飞机或GPT对比。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-nomeasures",
+      "asset": "office",
+      "source_id": "office",
+      "start": 434.5,
+      "end": 439,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/437.jpg"
+      ],
+      "review_note": "作者出镜解释，屏幕写CERO MEDIDAS。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-top",
+      "asset": "office",
+      "source_id": "office",
+      "start": 439.5,
+      "end": 446,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "acquisition/office/frame-440.jpg"
+      ],
+      "review_note": "办公室俯视布局，有家具与门窗。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-room",
+      "asset": "office",
+      "source_id": "office",
+      "start": 446,
+      "end": 448.9,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "acquisition/office/frame-446.jpg"
+      ],
+      "review_note": "办公室室内渲染，书架及桌面。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-count",
+      "asset": "office",
+      "source_id": "office",
+      "start": 448.9,
+      "end": 451.7,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "acquisition/office/frame-449.jpg"
+      ],
+      "review_note": "灰色空间白模，原片写294 OBJETOS。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-phone-b",
+      "asset": "office",
+      "source_id": "office",
+      "start": 451.8,
+      "end": 454,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "acquisition/office/frame-452.jpg"
+      ],
+      "review_note": "再次展示手机原始实拍，不是GPT场景。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-animation",
+      "asset": "office",
+      "source_id": "office",
+      "start": 467.7,
+      "end": 476.8,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "research/frames/office/470.jpg"
+      ],
+      "review_note": "Fable 标签后模型组合，机位进入室内后穿过窗户；排除456-467.7的Codex对比区间。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "office-orbit",
+      "asset": "office",
+      "source_id": "office",
+      "start": 477.4,
+      "end": 487,
+      "tags": [
+        "office"
+      ],
+      "frame_evidence": [
+        "acquisition/office/frame-482.jpg"
+      ],
+      "review_note": "Fable办公室高位环绕与墙体拆解；无对比模型标签。",
+      "credit": "Benjamín Cordero · 原始测试视频",
+      "source_sha256": "e6a8fdb8488e3e6bdfef6adc4126547edba61661e7d31af14734957bdb897dc8",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "scene-intro",
+      "asset": "scene",
+      "source_id": "scene",
+      "start": 170,
+      "end": 174,
+      "tags": [
+        "scene"
+      ],
+      "frame_evidence": [
+        "research/frames/scene/170.jpg"
+      ],
+      "review_note": "作者页面初稿静物图，尚未讲细节时作为改图对象。",
+      "credit": "Code Bear · Blender 原始操作",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "scene-v2-setup",
+      "asset": "scene",
+      "source_id": "scene",
+      "start": 295,
+      "end": 299.5,
+      "tags": [
+        "scene"
+      ],
+      "frame_evidence": [
+        "research/frames/scene/295.jpg"
+      ],
+      "review_note": "打开Blender第二版的整体场景。",
+      "credit": "Code Bear · Blender 原始操作",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "scene-v2-detail",
+      "asset": "scene",
+      "source_id": "scene",
+      "start": 300,
+      "end": 314,
+      "tags": [
+        "scene"
+      ],
+      "frame_evidence": [
+        "research/frames/scene/307.jpg"
+      ],
+      "review_note": "第二版台灯关节、书、眼镜、杯子，实际界面操作。",
+      "credit": "Code Bear · Blender 原始操作",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "scene-v2-top",
+      "asset": "scene",
+      "source_id": "scene",
+      "start": 315,
+      "end": 321,
+      "tags": [
+        "scene"
+      ],
+      "frame_evidence": [
+        "research/frames/scene/315.jpg"
+      ],
+      "review_note": "俯视第二版静物场景，能核对各个物体的空间关系。",
+      "credit": "Code Bear · Blender 原始操作",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "scene-v2-final",
+      "asset": "scene",
+      "source_id": "scene",
+      "start": 348,
+      "end": 355,
+      "tags": [
+        "scene"
+      ],
+      "frame_evidence": [
+        "research/frames/scene/350.jpg"
+      ],
+      "review_note": "第二版正面场景与蒸汽效果，用于结尾回收可见细节。",
+      "credit": "Code Bear · Blender 原始操作",
+      "source_sha256": "ec02650957d676b4b35179c4e139590074bc666a3dc6d4c368a0a670a5190064",
+      "footage_label": "作者测试 · 未独立复现"
+    },
+    {
+      "id": "material-results",
+      "asset": "material",
+      "source_id": "material",
+      "start": 0,
+      "end": 19.066667,
+      "tags": [
+        "material"
+      ],
+      "frame_evidence": [
+        "acquisition/material/contact-sheet-2s.jpg"
+      ],
+      "review_note": "实际查看0/2/4/.../18秒联系表。0-1.8全景、1.8-3.7熔岩、3.7-7.2龙鳞、7.2-10.4蜂蜜、10.4-14巧克力、14-17.2科幻、17.2-19.06五球。只证明成品，不证明修复过程。",
+      "credit": "u/Delicious-Shower8401 · 作者材质成品",
+      "source_sha256": "f59ea26415fb13366ca1c99e32ca9d449353e9fdb2a76570110e59afe6684f58",
+      "footage_label": "作者测试 · 未独立复现"
+    }
+  ]
+}

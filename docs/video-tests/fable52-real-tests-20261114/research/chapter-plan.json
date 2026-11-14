@@ -1,0 +1,69 @@
+{
+  "chapters": [
+    {
+      "id": "office",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "录像变场景",
+      "question": "手机录像如何搭成办公室？",
+      "answer": "从手机记录搭成可移动机位的场景，尺寸仍需另核。",
+      "transition": "从真实空间的重建，转到同一模型在Blender任务中的迭代表现。",
+      "target_seconds": 56.82,
+      "start_seconds": 0.0,
+      "end_seconds": 56.82
+    },
+    {
+      "id": "scene-iteration",
+      "beat_indices": [
+        4,
+        5,
+        6
+      ],
+      "title": "初稿变细节",
+      "question": "怎样把初稿改出生活感？",
+      "answer": "同一模型改变档位、分工和要求，公开两版作品可查。",
+      "transition": "从场景细节转到另一组材质生成测试。",
+      "target_seconds": 49.052,
+      "start_seconds": 56.82,
+      "end_seconds": 105.872
+    },
+    {
+      "id": "materials",
+      "beat_indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "title": "材质怎么做",
+      "question": "每个工具接了哪一步？",
+      "answer": "作者保留了人工选择、工具分工和接缝失败修复记录。",
+      "transition": "从具体创作案例转向一张模型对比图及其证据边界。",
+      "target_seconds": 52.624,
+      "start_seconds": 105.872,
+      "end_seconds": 158.496
+    },
+    {
+      "id": "chart",
+      "beat_indices": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "title": "留住缺失值",
+      "question": "缺失和异常怎么分别处理？",
+      "answer": "首次输出保留四月空位并提示核对六月，展示具体处理动作。",
+      "transition": "把四组测试放在一起，回到它们共同呈现的能力边界。",
+      "target_seconds": 58.804,
+      "start_seconds": 158.496,
+      "end_seconds": 217.3
+    }
+  ],
+  "duration_seconds": 217.3,
+  "audio_unchanged": true
+}

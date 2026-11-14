@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "id": "office",
+      "url": "https://bencorde.com/blog/fable-5-2-blender-modelado-3d/",
+      "author": "Benjamín Cordero",
+      "title": "Fable 5.2 con Blender: un avión, mi oficina y un reloj en 3D",
+      "kind": "creator_test",
+      "summary": "作者文章记录：约三分钟办公室录像生成含294个物体的可浏览场景与镜头预演；比例依门等参照估计，未由本项目复跑。",
+      "test_conditions": "作者提供约三分钟办公室视频；未提供实测尺寸；结果和制作过程均按作者报告，不代表测绘精度。",
+      "video_url": "https://www.youtube.com/watch?v=9FsSmJXKS_A",
+      "retrieved_at": "2026-11-14",
+      "original_page_read": true,
+      "tool_reference": "Reviewed source map plus verified copied acquisition record",
+      "scope": "Author report; office only; inferred dimensions; not rerun by host",
+      "asset_record": "acquisition/office/attempt.json"
+    },
+    {
+      "id": "scene",
+      "url": "https://github.com/realcodebear/blender-fable-5.2",
+      "author": "Code Bear",
+      "title": "Blender Effort Test: medium vs max effort",
+      "kind": "creator_test",
+      "summary": "Code Bear公开同一模型两轮Blender案例及工程文件；v1与v2均为作者报告，未由本项目复跑。",
+      "test_conditions": "v1为单会话中档；v2为三个Agent、最高档并加入针对初稿的反馈；多变量同时改变，非单变量对照。",
+      "video_url": "https://www.youtube.com/watch?v=Pzni9r49_hY",
+      "retrieved_at": "2026-11-14",
+      "original_page_read": true,
+      "tool_reference": "Reviewed GitHub source and verified copied creator video record",
+      "scope": "Same-model v1/v2 workflow; public project files; not rerun",
+      "asset_record": "acquisition/scene/attempt.json"
+    },
+    {
+      "id": "scene_detail",
+      "url": "https://realcodebear.github.io/blender-fable-5.2/",
+      "author": "Code Bear",
+      "title": "Blender Fable 5.2公开项目网页",
+      "kind": "primary",
+      "summary": "作者公开页面列出两版静物渲染图、提示与工程材料；对比差异可描述为本地已审图观察，不能由静帧推断动画或工程可编辑性。",
+      "test_conditions": "页面比较含档位、Agent拆分和反馈等多个变化；没有完整会话日志，不能做单因素归因。",
+      "video_url": null,
+      "retrieved_at": "2026-11-14",
+      "original_page_read": true,
+      "tool_reference": "Reviewed live original page; original v1/v2 image files and hashes are bound separately by the host",
+      "scope": "Multiple variables including effort, agents and feedback; still-life images v1/v2 actually viewed in prior text revision",
+      "repository_url": "https://github.com/realcodebear/blender-fable-5.2"
+    },
+    {
+      "id": "material",
+      "url": "https://www.reddit.com/r/TopologyAI/comments/1xu2m3j/from_prompt_to_seamless_ai_pbr_material_in_under/",
+      "author": "u/Delicious-Shower8401",
+      "title": "From Prompt to Seamless AI PBR Material in Under 6 Minutes for $0.79. Fable 5.2 Cooked 3D",
+      "kind": "community",
+      "summary": "社区作者自报材质生成流程；文本记有13张候选选5张、外部图像模型及人工挑选，并报告了接缝边缘问题；未由本项目复跑。",
+      "test_conditions": "作者称Nano Banana生成颜色/高度图，代码处理并在Blender渲染；原帖价格与标题口径冲突且未覆盖Agent成本，不采用价格结论。",
+      "video_url": "https://packaged-media.redd.it/qh8rts6vs31i1/pb/m2-res_360p.mp4?m=DASHPlaylist.mpd&var=sgpssan&v=1&e=1794672000&s=49dfd508453df8a6349ef5edb71bc49dc8b16cbc",
+      "retrieved_at": "2026-11-14",
+      "original_page_read": true,
+      "tool_reference": "Reviewed original Reddit post and verified copied short clip record",
+      "scope": "Author process report; external image model and human selection retained; no cost claims; not rerun",
+      "asset_record": "acquisition/material/attempt.json",
+      "stance": "positive_with_limits"
+    },
+    {
+      "id": "chart",
+      "url": "https://theaishortcuts.substack.com/p/i-tested-the-new-fable-52-against",
+      "author": "Ardit Sulce",
+      "title": "I tested the new Fable 5.2 against other models (对比测试图表文章)",
+      "kind": "creator_test",
+      "summary": "Sulce记录一次模型首轮输出对比；原文注明四月缺失，六月151000疑似应为15100，作者保留空位并说明展示选择；不是总体排名。",
+      "test_conditions": "新聊天、保留首次结果；单篇文章的特定图表测试。六月更正仅是作者对15100的可能解释，并非本项目核实后的数字。",
+      "video_url": null,
+      "retrieved_at": "2026-11-14",
+      "original_page_read": true,
+      "tool_reference": "Reviewed original article; original chart image to be bound separately",
+      "scope": "First-output chart case; missing April and possible June typo, not automatic correction or overall ranking"
+    }
+  ]
+}
