@@ -1,0 +1,15 @@
+{
+  "topic": "AI时代，剪辑师前景在哪里？",
+  "mode": "script_only",
+  "status": "draft_for_user_review",
+  "research_date": "2026-11-14",
+  "audience": "正在从业或准备入行的中文剪辑师；编辑假设，未取得账号后台数据",
+  "main_question": "当一部分剪辑操作可以自动完成，剪辑师接下来该练什么、凭什么获得工作？",
+  "worker": "/root/editor_career_writer",
+  "reviewer": "/root",
+  "workflow": "docs/spoken-editorial-workflow.md",
+  "persona_basis": "既有知识库与B站资料记录：职业剪辑、略懂python、AIGC深度探索；不编造经历",
+  "duration_target_seconds": null,
+  "constraints": ["不配音", "不生成视频", "不下载素材", "不启用付费服务", "不公开发布", "不把自报案例写成就业统计", "不把模型的自评当成观众认可"],
+  "delivery": ["draft-v1.md", "script.md", "research/audience-questions.md", "research/fact-check.md", "research/editorial-review.md"]
+}

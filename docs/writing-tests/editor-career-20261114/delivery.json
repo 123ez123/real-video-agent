@@ -1,0 +1,12 @@
+{
+  "status": "for_user_review",
+  "script_sha256": "31450e0f33f34baf5735fe05811954b7b88d9516b437fbff2e6f169ef3dea5b9",
+  "writer": "/root/editor_career_writer",
+  "editor": "/root",
+  "facts_checked_against_read_sources": true,
+  "community_claims_independently_verified": false,
+  "subjective_listening_verified": false,
+  "audience_validation": false,
+  "tts_calls": 0,
+  "video_rendered": false
+}
