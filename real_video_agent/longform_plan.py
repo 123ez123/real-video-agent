@@ -115,7 +115,7 @@ def chapter_timeline(brief, timing, config=None):
         groups[chapter_for_beat[window['clause']]].append(window)
     targets = [_positive(ch.get('target_seconds'), f'Chapter {ch.get("id")} target_seconds') for ch in chapters]
     target = _positive(config.get('target_duration_seconds'), 'Target duration') if config and 'target_duration_seconds' in config else sum(targets)
-    actual = timing.get('total_duration_seconds')
+    actual = timing.get('total_duration_seconds', timing.get('retiming', {}).get('total_duration_seconds'))
     actual = _positive(actual, 'Measured total duration')
     if not .90 * target <= actual <= 1.05 * target:
         raise ValueError('Measured film duration must be within 90..105% of chapter target')

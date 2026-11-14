@@ -9,7 +9,7 @@ import math
 
 EPSILON=1e-6
 ORIGINAL_MODES={'original','immersive','quote','silent_demo'}
-TIMING_KEYS={'weight','duration','source_start','start','end','start_frame','end_frame',
+TIMING_KEYS={'weight','duration','duration_frames','source_start','start','end','start_frame','end_frame',
              'coalesced_input_segments'}
 GRAPHIC_KEYS=('brand','label','theme','phase','headline','headline_accent','credit','footage_label',
               'quote','community_capture','metrics','comparison_layout','comparison_panels',
@@ -29,6 +29,10 @@ def _durations(section):
         first=section['start_frame'];last=section['end_frame']
         if any(isinstance(x,bool) or not isinstance(x,int) for x in (first,last)) or first<0 or last<=first:
             raise ValueError('Section needs positive integer frame boundaries')
+        if any('duration_frames' in s for s in shots):
+            if any(isinstance(s.get('duration_frames'),bool) or not isinstance(s.get('duration_frames'),int) or s['duration_frames']<=0 for s in shots) or sum(s['duration_frames'] for s in shots)!=last-first:
+                raise ValueError('Explicit shot frame durations must exactly cover the section')
+            return [s['duration_frames']/30 for s in shots]
         weights=[_number(s.get('weight',1),'Shot weight') for s in shots]
         if any(w<=0 for w in weights):raise ValueError('Shot weights must be positive')
         total=sum(weights);acc=0;begin=first;result=[]
@@ -82,6 +86,8 @@ def coalesce_continuous_shots(sections):
             if merged and _mergeable(merged[-1],shot,lengths[-1],duration,section):
                 previous=merged[-1]
                 previous['weight']=previous.get('weight',1)+shot.get('weight',1)
+                if 'duration_frames' in previous and 'duration_frames' in shot:
+                    previous['duration_frames']+=shot['duration_frames']
                 previous['duration']=lengths[-1]+duration
                 previous['coalesced_input_segments']=previous.get('coalesced_input_segments',1)+shot.get('coalesced_input_segments',1)
                 lengths[-1]+=duration

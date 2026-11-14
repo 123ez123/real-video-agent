@@ -86,7 +86,12 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
     if card:text(d,(1380,40),shot.get('label','真实素材 / 来源核验'),20,MUTED)
     if not card:
         if headline_layer:draw_headline(d,shot)
-        if not (shot.get('community_capture') and shot.get('evidence_design')=='clear'):
+        if shot['kind']=='reviewed_still':
+            from .reviewed_visuals import reviewed_still_label
+            visual=shot['reviewed_visual']
+            d.rounded_rectangle((55,884,1020,938),radius=9,fill=(16,17,19,220))
+            text(d,(72,899),reviewed_still_label(visual),23,WHITE)
+        elif not (shot.get('community_capture') and shot.get('evidence_design')=='clear'):
             if shot['kind']=='video':
                 right=min(1850,round(font(23).getlength(shot['credit']))+88)
                 d.rounded_rectangle((60,894,right,938),radius=7,fill=(16,17,19,225))
@@ -197,7 +202,7 @@ def graphic(shot,index,total,path, *, screenshot_layer=True, headline_layer=True
 def draw_headline(draw,shot):
     palette=THEMES[shot.get('theme','electric_lime')]
     headline=shot.get('headline','')
-    if headline and shot.get('kind')=='video':
+    if headline and shot.get('kind') in ('video','reviewed_still'):
         # A shallow full-width gradient cannot protect text over white app UIs.
         # Bound the plate to the headline so the main footage stays visible.
         right=min(1850,round(font(46,True).getlength(headline))+88)
@@ -339,6 +344,10 @@ def assign_motion_groups(shots):
             if c.get('sha256') and c['sha256']!=actual:raise ValueError('Screenshot changed after review')
             c['sha256']=actual
             key=(actual,tuple(c.get('crop') or ()),shot['kind'])
+        elif shot.get('kind')=='reviewed_still':
+            from .reviewed_visuals import actual_crop_bounds, validate_reviewed_still
+            visual=validate_reviewed_still(shot)
+            key=(visual['sha256'],actual_crop_bounds(visual['path'],visual.get('crop')),shot['kind'])
         else:key=('single',i)
         contiguous=bool(i and shots[i-1]['end_frame']==shot['start_frame'])
         if key!=last_key or not contiguous:groups.append([])
@@ -444,6 +453,8 @@ def validate_ranges(shots,assets):
             if max(start,a)<min(end,b)-.001:raise ValueError('Repeated source interval rejected; acquire or rewrite instead')
         intervals.setdefault(asset['sha256'],[]).append((start,end))
     if sum(s['duration'] for s in shots if s['kind']=='document')>14:raise ValueError('Too much document-only screen time')
+    from .reviewed_visuals import validate_reviewed_sequence
+    validate_reviewed_sequence(shots)
     return intervals
 
 
@@ -518,10 +529,18 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
         index=section['clause'];start=section.get('start_frame',round(bounds[index]*30))/30;end=section.get('end_frame',round(bounds[index+1]*30))/30
         parts=section['shots'];weights=sum(s.get('weight',1) for s in parts)
         first_frame=round(start*30);last_frame=round(end*30);acc=0
+        explicit=any('duration_frames' in s for s in parts)
+        if explicit and (any(not isinstance(s.get('duration_frames'),int) or s['duration_frames']<=0 for s in parts) or
+                         sum(s.get('duration_frames',0) for s in parts)!=last_frame-first_frame):
+            raise ValueError('Explicit shot durations must be positive integer frames exactly covering their narrated clause')
+        explicit_begin=first_frame
         for n,shot in enumerate(parts):
-            acc+=shot.get('weight',1)
-            stop=last_frame if n==len(parts)-1 else round(first_frame+(last_frame-first_frame)*acc/weights)
-            begin=round(start*30) if n==0 else shots[-1]['end_frame']
+            if explicit:
+                begin=explicit_begin;stop=begin+shot['duration_frames'];explicit_begin=stop
+            else:
+                acc+=shot.get('weight',1)
+                stop=last_frame if n==len(parts)-1 else round(first_frame+(last_frame-first_frame)*acc/weights)
+                begin=round(start*30) if n==0 else shots[-1]['end_frame']
             shots.append({**plan.get('style',{}),**shot,'clause':index,'start_frame':begin,'end_frame':stop,'start':begin/30,'end':stop/30,'duration':(stop-begin)/30,
                           'motion_group_frames':last_frame-first_frame,'motion_offset_frames':begin-first_frame})
     if shots[0]['start_frame']!=0 or shots[-1]['end_frame']!=total_frames or any(s['end_frame']!=shots[i+1]['start_frame'] for i,s in enumerate(shots[:-1])):
@@ -536,7 +555,9 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     out=project/'rendered';out.mkdir(exist_ok=True)
     from .storage_budget import render_storage_check
     write_json(out/'storage-preflight.json',render_storage_check(project,duration))
-    write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
+    write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},
+        'reviewed_stills':[s['reviewed_visual'] for s in shots if s['kind']=='reviewed_still'],
+        'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
     if plan.get('chapters'):write_json(out/'chapters.json',{'chapters':plan['chapters']})
     for i,shot in enumerate(shots):
         if shot['kind']=='chapter_title':
@@ -568,6 +589,27 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
                       '-map','[out]','-frames:v',frames]
         elif shot['kind']=='card':
             args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',overlay,'-vf',still_motion_filter(frames),'-frames:v',frames]
+        elif shot['kind']=='reviewed_still':
+            from .reviewed_visuals import actual_crop_bounds, validate_reviewed_still
+            visual=validate_reviewed_still(shot)
+            left,top,right,bottom=actual_crop_bounds(visual['path'],visual.get('crop'))
+            crop_filter=f'crop={right-left}:{bottom-top}:{left}:{top},' if visual.get('crop') else ''
+            if visual.get('presentation')=='full_bleed':
+                motion=(f'scale=1920:1080:force_original_aspect_ratio=increase:force_divisible_by=2,crop=1920:1080,'+
+                        still_motion_filter(shot['motion_group_frames'],offset_frames=shot['motion_offset_frames'],size=(1920,1080)))
+                image_position=''
+            else:
+                has_headline=bool(shot.get('headline'))
+                plane_y=230 if has_headline else 120
+                plane_height=620 if has_headline else 730
+                motion=(f"scale=1760:{plane_height}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
+                        f"pad=1760:{plane_height}:(ow-iw)/2:(oh-ih)/2:color=0x101719,"
+                        +still_motion_filter(shot['motion_group_frames'],offset_frames=shot['motion_offset_frames'],size=(1760,plane_height)))
+                image_position=f',pad=1920:1080:80:{plane_y}:color=0x101719'
+            args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',visual['path'],
+                  '-loop','1','-framerate','30','-i',overlay,
+                  '-filter_complex',f'[0:v]{crop_filter}{motion}{image_position}[still];[still][1:v]overlay=0:0:shortest=1,format=yuv420p[out]',
+                  '-map','[out]','-frames:v',frames]
         else:
             args=['ffmpeg','-v','error','-y','-ss',shot['source_start'],'-i',assets[shot['asset']]['file'],'-loop','1','-framerate','30','-i',overlay,
                   '-loop','1','-framerate','30','-i',title_path,
@@ -613,7 +655,9 @@ def audit(project):
             '1080p':(v['width'],v['height'])==(1920,1080),'no_source_interval_reuse':True,
             'captions_in_bounds':all(0<=c['start']<c['end']<=duration for c in captions),
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
-            'audio_level':mean>-30 and peak<-.1,'multiple_source_assets':len(intervals)>=3}
+            'audio_level':mean>-30 and peak<-.1,
+            'multiple_source_assets':len({a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}|
+                {s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still'})>=3}
     from .chapter_motion import title_audio_checks
     checks.update(title_audio_checks(project,timing,captions,shots))
     sound_report=out/'source-audio.json'
@@ -633,7 +677,10 @@ def audit(project):
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
             'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'silent_demo_seconds':sum(s['duration'] for s in shots if s.get('mode')=='silent_demo'),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
             'chapter_title_seconds':sum(s['duration'] for s in shots if s['kind']=='chapter_title'),
-            'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
+            'unique_source_files':len(set(intervals)|{s['reviewed_visual']['sha256'] for s in shots if s['kind']=='reviewed_still'}),
+            'unique_referenced_source_identities':len({a.get('page_url') or a.get('sha256') for a in assets.values() if a.get('sha256') in intervals}|{s['reviewed_visual']['page_url'] for s in shots if s['kind']=='reviewed_still'}),
+            'reviewed_still_seconds':sum(s['duration'] for s in shots if s['kind']=='reviewed_still'),
+            'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,
             'limits':['Active agent researches, writes and visually annotates; no standalone arbitrary-topic reasoning service','Source interval reuse only; not semantic duplicate detection','TTS-provided word timing, not independent forced alignment','Assess independence by original author; file count is not independent evidence count','No direct listening interface; audio checks are technical only']}

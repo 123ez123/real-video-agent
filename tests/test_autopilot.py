@@ -18,6 +18,8 @@ def test_evidence_first_budget_uses_voice_duration_after_initial_research(tmp_pa
     (tmp_path/'voice').mkdir()
     write_json(tmp_path/'voice/timing.json',dict(total_duration_seconds=450,chapter_title_seconds=9))
     assert flow.inventory_requirement(tmp_path,config)==pytest.approx(441*1.2)
+    write_json(tmp_path/'voice/timing.json',dict(retiming=dict(total_duration_seconds=217.3)))
+    assert flow.inventory_requirement(tmp_path,dict(acquisition_strategy='evidence_first'))==pytest.approx(217.3*1.2)
     assert flow.inventory_requirement(tmp_path,dict(target_duration_seconds=480))==576
 
 
@@ -40,6 +42,17 @@ def test_pending_job_is_stable_and_submission_hashes_artifacts(tmp_path):
     saved=flow.read(tmp_path/'flow/jobs/000-result.json')
     assert saved['artifact_sha256']['evidence.txt']==digest(tmp_path/'evidence.txt')
     with pytest.raises(ValueError,match='Stale'):flow.submit(tmp_path,saved)
+
+
+def test_promoted_audio_visual_inspection_skips_compile(tmp_path):
+    begin(tmp_path)
+    config=flow.read(tmp_path/'episode.json');config['audio_promoted']=True
+    write_json(tmp_path/'episode.json',config)
+    s=stage(tmp_path,'match')
+    job=flow.request(tmp_path,s,'inspect',{'assets':[]})['pending']
+    result_value=result(tmp_path,job)
+    state=flow.submit(tmp_path,result_value)
+    assert state['stage']=='match'
 
 
 def test_artifacts_cannot_escape_project(tmp_path):

@@ -11,7 +11,7 @@ def finite(value,name):
 
 
 def section_windows(timing):
-    duration=finite(timing.get('total_duration_seconds',60),'Editorial duration')
+    duration=finite(timing.get('total_duration_seconds',timing.get('retiming',{}).get('total_duration_seconds',60)),'Editorial duration')
     if not 5<=duration<=480:
         raise ValueError('Editorial duration must be 5..480 seconds')
     clauses=timing['clauses'];sections=[];pauses={}
@@ -131,5 +131,6 @@ def original_shots(brief,bank,records,timing,*,root=None):
         shots.append({**window,'shots':[shot]})
     # Complete quotation identity/range checks happen before expensive rendering.
     from .source_audio import original_windows
-    original_windows([dict(s['shots'][0],start_frame=s['start_frame']) for s in shots],records,timing.get('total_duration_seconds',60))
+    original_windows([dict(s['shots'][0],start_frame=s['start_frame']) for s in shots],records,
+                     timing.get('total_duration_seconds',timing.get('retiming',{}).get('total_duration_seconds',60)))
     return shots,used

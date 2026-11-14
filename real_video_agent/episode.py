@@ -286,8 +286,79 @@ def match(project):
         write_json(root/'research/chapter-timeline.json',chapter_report)
     originals,used=original_shots(brief,bank,records,timing,root=root)
     sections=[];gaps=[];last_asset=None;matches=[];document_seconds=0;scene_last_clause={}
+    scenes_by_id={scene['id']:scene for scene in bank['scenes']}
     for i,beat in enumerate(brief['beats']):
         total=(narration[i]['end_frame']-narration[i]['start_frame'])/30
+        if 'reviewed_visual_sequence' in beat:
+            sequence=beat['reviewed_visual_sequence']
+            total_frames=narration[i]['end_frame']-narration[i]['start_frame']
+            if not isinstance(sequence,list) or not sequence or any(not isinstance(x,dict) for x in sequence):
+                raise ValueError('Reviewed visual sequence must be a nonempty list of reviewed shot records')
+            if any(not isinstance(x.get('duration_frames'),int) or x['duration_frames']<=0 for x in sequence) or sum(x['duration_frames'] for x in sequence)!=total_frames:
+                raise ValueError('Reviewed visual sequence frame durations must exactly cover the narrated beat')
+            parts=[];sequence_cursor=narration[i]['start_frame']
+            for item in sequence:
+                kind=item.get('kind')
+                matched_start=sequence_cursor
+                sequence_cursor+=item['duration_frames']
+                common=dict(duration_frames=item['duration_frames'],phase=item.get('phase',beat['phase']),
+                            headline=item.get('headline',beat.get('headline','')),weight=item['duration_frames'])
+                if kind=='video':
+                    scene=scenes_by_id.get(item.get('scene_id'))
+                    if not scene or not scene.get('review_note') or not scene.get('frame_evidence'):
+                        raise ValueError('Reviewed video sequence item must identify a visually reviewed shot-bank scene')
+                    if scene['source_id'] not in beat['source_ids'] or (beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']):
+                        raise ValueError('Reviewed video sequence scene is outside the beat source bindings')
+                    if scene.get('source_sha256')!=records[scene['asset']]['sha256']:
+                        raise ValueError('Reviewed video sequence scene has stale source evidence')
+                    start=item.get('source_start',scene['start']);seconds=item['duration_frames']/30
+                    if not isinstance(start,(int,float)) or start<scene['start'] or start+seconds>scene['end'] or start+seconds>records[scene['asset']]['duration_seconds']:
+                        raise ValueError('Reviewed video sequence interval is outside its reviewed scene')
+                    sha=records[scene['asset']]['sha256']
+                    if any(max(start,a)<min(start+seconds,b)-.001 for a,b in used.get(sha,[])):
+                        raise ValueError('Reviewed video sequence repeats a reserved source interval')
+                    used.setdefault(sha,[]).append((start,start+seconds))
+                    parts.append(dict(kind='video',asset=scene['asset'],source_start=round(start,6),review_note=scene['review_note'],
+                                      credit=scene['credit'],scene_id=scene['id'],footage_label=item.get('footage_label',scene.get('footage_label','')),
+                                      source_crop=scene.get('source_crop'),source_crop_reviewed=scene.get('source_crop_reviewed',False),
+                                      background_style=scene.get('background_style'),**common))
+                    matches.append({'clause':i,'kind':'video','scene_id':scene['id'],'asset':scene['asset'],
+                        'source_sha256':sha,'source_start':round(start,6),'duration':seconds,
+                        'duration_frames':item['duration_frames'],'render_start_frame':matched_start,
+                        'matching_method':'host-authored reviewed_visual_sequence referencing shot-bank scene',
+                        'review_note':scene['review_note'],'source_crop':scene.get('source_crop'),
+                        'source_crop_reviewed':scene.get('source_crop_reviewed',False),
+                        'background_style':scene.get('background_style')})
+                elif kind=='reviewed_still':
+                    from .reviewed_visuals import reviewed_text_sha256, validate_reviewed_still
+                    visual=dict(item.get('reviewed_visual',{}))
+                    visual['path']=str((root/visual.get('path','')).resolve())
+                    if visual.get('capture_context',{}).get('path'):
+                        visual['capture_context']['path']=str((root/visual['capture_context']['path']).resolve())
+                    if visual.get('host_review_binding',{}).get('reviewed_text_sha256')!=reviewed_text_sha256(beat['text']):
+                        raise ValueError('Reviewed still binding does not match the exact narrated beat text')
+                    allowed_source_ids=set(beat.get('source_ids',[]))|set(beat.get('visual_source_ids',[]))
+                    allowed_page_urls={evidence[sid]['url'] for sid in allowed_source_ids if sid in evidence}
+                    if visual.get('page_url') not in allowed_page_urls:
+                        raise ValueError('Reviewed still page URL is not bound to a beat evidence or authorized visual source')
+                    still_shot=dict(kind='reviewed_still',reviewed_visual=visual,duration=item['duration_frames']/30,
+                                    credit='',footage_label=item.get('footage_label',''),**common)
+                    validate_reviewed_still(still_shot)
+                    parts.append(still_shot)
+                    source_id=next((sid for sid in [*beat.get('source_ids',[]),*beat.get('visual_source_ids',[])]
+                                    if sid in evidence and evidence[sid]['url']==visual['page_url']),None)
+                    from .reviewed_visuals import actual_crop_bounds
+                    matches.append({'clause':i,'kind':'reviewed_still','source_id':source_id,
+                        'source_url':visual['page_url'],'source_sha256':visual['sha256'],
+                        'duration':item['duration_frames']/30,'duration_frames':item['duration_frames'],
+                        'render_start_frame':matched_start,'matching_method':'host-authored reviewed_visual_sequence',
+                        'evidence_type':visual['evidence_type'],'crop_normalized':visual.get('crop'),
+                        'crop_pixel_bounds':actual_crop_bounds(visual['path'],visual.get('crop')),
+                        'purpose':visual['purpose'],'host_review_id':visual['host_review_binding']['review_id']})
+                else:
+                    raise ValueError('Reviewed visual sequence kind must be video or reviewed_still')
+            sections.append({'clause':i,'shots':parts})
+            continue
         if beat.get('visual_mode')=='source_document':
             from .community_evidence import validate_capture
             sid=beat.get('community_source_id');source=evidence.get(sid,{})
@@ -417,7 +488,7 @@ def match(project):
     if continuity:
         from .shot_rhythm import coalesce_continuous_shots
         sections=coalesce_continuous_shots(sections)
-    plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
+    plan={'duration_seconds':timing.get('total_duration_seconds',timing.get('retiming',{}).get('total_duration_seconds',60)),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
     if chapter_report:
         plan['chapters']=chapter_report['chapters']
         title_by_chapter={t['chapter_id']:t for t in timing.get('chapter_title_windows',[])}
@@ -429,7 +500,8 @@ def match(project):
                     title=title_by_chapter[chapter_id]
                     shot['phase']=f'{title["number"]:02} / {title["title"]}'
     plan['style']['evidence_design']=config.get('evidence_design','legacy')
-    write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, ordered reviewed-scene preferences, hash/range exclusion','automatic':True,
+    write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'automatic semantic scene matching for ordinary beats plus host-authored reviewed_visual_sequence items; source hashes/ranges and still crops validated','automatic':True,
+        'explicit_reviewed_sequence_matches':sum(m.get('matching_method')=='host-authored reviewed_visual_sequence referencing shot-bank scene' or m.get('matching_method')=='host-authored reviewed_visual_sequence' for m in matches),
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),
         'continuity_note':'Contiguous source ranges and unchanged graphics may share one render job; this is not a measured improvement in visual quality' if continuity else 'Legacy diversity preference; no coalescing'})
     return {'shots':sum(len(s['shots']) for s in sections),'matches':len(matches),'gaps':0}

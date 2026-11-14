@@ -4,6 +4,7 @@ import asyncio
 import json
 import math
 from pathlib import Path
+import shutil
 import subprocess
 import wave
 
@@ -16,6 +17,7 @@ from .fish_voice import voice_options
 from .minute_voice import prepare, resolve_prosody, resolve_timing
 from .narrative_quality import validate_narrative_quality
 from .voice_selection import selected_voice_config
+from .editorial_gates import audio_packet, AUDIO_INPUTS
 
 REVIEW_FILES = ('research/audience-questions.md', 'research/fact-check.md',
                 'research/editorial-review.md')
@@ -149,16 +151,84 @@ async def generate(project, *, allow_free_online=False):
     return report
 
 
+def promote(source, project, *, user_acceptance, as_of_date=None, max_duration_seconds=None):
+    """Fork approved speech into footage research without changing any speech bytes."""
+    from . import autopilot
+    if not isinstance(user_acceptance,str) or not user_acceptance.strip():
+        raise ValueError('Promotion requires the user acceptance text')
+    source=Path(source).resolve(); root=Path(project).resolve()
+    if not source.is_dir(): raise ValueError('Audio source project does not exist')
+    if source==root or source.is_relative_to(root) or root.is_relative_to(source):
+        raise ValueError('Audio and video projects must not be nested')
+    _new_destination(root,allow_empty=True)
+    config=read(source/'episode.json')
+    if config.get('schema')!='reviewed-audio/v1' or config.get('scope')!='audio_only':
+        raise ValueError('Promotion requires a reviewed audio project')
+    packet=audio_packet(source)
+    script,brief,evidence=(read(source/name) for name in ('script.json','brief.json','research/evidence.json'))
+    timing=read(source/'voice/timing.json'); beats=brief.get('beats'); clauses=script.get('clauses')
+    if (not isinstance(evidence,dict) or not evidence or not isinstance(beats,list) or not isinstance(clauses,list)
+        or len(beats)!=len(clauses) or len(clauses)!=len(timing.get('clauses',[]))
+        or [b.get('text') for b in beats]!=clauses or [c.get('text') for c in timing['clauses']]!=clauses):
+        raise ValueError('Brief, script and measured audio clauses must match exactly')
+    duration=timing.get('retiming',{}).get('total_duration_seconds')
+    if not isinstance(duration,(int,float)) or not math.isfinite(duration) or duration<=0:
+        raise ValueError('Measured audio duration is missing')
+    cap=max_duration_seconds if max_duration_seconds is not None else max(240,math.ceil(duration))
+    if isinstance(cap,bool) or not isinstance(cap,(int,float)) or not math.isfinite(cap) or cap<duration or cap>480:
+        raise ValueError('Video duration cap must contain unchanged narration and be at most 480 seconds')
+    day=_date(as_of_date or config.get('as_of_date'))
+    for rel in (*AUDIO_INPUTS,'voice/narration-raw.wav'):
+        if rel.endswith('raw.wav') and not (source/rel).exists(): continue
+        if not (source/rel).is_file(): raise ValueError(f'Missing audio promotion input: {rel}')
+    root.mkdir(parents=True,exist_ok=True)
+    for name in ('script.json','voice/timing.json','voice/narration.wav','voice/narration-raw.wav','brief.json','research/evidence.json'):
+        src=source/name
+        if src.exists():
+            dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
+    promoted=dict(brief)
+    promoted.setdefault('label',promoted.get('title','视频章节'))
+    for beat in promoted['beats']:
+        beat.setdefault('tags',list(beat.get('source_ids',[])))
+        beat.setdefault('headline','');beat.setdefault('phase','证据')
+    write_json(root/'brief.json',promoted)
+    ids=list(dict.fromkeys(sid for beat in beats for sid in beat.get('source_ids',[])))
+    write_json(root/'research/audio-source-map.json',evidence)
+    video_config=dict(keywords=config.get('keywords',brief.get('title','')),duration=duration,
+        target_duration_seconds=duration,
+        max_duration_seconds=cap,max_shot_seconds=2.2,max_card_seconds=2.4,max_source_seconds=24,
+        timing_mode='natural',continuity_edit=True,evidence_design='clear',acquisition_strategy='evidence_first',
+        require_audio_review=True,audio_promoted=True,require_narrative_review=False,
+        require_continuity_review=False,published=False,free_online=False,as_of_date=day)
+    write_json(root/'episode.json',video_config)
+    write_json(root/'research/promotion.json',dict(schema='approved-audio-video-promotion/v1',
+        source_project=str(source),audio_packet_sha256=packet['sha256'],audio_input_sha256=packet['inputs'],
+        measured_duration_seconds=duration,source_ids=ids,speech_immutable=True,tts_skipped=True))
+    write_json(root/'research/audio-review.json',dict(sha256=packet['sha256'],reviewer='user',verdict='pass',
+        issues=[],listening_method='user_acceptance',user_acceptance=True,
+        approval_note=user_acceptance.strip(),approval_scope='Use the bound narration for video promotion'))
+    state=dict(schema='keyword-to-film/v1',stage='research',pending=None,history=[],rounds={},max_rounds=5,
+        free_online=False,status='running',keywords=video_config['keywords'],as_of_date=day,
+        host_contract='Enrich approved narration sources and add visual evidence; do not rewrite or synthesize narration')
+    (root/'flow/jobs').mkdir(parents=True,exist_ok=True)
+    autopilot.save(root,state,'promoted_from_approved_audio',source=str(source),audio_packet_sha256=packet['sha256'])
+    return autopilot.advance(root)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['start','reviewed','check','generate'])
-    p.add_argument('project'); p.add_argument('--keywords'); p.add_argument('--as-of-date')
+    p.add_argument('action',choices=['start','reviewed','check','generate','promote'])
+    p.add_argument('project'); p.add_argument('destination',nargs='?'); p.add_argument('--keywords'); p.add_argument('--as-of-date')
+    p.add_argument('--user-acceptance',help='Exact user text authorizing promotion of the currently bound audio')
     p.add_argument('--max-duration',type=float,default=480)
     p.add_argument('--free-online',action='store_true')
     a=p.parse_args(argv)
     if a.action == 'start': result=start(a.project,a.keywords,a.as_of_date,max_duration_seconds=a.max_duration)
     elif a.action == 'reviewed': result=record_text_review(a.project)
     elif a.action == 'check': result=compile_brief(a.project)
+    elif a.action=='promote':
+        if not a.destination:p.error('promote requires SOURCE DESTINATION')
+        result=promote(a.project,a.destination,user_acceptance=a.user_acceptance,as_of_date=a.as_of_date)
     else: result=asyncio.run(generate(a.project,allow_free_online=a.free_online))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

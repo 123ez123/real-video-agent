@@ -138,6 +138,11 @@ def validate_audio_review(root, review, *, require_pass=True):
         return packet
     if review.get('verdict') != 'pass' or issues:
         raise ValueError('Audio approval cannot have unresolved issues')
+    if review.get('listening_method') == 'user_acceptance':
+        if review.get('user_acceptance') is not True:
+            raise ValueError('User acceptance must be explicit')
+        _text(review.get('approval_note'), 'user audio acceptance note')
+        return packet
     if review.get('listening_verified') is not True or review.get('full_track_listened') is not True:
         raise ValueError('Actual full-track listening is required before matching')
     if review.get('listening_method') not in ('human_audio_playback', 'audio_capable_model'):

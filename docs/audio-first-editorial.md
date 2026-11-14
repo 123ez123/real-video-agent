@@ -14,6 +14,15 @@ python -m real_video_agent.audio_workflow check runs/NEW_AUDIO
 python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
 ```
 
+当用户明确要求把当前已批准的旁白配成视频时，可用：
+
+```powershell
+python -m real_video_agent.audio_workflow promote runs/APPROVED_AUDIO runs/NEW_VIDEO `
+  --user-acceptance "用户授权使用当前这版旁白继续制作视频的原话"
+```
+
+`promote` 创建全新视频项目，不重写旁白、不运行 TTS。它保留 `script.json`、`voice/timing.json`、`voice/narration.wav` 的原始字节，并将精确用户授权文字绑定到当前三项 SHA-256 组合。时长上限默认至少 240 秒且必须覆盖当前实测时长；章节时长只用于分配现有音频，不会改速。后续 research job 只负责把纯音频来源映射转换为视频证据结构、补充视频来源及视觉规划字段，必须保留原 beat 顺序、文本和来源 ID。控制器固定原选题后下载素材、检查镜头、匹配和渲染；检查完成后跳过 compile/TTS 进入匹配。声音字节或时间线一旦变化，原授权哈希即失效。
+
 `reviewed` 只能在宿主实际读稿、核查来源之后执行，记录当时输入和审核文档哈希，不替宿主审事实。`check/generate` 拒绝缺失/过期的绑定、事实核查文档、内容审核文档、连续性计划。不能只运行绑定命令就宣称语义质量提高。
 
 新项目自动应用当前所选音色，默认原速、自然时长，没有一分钟/三分钟填充配额。现有合成器技术上限为 480 秒，这只是单次资源保护；内容超过时应规划分集或明确扩展长音频支持，不偷偷删掉核心问题或加速。用户不限时长时，不设置倒推字数的 target；先写完有证据的论述。

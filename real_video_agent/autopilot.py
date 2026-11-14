@@ -95,7 +95,10 @@ def submit(project, result):
     if result.get('worker')!='active_agent':raise ValueError('Identify the actual Agent tool worker')
     artifacts=checked_artifacts(root,result.get('artifacts',[]))
     if not result.get('summary'):raise ValueError('Result needs an evidence summary')
-    next_stage={'research':'select','supplement':'select','inspect':'draft' if not (root/'brief.json').exists() else 'compile',
+    promoted=read(root/'episode.json').get('audio_promoted') is True
+    next_stage={'research':'promoted_select' if promoted else 'select',
+                'supplement':'promoted_select' if promoted else 'select',
+                'inspect':('match' if promoted else 'draft' if not (root/'brief.json').exists() else 'compile'),
                 'draft':'compile','repair':'compile'}
     if job['kind']=='audio_review':
         from .editorial_gates import AUDIO_INPUTS, validate_audio_review
@@ -206,8 +209,114 @@ def inventory_requirement(root,config):
         path=Path(root)/'voice/timing.json'
         if not path.exists():return min(90,3*config.get('max_source_seconds',24),required)
         timing=read(path)
-        required=(timing['total_duration_seconds']-timing.get('chapter_title_seconds',0))*1.2
+        measured=timing.get('total_duration_seconds',timing.get('retiming',{}).get('total_duration_seconds'))
+        if not isinstance(measured,(int,float)) or measured<=0:
+            raise ValueError('Evidence-first acquisition needs measured narration duration')
+        required=(measured-timing.get('chapter_title_seconds',0))*1.2
     return required
+
+
+def promoted_visual_coverage(root):
+    """Validate a complete, reviewed still/video sequence against the real matcher.
+
+    Returns None when this is not a promoted project with a full per-beat plan.
+    A complete but stale/invalid plan raises so callers cannot fall back to the
+    coarse video-only footage estimate and treat it as approved coverage.
+    """
+    root=Path(root).resolve();config=read(root/'episode.json')
+    if config.get('audio_promoted') is not True or not (root/'shot-bank.json').is_file():return None
+    if not has_complete_promoted_visual_plan(root):return None
+    brief=read(root/'brief.json');beats=brief['beats']
+    coverage_path=root/'research/visual-coverage.json'
+    if coverage_path.exists():coverage_path.unlink()
+    from .editorial_gates import require_audio_approval
+    require_audio_approval(root)
+    timing=read(root/'voice/timing.json')
+    duration=timing.get('total_duration_seconds',timing.get('retiming',{}).get('total_duration_seconds'))
+    if not isinstance(duration,(int,float)) or duration<=0:raise ValueError('Reviewed visual plan lacks measured narration duration')
+    # Full matching validates timing per beat, video scene hashes/ranges, image
+    # provenance and page/source binding. It also fails on any uncovered frames.
+    matched=episode.match(root)
+    plan=read(root/'edit-plan.json')
+    total_frames=round(duration*30);sections=plan.get('sections')
+    if not isinstance(sections,list) or not sections:raise ValueError('Matcher did not produce a visual timeline')
+    cursor=0;narration_sections={};still_frames=0;video_frames=0
+    for section in sections:
+        start,end=section.get('start_frame'),section.get('end_frame')
+        if type(start) is not int or type(end) is not int or start!=cursor or end<=start:
+            raise ValueError('Reviewed visual timeline has a gap or overlap')
+        cursor=end;shots=section.get('shots')
+        if not isinstance(shots,list) or not shots:raise ValueError('Reviewed visual timeline contains an empty section')
+        if section.get('mode')=='narration':
+            clause=section.get('clause')
+            if type(clause) is not int or clause in narration_sections:raise ValueError('Narrated beat coverage is missing or repeated')
+            weights=[s.get('weight',s.get('duration_frames')) for s in shots]
+            if any(type(w) is not int or w<=0 for w in weights) or sum(weights)!=end-start:
+                raise ValueError('Reviewed shots do not exactly cover their narration frames')
+            narration_sections[clause]=True
+        for shot in shots:
+            frames=shot.get('weight',shot.get('duration_frames'))
+            if type(frames) is int and frames>0:
+                if shot.get('kind')=='reviewed_still':still_frames+=frames
+                elif shot.get('kind')=='video':video_frames+=frames
+    if cursor!=total_frames or len(narration_sections)!=len(beats):
+        raise ValueError('Reviewed visual timeline does not cover the full measured film')
+    from .reviewed_visuals import validate_reviewed_sequence
+    all_stills=[]
+    for beat in beats:
+        for item in beat['reviewed_visual_sequence']:
+            if item.get('kind')=='reviewed_still':
+                visual=dict(item['reviewed_visual'])
+                visual['path']=str((root/visual.get('path','')).resolve())
+                context=visual.get('capture_context')
+                if isinstance(context,dict) and context.get('path'):
+                    context['path']=str((root/context['path']).resolve())
+                shot=dict(item,reviewed_visual=visual,duration=item['duration_frames']/30)
+                all_stills.append(shot)
+    validate_reviewed_sequence(all_stills)
+    inputs={name:digest(root/name) for name in ('episode.json','brief.json','research/evidence.json',
+        'shot-bank.json','script.json','voice/timing.json','voice/narration.wav','research/audio-review.json')}
+    inputs['edit-plan.json']=digest(root/'edit-plan.json')
+    bank=read(root/'shot-bank.json');source_files={}
+    for rel in bank.get('assets',{}).values():
+        record_path=(root/rel).resolve();source_files[str(record_path)]=digest(record_path)
+        record=read(record_path);media=Path(record['file']).resolve()
+        source_files[str(media)]=digest(media)
+    for scene in bank.get('scenes',[]):
+        for frame in scene.get('frame_evidence',[]):
+            path=(root/frame).resolve();source_files[str(path)]=digest(path)
+    for beat in beats:
+        for item in beat['reviewed_visual_sequence']:
+            if item.get('kind')!='reviewed_still':continue
+            visual=item['reviewed_visual'];path=(root/visual['path']).resolve()
+            source_files[str(path)]=digest(path)
+            context=visual.get('capture_context')
+            if isinstance(context,dict) and context.get('path'):
+                path=(root/context['path']).resolve();source_files[str(path)]=digest(path)
+    report={'schema':'reviewed-visual-coverage/v1','status':'accepted_after_match_validation',
+        'duration_seconds':duration,'total_frames':total_frames,'narrated_beats':len(beats),
+        'still_frames':still_frames,'video_frames':video_frames,'matched_shots':matched['shots'],
+        'input_sha256':inputs,'source_file_sha256':source_files,
+        'coverage_basis':'episode.match passed; exact beat-frame coverage, current audio approval, hash-bound source scenes and reviewed stills validated',
+        'raw_inventory_estimate_used':False}
+    write_json(root/'research/visual-coverage.json',report)
+    report['report_sha256']=digest(root/'research/visual-coverage.json')
+    return report
+
+
+def has_complete_promoted_visual_plan(root):
+    root=Path(root)
+    if not (root/'shot-bank.json').is_file():return False
+    config=read(root/'episode.json')
+    if config.get('audio_promoted') is not True:return False
+    beats=read(root/'brief.json').get('beats')
+    return bool(isinstance(beats,list) and beats and all(isinstance(b,dict) and
+        isinstance(b.get('reviewed_visual_sequence'),list) and b['reviewed_visual_sequence'] for b in beats))
+
+
+def _reviewed_visual_repair(root,state,error,*,phase):
+    return request(root,state,'inspect',{'phase':phase,'validation_error':str(error),
+        'contract':'A complete reviewed_visual_sequence was supplied, but validation failed. Repair the stale/missing source image, host text binding, timing, shot-bank scene reference or audio approval. Preserve narration bytes and source claims. Do not waive SHA-256, scene-range, 8-second still-view, distinct-region, or exact-frame-coverage checks; do not render until the complete plan passes episode.match.'})
 
 
 def inspect_packet(root, rows):
@@ -306,14 +415,49 @@ def advance(project):
     if state.get('pending') or state['status'] in ('needs_attention','complete'):return state
     for _ in range(16):
         stage=state['stage']
-        if stage=='research':return request(root,state,'research',dict(as_of_date=state['as_of_date'],
-            contract='Research >=2 candidates from keywords. Read official release and community originals. Write research/evidence.json and topic-candidates.json. Find linked real test videos, success and limitations; capture original posts.'))
+        if stage=='research':
+            if read(root/'episode.json').get('audio_promoted'):
+                return request(root,state,'research',dict(as_of_date=state['as_of_date'],
+                    contract='Preserve the approved brief and all spoken text. Normalize research/audio-source-map.json into research/evidence.json sources[] records with required source fields, verify original pages, add real video_url candidates and any supplemental sources needed for visual coverage. Add per-beat visual metadata (specific semantic tags, headline, phase) and a 3-8 chapter map with target_seconds summing to the measured narration duration; keep beat order, text and source_ids unchanged. Chapters organize the existing voice only; do not retime it. Do not create topic-candidates.json or redraft narration.'))
+            return request(root,state,'research',dict(as_of_date=state['as_of_date'],
+                contract='Research >=2 candidates from keywords. Read official release and community originals. Write research/evidence.json and topic-candidates.json. Find linked real test videos, success and limitations; capture original posts.'))
+        if stage=='promoted_select':
+            try:
+                evidence=episode.evidence_map(root);brief=read(root/'brief.json')
+                ids=list(dict.fromkeys(sid for beat in brief['beats'] for sid in beat.get('source_ids',[])))
+                ids=[sid for sid in ids if sid in evidence]
+                video_ids=[sid for sid,row in evidence.items() if row.get('video_url')]
+                selected_ids=list(dict.fromkeys(ids+video_ids))
+                if not selected_ids:raise ValueError('No visual evidence sources with video_url')
+                write_json(root/'research/selection.json',{'selected':{'id':'approved-audio','source_ids':selected_ids,
+                    'search_query':read(root/'episode.json')['keywords']},'selection_basis':'Fixed approved narration; no topic reselection'})
+            except (ValueError,KeyError) as exc:
+                return request(root,state,'research',{'validation_error':str(exc),
+                    'contract':'Repair source records for the fixed approved narration; do not rewrite speech or select another topic.'})
+            state['stage']='acquire';save(root,state,'promoted_sources_selected',source_ids=selected_ids);continue
         if stage=='select':
             try:episode.select(root)
             except (ValueError,KeyError) as exc:return request(root,state,'research',{'validation_error':str(exc)})
             state['stage']='acquire';save(root,state,'topic_selected');continue
         if stage=='acquire':
-            result=episode.acquire(root);rows=inventory(root);config=read(root/'episode.json')
+            result=episode.acquire(root);config=read(root/'episode.json')
+            if has_complete_promoted_visual_plan(root):
+                if config.get('require_audio_review'):
+                    from .editorial_gates import audio_packet, require_audio_approval
+                    try:require_audio_approval(root)
+                    except (ValueError,FileNotFoundError):
+                        return request(root,state,'audio_review',audio_packet(root))
+                try:coverage=promoted_visual_coverage(root)
+                except (ValueError,KeyError,FileNotFoundError) as exc:
+                    return _reviewed_visual_repair(root,state,exc,phase='acquire')
+                save(root,state,'acquired_with_reviewed_visual_coverage',result=result,
+                     report='research/visual-coverage.json',
+                     report_sha256=coverage['report_sha256'],still_frames=coverage['still_frames'],
+                     video_frames=coverage['video_frames'],total_frames=coverage['total_frames'],
+                     raw_inventory_estimate_used=False)
+                state['stage']='match';save(root,state,'visual_plan_ready_for_match')
+                return state
+            rows=inventory(root)
             usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
             required=inventory_requirement(root,config)
             save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable,
@@ -368,12 +512,21 @@ def advance(project):
                     try:require_audio_approval(root)
                     except (ValueError,FileNotFoundError):
                         return request(root,state,'audio_review',packet)
-                if config.get('acquisition_strategy')=='evidence_first':
+                coverage=None
+                if has_complete_promoted_visual_plan(root):
+                    try:coverage=promoted_visual_coverage(root)
+                    except (ValueError,KeyError,FileNotFoundError) as exc:
+                        return _reviewed_visual_repair(root,state,exc,phase='match')
+                    save(root,state,'reviewed_visual_coverage_reaccepted',report='research/visual-coverage.json',
+                         report_sha256=coverage['report_sha256'],still_frames=coverage['still_frames'],
+                         video_frames=coverage['video_frames'],total_frames=coverage['total_frames'],
+                         raw_inventory_estimate_used=False)
+                if not coverage and config.get('acquisition_strategy')=='evidence_first':
                     rows=inventory(root);usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
                     required=inventory_requirement(root,config)
                     if len(rows)<3 or usable<required:
                         return replenish(root,state,{'kind':'measured_material_shortage','usable_seconds_upper_bound':usable,'required':required,'phase':'after_voice'})
-                episode.match(root)
+                if not coverage:episode.match(root)
             except (ValueError,KeyError,FileNotFoundError) as exc:
                 gaps=root/'research/gaps.json'
                 if 'visual gaps' in str(exc) and gaps.exists():return replenish(root,state,read(gaps))

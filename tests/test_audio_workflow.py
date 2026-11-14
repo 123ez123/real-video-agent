@@ -3,11 +3,14 @@ import asyncio
 import json
 from pathlib import Path
 import shutil
+import wave
 
 import pytest
 
 from real_video_agent import audio_workflow as flow
 from real_video_agent.download_support import write_json
+from real_video_agent.download_support import digest
+from real_video_agent.editorial_gates import validate_audio_review, audio_packet
 
 BASE = Path(__file__).resolve().parents[1]/'docs/writing-tests/ai-weekly-narrator-20261114'
 
@@ -89,3 +92,45 @@ def test_fact_review_binding_cannot_be_reused_for_changed_notes(tmp_path,change)
     if change=='missing': (root/'research/text-review-binding.json').unlink()
     else: (root/'research/fact-check.md').write_text('new unreviewed conclusion',encoding='utf-8')
     with pytest.raises(ValueError,match='binding missing or stale'): flow.compile_brief(root)
+
+
+def test_promote_preserves_approved_voice_and_uses_user_acceptance_gate(tmp_path):
+    source=project(tmp_path)
+    flow.compile_brief(source)
+    script=flow.read(source/'script.json')
+    (source/'voice').mkdir(exist_ok=True)
+    with wave.open(str(source/'voice/narration.wav'),'wb') as f:
+        f.setnchannels(1);f.setsampwidth(2);f.setframerate(8000);f.writeframes(b'\x01\x00'*8000)
+    write_json(source/'voice/timing.json',dict(sha256=digest(source/'voice/narration.wav'),
+        retiming=dict(total_duration_seconds=1.05),clauses=[dict(text=t) for t in script['clauses']]))
+    # Promotion needs timing/script/brief clause identity; the WAV itself stays exact.
+    original={name:digest(source/name) for name in ('script.json','voice/timing.json','voice/narration.wav')}
+    dest=tmp_path/'video'
+    acceptance='这版听着好多了，就用这版配音继续做成视频。'
+    state=flow.promote(source,dest,user_acceptance=acceptance)
+    assert state['pending']['kind']=='research'
+    assert {name:digest(dest/name) for name in original}==original
+    assert flow.read(dest/'episode.json')['audio_promoted'] is True
+    assert flow.read(dest/'episode.json')['max_duration_seconds']>=1.05
+    approval=flow.read(dest/'research/audio-review.json')
+    assert approval['approval_note']==acceptance
+    assert approval['listening_method']=='user_acceptance'
+    assert 'observations' not in approval and 'listening_verified' not in approval
+    validate_audio_review(dest,approval)
+
+
+def test_promote_requires_explicit_acceptance_text(tmp_path):
+    with pytest.raises(TypeError):
+        flow.promote(tmp_path/'audio',tmp_path/'video')
+
+
+def test_user_acceptance_gate_requires_explicit_flag(tmp_path):
+    (tmp_path/'voice').mkdir()
+    with wave.open(str(tmp_path/'voice/narration.wav'),'wb') as f:
+        f.setnchannels(1);f.setsampwidth(2);f.setframerate(8000);f.writeframes(b'\x01\x00'*8000)
+    write_json(tmp_path/'script.json',{'clauses':['x']})
+    write_json(tmp_path/'voice/timing.json',{'sha256':digest(tmp_path/'voice/narration.wav')})
+    review=dict(sha256=audio_packet(tmp_path)['sha256'],reviewer='user',verdict='pass',issues=[],
+        listening_method='user_acceptance',approval_note='Use this audio.')
+    with pytest.raises(ValueError,match='explicit'):
+        validate_audio_review(tmp_path,review)
