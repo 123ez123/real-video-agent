@@ -2,13 +2,33 @@
 
 用户目标：没有视频也能听懂、愿意继续听。与 spoken-editorial-workflow.md 共用事实审核，不用连贯性掩盖虚假因果。结构和语义判断由宿主完成；程序检查覆盖、绑定、时效和审批，不判断留存或人味。
 
+## 正式纯音频入口
+
+用户要求新主题的稿件和音频时：
+
+```powershell
+python -m real_video_agent.audio_workflow start runs/NEW_AUDIO --keywords "新主题" --as-of-date YYYY-MM-DD
+# 宿主检索、写 brief.json/evidence.json，分别完成三份研究审核文档和 narrative_review。
+python -m real_video_agent.audio_workflow reviewed runs/NEW_AUDIO
+python -m real_video_agent.audio_workflow check runs/NEW_AUDIO
+python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
+```
+
+`reviewed` 只能在宿主实际读稿、核查来源之后执行，记录当时输入和审核文档哈希，不替宿主审事实。`check/generate` 拒绝缺失/过期的绑定、事实核查文档、内容审核文档、连续性计划。不能只运行绑定命令就宣称语义质量提高。
+
+新项目自动应用当前所选音色，默认原速、自然时长，没有一分钟/三分钟填充配额。现有合成器技术上限为 480 秒，这只是单次资源保护；内容超过时应规划分集或明确扩展长音频支持，不偷偷删掉核心问题或加速。用户不限时长时，不设置倒推字数的 target；先写完有证据的论述。
+
+交付在项目 `delivery/narration.mp3`，附 `recording-script.txt`、`script.md`、`research/delivery.json` 和 `audio-review-request.json`。状态固定为待真实听审；纯音频任务不等待截图/画面，也不冒称视频流程完成。失败保留分类和缓存，重试只生成缺失/变更段落，不用旧成片的审核批准新声音。
+
+历史 `.cache/create_weekly_audio.py` 等仅是旧轮运行记录，不是新任务入口。旧 docs/writing-tests 保留作审计，不作为当前规则覆盖来源。
+
 ## 先做哪些决定
 
 1. 核验少量证据，确定本期一个听众问题，以及每条材料如何改变理解或选择。不按搜到的顺序逐条摘要。
 2. 完整稿前，列出每段问题和贡献，试写开头及两个相邻话题。递进、对照、回扣、并列均可；没有因果时清楚换板块，不硬编联系。并列新闻不因可换序而自动判坏。
 3. 逐处连读上一段结尾和下一段开头，说明前面回答什么、还剩什么、为什么继续听；检查代词、重复总结和问题偷换。桥接要写进实际旁白，chapter_pacing.bridge 只是编辑说明，不会自动念出。保留未解决的衔接问题时必须 revise。
 4. 事实审核与连续性审核分开。自审照实标记。情绪须有内容原因，沿用用户当前选定的声音（见 `examples/voices/selected-narrator.json`，已由 B 克隆改为温和日常男声），不靠全程 excited 或全局加速补内容。新声音的选择不等于所有新配音已通过听审。
-5. 配音完成先听审再配画面。先短试听是宿主省成本策略，尚非自动切试听的服务。没有听审能力时先停在文字验证，不消耗额度生成等待自我批准的全长配音。
+5. 配音完成先听审再配画面。先短试听是宿主省成本策略，尚非自动切试听的服务。宿主没有听审能力、用户也未要求配音时先停在文字验证；用户已明确要求生成供其听审时，完成授权的配音并交付，保持待听审，不能自行批准后续画面制作。
 
 ## 实际旁白的连续性契约
 

@@ -1,0 +1,12 @@
+{
+  "reviewer": "active_host_text_self_review",
+  "inputs": {
+    "episode.json": "980d6a9b2735eeda23184d7cf9fa3a0944f2dae16c7029a52d47446521d7b8d1",
+    "brief.json": "6108d11bcbaf07f106c0ba7b369746595edc6f54618f60b248c3cb9ec3526084",
+    "research/evidence.json": "9cb42b4d5f3bab7ad7696f0aec7590f5d0710411849dcaf78956338c361eb692",
+    "research/audience-questions.md": "0dc5422bdee10d09f3243bd73f6d290376fbe231a92960d67a306468a21c480e",
+    "research/fact-check.md": "5d2aba9dea5a2730e6b2a31e8626e4f7f74a6571eb03d46d67af46772affa9d7",
+    "research/editorial-review.md": "71cf89ce923cae97ee2757156fe64e943fa4cddbb32afc6bbffda9875ecf9722"
+  },
+  "scope": "Host text review recorded; not independent or audio listening approval"
+}

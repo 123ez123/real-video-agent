@@ -1,0 +1,24 @@
+{
+  "status": "awaiting_user_listening_review",
+  "seconds": 431.0514375,
+  "mp3_bytes": 6823220,
+  "mp3_sha256": "720ed9e80f1bc3dad059a46fecc30617cb9e3063c50cfe28b1cbdf39578387e9",
+  "wav_sha256": "a508f16a76daf7a1fde47476079901a17635b3244a4549de8a74550cd533fe6d",
+  "tempo_ratio": 1.0,
+  "full_mp3_decode": "passed",
+  "peak_sample": 31713,
+  "clipped_samples": 0,
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "inputs": {
+    "episode.json": "980d6a9b2735eeda23184d7cf9fa3a0944f2dae16c7029a52d47446521d7b8d1",
+    "brief.json": "6108d11bcbaf07f106c0ba7b369746595edc6f54618f60b248c3cb9ec3526084",
+    "research/evidence.json": "9cb42b4d5f3bab7ad7696f0aec7590f5d0710411849dcaf78956338c361eb692",
+    "research/audience-questions.md": "0dc5422bdee10d09f3243bd73f6d290376fbe231a92960d67a306468a21c480e",
+    "research/fact-check.md": "5d2aba9dea5a2730e6b2a31e8626e4f7f74a6571eb03d46d67af46772affa9d7",
+    "research/editorial-review.md": "71cf89ce923cae97ee2757156fe64e943fa4cddbb32afc6bbffda9875ecf9722",
+    "script.json": "eeb9005a1f744301cb466843fc6aadb702c851baf9a6c0826a91c0ddc0801ae6"
+  },
+  "audio_file": "C:\\Users\\liurongyi\\Documents\\ChatGPT\\ZMT\\real-video-agent\\runs\\fable52-gpt62-audio-20261114\\delivery\\narration.mp3",
+  "editorial_checks": "Host semantic review plus machine binding checks"
+}

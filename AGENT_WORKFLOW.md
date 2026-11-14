@@ -149,7 +149,7 @@ python -m real_video_agent episode run runs/NEW_EPISODE --free-online
 
 ### 用户选定音色（Fish 免费模型）
 
-新任务由宿主读取 `examples/voices/selected-narrator.json` 并将其中的 provider、model、voice ID 写入本期输入。2026-11-14 用户已选择授权库的“温和日常男声”，替代此前 B 克隆偏好。CLI 本身没有隐式切换历史项目的默认值。
+新纯音频入口及自然时长视频入口自动读取 `examples/voices/selected-narrator.json` 并写入本期输入；配置无效明确报错，不静默回退 Edge。2026-11-14 用户选择“温和日常男声”。新 revise 子项目也采用当前选择，父项目不变。历史 episode/autopilot 固定一分钟入口仅用于明确的旧流程回放，不作为新讲述任务入口。
 
 在本期 `episode.json` 设置 `voice_provider: "fish"`、`fish_voice_id` 为用户已授权的音色 ID，
 `fish_model: "s2.1-pro-free"`。密钥只从 `FISH_API_KEY` 进程环境或 Windows 用户环境读取，
@@ -180,7 +180,7 @@ Fish 将 `hook / evidence / turn / verdict` 分别映射为兴奋、正常、好
 交付包含成片、字幕、来源与社区截图、QA 和复跑输入。禁止自动发布；不自动启用付费服务。报告区分“Agent 已执行的端到端流程”和“单条命令能无人值守完成的部分”。
 # 新模型评述（V3）
 
-使用 `episode begin PROJECT --keywords "关键词" --model-review --as-of-date YYYY-MM-DD` 开始新模型选题。日期取用户环境，不能默认把旧演示当成近日发布。`select` 检查一手发布来源、精确版本、发布日期和最近窗口，并区分模型发布、公开预览、正式可用及开放权重。
+新模型视频选题使用上方 `editorial_workflow start`，纯音频使用 `audio_workflow start`；`episode begin` 仅为旧 V3 单步骤诊断入口。日期取用户环境，不能默认把旧演示当成近日发布。视频流程的 `select` 检查一手发布来源、精确版本、发布日期和最近窗口，并区分模型发布、公开预览、正式可用及开放权重；纯音频也必须在事实核查中明确这些边界。
 
 新模型 brief 必须写明 review_scope、limitations，且同时有 strength / weakness 的 assessment。每项须记录 claim_basis（作者报告、观察到的输出、官方主张或本片推断）、scope、caveat、source_ids、visual_source_ids。记录未知的提示词、重试次数和推理档位；不能把未披露写成默认设置。
 

@@ -12,6 +12,7 @@ from pathlib import Path
 from . import autopilot
 from .download_support import write_json
 from .iteration_archive import fork_revision, _public, _rewrite
+from .voice_selection import selected_voice_config
 
 
 def _date(value):
@@ -39,6 +40,12 @@ def _new_destination(root, *, allow_empty=False):
         if ancestor.exists():
             if not ancestor.is_dir():raise ValueError('Destination parent must be a directory')
             break
+
+
+def _apply_selected_voice(config, voice_config):
+    for key in ('voice', 'rate', 'pitch', 'gap_seconds'):
+        config.pop(key, None)
+    config.update(voice_config)
 
 
 def _json_input(path):
@@ -82,12 +89,14 @@ def start(project, keywords, as_of_date, *, free_online=False, model_review=True
     if target_duration_seconds is not None and (isinstance(target_duration_seconds,bool) or not isinstance(target_duration_seconds,(int,float)) or not math.isfinite(target_duration_seconds) or not 30<=target_duration_seconds<=max_duration_seconds):
         raise ValueError('Target duration must be 30 seconds or more and within the cap')
     root=_path(project,'Project');_new_destination(root,allow_empty=True)
+    voice_config=selected_voice_config()
     state=autopilot.start(root,keywords.strip(),as_of_date,free_online=free_online,model_review=model_review)
     config=autopilot.read(root/'episode.json')
     config.update(timing_mode='natural',max_duration_seconds=max_duration_seconds,
                   continuity_edit=True,evidence_design='clear',brand='真实素材 · 看懂 AI',
                   require_narrative_review=True, require_continuity_review=True,
                   require_audio_review=True)
+    _apply_selected_voice(config,voice_config)
     if target_duration_seconds is not None:
         config['target_duration_seconds']=target_duration_seconds
         if target_duration_seconds>90:config['require_chapter_pacing']=True
@@ -104,10 +113,12 @@ def revise(parent, project, *, round_number, objectives, as_of_date, free_online
     if not isinstance(objectives,list) or not objectives or any(not isinstance(x,str) or not x.strip() for x in objectives):
         raise ValueError('Revision needs explicit nonempty objectives')
     objectives=[x.strip() for x in objectives]
+    voice_config=selected_voice_config()
     _revision_inputs(source,root)
     try:result=fork_revision(source,root,round_number=round_number,objectives=objectives)
     except (KeyError,TypeError,AttributeError,FileNotFoundError) as exc:raise ValueError(f'Invalid parent revision inputs: {exc}') from exc
     root=Path(result['root']);config=autopilot.read(root/'episode.json')
+    _apply_selected_voice(config,voice_config)
     config.update(enforce_iteration_gate=True,require_narrative_review=True,
                   require_continuity_review=True,require_audio_review=True)
     write_json(root/'episode.json',config)

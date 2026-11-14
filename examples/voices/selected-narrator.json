@@ -8,6 +8,6 @@
   "voice_author": "yejianchao2",
   "source": "Fish licensed public voice library",
   "speed": 1.0,
-  "scope": "Host default for new narration tasks; copy provider/model/voice_id into episode or script inputs. Historical projects retain their original voice.",
-  "listening_status": "User prefers this to B clone; final quality expectations not yet met. Each new output still requires listening review."
+  "scope": "Automatically loaded by audio_workflow start and editorial_workflow start/revise. Missing or invalid selection stops creation. Historical projects retain their original voice.",
+  "listening_status": "User approved the improvement in the 2026-11-14 weekly preview using this narrator. Each new output still requires listening review."
 }

@@ -2,7 +2,9 @@
 
 当前阶段：**关键词入口已接入带进度记录的自动调度器：选题、检索、下载、原帖截图、逐句配画面、配音、剪辑、素材不足补搜和审核返工。宿主 Agent 执行搜索/截图/视觉判断，本地程序执行确定性阶段；尚不是脱离宿主 Agent 的无人值守服务。**
 
-最新代码回归：751 passed、14 skipped、83 subtests passed（2026-11-13 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
+最新代码回归：984 passed、14 skipped、83 subtests passed（2026-11-14 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
+
+**先按交付范围选入口。** 只做稿件和试听时，使用 `python -m real_video_agent.audio_workflow start`，按 [纯音频工作流](docs/audio-first-editorial.md) 完成事实、内容和衔接审核，再执行 `reviewed`、`check`、`generate --free-online`。它自动加载当前已选 Fish 音色；审核绑定失效则停止，不回退旧音色，也不为纯音频启动素材下载或渲染。下方 `editorial_workflow` 用于完整视频。旧固定一分钟入口仅供明确要求固定时长或历史复现，不能当成新口播的默认流程。
 
 新入口默认自然时长、亮绿包装和 expressive_natural 分句配音，跟随实测解说及有目的的原声窗口，不再强制一分钟。原声期间旁白、附加音乐和本片字幕让位；截图连续慢推近。修复后的第四版为 72 秒，原声 12.1 秒、全局 tempo=1.0，视频不额外倍速。激情和自然度仍需实际听审，不能用技术检查替代。
 
@@ -118,7 +120,7 @@ MeloTTS 接口仍在，未恢复 Kokoro 修改或黄仁勋专用剪辑脚本。
 先解决真实素材覆盖、逐句证据与镜头对应，再做叙事、配音、字幕和剪辑；素材不足就补采或缩短，不能循环凑时长。
 # 新模型社区评述 V3
 
-本轮新增发布日期/版本与强弱项证据检查、评论到原测试的绑定、比较画面安全布局和截图摘要自适应换行。参见 [第三条制作与验证记录](docs/EPISODE_V3.md)。
+历史 V3 新增发布日期/版本与强弱项证据检查、评论到原测试的绑定、比较画面安全布局和截图摘要自适应换行。参见 [第三条制作与验证记录](docs/EPISODE_V3.md)。以下仅供复现旧流程；新任务使用本文开头按交付范围选择的入口，日期必须重新取当前值。
 
 ```powershell
 .venv/Scripts/python.exe -m real_video_agent episode begin runs/new-model --keywords "近期模型与社区真实测试" --model-review --as-of-date 2026-11-12

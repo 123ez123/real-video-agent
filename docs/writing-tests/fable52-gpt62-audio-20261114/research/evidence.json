@@ -1,0 +1,83 @@
+{
+  "release": {
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "author": "Anthropic",
+    "published_date": "2026-11-09",
+    "type": "official announcement",
+    "scope": "Fable/Mythos distinction; daily-driver recommendation. Do not assign Mythos-only demonstrations to Fable.",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "hardware": {
+    "url": "https://www.anthropic.com/research/claude-electronics-design",
+    "author": "Anthropic and Diode researchers/engineers",
+    "published_date": "2026-11-09",
+    "type": "official partner demonstration",
+    "scope": "three working prototypes; human manufacturing/assembly/test; tilted board insertion; no electrical modifications; prototypes lack commercial validation. Commercial relationship disclosed.",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "snorkel": {
+    "url": "https://snorkel.ai/blog/fable-5-2-vs-fable-5-1-coding-benchmark/",
+    "author": "Jonathan Schlosser and Ankit Aich, Snorkel AI",
+    "published_date": "2026-11-12",
+    "type": "external benchmark authors",
+    "scope": "matched 26 tasks, 106/121 clean trials; pass@1 53.1/71.4 percent; environment/endpoint failures excluded; erroneous interpretation can pass self-check but fail external verifier; not a GPT comparison",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "blender": {
+    "url": "https://www.reddit.com/r/ClaudeCode/comments/1xsn7mf/fable_52_with_blender_to_build_a_warship_bench_vs/",
+    "author": "u/Timisageek",
+    "published_date": null,
+    "type": "community self-report",
+    "scope": "same reference/prompt; Fable 7.3/12.3/32.6 minutes low/medium/high, high USD12.32; comparator records Oct14. Exact post date uncertain; not controlled blind evaluation; no visual review by host.",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "blender_artifact": {
+    "url": "https://ohmyunicorn.com/labs/dream-loop/blender-cruiser-fable52/",
+    "author": "OhMyUnicorn / same community author",
+    "published_date": null,
+    "type": "linked result page",
+    "scope": "same experiment as Reddit, not an independent replication. Page read; interactive models not inspected.",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "plotly": {
+    "url": "https://plotly.com/blog/claude-fable-5-2-plotly-data-analytics-bench/",
+    "author": "Plotly team",
+    "published_date": "2026-11-10",
+    "type": "external benchmark authors / analytics vendor",
+    "scope": "43 private synthetic wind-data questions; one run per model; Studio Embedded via OpenRouter; Fable5.2 and GPT6.1Sol each43/43, full-run USD35.74 and2.61; costs include cache writes; not subscription prices. Settings/tooling matter; scores can vary.",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "openai_models": {
+    "url": "https://developers.openai.com/api/docs/models",
+    "author": "OpenAI",
+    "published_date": null,
+    "type": "official live documentation",
+    "scope": "checked2026-11-14; lists GPT6Astra/GPT6.1Sol/GPT6.1Terra/GPT6Luna; no verified GPT6.2 announcement on inspected page; absence of evidence is not proof of no private testing",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "openai_updates": {
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "author": "OpenAI",
+    "published_date": null,
+    "type": "official live changelog",
+    "scope": "checked2026-11-14; no matching6.2 in inspected page",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "chat_updates": {
+    "url": "https://learn.chatgpt.com/docs/changelog",
+    "author": "OpenAI",
+    "published_date": null,
+    "type": "official live ChatGPT/Codex changelog",
+    "scope": "checked2026-11-14; no matching6.2 in inspected page",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  }
+}

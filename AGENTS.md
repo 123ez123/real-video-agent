@@ -1,5 +1,11 @@
 # Keyword-to-film Agent entry point
 
+Route by requested output before creating a project. For a script plus pure audio,
+use `python -m real_video_agent.audio_workflow start/check/reviewed/generate` and
+`docs/audio-first-editorial.md`. Do not use a `.cache` episode-specific helper or
+the legacy one-minute path for a new narration task. Research and prose review
+remain host duties; audio delivery stays awaiting real user listening.
+
 For a user request to make a video from a topic or keywords, read
 `.dao/skills/real-footage-editorial/SKILL.md` for the chapter/evidence/recovery contract and
 `AGENT_WORKFLOW.md` and use `editorial_workflow start` for natural-length films,
@@ -28,8 +34,8 @@ needed. Preserve earlier failed artifacts. Never invent listening verification.
 Do not publish, use paid services, bypass access controls or disable TLS checks.
 Only one process may mutate an episode at a time.
 
-For new narration tasks, load `examples/voices/selected-narrator.json` and apply
-the user's selected Fish library narrator to the episode/script inputs unless
+For new narration tasks, the audio and natural-film entry points load
+`examples/voices/selected-narrator.json` and apply the selected Fish narrator unless
 the user requests another voice. This supersedes the earlier B-clone preference;
 historical episode inputs stay unchanged. Selection is not listening approval
 for newly generated audio. Do not automatically switch to a paid model.
