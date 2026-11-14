@@ -12,6 +12,15 @@ def begin(root):
     return flow.start(root,'a fresh model','2026-11-12',free_online=True)
 
 
+def test_evidence_first_budget_uses_voice_duration_after_initial_research(tmp_path):
+    config=dict(target_duration_seconds=480,acquisition_strategy='evidence_first')
+    assert flow.inventory_requirement(tmp_path,config)==72
+    (tmp_path/'voice').mkdir()
+    write_json(tmp_path/'voice/timing.json',dict(total_duration_seconds=450,chapter_title_seconds=9))
+    assert flow.inventory_requirement(tmp_path,config)==pytest.approx(441*1.2)
+    assert flow.inventory_requirement(tmp_path,dict(target_duration_seconds=480))==576
+
+
 def result(root,job,**kwargs):
     (root/'evidence.txt').write_text('actual worker artifact',encoding='utf-8')
     return dict(job_id=job['id'],status='done',worker='active_agent',summary='Source review completed',artifacts=['evidence.txt'],**kwargs)

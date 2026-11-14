@@ -1,0 +1,17 @@
+{
+  "review_type": "discrete_frame_visual_review",
+  "after_sha256": "123041310d9016d15d18c781863796832acc67f2ab931e0220356e7ae2dabc6b",
+  "observed_frames": [
+    "preview-1.png",
+    "preview-2.png",
+    "preview-3.png"
+  ],
+  "observations": [
+    "Independent title entrance and underline/kicker reveal visible in sampled frames",
+    "No visible title overflow; chapter ordinal 05 retained",
+    "Return to original video preserves source attribution and existing subtitles"
+  ],
+  "continuous_playback_verified": false,
+  "subjective_listening_verified": false,
+  "writing_quality_validated": false
+}

@@ -181,3 +181,11 @@ Fish 将 `hook / evidence / turn / verdict` 分别映射为兴奋、正常、好
 比较视频若经画面审核确认原本为上下排列，可设 `comparison_layout: stacked_to_side_by_side` 在普通镜头改为左右展示，保留两侧模型标签和原始时间顺序。`preserve_labels` 使用有标题安全区的完整缩放。所有模型生成成果必须标注 `footage_label`，不能伪装成真实事件现场。
 
 截图摘要按像素宽度换行并预留来源说明区域。所有截图仍使用连续的慢推近；不可为了填满时间重复素材。当前 Agent 负责检索、证据阅读、脚本和画面语义审核，本地 CLI 负责可重复执行的验证、配音、匹配和渲染；这不是脱离 Agent 的无人值守选题服务。
+# Chapter rhythm and low-cost validation
+
+For new natural longform runs read `docs/chapter-motion.md`. Main chapters need
+case-to-payoff progression and a real fullscreen motion entrance, not only a
+small phase label. Narration yields during the title; all later words, footage
+and original windows share the shifted frame clock. Review actual boundary clips.
+Use `chapter_preview` on an accepted parent for cheap presentation validation;
+this preview does not certify newly written narration or a complete revised film.

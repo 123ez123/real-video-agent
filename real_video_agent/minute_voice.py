@@ -114,7 +114,21 @@ def resolve_timing(script):
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or not lo<=value<=hi:
             raise ValueError(f'{name} must be finite and {lo}..{hi} seconds')
     if sum(pauses)>maximum:raise ValueError('Requested pauses exceed maximum duration')
-    return dict(mode=mode,pauses_after=pauses,max_duration_seconds=maximum,end_hold_seconds=end_hold)
+    titles=script.get('chapter_titles',[])
+    if not isinstance(titles,list):raise ValueError('Chapter titles must be a list')
+    seen=set()
+    for title in titles:
+        if not isinstance(title,dict):raise ValueError('Chapter title must be an object')
+        index=title.get('before_clause');seconds=title.get('duration_seconds')
+        if type(index) is not int or not 0<index<len(script['clauses']) or index in seen:
+            raise ValueError('Chapter title needs a unique non-opening clause index')
+        if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 2<=seconds<=5:
+            raise ValueError('Chapter title duration must be 2..5 seconds')
+        if not isinstance(title.get('title'),str) or not title['title'].strip():raise ValueError('Chapter title text is required')
+        seen.add(index)
+    if titles and mode!='natural':raise ValueError('Chapter titles require natural timing')
+    if sum(pauses)+sum(t['duration_seconds'] for t in titles)>maximum:raise ValueError('Editorial holds exceed maximum duration')
+    return dict(mode=mode,pauses_after=pauses,max_duration_seconds=maximum,end_hold_seconds=end_hold,chapter_titles=titles)
 
 
 def retiming_plan(script, raw_seconds):
@@ -186,8 +200,18 @@ async def prepare(project, *, allow_free_online=False):
     if not fish:
         import edge_tts
     out=project/'voice';out.mkdir(exist_ok=True)
-    chunks=[];clauses=[];pause_windows=[];position=0
+    chunks=[];clauses=[];pause_windows=[];title_windows=[];position=0;title_alignment=0
+    titles={t['before_clause']:t for t in assembly['chapter_titles']}
     for index,config in enumerate(configs):
+        if index in titles:
+            title=titles[index];start_frame=math.ceil((.35+position)*30-1e-8)
+            alignment_samples=max(0,start_frame*1600-round((.35+position)*48000))
+            frames=round(title['duration_seconds']*30)
+            chunks.append(np.zeros(alignment_samples+frames*1600,dtype=np.float32))
+            position+=(alignment_samples+frames*1600)/48000
+            title_alignment+=alignment_samples/48000
+            title_windows.append({**title,'start_frame':start_frame,'end_frame':start_frame+frames,
+                                  'start':start_frame/30,'end':(start_frame+frames)/30})
         text=config['text'];prosody=delivery[index]
         identity=synthesis_identity(config)
         encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
@@ -296,7 +320,10 @@ async def prepare(project, *, allow_free_online=False):
             'regular_gap_seconds':sum(c['applied_gap_seconds'] for c in clauses),
             'alignment_gap_seconds':sum(c['alignment_gap_seconds'] for c in clauses),
             'inserted_pause_seconds':sum(w['duration'] for w in pause_windows),
-            'pause_windows':pause_windows,'speech_windows':[dict(clause_index=c['index'],start=c['start'],end=c['end']) for c in clauses],
+            'pause_windows':pause_windows,'chapter_title_windows':title_windows,
+            'chapter_title_seconds':sum(t['end']-t['start'] for t in title_windows),
+            'chapter_alignment_gap_seconds':title_alignment,
+            'speech_windows':[dict(clause_index=c['index'],start=c['start'],end=c['end']) for c in clauses],
             'total_duration_seconds':retiming['total_duration_seconds'],
             'timing_method':('Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. '
                              'Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.' if fish else

@@ -539,6 +539,13 @@ def render(project, *, synthesize=False, acquire=False, free_online=False):
     write_json(out/'timeline.json',{'duration_seconds':duration,'shots':shots,'assets':{k:{x:d.get(x) for x in ('page_url','file','sha256','duration_seconds')} for k,d in assets.items()},'source_repeated_seconds':0,'review':'agent visual sampling, not human approval'})
     if plan.get('chapters'):write_json(out/'chapters.json',{'chapters':plan['chapters']})
     for i,shot in enumerate(shots):
+        if shot['kind']=='chapter_title':
+            from .chapter_motion import render_title
+            target=out/f'shot-{i:03}.mp4'
+            cache=render_title(shot['title'],target,brand=shot.get('brand','真实素材 · 看懂 AI'))
+            write_json(out/f'shot-{i:03}-cache-status.json',cache)
+            print(f'render {i+1}/{len(shots)} chapter animation ({shot["duration"]:.2f}s)',flush=True)
+            continue
         overlay=out/f'graphic-{i:03}.png';graphic(shot,i,len(shots),overlay,screenshot_layer=False,headline_layer=shot['kind']!='video')
         title_path=out/f'title-{i:03}.png'
         if shot['kind']=='video':headline_graphic(shot,title_path)
@@ -607,6 +614,8 @@ def audit(project):
             'captions_in_bounds':all(0<=c['start']<c['end']<=duration for c in captions),
             'captions_do_not_overlap':all(a['end']<=b['start']+.001 for a,b in zip(captions,captions[1:])),
             'audio_level':mean>-30 and peak<-.1,'multiple_source_assets':len(intervals)>=3}
+    from .chapter_motion import title_audio_checks
+    checks.update(title_audio_checks(project,timing,captions,shots))
     sound_report=out/'source-audio.json'
     if any(s.get('mode') in ('immersive','quote','silent_demo') for s in shots):
         sound=json.loads(sound_report.read_text(encoding='utf-8'))
@@ -623,6 +632,7 @@ def audit(project):
         checks['final_encoded_original_audio_verified']=encoded_audio['passed']
     report={'checks':checks,'passed':all(checks.values()),'output':str(target),'sha256':digest(target),'duration':float(media['format']['duration']),
             'planned_duration':duration,'original_audio_seconds':sum(s['duration'] for s in shots if s.get('mode') in ('immersive','quote')),'silent_demo_seconds':sum(s['duration'] for s in shots if s.get('mode')=='silent_demo'),'shots':len(shots),'video_seconds':sum(s['duration'] for s in shots if s['kind']=='video'),'card_seconds':sum(s['duration'] for s in shots if s['kind']=='card'),'document_seconds':sum(s['duration'] for s in shots if s['kind']=='document'),
+            'chapter_title_seconds':sum(s['duration'] for s in shots if s['kind']=='chapter_title'),
             'unique_source_files':len(intervals),'repeat_seconds':0,'voice':timing['voice'],'tempo_ratio':timing['tempo_ratio'],
             'still_motion':'fixed-size supersampled screenshot planes: continuous 3 percent push-in across contiguous same-source cuts; chrome fixed; cards push in','community_screenshot_shots':sum(bool(s.get('community_capture')) for s in shots),
             'audio_mean_db':mean,'audio_peak_db':peak,'subjective_listening_verified':False,'publication_authorized':False,'published':False,

@@ -89,6 +89,8 @@ def start(project, keywords, as_of_date, *, free_online=False, model_review=True
                   require_narrative_review=True)
     if target_duration_seconds is not None:
         config['target_duration_seconds']=target_duration_seconds
+        if target_duration_seconds>90:config['require_chapter_pacing']=True
+    config['acquisition_strategy']='evidence_first'
     write_json(root/'episode.json',config)
     return state
 

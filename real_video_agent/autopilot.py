@@ -99,6 +99,13 @@ def submit(project, result):
                 motion=read(root/job['payload']['motion_audit'])
                 if review.get('motion_review') is not True or not motion.get('passed') or motion.get('sha256')!=review['sha256']:
                     raise ValueError('Motion review missing, failed or stale')
+            if job['payload'].get('chapter_boundaries'):
+                if review.get('chapter_motion_review') is not True:
+                    raise ValueError('Chapter entrances and returns require current motion review')
+                boundary=read(root/job['payload']['chapter_boundaries'])
+                if boundary['sha256']!=review['sha256'] or any(digest(root[c['path']])!=c['sha256'] for c in boundary['clips']):
+                    raise ValueError('Chapter boundary review clips are stale')
+                if job['payload']['chapter_boundaries'] not in artifacts:raise ValueError('Bind chapter boundary review artifacts')
             qa=read(root/'rendered/qa.json')
             if not qa.get('passed') or qa.get('sha256')!=review['sha256']:raise ValueError('Technical QA has not passed for current output')
             next_stage['review']='complete'
@@ -146,6 +153,17 @@ def inventory(root):
         if not f.is_relative_to(root) or not f.is_file() or digest(f)!=a['sha256']:continue
         rows.setdefault(a['sha256'],dict(source_id=sid,record=str(p.relative_to(root)),**a))
     return list(rows.values())
+
+
+def inventory_requirement(root,config):
+    """Preview evidence first; measure the full footage budget after narration."""
+    required=config['target_duration_seconds']*1.2 if 'target_duration_seconds' in config else 72
+    if config.get('acquisition_strategy')=='evidence_first':
+        path=Path(root)/'voice/timing.json'
+        if not path.exists():return min(90,3*config.get('max_source_seconds',24),required)
+        timing=read(path)
+        required=(timing['total_duration_seconds']-timing.get('chapter_title_seconds',0))*1.2
+    return required
 
 
 def inspect_packet(root, rows):
@@ -202,9 +220,23 @@ def review_packet(root, output_dir=None):
             contact_sheets.append(str(page_path.relative_to(root)))
     from .review_evidence import motion_cut_review
     motion_cut_review(out,timeline['shots'])
+    boundary_path=None
+    title_shots=[s for s in timeline['shots'] if s.get('kind')=='chapter_title']
+    if title_shots:
+        clips=[]
+        for i,s in enumerate(title_shots):
+            start=max(0,s['start']-.6);end=min(timeline['duration_seconds'],s['end']+.6)
+            path=dest/f'chapter-boundary-{i:02}.mp4'
+            run(['ffmpeg','-v','error','-y','-ss',start,'-t',end-start,'-i',out/'one-minute-final.mp4',
+                 '-vf','scale=960:540','-c:v','libx264','-preset','veryfast','-crf','23','-threads','2','-c:a','aac',path])
+            clips.append(dict(path=str(path.relative_to(root)),sha256=digest(path),start=start,end=end,clause=s['clause']))
+        path=dest/'chapter-boundaries.json'
+        write_json(path,dict(sha256=digest(out/'one-minute-final.mp4'),clips=clips,subjective_listening_verified=False))
+        boundary_path=str(path.relative_to(root))
     return dict(sha256=digest(out/'one-minute-final.mp4'),frames=frames,contact_sheet=legacy_sheet,contact_sheets=contact_sheets,
+                chapter_boundaries=boundary_path,
                 motion_audit=str((dest/'motion/audit.json').relative_to(root)),
-                contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Check labels, readability, narrative, padding and transition continuity. Pass needs motion_review=true for current output; revise specific issues. Never invent listening approval.')
+                contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Check labels, readability, narrative, padding and transition continuity. Pass needs motion_review=true for current output; when chapter_boundaries is present, review those clips and bind the JSON artifact with chapter_motion_review=true. Revise specific issues. Never invent listening approval.')
 
 
 def replenish(root,state,reason):
@@ -231,8 +263,7 @@ def advance(project):
         if stage=='acquire':
             result=episode.acquire(root);rows=inventory(root);config=read(root/'episode.json')
             usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
-            required=(config['target_duration_seconds']*1.2
-                      if 'target_duration_seconds' in config else 72)
+            required=inventory_requirement(root,config)
             save(root,state,'acquired',result=result,unique_files=len(rows),usable_seconds_upper_bound=usable,
                  required_usable_seconds=required)
             if len(rows)<3 or usable<required:return replenish(root,state,{'kind':'material_shortage','unique_files':len(rows),'usable_seconds_upper_bound':usable,'required':required})
@@ -242,7 +273,7 @@ def advance(project):
             if config.get('timing_mode')=='natural':
                 target=config.get('target_duration_seconds',0)
                 chapter_beat_cap=90 if target>180 else 60
-                longform_rhythm=' For targets above 180 seconds, plan about 60-90 concise beats across chapters, subject to evidence and reviewed-footage coverage.' if target>180 else ''
+                longform_rhythm=' For targets above 180 seconds, choose the beat count from concrete cases and payoffs within the allowed cap; do not fill a word or beat quota.' if target>180 else ''
                 contract=(f'Write fresh brief.json from reviewed footage; 8-24 concise beats normally, up to {chapter_beat_cap} with an explicit chapter plan.{longform_rhythm} For target_duration_seconds > 90 require 3-8 chapters (id/title/question/answer/transition/target_seconds), at least 2 beats per chapter, and beat.chapter_id in contiguous chapter order. Use measured speech duration, not a fixed character count or a one-minute target. '
                     f'Total measured narration, gaps, original-sound windows and end hold must remain within {config.get("max_duration_seconds",180)} seconds; keep original narration speed (tempo ratio 1.0), rewrite or gather more footage rather than force acceleration. '
                     'Use expressive_natural delivery intents hook/evidence/turn/verdict. Bind evidence and visual sources per sentence, explicit strengths/weaknesses and caveats. '
@@ -254,6 +285,8 @@ def advance(project):
             contract+=' For actor, pronoun, translation or causal claims, read the original context; mark attribution_required=true and provide fingerprint-bound attribution_checks/source attribution_statements. Do not infer human labor from an It clause or upgrade creator reports into independently verified facts.'
             if config.get('require_narrative_review'):
                 contract+=' Read docs/narrative-methodology.md and the supplied personal expression sources. Include narrative_plan with an explicit audience basis, concrete situation, main method, honest promise and evidence-bound payoff map. Use persona source URLs for first-person identity and experience; current-film observation and proposed editorial judgment are distinct from autobiographical facts. Write conversational Chinese with concrete examples and meaningful progression, not keyword-counted warmth or invented anecdotes. Before TTS, obtain a substantive narrative_review bound with narrative_review_sha256 to this exact brief and evidence; missing, stale or revise reviews stop compilation. A machine-valid report is not a quality score.'
+            if config.get('require_chapter_pacing'):
+                contract+=' Read docs/chapter-motion.md. Submit narrative_plan.chapter_pacing: each chapter has role, case_beats, payoff_beat, bridge, and main chapters have entrance title/kicker/duration_seconds. Put concrete cases before generic advice; review case_progression and chapter_rhythm, not only factual correctness. Fullscreen titles occupy real silent narration time before chapter starts; budget them before TTS. Opening starts directly with the viewer problem, not a title parade.'
             return request(root,state,'draft',{'contract':contract})
         if stage=='repair':return request(root,state,'repair',{'issues':state.get('repair_issues',[]),'contract':'Fix the actual failing input or generic Agent module. Keep evidence standards; no fabricated source, loops or unchecked claims. Submit changed artifacts.'})
         if stage=='compile':
@@ -262,6 +295,12 @@ def advance(project):
                 if not state['free_online']:
                     state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
                 asyncio.run(prepare(root,allow_free_online=True))
+                config=read(root/'episode.json')
+                if config.get('acquisition_strategy')=='evidence_first':
+                    rows=inventory(root);usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
+                    required=inventory_requirement(root,config)
+                    if len(rows)<3 or usable<required:
+                        return replenish(root,state,{'kind':'measured_material_shortage','usable_seconds_upper_bound':usable,'required':required,'phase':'after_voice'})
                 episode.match(root)
             except FishVoiceError as exc:
                 issue=dict(stage='voice',provider='fish',category=exc.category,

@@ -16,6 +16,21 @@ def section_windows(timing):
         raise ValueError('Editorial duration must be 5..480 seconds')
     clauses=timing['clauses'];sections=[];pauses={}
     if not clauses:raise ValueError('Editorial timeline needs narration clauses')
+    titles={}
+    for title in timing.get('chapter_title_windows',[]):
+        index=title.get('before_clause')
+        if type(index) is not int or not 0<index<len(clauses) or index in titles:
+            raise ValueError('Chapter title needs a unique non-opening clause index')
+        start=finite(title['start'],'Title start');end=finite(title['end'],'Title end')
+        if not 0<=start<end<=duration or not 2-.001<=end-start<=5+.001:
+            raise ValueError('Chapter title has invalid duration or range')
+        if title.get('start_frame')!=round(start*30) or title.get('end_frame')!=round(end*30):
+            raise ValueError('Chapter title frame identity differs')
+        if round(finite(title.get('duration_seconds'),'Title requested duration')*30)!=title['end_frame']-title['start_frame']:
+            raise ValueError('Chapter title requested duration differs from window')
+        if abs(end-clauses[index]['start'])>.001 or start<clauses[index-1].get('end',start)-.001:
+            raise ValueError('Chapter title overlaps speech or is not immediately before its clause')
+        titles[index]=title
     for i,clause in enumerate(clauses):
         start=finite(clause['start'],'Clause start')
         if not 0<=start<duration:raise ValueError('Narration starts outside episode')
@@ -41,9 +56,13 @@ def section_windows(timing):
         pauses[index]=p
     if len(clauses)-1 in pauses and round(pauses[len(clauses)-1]['end']*30)!=round(duration*30):
         raise ValueError('Final original passage needs trailing narration; do not extend a quote to fill the end hold')
+    if any(max(t['start'],p['start'])<min(t['end'],p['end'])-.001 for t in titles.values() for p in pauses.values()):
+        raise ValueError('Chapter title overlaps original audio')
     for i,clause in enumerate(clauses):
-        start=0 if i==0 else pauses[i-1]['end'] if i-1 in pauses else clause['start']-.045
-        end=pauses[i]['start'] if i in pauses else clauses[i+1]['start']-.045 if i+1<len(clauses) else duration
+        if i in titles:
+            t=titles[i];sections.append(dict(clause=i,start_frame=t['start_frame'],end_frame=t['end_frame'],mode='chapter_title',title=t))
+        start=titles[i]['end'] if i in titles else 0 if i==0 else pauses[i-1]['end'] if i-1 in pauses else clause['start']-.045
+        end=pauses[i]['start'] if i in pauses else titles[i+1]['start'] if i+1 in titles else clauses[i+1]['start']-.045 if i+1<len(clauses) else duration
         sections.append(dict(clause=i,start_frame=round(start*30),end_frame=round(end*30),mode='narration'))
         if i in pauses:
             p=pauses[i]

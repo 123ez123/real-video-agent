@@ -42,6 +42,11 @@ preflight-private.json
 *.log
 
 .pytest_cache/
+node_modules/
+.agents/skills/remotion-best-practices/
+.agents/skills/remotion-render/
+motion/dist/
+motion/.cache/
 *.egg-info/
 models/
 preflight-private.log

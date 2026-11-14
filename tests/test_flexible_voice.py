@@ -121,3 +121,37 @@ def test_invalid_windows_do_not_make_a_tts_call(tmp_path,monkeypatch):
     calls=offline_voice(monkeypatch)
     with pytest.raises(ValueError):execute(tmp_path,script(pauses_after=[-1,0]))
     assert calls==[]
+
+
+def test_chapter_animation_reuses_tts_cache_and_shifts_measured_words(tmp_path,monkeypatch):
+    from real_video_agent.editorial_timeline import section_windows
+    from real_video_agent.chapter_motion import title_audio_checks
+    calls=offline_voice(monkeypatch)
+    first=execute(tmp_path,script(pauses_after=[2,0]))
+    title=dict(before_clause=1,title='让动作说话',number=1,chapter_id='main',duration_seconds=2.8)
+    second=execute(tmp_path,script(pauses_after=[2,0],chapter_titles=[title]))
+    assert len(calls)==2  # Same two cached voices; no request for a title.
+    assert second['tempo_ratio']==1
+    assert second['clauses'][1]['start']-first['clauses'][1]['start']==pytest.approx(2.8)
+    assert second['clauses'][1]['words'][0]['start']-first['clauses'][1]['words'][0]['start']==pytest.approx(2.8)
+    assert second['pause_windows']==first['pause_windows']  # Existing source window stays intact.
+    windows=section_windows(second)
+    assert [w['mode'] for w in windows]==['narration','original','chapter_title','narration']
+    assert all(a['end_frame']==b['start_frame'] for a,b in zip(windows,windows[1:]))
+    shots=[dict(kind='chapter_title',clause=1,**{k:second['chapter_title_windows'][0][k] for k in ('start_frame','end_frame')})]
+    checks=title_audio_checks(tmp_path,second,[],shots)
+    assert all(checks.values())
+    w=second['chapter_title_windows'][0]
+    assert title_audio_checks(tmp_path,second,[dict(start=w['start'],end=w['end'])],shots)['chapter_titles_no_captions'] is False
+
+
+@pytest.mark.parametrize('title',[
+    dict(before_clause=0,title='X',duration_seconds=2.8),
+    dict(before_clause=True,title='X',duration_seconds=2.8),
+    dict(before_clause=1,title='X',duration_seconds=float('nan')),
+    dict(before_clause=1,title='',duration_seconds=2.8),
+])
+def test_invalid_title_prevents_tts(tmp_path,monkeypatch,title):
+    calls=offline_voice(monkeypatch)
+    with pytest.raises(ValueError):execute(tmp_path,script(chapter_titles=[title]))
+    assert not calls

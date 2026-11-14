@@ -52,6 +52,22 @@ def test_original_reservation_and_narration_share_exact_frame_clock(tmp_path):
     validate_ranges(shots,records)
 
 
+def test_matching_inserts_a_real_title_section_without_consuming_source_footage(tmp_path):
+    brief,bank,records,timing=fixture(tmp_path)
+    timing['total_duration_seconds']=14.8
+    timing['clauses'][1].update(start=7.8,end=14.3)
+    timing['chapter_title_windows']=[dict(before_clause=1,chapter_id='main',number=1,title='具体的问题',kicker='',duration_seconds=2.8,start=5,end=7.8,start_frame=150,end_frame=234)]
+    write_json(tmp_path/'voice/timing.json',timing)
+    match(tmp_path)
+    plan=json.loads((tmp_path/'edit-plan.json').read_text(encoding='utf-8'))
+    titles=[s for s in plan['sections'] if s['mode']=='chapter_title']
+    assert len(titles)==1
+    assert (titles[0]['start_frame'],titles[0]['end_frame'])==(150,234)
+    assert titles[0]['shots'][0]['kind']=='chapter_title'
+    assert 'asset' not in titles[0]['shots'][0]
+    assert all(a['end_frame']==b['start_frame'] for a,b in zip(plan['sections'],plan['sections'][1:]))
+
+
 def test_original_audio_window_preserves_reviewed_source_label(tmp_path):
     brief,bank,records,timing=fixture(tmp_path)
     bank['scenes'][1]['footage_label']='官方演示 · 非独立实测'

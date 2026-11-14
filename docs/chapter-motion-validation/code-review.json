@@ -1,0 +1,22 @@
+{
+  "review_type": "read_only_integration_code_review",
+  "scope": [
+    "real_video_agent/chapter_motion.py",
+    "real_video_agent/chapter_preview.py",
+    "real_video_agent/minute_voice.py",
+    "real_video_agent/editorial_timeline.py",
+    "real_video_agent/episode.py",
+    "real_video_agent/minute_pipeline.py",
+    "real_video_agent/autopilot.py",
+    "current diff"
+  ],
+  "findings": [],
+  "blocking_issues": [],
+  "review_notes": [
+    "Chapter-title windows are inserted before their referenced clause and validated against narration end, frame identity, caption overlap, and original-audio pause windows. Original windows remain separate sections and are rejected if a title overlaps them.",
+    "The opening clause is excluded by both plan validation and timeline validation. The chapter-pacing contract anchors title insertion to the first beat of a chapter; the chapter title shot is emitted before that clause.",
+    "Controller review packets include short clips around each title boundary, bind the clip hashes to the current film hash, and require a chapter_motion_review flag before pass. A revise verdict continues through the existing repair stage.",
+    "The standalone chapter preview uses the current final film and its existing audio; it explicitly records zero fresh TTS and states it does not validate rewritten narration or a new full film. The reported 61.533-second preview, 2.8-second title, and AAC correlation above .999 are consistent with a presentation-only proof, not a writing-quality claim."
+  ],
+  "verification_context": "No full test suite run as requested. Existing reported targeted codec regression passed 3 tests. This review found no concrete blocking integration defect."
+}

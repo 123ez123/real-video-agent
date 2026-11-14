@@ -78,6 +78,9 @@ def acquire(project):
         seen.add(url);items.append(dict(url=url,page=row['url'],author=row.get('video_author',row['author']),title=row['title'],
                                        max_height=1080,max_bytes=700000000,footage_type=row['kind'],reuse_permission='private_preview_not_cleared'))
         if row.get('expected_media_id'):items[-1]['expected_media_id']=row['expected_media_id']
+    config=read(root/'episode.json');deferred=[]
+    if config.get('acquisition_strategy')=='evidence_first' and not (root/'voice/timing.json').exists():
+        deferred=items[3:];items=items[:3]
     batches=[]
     for offset in range(0,len(items),10):
         index=len(list((root/'research').glob('auto-manifest-*.json')));manifest=root/f'research/auto-manifest-{index:03}.json'
@@ -86,7 +89,7 @@ def acquire(project):
                             capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=2400)
         (root/f'research/auto-acquire-{index:03}.log').write_text(proc.stdout+proc.stderr,encoding='utf-8')
         batches.append({'out':str(out),'returncode':proc.returncode})
-    result={'batches':batches,'skipped':skipped,'new_candidates':len(items)};write_json(root/'research/acquisition-status.json',result);return result
+    result={'batches':batches,'skipped':skipped,'new_candidates':len(items),'deferred_until_voice':len(deferred)};write_json(root/'research/acquisition-status.json',result);return result
 
 
 def retry_after_tool_fix(attempt, implementation):
@@ -165,6 +168,9 @@ def compile_brief(project):
     from .longform_plan import validate_chapters
     chapters=validate_chapters(brief,config)
     write_json(root/'research/chapter-plan-check.json',chapters)
+    from .chapter_pacing import compile_chapter_pacing
+    pacing=compile_chapter_pacing(brief,config)
+    write_json(root/'research/chapter-pacing-check.json',pacing)
     target=config.get('target_duration_seconds',0)
     beat_limit=(90 if chapters['enabled'] and target>180 else 60) if chapters['enabled'] else 24
     if not 8<=len(beats)<=beat_limit:raise ValueError(f'Expected 8–{beat_limit} concise narration beats')
@@ -195,6 +201,7 @@ def compile_brief(project):
         script['prosody']=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(beats)-1 else 'evidence') for i,b in enumerate(beats)]
     if config.get('timing_mode')=='natural':
         script.update(timing_mode='natural',pauses_after=[b.get('original_after',{}).get('duration',0) for b in beats],max_duration_seconds=config.get('max_duration_seconds',180),end_hold_seconds=config.get('end_hold_seconds',.5))
+        if pacing['enabled']:script['chapter_titles']=pacing['chapter_titles']
     script.update(title=brief['title'],clauses=[b['text'] for b in beats],source_pages=[e['url'] for e in evidence.values()],
                   energetic=True,minimum_tempo_ratio=1.0,subtitle_limit=14,editorial_note=brief['editorial_note'])
     write_json(root/'script.json',script)
@@ -397,7 +404,11 @@ def match(project):
     write_json(root/'research/gaps.json',{'gaps':gaps,'action':'Search/download/index more or revise claim; never duplicate footage' if gaps else 'covered'})
     if gaps:raise ValueError(f'{len(gaps)} visual gaps; execute research/gaps.json before rendering')
     for section in sections:section.update(narration[section['clause']])
-    sections+=originals;sections.sort(key=lambda s:s['start_frame'])
+    sections+=originals
+    for window in windows:
+        if window['mode']=='chapter_title':
+            sections.append({**window,'shots':[dict(kind='chapter_title',mode='chapter_title',title=window['title'],phase='章节',headline='',credit='',weight=1)]})
+    sections.sort(key=lambda s:s['start_frame'])
     uncoalesced_shots=sum(len(s['shots']) for s in sections)
     if continuity:
         from .shot_rhythm import coalesce_continuous_shots
@@ -405,9 +416,14 @@ def match(project):
     plan={'duration_seconds':timing.get('total_duration_seconds',60),'assets':bank['assets'],'sections':sections,'style':{'brand':config.get('brand','真实素材 · 看懂 AI' if config.get('timing_mode')=='natural' else '一分钟 · 真体验'),'label':brief['label'],'energetic':True,'theme':config.get('theme','electric_lime')}}
     if chapter_report:
         plan['chapters']=chapter_report['chapters']
+        title_by_chapter={t['chapter_id']:t for t in timing.get('chapter_title_windows',[])}
         for section in sections:
             chapter_id=brief['beats'][section['clause']]['chapter_id']
-            for shot in section['shots']:shot['chapter_id']=chapter_id
+            for shot in section['shots']:
+                shot['chapter_id']=chapter_id
+                if chapter_id in title_by_chapter and shot.get('mode') not in ('immersive','quote','silent_demo'):
+                    title=title_by_chapter[chapter_id]
+                    shot['phase']=f'{title["number"]:02} / {title["title"]}'
     plan['style']['evidence_design']=config.get('evidence_design','legacy')
     write_json(root/'edit-plan.json',plan);write_json(root/'research/matching.json',{'matches':matches,'method':'exact semantic tags from agent-inspected frames, ordered reviewed-scene preferences, hash/range exclusion','automatic':True,
         'continuity_edit':continuity,'uncoalesced_render_segments':uncoalesced_shots,'render_segments':sum(len(s['shots']) for s in sections),

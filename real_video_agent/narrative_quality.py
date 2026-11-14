@@ -95,6 +95,8 @@ def validate_narrative_quality(brief, evidence, *, required=False, require_revie
         _text(plan.get(key), key)
     persona = plan.get('persona')
     required_aspects = set(REVIEW_ASPECTS)
+    if 'chapter_pacing' in plan:
+        required_aspects.update({'case_progression','chapter_rhythm'})
     if 'persona' in plan:
         if not isinstance(persona, dict):
             raise ValueError('Narrative persona must be an object')

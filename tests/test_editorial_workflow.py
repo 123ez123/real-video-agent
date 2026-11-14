@@ -119,7 +119,7 @@ def test_natural_inspection_submission_requests_duration_aware_fresh_draft(tmp_p
     assert not (root/'rendered').exists()
 
 
-def test_eight_minute_draft_contract_requests_sufficient_chaptered_beats(tmp_path):
+def test_eight_minute_draft_contract_requires_cases_and_rhythm_without_a_filler_quota(tmp_path):
     root=tmp_path/'fresh';state=workflow.start(root,'New topic','2026-11-13',
                                                 max_duration_seconds=480,
                                                 target_duration_seconds=480)
@@ -128,7 +128,8 @@ def test_eight_minute_draft_contract_requests_sufficient_chaptered_beats(tmp_pat
     result=autopilot.advance(root)
     contract=result['pending']['payload']['contract']
     assert 'up to 90' in contract
-    assert 'about 60-90 concise beats across chapters' in contract
+    assert 'do not fill a word or beat quota' in contract
+    assert 'chapter_pacing' in contract and 'case_progression' in contract
     assert '3-8 chapters' in contract
     assert '480 seconds' in contract
 

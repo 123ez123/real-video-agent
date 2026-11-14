@@ -1,0 +1,44 @@
+{
+  "source_sha256": "1f0464fc33378e63ed245dbef4ce9688822a86809aa439c9f2290785e2a513e4",
+  "source_range": [
+    239.7,
+    298.43333333333334
+  ],
+  "boundary": 252.2,
+  "title_window": [
+    12.5,
+    15.3
+  ],
+  "before_sha256": "c646f4297e1c42d1b1028057cdf5194e72e48f58dcb25a2b5b6d8030205b7e6d",
+  "after_sha256": "123041310d9016d15d18c781863796832acc67f2ab931e0220356e7ae2dabc6b",
+  "duration": 61.533333,
+  "original_windows": [
+    {
+      "source_start": 283.56666666666666,
+      "source_end": 290.56666666666666,
+      "preview_start": 46.66666666666667,
+      "preview_end": 53.66666666666667
+    }
+  ],
+  "fresh_tts_requests": 0,
+  "new_source_downloads": 0,
+  "tempo_ratio": 1,
+  "full_decode": true,
+  "subjective_listening_verified": false,
+  "scope": "Chapter animation and boundary preview from existing final; does not validate rewritten writing or a new full film.",
+  "audio_preservation": {
+    "before": {
+      "correlation": 0.9994486002278797,
+      "normalized_rmse": 0.03328793366797068,
+      "passed": true
+    },
+    "after": {
+      "correlation": 0.9996612312926948,
+      "normalized_rmse": 0.026126904599410878,
+      "passed": true
+    },
+    "title_interior_peak": 0.0,
+    "passed": true,
+    "method": "Decoded AAC before/after the insertion, excluding 100ms codec boundaries; technical signal comparison, not listening"
+  }
+}

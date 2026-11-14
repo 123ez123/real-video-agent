@@ -47,6 +47,17 @@ def test_legacy_is_opt_in_but_required_new_work_blocks_before_voice():
         validate_narrative_quality(brief, evidence, required=True)
 
 
+def test_declared_pacing_requires_substantive_rhythm_and_case_review_dimensions():
+    brief,evidence=reviewed()
+    brief['narrative_plan']['chapter_pacing']=[]  # Schema is validated separately at compilation.
+    brief['narrative_review']['sha256']=narrative_review_sha256(brief,evidence)
+    with pytest.raises(ValueError,match='must cover'):
+        validate_narrative_quality(brief,evidence)
+    for aspect in ['case_progression','chapter_rhythm']:
+        brief['narrative_review']['observations'].append(dict(aspect=aspect,beat_indices=[0,1],observation='Synthetic coverage fixture, not aesthetic approval'))
+    assert validate_narrative_quality(brief,evidence)['host_review_current']
+
+
 def test_draft_structure_does_not_claim_review_or_semantic_quality():
     brief, evidence = draft()
     report = validate_narrative_quality(brief, evidence, require_review=False)
