@@ -1,0 +1,52 @@
+{
+  "google": {
+    "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/",
+    "author": "Shahram Izadi, Google VP & GM XR",
+    "published_date": "2026-11-12",
+    "type": "official announcement",
+    "scope": "preorders; Dec 10 availability; Warby Parker from USD395; US/Korea account restrictions; recording indicator",
+    "locator": "The new collections; Privacy; footnotes 1 and 2",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "translation": {
+    "url": "https://www.androidauthority.com/smart-glasses-translation-3734126/",
+    "author": "Stephen Schenck",
+    "published_date": "2026-11-12",
+    "type": "journalist firsthand hands-on and expert interpretation",
+    "scope": "New York vendor demonstration, not long-term field trial; foreign TV/product text; delayed social reactions; one-way translation",
+    "locator": "What works; What does not work quite as well",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "hands_on": {
+    "url": "https://www.androidauthority.com/google-intelligent-eyewear-hands-on-3734091/",
+    "author": "C. Scott Brown",
+    "published_date": "2026-11-12",
+    "type": "journalist firsthand hands-on",
+    "scope": "30 minute vendor session during preceding week; explicit camera activation cue",
+    "locator": "Camera quality, Gemini, and accessibility",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "community": {
+    "url": "https://www.reddit.com/r/samsung/comments/1xopbvg/samsung_android_xr_smart_glasses_preorders_get/",
+    "author": "u/Euphoric-Flow7324 and u/ChrisCreation",
+    "published_date": null,
+    "type": "community expectations, not product test",
+    "scope": "rhythm-game recording use case and concern about inconspicuous recording; relative dates inconsistent with search dates so precise date and popularity withheld",
+    "locator": "comments by the named users",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  },
+  "eleven": {
+    "url": "https://elevenlabs.io/blog/nyc-summit",
+    "author": "Mike Murphy, ElevenLabs",
+    "published_date": "2026-11-11",
+    "type": "official preview announcement",
+    "scope": "ElevenAI consent, notes, summaries and per-attendee action items; free early access; distinct from upcoming ElevenAgents Routines",
+    "locator": "ElevenAI helps people stay present in the conversations that matter",
+    "read_date": "2026-11-14",
+    "independently_reproduced": false
+  }
+}

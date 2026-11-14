@@ -1,0 +1,13 @@
+{
+  "selected_on": "2026-11-14",
+  "selection_basis": "用户明确选择音色对照中的第一个，并要求直接使用",
+  "voice_provider": "fish",
+  "fish_model": "s2.1-pro-free",
+  "fish_voice_id": "41aafb356afe4d46925ab37fbb588c79",
+  "voice_title": "温和日常男声",
+  "voice_author": "yejianchao2",
+  "source": "Fish licensed public voice library",
+  "speed": 1.0,
+  "scope": "Host default for new narration tasks; copy provider/model/voice_id into episode or script inputs. Historical projects retain their original voice.",
+  "listening_status": "User prefers this to B clone; final quality expectations not yet met. Each new output still requires listening review."
+}

@@ -147,7 +147,9 @@ python -m real_video_agent episode run runs/NEW_EPISODE --free-online
 
 ## 节奏、配音与包装
 
-### 用户克隆音色（Fish 免费模型）
+### 用户选定音色（Fish 免费模型）
+
+新任务由宿主读取 `examples/voices/selected-narrator.json` 并将其中的 provider、model、voice ID 写入本期输入。2026-11-14 用户已选择授权库的“温和日常男声”，替代此前 B 克隆偏好。CLI 本身没有隐式切换历史项目的默认值。
 
 在本期 `episode.json` 设置 `voice_provider: "fish"`、`fish_voice_id` 为用户已授权的音色 ID，
 `fish_model: "s2.1-pro-free"`。密钥只从 `FISH_API_KEY` 进程环境或 Windows 用户环境读取，
@@ -155,7 +157,7 @@ python -m real_video_agent episode run runs/NEW_EPISODE --free-online
 
 Fish 将 `hook / evidence / turn / verdict` 分别映射为兴奋、正常、好奇和自信；
 需要重音时用 `delivery: {"intent": "verdict", "emphasis": "本句中唯一出现的短语"}`。
-这是用户选定 B 试听的情绪策略，速度固定为 1.0，不使用 Edge 的 rate/pitch 代替它。
+沿用此前试听的情绪映射，但音色按当前选择；速度固定为 1.0，不使用 Edge 的 rate/pitch 代替它。
 时间戳来自与 WAV 同一次生成的接口，不按字数均分，也不继承旧配音时间轴。
 更换文字、音色或策略会使相应句子的缓存失效，字幕和镜头重新匹配。
 

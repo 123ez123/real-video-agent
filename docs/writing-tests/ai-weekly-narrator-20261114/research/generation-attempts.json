@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-14",
+  "attempts": [
+    {
+      "attempt": 1,
+      "completed_clauses": 11,
+      "failed_clause": 12,
+      "failure_category": "provider_alignment",
+      "message": "Zero-duration timestamp is detached from its measured neighbor",
+      "action": "Retry unchanged clause 12; reuse verified caches for clauses 1 through 11. Do not weaken timestamp checks.",
+      "final_status": "resolved_by_unchanged_retry"
+    },
+    {
+      "attempt": 2,
+      "status": "completed",
+      "reused_clauses": 11,
+      "newly_generated_clause": 12,
+      "script_changed": false,
+      "timestamp_checks": "passed"
+    }
+  ]
+}

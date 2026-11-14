@@ -28,6 +28,12 @@ needed. Preserve earlier failed artifacts. Never invent listening verification.
 Do not publish, use paid services, bypass access controls or disable TLS checks.
 Only one process may mutate an episode at a time.
 
+For new narration tasks, load `examples/voices/selected-narrator.json` and apply
+the user's selected Fish library narrator to the episode/script inputs unless
+the user requests another voice. This supersedes the earlier B-clone preference;
+historical episode inputs stay unchanged. Selection is not listening approval
+for newly generated audio. Do not automatically switch to a paid model.
+
 For requested iterations, use `editorial_workflow revise` with explicit goals and
 a completed parent. Preserve original-sound passages and verify current output
 against its parent. Each improvement needs a concrete host observation and bound
