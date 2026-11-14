@@ -1,0 +1,57 @@
+{
+  "beep": {
+    "author": "Simon Willison",
+    "url": "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+    "published": "2026-11-09",
+    "read_date": "2026-11-14",
+    "scope": "Original author report and attached result image inspected; one home experiment, not independently reproduced."
+  },
+  "repo": {
+    "author": "Simon Willison; README discloses Claude authorship",
+    "url": "https://github.com/simonw/beep-locator",
+    "read_date": "2026-11-14",
+    "scope": "Public implementation/readme inspected, not executed; same event as beep, not independent corroboration."
+  },
+  "problem": {
+    "author": "simonw/beep-locator project",
+    "url": "https://github.com/simonw/beep-locator/blob/main/problem.md",
+    "read_date": "2026-11-14",
+    "scope": "Design intent and timing mechanism, not evidence that every intended feature worked."
+  },
+  "discussion": {
+    "author": "Hacker News participants",
+    "url": "https://news.ycombinator.com/item?id=50434310",
+    "read_date": "2026-11-14",
+    "scope": "331 points/172 comments at retrieval; visible default-order discussion and selected source comments; no claim of representative sampling."
+  },
+  "boxes": {
+    "author": "tristanj",
+    "url": "https://news.ycombinator.com/item?id=50435186",
+    "read_date": "2026-11-14",
+    "scope": "Proposed manual alternative, not a controlled comparison or replication."
+  },
+  "time": {
+    "author": "simonw",
+    "url": "https://news.ycombinator.com/item?id=50437286",
+    "read_date": "2026-11-14",
+    "scope": "Author self-report of about 1.5 hours and learning value; no independently verified time saving."
+  },
+  "cost": {
+    "author": "simonw",
+    "url": "https://news.ycombinator.com/item?id=50436355",
+    "read_date": "2026-11-14",
+    "scope": "Existing subscription and hypothetical later-session API estimate; neither incremental bill nor complete project cost."
+  },
+  "about": {
+    "author": "Simon Willison",
+    "url": "https://simonwillison.net/about/",
+    "read_date": "2026-11-14",
+    "scope": "Identity and disclosure of sponsors, previews, credits and other relationships; not a claim of no commercial ties."
+  },
+  "identity": {
+    "author": "Mozilla Builders",
+    "url": "https://builders.mozilla.org/profile/simon-willison/",
+    "read_date": "2026-11-14",
+    "scope": "Cross-check of developer identity, not validation of this experiment."
+  }
+}

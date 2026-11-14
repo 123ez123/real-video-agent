@@ -1,0 +1,270 @@
+{
+  "title": "家里一直“滴”，他让AI来破案：这算省事，还是瞎折腾？",
+  "beats": [
+    {
+      "text": "为了找出家里一声烦人的“滴”，有人把手机、平板、笔记本都叫来上班，让 AI 帮他搭了一套声音侦探。最后抓到的，是一只该换电池的报警器。这个阵仗，有点像为了找遥控器，先成立了个专案组。",
+      "source_ids": [
+        "beep"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "hook",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "我是 EZ，今天咱们跟着这个小案子，看看 AI 帮上了什么忙，这番折腾又值不值。",
+      "source_ids": [
+        "beep",
+        "discussion"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.24
+      }
+    },
+    {
+      "text": "事情是开发者西蒙在十一月九日分享的。他家有个房间，堆着搬家后没拆的箱子，隔一阵就有东西响。他让 Claude 帮忙写程序，把几台现成设备变成监听点。人不用一直守着，程序替他等下一声。",
+      "source_ids": [
+        "beep",
+        "repo"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "原理可以这样理解：同一声响，到几台设备的时间略有先后，程序把这些记录放在一起，估计声音从哪儿来。项目公开的说明里，手机打开网页、允许麦克风录音，就能加入这支“侦探队”。电脑负责汇总，最后给出一张位置图。",
+      "source_ids": [
+        "repo",
+        "problem"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "过程也有卡壳。设备原本想靠互相发声认清位置，效果不理想，西蒙就改成先手动摆出大概位置。他还加了拍手测试，检查定位靠不靠谱。到这儿，人的工作很明确：把现场交代清楚，再验收它有没有找对。",
+      "source_ids": [
+        "beep"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "按他自己的记录，最后定位误差大约四十厘米。他翻开对应那堆箱子，找到了缺电的一氧化碳报警器。这是他家这一次的结果。程序把搜索范围缩小，最后找到实物，案子才算结了。",
+      "source_ids": [
+        "beep"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.24
+      }
+    },
+    {
+      "text": "不过，评论区最好玩的部分来了。有人提议：先搬走一半箱子，听哪边还响，再接着分。办法朴素得很，主打一个人工智能先放旁边，人工搬运先上场。这个建议也把问题问到了点上：搭这么一套，到底划不划算？",
+      "source_ids": [
+        "boxes",
+        "discussion"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "turn",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "西蒙在回复里说，自己大约花了一个半小时，收获还包括学到新方法，留下能继续用的工具。他也说明，这次用了已有的付费订阅。我们没有人工翻箱和 AI 定位的对照计时，所以我不会把这件事讲成“AI 帮他节省了多少小时”。",
+      "source_ids": [
+        "time",
+        "cost"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "我更看重他留在过程里的那个动作：先拍手，看看地图是不是指对地方。一个结果看起来挺像那么回事，还得拿现实对一下。西蒙本来就是资深开发者，这份经验值得借鉴；第一次用 AI 的人，搭同一套东西会花多久，目前没有答案。",
+      "source_ids": [
+        "beep",
+        "about",
+        "identity"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.24
+      }
+    },
+    {
+      "text": "换到咱们自己的生活，我会先挑一件小到能验收的事。比如整理通知，别一上来就说“帮我把生活安排好”。可以先试着把几条通知交给它，请它列出日期、要做什么，再附上对应原文。做完看一眼，就知道有没有漏项。这里说的是一个可以尝试的任务，不是这次作者测过的功能。",
+      "source_ids": [
+        "repo",
+        "beep"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "evidence",
+        "gap_seconds": 0.18
+      }
+    },
+    {
+      "text": "这也给了我一个很实际的取舍：如果一件事只发生一次，伸手就能处理，我就先处理；如果它反复烦我，或者我确实想学会做一个小工具，再花点时间把流程搭起来。要算进去的，有设置、检查，还有出错后的收拾。最后值不值，得落到自己的日子里。",
+      "source_ids": [
+        "time",
+        "cost",
+        "boxes"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.24
+      }
+    },
+    {
+      "text": "我喜欢这个故事，是因为它终于落在一件摸得着的小事上：一个人被怪响烦着，借助 AI 做出工具，再去现场找到东西。对普通人来说，这样的变化更容易判断。你生活里最想甩给 AI 的一件小麻烦是什么？说具体一点，评论区聊聊。",
+      "source_ids": [
+        "beep",
+        "repo"
+      ],
+      "claim_type": "attributed_or_editorial",
+      "delivery": {
+        "intent": "verdict",
+        "gap_seconds": 0.18
+      }
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "description": "希望知道AI实际生活用途的普通中文观众",
+      "basis": "known",
+      "basis_note": "用户要求普通观众、真实热门案例、自然EZ表达；不按开发者受众讲参数。"
+    },
+    "situation": "听过很多AI很强的说法，想知道具体可以交给它什么，以及值不值得设置和验收。",
+    "main_method": "goal_obstacle",
+    "main_promise": "讲清一次生活任务里AI与人的分工，用真实讨论帮助判断投入是否值得。",
+    "payoffs": [
+      {
+        "question": "怪响如何被定位？",
+        "setup_beat": 0,
+        "answer_beats": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source_ids": [
+          "beep",
+          "repo"
+        ]
+      },
+      {
+        "question": "这样的折腾值得吗？",
+        "setup_beat": 1,
+        "answer_beats": [
+          6,
+          7,
+          8,
+          10
+        ],
+        "source_ids": [
+          "beep",
+          "boxes",
+          "time",
+          "cost"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "一个具体生活麻烦，从实际解决到投入取舍，再到观众自己的小任务。",
+      "sections": [
+        {
+          "id": "opening",
+          "beat_indices": [
+            0,
+            1
+          ],
+          "question": "为什么值得听？",
+          "contribution": "用真实反差开头，承诺讲过程和取舍。"
+        },
+        {
+          "id": "case",
+          "beat_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "question": "AI具体做了什么？",
+          "contribution": "输入、程序、手动修正与现场结果。"
+        },
+        {
+          "id": "debate",
+          "beat_indices": [
+            6,
+            7,
+            8
+          ],
+          "question": "社区如何看投入与收获？",
+          "contribution": "引入实际建议和作者答复，解释可验收结果与技能门槛。"
+        },
+        {
+          "id": "application",
+          "beat_indices": [
+            9,
+            10,
+            11
+          ],
+          "question": "普通人怎么作自己的选择？",
+          "contribution": "明确标注的建议、适用边界和具体互动。"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "opening",
+          "to_section": "case",
+          "boundary_beats": [
+            1,
+            2
+          ],
+          "relation": "progression",
+          "handoff": "用真实反差开头，承诺讲过程和取舍。",
+          "reason_to_continue": "输入、程序、手动修正与现场结果。"
+        },
+        {
+          "from_section": "case",
+          "to_section": "debate",
+          "boundary_beats": [
+            5,
+            6
+          ],
+          "relation": "contrast",
+          "handoff": "输入、程序、手动修正与现场结果。",
+          "reason_to_continue": "引入实际建议和作者答复，解释可验收结果与技能门槛。"
+        },
+        {
+          "from_section": "debate",
+          "to_section": "application",
+          "boundary_beats": [
+            8,
+            9
+          ],
+          "relation": "progression",
+          "handoff": "引入实际建议和作者答复，解释可验收结果与技能门槛。",
+          "reason_to_continue": "明确标注的建议、适用边界和具体互动。"
+        }
+      ]
+    }
+  }
+}

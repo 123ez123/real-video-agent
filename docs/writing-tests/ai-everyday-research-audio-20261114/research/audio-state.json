@@ -1,0 +1,24 @@
+{
+  "status": "awaiting_user_listening_review",
+  "seconds": 157.99033333333333,
+  "mp3_bytes": 2512364,
+  "mp3_sha256": "d841f5494e5e2fd55018345b90b3e662f0274b3398c3ce5bda524a7232fe8094",
+  "wav_sha256": "c7f6d44a0eb70f83948501f529c1c4c1907a467a3fdfde0d19e3bb278a5bd62f",
+  "tempo_ratio": 1.0,
+  "full_mp3_decode": "passed",
+  "peak_sample": 32257,
+  "clipped_samples": 0,
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "inputs": {
+    "episode.json": "1953bd2c26b1e3f51e00626b02bdbb5899524a619f680e6ffa528595627e7e59",
+    "brief.json": "7bfda01603780739ebd819a233ec7bee14c031d36bcc53fc760e4918f9fc24ae",
+    "research/evidence.json": "f4804721e8aa34d5dd6937e0f3da67667ccbf0a96c8b0539a6712d98133d0b5e",
+    "research/audience-questions.md": "58d248971ea71aa188242dea5a07efa99b398ddf5aa58353a59f710618ad9172",
+    "research/fact-check.md": "5f24b5f5ba46c5b1c72745755198daff607e831bab07cd31f2cb52e3c7d4bcb2",
+    "research/editorial-review.md": "d326076f4f0acd3f07c5770366d7d70f66834c2490ab4fb4c621c899fd719a90",
+    "script.json": "3df99de9c5534cda4a29ee0663d6d7900ff8a24964a30855dc705d4e437fa379"
+  },
+  "audio_file": "D:\\自动自媒体\\real-video-agent-runs\\ai-everyday-research-audio-20261114\\delivery\\narration.mp3",
+  "editorial_checks": "Host semantic review plus machine binding checks"
+}

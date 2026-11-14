@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-14T13:51:56.618088+00:00",
+  "probe": "Unauthenticated GET to exact configured endpoint; default verified TLS; no audio request",
+  "url": "https://api.fish.audio/v1/tts/stream/with-timestamp",
+  "tls": "passed",
+  "http_status": 404
+}

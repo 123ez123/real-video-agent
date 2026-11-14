@@ -1,0 +1,12 @@
+{
+  "sha256": "9f773ee19d8f2bfc66bf0b5d59077e278ddc7e50cef0033d4199717b8f5f2d85",
+  "inputs": {
+    "script.json": "3df99de9c5534cda4a29ee0663d6d7900ff8a24964a30855dc705d4e437fa379",
+    "voice/timing.json": "ffb6bea6ecde912b9958781e2e3e5c0557bc3a9d790f30b864567a2972724b35",
+    "voice/narration.wav": "c7f6d44a0eb70f83948501f529c1c4c1907a467a3fdfde0d19e3bb278a5bd62f"
+  },
+  "audio_seconds": 157.99033333333333,
+  "scope": "assembled_narration_only",
+  "time_origin": "narration.wav starts at 0; timing clause times include start_offset",
+  "contract": "Listen to the complete narration without video. Review intelligibility, every topic join, delivery and pacing, with timestamped observations. Silence reserved for titles/originals is not evidence of reviewed source audio. Pass needs real full listening; transcripts, ASR and loudness are insufficient. If listening is unavailable keep this job pending. Return review with sha256, verdict pass/revise, reviewer, listening_verified, listening_method, full_track_listened, issues, and observations (aspect, start_seconds, end_seconds, note). Use narration.wav timestamps. Revise may be submitted without listening when a concrete defect is already known."
+}

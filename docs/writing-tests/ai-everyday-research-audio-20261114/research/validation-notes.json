@@ -1,0 +1,25 @@
+{
+  "mode": "text_review_and_audio_generation",
+  "new_production_code": false,
+  "text_review": "active_host_self_review",
+  "pre_tts_checks": "passed",
+  "initial_input_correction": "Requested 0.24s gaps exceeded existing 0.22s natural-voice maximum; reduced to 0.22, retained validation, rebound current review before synthesis. No text changed in this correction.",
+  "raw_sources": "Stored only in the local project; not copied to GitHub.",
+  "actual_audio_listening": false,
+  "video_generated": false,
+  "synthesis_recovery": {
+    "first_attempt": "TLS category at clause 6 after 5 successful clauses",
+    "probe": "Verified default TLS handshake succeeded; unauthenticated GET returned HTTP404",
+    "retry": "Same model, same voice, same text and verification settings; clause6 succeeded on resumed run",
+    "limits": "Exact first TLS exception was sanitized by existing provider wrapper. Transient network/handshake failure suspected; specific root cause not proven. No certificate settings or production code changed.",
+    "second_attempt": "Stopped at clause 11: provider timestamp segment failed existing audio boundary validation. Ten valid clauses cached. Invalid result not used.",
+    "third_attempt": "Same input/configuration, original validation retained. Cached clauses 1-10 reused; clauses 11-12 passed. All twelve clauses assembled successfully. Bad timestamp payload was not persisted, so exact offending field is unknown; no validator or production code changed."
+  },
+  "final_validation": {
+    "seconds": 157.99033333333333,
+    "tempo_ratio": 1.0,
+    "full_mp3_decode": "passed",
+    "clipped_samples": 0,
+    "status": "awaiting_user_listening_review"
+  }
+}

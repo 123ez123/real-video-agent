@@ -1,0 +1,64 @@
+[
+  {
+    "file": "beep-article.html",
+    "url": "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+    "status": 200,
+    "bytes": 28530,
+    "sha256": "fef9b23ba3217a851a064fda73c17991bc3ebf05747f08e6133b285361c9cf92",
+    "fetched_at": "2026-11-14T13:43:13.312659+00:00"
+  },
+  {
+    "file": "beep-hn.html",
+    "url": "https://news.ycombinator.com/item?id=50434310",
+    "status": 200,
+    "bytes": 253871,
+    "sha256": "d22408caf3039f5218700977534073704541f77f464f87e3e1911acd4510e819",
+    "fetched_at": "2026-11-14T13:43:13.712976+00:00"
+  },
+  {
+    "file": "beep-hn-search.json",
+    "url": "https://hn.algolia.com/api/v1/search?query=mysterious%20beep&tags=story",
+    "status": 200,
+    "bytes": 20107,
+    "sha256": "47fd58468cc3d5fe701a16e7c7b8631d0af25f827e319f558546edddfbd5dbf0",
+    "fetched_at": "2026-11-14T13:43:13.471452+00:00"
+  },
+  {
+    "file": "beep-hn-tree.json",
+    "url": "https://hn.algolia.com/api/v1/items/50434310",
+    "status": 200,
+    "bytes": 91130,
+    "sha256": "58bb8f7f23e3901824da24dd0f786130f1f945356680746eea79be05c8c148e6",
+    "fetched_at": "2026-11-14T13:43:13.940268+00:00"
+  },
+  {
+    "file": "beep-repo.html",
+    "url": "https://github.com/simonw/beep-locator",
+    "status": 200,
+    "bytes": 240156,
+    "sha256": "7c2b679f8d7356c99d62d61736f489ab19ba6d6a4ca1b2a8c3f3cef1ee503147",
+    "fetched_at": "2026-11-14T13:43:14.915124+00:00"
+  },
+  {
+    "file": "author-about.html",
+    "url": "https://simonwillison.net/about/",
+    "status": 200,
+    "bytes": 22834,
+    "sha256": "f2b5511facc5f3b133c22b39f8019e751d0392f400e51c9d5c6e94617d62597d",
+    "fetched_at": "2026-11-14T13:43:14.295182+00:00"
+  },
+  {
+    "file": "muse-month.json",
+    "url": "https://www.reddit.com/r/MuseAgent/comments/1xspcfl/1_month_with_muse/.json?sort=top&limit=40",
+    "error": "HTTPError",
+    "detail": "HTTP Error 403: Blocked"
+  },
+  {
+    "file": "beep-locator-ui.webp",
+    "url": "https://static.simonwillison.net/static/2026/beep-locator-ui.webp",
+    "status": 200,
+    "bytes": 234362,
+    "sha256": "cf4791ccc35effb9b5fdf52f4d0c03bf403a3e8a84efb8ae169e31bf087d79bf",
+    "fetched_at": "2026-11-14T13:43:15.400821+00:00"
+  }
+]
