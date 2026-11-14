@@ -62,7 +62,7 @@ def narrative_review_sha256(brief, evidence):
     ).encode('utf-8')).hexdigest()
 
 
-def validate_narrative_quality(brief, evidence, *, required=False, require_review=True):
+def validate_narrative_quality(brief, evidence, *, required=False, require_review=True, continuity_required=False):
     """Validate references and current host review, never the quality of prose.
 
     With require_review=False, validate a draft plan before editorial review.
@@ -73,7 +73,9 @@ def validate_narrative_quality(brief, evidence, *, required=False, require_revie
         raise ValueError('Narrative requirement flags must be boolean')
     if not isinstance(brief, dict) or not isinstance(evidence, dict):
         raise ValueError('Narrative validation needs brief and indexed evidence objects')
-    present = 'narrative_plan' in brief or 'narrative_review' in brief
+    if type(continuity_required) is not bool:
+        raise ValueError('Continuity requirement must be boolean')
+    present = 'narrative_plan' in brief or 'narrative_review' in brief or continuity_required
     report = {
         'enabled': required or present,
         'semantic_quality_verified_by_program': False,
@@ -131,6 +133,8 @@ def validate_narrative_quality(brief, evidence, *, required=False, require_revie
         if any(not set(beats[i]['source_ids']).intersection(source_ids) for i in answers):
             raise ValueError('Narrative every answer beat needs a mapped supporting source')
     report.update(sha256=current_hash, main_method=plan['main_method'], payoffs=len(payoffs), host_review_current=False)
+    from .editorial_gates import continuity_check
+    report['continuity'] = continuity_check(brief, required=continuity_required, require_review=False)
     if not require_review:
         return report
     review = brief.get('narrative_review')
@@ -162,5 +166,6 @@ def validate_narrative_quality(brief, evidence, *, required=False, require_revie
         raise ValueError('Narrative review requests revision: ' + '; '.join(issues))
     if issues:
         raise ValueError('Narrative passing review cannot have unresolved issues')
+    report['continuity'] = continuity_check(brief, required=continuity_required)
     report.update(host_review_current=True, reviewer=review['reviewer'], observations=len(observations))
     return report

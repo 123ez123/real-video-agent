@@ -86,7 +86,8 @@ def start(project, keywords, as_of_date, *, free_online=False, model_review=True
     config=autopilot.read(root/'episode.json')
     config.update(timing_mode='natural',max_duration_seconds=max_duration_seconds,
                   continuity_edit=True,evidence_design='clear',brand='真实素材 · 看懂 AI',
-                  require_narrative_review=True)
+                  require_narrative_review=True, require_continuity_review=True,
+                  require_audio_review=True)
     if target_duration_seconds is not None:
         config['target_duration_seconds']=target_duration_seconds
         if target_duration_seconds>90:config['require_chapter_pacing']=True
@@ -107,7 +108,9 @@ def revise(parent, project, *, round_number, objectives, as_of_date, free_online
     try:result=fork_revision(source,root,round_number=round_number,objectives=objectives)
     except (KeyError,TypeError,AttributeError,FileNotFoundError) as exc:raise ValueError(f'Invalid parent revision inputs: {exc}') from exc
     root=Path(result['root']);config=autopilot.read(root/'episode.json')
-    config['enforce_iteration_gate']=True;write_json(root/'episode.json',config)
+    config.update(enforce_iteration_gate=True,require_narrative_review=True,
+                  require_continuity_review=True,require_audio_review=True)
+    write_json(root/'episode.json',config)
     (root/'flow/jobs').mkdir(parents=True)
     state=dict(schema='keyword-to-film/v1',stage='repair',pending=None,history=[],rounds={},max_rounds=5,
         free_online=free_online,status='running',keywords=config['keywords'],as_of_date=as_of_date,

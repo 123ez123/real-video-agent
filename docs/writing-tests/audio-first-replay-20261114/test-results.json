@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-14",
+  "baseline_commit": "08a3d686daf9954d8c45d94fc69173c2cfd2bc14",
+  "full_suite": {
+    "command": "python -X utf8 -m pytest -q",
+    "passed": 961,
+    "skipped": 14,
+    "subtests_passed": 83,
+    "seconds": 71.53
+  },
+  "skill_quality_check": "passed",
+  "text_replay": {
+    "current_hash_bound": true,
+    "boundaries_checked": 2,
+    "reviewer": "active host self-review",
+    "audience_retention_verified": false
+  },
+  "paid_service_calls": 0,
+  "tts_calls": 0,
+  "render_calls": 0,
+  "actual_listening_verified": false,
+  "limits": [
+    "Skipped tests were not executed.",
+    "Audio approvals in tests are synthetic fixtures, not listening evidence.",
+    "Structural validation does not prove semantic quality."
+  ]
+}

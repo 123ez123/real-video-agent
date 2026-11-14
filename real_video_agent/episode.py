@@ -164,7 +164,8 @@ def compile_brief(project):
     beats=brief['beats']
     from .narrative_quality import validate_narrative_quality
     write_json(root/'research/narrative-check.json',validate_narrative_quality(
-        brief,evidence,required=config.get('require_narrative_review',False)))
+        brief,evidence,required=config.get('require_narrative_review',False),
+        continuity_required=config.get('require_continuity_review',False)))
     from .longform_plan import validate_chapters
     chapters=validate_chapters(brief,config)
     write_json(root/'research/chapter-plan-check.json',chapters)
@@ -266,6 +267,9 @@ def _tail_fits_one_scene(bank,records,beat,required,used,budget,chosen,start,tak
 def match(project):
     """Match narrated beats to visually annotated ranges; emit gaps, never loops."""
     root=Path(project);config=read(root/'episode.json');brief=read(root/'brief.json');bank=read(root/'shot-bank.json');timing=read(root/'voice/timing.json')
+    if config.get('require_audio_review'):
+        from .editorial_gates import require_audio_approval
+        require_audio_approval(root)
     records={k:read(root/p) for k,p in bank['assets'].items()}
     for row in records.values():
         if row.get('status')!='downloaded_and_decode_verified' or digest(row['file'])!=row['sha256']:raise ValueError('Unverified asset')

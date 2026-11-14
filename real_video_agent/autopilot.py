@@ -31,6 +31,10 @@ AUDIENCE_EDITORIAL_CONTRACT = (
     'an invented success story. Keep community test conditions, expert attribution and data provenance. '
     'When reviewing content, audience mismatch requires substantive revision even if every fact is sourced; '
     'record the decision in research/editorial-review.md. These are host editorial duties, not automatic semantic checks.'
+    ' For narration-first work read docs/audio-first-editorial.md. Before full drafting select a throughline '
+    'and explain each story contribution; inspect every adjacent spoken boundary, allowing honest parallel '
+    'news sections rather than invented causation. Required continuity plans and checks bind actual beat indices '
+    'and spoken excerpts. Do not turn unresolved continuity issues into passing reviews.'
 )
 
 
@@ -93,6 +97,24 @@ def submit(project, result):
     if not result.get('summary'):raise ValueError('Result needs an evidence summary')
     next_stage={'research':'select','supplement':'select','inspect':'draft' if not (root/'brief.json').exists() else 'compile',
                 'draft':'compile','repair':'compile'}
+    if job['kind']=='audio_review':
+        from .editorial_gates import AUDIO_INPUTS, validate_audio_review
+        review=result.get('review',{})
+        packet=validate_audio_review(root,review,require_pass=False)
+        if packet['sha256']!=job['payload'].get('sha256'):
+            raise ValueError('Audio changed since the listening job was requested')
+        if not set(AUDIO_INPUTS)<=set(artifacts):
+            raise ValueError('Audio review must bind script, timing and narration')
+        write_json(root/'research/audio-review.json',review)
+        if review['verdict']=='pass':
+            next_stage['audio_review']='match'
+        else:
+            archive=root/f'flow/revisions/{job["id"]}-audio';archive.mkdir(parents=True,exist_ok=True)
+            for name in (*AUDIO_INPUTS,'research/audio-review.json'):
+                destination=archive/name;destination.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(root/name,destination)
+            state['repair_issues']=[dict(stage='audio',message=issue) for issue in review['issues']]
+            next_stage['audio_review']='repair'
     if job['kind']=='review':
         review=result.get('review',{})
         output=root/'rendered/one-minute-final.mp4'
@@ -103,7 +125,8 @@ def submit(project, result):
             if not all(review.get(k) is True for k in required):raise ValueError('Review omits required visual/editorial checks')
             if read(root/'episode.json').get('require_narrative_review'):
                 from .narrative_quality import validate_narrative_quality
-                validate_narrative_quality(read(root/'brief.json'),episode.evidence_map(root),required=True)
+                validate_narrative_quality(read(root/'brief.json'),episode.evidence_map(root),required=True,
+                    continuity_required=read(root/'episode.json').get('require_continuity_review',False))
                 if not {'brief.json','research/evidence.json','research/narrative-check.json'}<=set(artifacts):
                     raise ValueError('Narrative review must bind the current brief, evidence and pre-voice check')
             attribution=root/'research/attribution-check.json'
@@ -126,6 +149,9 @@ def submit(project, result):
                 if job['payload']['chapter_boundaries'] not in artifacts:raise ValueError('Bind chapter boundary review artifacts')
             qa=read(root/'rendered/qa.json')
             if not qa.get('passed') or qa.get('sha256')!=review['sha256']:raise ValueError('Technical QA has not passed for current output')
+            if read(root/'episode.json').get('require_audio_review'):
+                from .editorial_gates import require_audio_approval
+                require_audio_approval(root)
             next_stage['review']='complete'
         else:
             if not review.get('issues'):raise ValueError('Rejected review needs actionable issues')
@@ -269,6 +295,14 @@ def replenish(root,state,reason):
 
 def advance(project):
     root=Path(project).resolve();state=read(root/'flow/state.json')
+    pending=state.get('pending')
+    if pending and pending['kind']=='audio_review':
+        from .editorial_gates import audio_packet
+        packet=audio_packet(root)
+        if packet['sha256']!=pending['payload']['sha256']:
+            state.update(pending=None,status='running',stage='match')
+            save(root,state,'audio_review_invalidated',job_id=pending['id'])
+            return request(root,state,'audio_review',packet)
     if state.get('pending') or state['status'] in ('needs_attention','complete'):return state
     for _ in range(16):
         stage=state['stage']
@@ -315,19 +349,31 @@ def advance(project):
                 if not state['free_online']:
                     state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
                 asyncio.run(prepare(root,allow_free_online=True))
-                config=read(root/'episode.json')
-                if config.get('acquisition_strategy')=='evidence_first':
-                    rows=inventory(root);usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
-                    required=inventory_requirement(root,config)
-                    if len(rows)<3 or usable<required:
-                        return replenish(root,state,{'kind':'measured_material_shortage','usable_seconds_upper_bound':usable,'required':required,'phase':'after_voice'})
-                episode.match(root)
             except FishVoiceError as exc:
                 issue=dict(stage='voice',provider='fish',category=exc.category,
                            retryable=exc.retryable,message=str(exc))
                 write_json(root/'research/voice-failure.json',issue)
                 state['repair_issues']=[issue];state['stage']='repair'
                 save(root,state,'voice_rejected',**issue);continue
+            except (ValueError,KeyError,FileNotFoundError) as exc:
+                state['repair_issues']=[{'stage':'compile','message':str(exc)}];state['stage']='repair'
+                save(root,state,'validation_rejected',reason=str(exc));continue
+            state['stage']='match';save(root,state,'voice_prepared');continue
+        if stage=='match':
+            try:
+                config=read(root/'episode.json')
+                if config.get('require_audio_review'):
+                    from .editorial_gates import audio_packet, require_audio_approval
+                    packet=audio_packet(root)
+                    try:require_audio_approval(root)
+                    except (ValueError,FileNotFoundError):
+                        return request(root,state,'audio_review',packet)
+                if config.get('acquisition_strategy')=='evidence_first':
+                    rows=inventory(root);usable=sum(min(a['duration_seconds'],config.get('max_source_seconds',24)) for a in rows)
+                    required=inventory_requirement(root,config)
+                    if len(rows)<3 or usable<required:
+                        return replenish(root,state,{'kind':'measured_material_shortage','usable_seconds_upper_bound':usable,'required':required,'phase':'after_voice'})
+                episode.match(root)
             except (ValueError,KeyError,FileNotFoundError) as exc:
                 gaps=root/'research/gaps.json'
                 if 'visual gaps' in str(exc) and gaps.exists():return replenish(root,state,read(gaps))

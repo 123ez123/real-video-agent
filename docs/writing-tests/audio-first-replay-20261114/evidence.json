@@ -1,0 +1,20 @@
+{
+  "beep": {
+    "id": "beep",
+    "url": "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+    "kind": "author_report",
+    "note": "11月14日已读，作者自报；未复现。"
+  },
+  "light": {
+    "id": "light",
+    "url": "https://research.adobe.com/news/decades-in-the-making-how-adobe-research-brought-relight-to-photoshop/",
+    "kind": "official",
+    "note": "11月14日已读，官方说明；未亲测。"
+  },
+  "edit": {
+    "id": "edit",
+    "url": "https://icanwrite.app/ai-editing-benchmark/gemini-4-hydrogen",
+    "kind": "community_test",
+    "note": "11月14日已读，四项检查版本；一篇英文故事；非中文测评。"
+  }
+}

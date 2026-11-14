@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "semantic_quality_verified_by_program": false,
+  "limits": [
+    "Only structure and review bindings are checked; the host must judge meaning, warmth, and evidence honesty."
+  ],
+  "sha256": "d997687bf16634b4f339ed68c3cb75bfd3c1688e885df4da1ec38f2965a9779d",
+  "main_method": "value_relevance",
+  "payoffs": 3,
+  "host_review_current": true,
+  "continuity": {
+    "enabled": true,
+    "boundaries": [
+      {
+        "from_section": "build",
+        "to_section": "ready",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "不过设备的位置没自动算好，他还得手动调、拍手测试。这套办法做成了，搭起来也确实需要折腾。",
+          "那不想自己搭工具的人呢？下一条看一个已经装进修图软件里的功能。"
+        ]
+      },
+      {
+        "from_section": "ready",
+        "to_section": "verify",
+        "boundary_beats": [
+          5,
+          6
+        ],
+        "spoken_excerpt": [
+          "工具现成了，结果仍要检查：光变好看了，人脸还自然吗？",
+          "照片能把改前改后摆在一起；换成一篇文章，哪些毛病会悄悄漏过去？社区这次测试就留下了一个具体的漏错。"
+        ]
+      }
+    ],
+    "host_review_current": true,
+    "semantic_quality_verified_by_program": false
+  },
+  "reviewer": "active_host_self_review_not_independent",
+  "observations": 5
+}

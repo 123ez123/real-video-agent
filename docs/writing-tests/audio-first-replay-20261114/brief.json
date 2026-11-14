@@ -1,0 +1,276 @@
+{
+  "title": "从能帮忙到省心：连续性文字回放",
+  "beats": [
+    {
+      "text": "AI能帮忙，但离真正省心，还差哪一步？先看一件家里的小麻烦。",
+      "source_ids": [
+        "beep"
+      ]
+    },
+    {
+      "text": "开发者西蒙用AI写了个工具，让几台手机、平板和电脑一起听异响。按他的记录，最后缩小了范围，翻出了该换电池的旧报警器。",
+      "source_ids": [
+        "beep"
+      ]
+    },
+    {
+      "text": "不过设备的位置没自动算好，他还得手动调、拍手测试。这套办法做成了，搭起来也确实需要折腾。",
+      "source_ids": [
+        "beep"
+      ]
+    },
+    {
+      "text": "那不想自己搭工具的人呢？下一条看一个已经装进修图软件里的功能。",
+      "source_ids": [
+        "light"
+      ]
+    },
+    {
+      "text": "Adobe本周介绍，Photoshop可以给拍好的照片放上虚拟光源，挪位置、调光线。我这里说的是官方功能说明，还没亲测成图。",
+      "source_ids": [
+        "light"
+      ]
+    },
+    {
+      "text": "工具现成了，结果仍要检查：光变好看了，人脸还自然吗？",
+      "source_ids": [
+        "light"
+      ]
+    },
+    {
+      "text": "照片能把改前改后摆在一起；换成一篇文章，哪些毛病会悄悄漏过去？社区这次测试就留下了一个具体的漏错。",
+      "source_ids": [
+        "edit"
+      ]
+    },
+    {
+      "text": "一位写作工具开发者，在一篇英文故事里埋了九十处错误，让新Gemini模型分四项检查，找出了八十四处。但人物前面相伴二十年、后面变成三十年，这个矛盾没揪出来。",
+      "source_ids": [
+        "edit"
+      ]
+    },
+    {
+      "text": "所以我的用法会是，让AI先挑错，再逐条核对。这个成绩只来自一篇英文故事，中文还得另测。省心到哪一步，得看剩下哪些事还需要自己接手。",
+      "source_ids": [
+        "edit"
+      ]
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "description": "普通观众",
+      "basis": "known",
+      "basis_note": "用户明确希望不看视频也能听懂。"
+    },
+    "situation": "想借AI处理实际任务，又不想留下难以发现的错误。",
+    "main_method": "value_relevance",
+    "main_promise": "解释搭建门槛降低后仍有哪些人工工作。",
+    "payoffs": [
+      {
+        "question": "自建工具能解决什么，代价是什么？",
+        "setup_beat": 0,
+        "answer_beats": [
+          1,
+          2
+        ],
+        "source_ids": [
+          "beep"
+        ]
+      },
+      {
+        "question": "已有软件中的功能能降低什么门槛？",
+        "setup_beat": 3,
+        "answer_beats": [
+          4,
+          5
+        ],
+        "source_ids": [
+          "light"
+        ]
+      },
+      {
+        "question": "检查结果还会漏掉什么？",
+        "setup_beat": 6,
+        "answer_beats": [
+          7,
+          8
+        ],
+        "source_ids": [
+          "edit"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "普通人离真正省心还差哪一步？",
+      "sections": [
+        {
+          "id": "build",
+          "beat_indices": [
+            0,
+            1,
+            2
+          ],
+          "question": "自建工具能解决什么，代价是什么？",
+          "contribution": "展示作者成功及校准门槛。"
+        },
+        {
+          "id": "ready",
+          "beat_indices": [
+            3,
+            4,
+            5
+          ],
+          "question": "已有软件中的功能能降低什么门槛？",
+          "contribution": "介绍现成功能，保留结果核验负担。"
+        },
+        {
+          "id": "verify",
+          "beat_indices": [
+            6,
+            7,
+            8
+          ],
+          "question": "检查结果还会漏掉什么？",
+          "contribution": "用真实英文纠错漏项界定人工复核。"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "build",
+          "to_section": "ready",
+          "boundary_beats": [
+            2,
+            3
+          ],
+          "relation": "contrast",
+          "handoff": "自建需要手动校准。",
+          "reason_to_continue": "追问不自己搭建的选择。"
+        },
+        {
+          "from_section": "ready",
+          "to_section": "verify",
+          "boundary_beats": [
+            5,
+            6
+          ],
+          "relation": "parallel",
+          "handoff": "现成工具仍须核验结果。",
+          "reason_to_continue": "从图片检查转到文字漏项；同一审核任务的另一个案例，没有因果承诺。"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "sha256": "d997687bf16634b4f339ed68c3cb75bfd3c1688e885df4da1ec38f2965a9779d",
+    "reviewer": "active_host_self_review_not_independent",
+    "verdict": "pass",
+    "issues": [],
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "使用和复核两种负担关联普通观众，首例实施门槛已保留。"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "官方说明、作者自报、单篇英文测评分别标注，无本人亲测经历。"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "两个切点有明确交接。第二处为并列案例，不制造工具间因果。"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "从自建、现成工具到人工检查，兑现省心程度的有限判断。"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "短问句接下一段，少报版本参数；末段略偏解释，仍需实际试听。"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "build",
+        "to_section": "ready",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "不过设备的位置没自动算好，他还得手动调、拍手测试。这套办法做成了，搭起来也确实需要折腾。",
+          "那不想自己搭工具的人呢？下一条看一个已经装进修图软件里的功能。"
+        ],
+        "verdict": "pass",
+        "observation": "前段留下搭建门槛，后段明确转向现成工具；不说普通人一键就能复制西蒙项目。"
+      },
+      {
+        "from_section": "ready",
+        "to_section": "verify",
+        "boundary_beats": [
+          5,
+          6
+        ],
+        "spoken_excerpt": [
+          "工具现成了，结果仍要检查：光变好看了，人脸还自然吗？",
+          "照片能把改前改后摆在一起；换成一篇文章，哪些毛病会悄悄漏过去？社区这次测试就留下了一个具体的漏错。"
+        ],
+        "verdict": "pass",
+        "observation": "前段明确剩余核验工作，后段把同一问题放到文字；不假定所有照片错误都容易看出。"
+      }
+    ]
+  }
+}
