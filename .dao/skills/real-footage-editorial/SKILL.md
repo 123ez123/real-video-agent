@@ -15,6 +15,8 @@ description: 从选题或关键词制作基于真实来源的视频；适用于�
 
 ## 执行流程
 
+用户只要求规则或写稿时，停在对应交付阶段，不自动推进配音和出片。包装与写稿均先读 `docs/visual-copy.md`：每屏一个阅读重点，流程图用短节点和当前高亮，解释交给解说；必要字幕、来源和限定说明保留。旧样例字多不代表应继续沿用。
+
 1. 新主题建立新项目，用 `python -m real_video_agent.editorial_workflow start PROJECT --keywords "主题" --as-of-date YYYY-MM-DD --general --free-online --target-duration 180` 启动三分钟验证。模型发布评述省略 `--general` 并核验版本和日期。默认上限 180 秒；八分钟需显式 `--max-duration 480 --target-duration 480`，以新成片验证，不继承旧片通过结论。
 2. 读取 `flow/state.json.pending`。通过宿主工具完成任务，将结果与项目内真实 artifacts 交给 `autopilot submit`，持续推进直到完成。暂停在工具请求不是任务完成。
 3. 至少比较两个候选。记录官方主张、独立实测和社区意见的区别；评论不算新增实测，旧评论必须标清当时版本，未知重试次数不可补造。下载失败保留分类与记录。
