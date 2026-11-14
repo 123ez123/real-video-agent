@@ -1,5 +1,6 @@
 import React from 'react';
 import {StepFlow, flowExample, validateFlow} from './StepFlow';
+import {EzIntroOverlay, EzIntroPreview, ezIntroDefaults, ezIntroMetadata} from './EzIntro';
 import {AbsoluteFill, Composition, Easing, Interactive, interpolate, registerRoot, useCurrentFrame, useVideoConfig} from 'remotion';
 
 type Props = {title: string; kicker: string; number: number; brand: string; frames: number};
@@ -27,5 +28,9 @@ const Root = () => <><Composition id="ChapterTitle" component={ChapterTitle} wid
   calculateMetadata={({props})=>({durationInFrames:props.frames})} />
   <Composition id="StepFlow" component={StepFlow} width={1920} height={1080} fps={30} durationInFrames={648}
     defaultProps={flowExample} calculateMetadata={({props})=>{validateFlow(props);return {durationInFrames:Math.round(props.durationSeconds*30)};}} />
+  <Composition id="EzIntroPreview" component={EzIntroPreview} width={1920} height={1080} fps={30} durationInFrames={102}
+    defaultProps={ezIntroDefaults} calculateMetadata={({props})=>ezIntroMetadata(props)} />
+  <Composition id="EzIntroOverlay" component={EzIntroOverlay} width={1920} height={1080} fps={30} durationInFrames={102}
+    defaultProps={ezIntroDefaults} calculateMetadata={({props})=>ezIntroMetadata(props)} />
   </>;
 registerRoot(Root);
