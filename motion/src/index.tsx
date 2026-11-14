@@ -1,4 +1,5 @@
 import React from 'react';
+import {StepFlow, flowExample, validateFlow} from './StepFlow';
 import {AbsoluteFill, Composition, Easing, Interactive, interpolate, registerRoot, useCurrentFrame, useVideoConfig} from 'remotion';
 
 type Props = {title: string; kicker: string; number: number; brand: string; frames: number};
@@ -21,7 +22,10 @@ const ChapterTitle: React.FC<Props> = ({title, kicker, number, brand}) => {
   </AbsoluteFill>;
 };
 
-const Root = () => <Composition id="ChapterTitle" component={ChapterTitle} width={1920} height={1080} fps={30} durationInFrames={84}
+const Root = () => <><Composition id="ChapterTitle" component={ChapterTitle} width={1920} height={1080} fps={30} durationInFrames={84}
   defaultProps={{title:'让画面自己说话', kicker:'这一段，为什么值得停下来？', number:2, brand:'刘榕易 · AI与剪辑', frames:84}}
-  calculateMetadata={({props})=>({durationInFrames:props.frames})} />;
+  calculateMetadata={({props})=>({durationInFrames:props.frames})} />
+  <Composition id="StepFlow" component={StepFlow} width={1920} height={1080} fps={30} durationInFrames={648}
+    defaultProps={flowExample} calculateMetadata={({props})=>{validateFlow(props);return {durationInFrames:Math.round(props.durationSeconds*30)};}} />
+  </>;
 registerRoot(Root);

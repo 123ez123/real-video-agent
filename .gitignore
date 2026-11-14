@@ -43,6 +43,8 @@ preflight-private.json
 
 .pytest_cache/
 node_modules/
+.cache/
+.remotion/
 .agents/skills/remotion-best-practices/
 .agents/skills/remotion-render/
 motion/dist/

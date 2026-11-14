@@ -1,0 +1,28 @@
+{
+  "composition": "StepFlow",
+  "duration_seconds": 21.6,
+  "resolution": "1280x720",
+  "fps": 30,
+  "sha256": "755e51bd2cc9f6d04407f0800a472684800d58802c492f89fdc448ef71f63d96",
+  "full_decode": true,
+  "typecheck_passed": true,
+  "steps": 5,
+  "cue_seconds": [
+    1.2,
+    4.8,
+    8.4,
+    12,
+    15.6
+  ],
+  "finish_at": 19.2,
+  "audio_included": false,
+  "tts_requests": 0,
+  "paid_services_used": false,
+  "visual_checks": [
+    "Studio at frame 290: third step active",
+    "Export at 2s: first step active",
+    "Export at 9.5s: first two completed, third active",
+    "Export at 20.5s: all complete"
+  ],
+  "limits": "Silent animation design sample with manually specified cues; real narration alignment and automatic agent selection not yet integrated."
+}
