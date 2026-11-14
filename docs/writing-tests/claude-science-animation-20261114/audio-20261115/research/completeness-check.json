@@ -1,0 +1,16 @@
+{
+  "seconds": 177.36010416666667,
+  "clauses": 12,
+  "source_paragraphs_match": true,
+  "request_speed": 1.0,
+  "post_tempo": 1.0,
+  "raw_and_final_wav_match": true,
+  "regular_gap_seconds": 1.56,
+  "added_pause_seconds": 0,
+  "full_mp3_decode": "passed",
+  "clipped_wav_samples": 0,
+  "mp3_bytes": 2843108,
+  "mp3_sha256": "0724e0387cc095e1fa20b0bad75defd35c9a92d09f94e5f017299d7e60161c29",
+  "actual_listening_verified": false,
+  "video_rendered": false
+}

@@ -1,0 +1,8 @@
+{
+  "git_revision": "2450e7b",
+  "sha256": "1450c09a453bdf8e0d364c2eb3e1e32fa0ea1820352a6273707f28c85d2efe2b",
+  "archive_path": "docs/writing-tests/claude-science-animation-20261114/script.md",
+  "paragraphs": 12,
+  "transformation": "Read only narration body. Remove Markdown bold markers. Preserve text, punctuation and per-paragraph order.",
+  "report_date": "2026-11-15"
+}

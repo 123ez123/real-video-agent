@@ -1,0 +1,24 @@
+{
+  "status": "awaiting_user_listening_review",
+  "seconds": 177.36010416666667,
+  "mp3_bytes": 2843108,
+  "mp3_sha256": "0724e0387cc095e1fa20b0bad75defd35c9a92d09f94e5f017299d7e60161c29",
+  "wav_sha256": "2c2ec154580f21ece5ee0aa2fd26742d0aab0460f2d9e510e1cf5b95a86fff0f",
+  "tempo_ratio": 1.0,
+  "full_mp3_decode": "passed",
+  "peak_sample": 31854,
+  "clipped_samples": 0,
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "inputs": {
+    "episode.json": "8aa9907c784318ae4ac0f3306f98f187c5a4b708ae8b7ad859c1a744b1796292",
+    "brief.json": "f1348c96c0164ed82f650a6021c090242d751b02175f50f511d62221ba1a9c35",
+    "research/evidence.json": "4ba9604205eb80d5b04ad2a7000ba703fa32ed566d2a3a9a2d51465c536a6223",
+    "research/audience-questions.md": "d6f57076e87da56c9eddda70bbd57a978992eca12acaa14614c3f8bfbe34b630",
+    "research/fact-check.md": "d0ae22db609f08dd97887ce178d80ae5a2c895296c9500ef037a17115bf0c51c",
+    "research/editorial-review.md": "74b058eee12aea2fdb6c2e2956701517b81293cc484d37ddb6a68103d9f13378",
+    "script.json": "6da1a116be6806443e37d1a8d8d564a8f458cd8551a9ce817a1205c1da255616"
+  },
+  "audio_file": "D:\\自动自媒体\\real-video-agent-runs\\claude-science-animation-audio-20261115\\delivery\\narration.mp3",
+  "editorial_checks": "Host semantic review plus machine binding checks"
+}

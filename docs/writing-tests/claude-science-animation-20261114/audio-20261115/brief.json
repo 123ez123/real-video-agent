@@ -1,0 +1,344 @@
+{
+  "title": "Claude 做的科普动画，真能全靠代码？",
+  "beats": [
+    {
+      "text": "Reddit 上有一条 Claude 动画的帖子，拿了五百多分。作者做了个可以一路缩放的宇宙，从可观测宇宙的边缘，一直缩到肉眼看不见的尺度。有人夸它做得过瘾，还有人看完给了条特别像剪辑审片的反馈。银河系那段太快了，他想多看一会儿。",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "hook"
+    },
+    {
+      "text": "按作者的说法，这些画面靠电脑照着代码画出来，项目里没放图片或视频。那画面到底是怎么动起来的？要改刚才那个镜头，Claude 又得改什么？",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "我是 EZ。咱们先从这个“慢点”拆起。",
+      "source_ids": [],
+      "delivery": "evidence"
+    },
+    {
+      "text": "想一下你在手机地图上缩放。你一拉，街道变短，原来看不见的城区露出来。做这种动画，代码也能给镜头安排一条路线。什么时候看到整片星空，什么时候凑近看一颗星，经过某个地方多停一会儿，都是能改的设置。电脑根据当前时间画出画面，再把一张张画面连起来，这就是渲染。",
+      "source_ids": [
+        "timing"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "那条热帖的作者还提供了一个可以自己控制缩放的页面。按他的介绍，Claude Code 把不同场景分开做，生成预览图检查，再装进同一个网页里。你可以自动播放，也可以自己滚动探索。对作者来说，评论里那句“银河系慢点”，就可以变成一个很具体的修改要求：把这几层留久一点，让人看清自己从哪儿到了哪儿。",
+      "source_ids": [
+        "thread"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "镜头节奏有了，接下来还有个更有意思的问题。星球怎么画可以写进代码，那撞出去的碎片怎么飞，谁决定？",
+      "source_ids": [],
+      "delivery": "turn"
+    },
+    {
+      "text": "我去找了另一部有公开源码的短片，叫《时间之箭》。作者说，他用 Claude Code 做了这部片，前后给过几轮反馈。里面有一幕，两颗发亮的星球擦过去，碎片像一条橙色的尾巴甩了出去。它在讲一种月球起源的假说。翻开源码，那条尾巴还真有一份专门的数据文件。按制作记录，先用物理模拟软件算出撞击后碎片的位置和温度。画这段镜头的程序再读这些数据，决定碎片出现在什么地方、看起来有多亮。",
+      "source_ids": [
+        "artist",
+        "moon",
+        "making",
+        "nasa"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "所以你看到的这几秒，里面有两份工作。模拟负责碎片在这组假设下怎么飞。动画程序负责选镜头、打光，把那些数字变成你看得明白的画面。至于片里月亮后来出现的那个镜头，制作说明也交代了，那是跳到更晚的时间做的演示。动画把两个阶段接得很顺，讲解还是得把这次时间跳跃交代清楚。",
+      "source_ids": [
+        "moon",
+        "making"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "再往后，同一部片演到阿波罗十一号，登月舱的画面是程序做的，通话却用的是 NASA 的历史录音。到这里，“全用代码”就好理解了。你可以用代码做镜头，也可以用代码把真实录音、地图、模拟数据放进同一部片。要知道 Claude 做了什么，得顺着一个镜头去看它用了什么。",
+      "source_ids": [
+        "film"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "作者还提到一个挺实在的取舍。三维人物做出来效果不理想，他就让更多人物以剪影出现。一个讲早期人类的镜头，观众能认出人物的动作就够了。脸上多画几道纹理，对理解这段历史未必有帮助。",
+      "source_ids": [
+        "artist"
+      ],
+      "delivery": "evidence"
+    },
+    {
+      "text": "这也解释了我为什么喜欢热帖里那条嫌节奏太快的评论。一个镜头能连着缩放很远，已经挺酷。观众愿意跟着看，但他还想看清银河系和下一层到底差多大。如果是我做，我会先挑一个原来用嘴很难讲清的变化，拿可靠的资料，把这个变化做成一段能停、能改的动画。别人看完能说出来发生了什么，再做下一段。",
+      "source_ids": [
+        "thread",
+        "moon"
+      ],
+      "delivery": "verdict"
+    },
+    {
+      "text": "你小时候有没有遇到过一张课本图，盯半天也搞不清它是怎么动的？把那张图讲的东西留在评论区，我想看看哪一个问题最值得做成动画。",
+      "source_ids": [],
+      "delivery": "verdict"
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "known",
+      "description": "关心 Claude 动画、未必熟悉渲染的普通观众",
+      "basis_note": "用户要求从社区热帖与熟悉的观看体验进入"
+    },
+    "situation": "看完热帖的太空缩放动画，想知道代码如何修改镜头",
+    "main_promise": "用实际作品解释代码画了什么、动画用了什么数据和外部素材",
+    "main_method": "mystery_causal",
+    "payoffs": [
+      {
+        "question": "镜头如何动，哪里能改",
+        "setup_beat": 1,
+        "answer_beats": [
+          3,
+          4
+        ],
+        "source_ids": [
+          "timing",
+          "thread"
+        ]
+      },
+      {
+        "question": "碎片运动由谁决定，代码与成片素材如何配合",
+        "setup_beat": 5,
+        "answer_beats": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "source_ids": [
+          "moon",
+          "making",
+          "film",
+          "artist"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "慢一点的社区反馈引出代码如何控制镜头，再查动画所需的数据与人的取舍，最后回到观众理解",
+      "sections": [
+        {
+          "id": "post",
+          "beat_indices": [
+            0,
+            1,
+            2
+          ],
+          "question": "大家具体在讨论什么",
+          "contribution": "以热帖中希望放慢的反馈提出问题"
+        },
+        {
+          "id": "movement",
+          "beat_indices": [
+            3,
+            4,
+            5
+          ],
+          "question": "如何改镜头的运动与停留",
+          "contribution": "地图类比和原帖作者自述回答如何改镜头，再追问碎片运动"
+        },
+        {
+          "id": "impact",
+          "beat_indices": [
+            6,
+            7
+          ],
+          "question": "画面运动依赖哪类数据",
+          "contribution": "用另一部公开作品与撞击代码建立画面和模拟的关系"
+        },
+        {
+          "id": "inputs",
+          "beat_indices": [
+            8,
+            9
+          ],
+          "question": "成片还含哪些外部输入与人的取舍",
+          "contribution": "历史录音和人物剪影回应制作分工"
+        },
+        {
+          "id": "viewer",
+          "beat_indices": [
+            10,
+            11
+          ],
+          "question": "动画怎样让观众看懂",
+          "contribution": "回扣节奏反馈并邀请观众说一张课本图"
+        }
+      ],
+      "transitions": [
+        {
+          "from_section": "post",
+          "to_section": "movement",
+          "boundary_beats": [
+            2,
+            3
+          ],
+          "relation": "progression",
+          "handoff": "从慢点的反馈接到地图缩放，随后解释镜头的可调时间",
+          "reason_to_continue": "如何改镜头的运动与停留"
+        },
+        {
+          "from_section": "movement",
+          "to_section": "impact",
+          "boundary_beats": [
+            5,
+            6
+          ],
+          "relation": "cause",
+          "handoff": "碎片运动的提问在下一段用公开代码和物理模拟回答，两部作品身份清楚",
+          "reason_to_continue": "画面运动依赖哪类数据"
+        },
+        {
+          "from_section": "impact",
+          "to_section": "inputs",
+          "boundary_beats": [
+            7,
+            8
+          ],
+          "relation": "progression",
+          "handoff": "仍在同一部片内，从模拟数据推进到登月录音，让外部输入具体可辨",
+          "reason_to_continue": "成片还含哪些外部输入与人的取舍"
+        },
+        {
+          "from_section": "inputs",
+          "to_section": "viewer",
+          "boundary_beats": [
+            9,
+            10
+          ],
+          "relation": "return",
+          "handoff": "剪影取舍说明细节要服务理解，接回开头观众想多看一会的评论",
+          "reason_to_continue": "动画怎样让观众看懂"
+        }
+      ]
+    }
+  },
+  "narrative_review": {
+    "sha256": "7693ce0d89a2dd671fd8916f331e4bcec49ff03067538ae99652f1089810e12e",
+    "reviewer": "host-self-review",
+    "verdict": "pass",
+    "issues": [],
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          3
+        ],
+        "observation": "实际评论和手机地图让非技术观众能跟上"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "observation": "撞击代码、模拟数据和外部录音回答标题问题"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "observation": "镜头节奏到物理来源再回到理解，首尾呼应"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          2,
+          10,
+          11
+        ],
+        "observation": "沿用短句和自然身份介绍，保留评论体验与可参与的结尾"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "observation": "社区贴制作方法归作者，第二部作品才有下载和代码核对。附出处不念"
+      }
+    ],
+    "continuity_checks": [
+      {
+        "from_section": "post",
+        "to_section": "movement",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "我是 EZ。咱们先从这个“慢点”拆起。",
+          "想一下你在手机地图上缩放。你一拉，街道变短，原来看不见的城区露出来。做这种动画，代码也能给镜头安排一条路线。什么时候看到整片星空，什么时候凑近看一颗星，经过某个地方多停一会儿，都是能改的设置。电脑根据当前时间画出画面，再把一张张画面连起来，这就是渲染。"
+        ],
+        "verdict": "pass",
+        "observation": "从慢点的反馈接到地图缩放，随后解释镜头的可调时间"
+      },
+      {
+        "from_section": "movement",
+        "to_section": "impact",
+        "boundary_beats": [
+          5,
+          6
+        ],
+        "spoken_excerpt": [
+          "镜头节奏有了，接下来还有个更有意思的问题。星球怎么画可以写进代码，那撞出去的碎片怎么飞，谁决定？",
+          "我去找了另一部有公开源码的短片，叫《时间之箭》。作者说，他用 Claude Code 做了这部片，前后给过几轮反馈。里面有一幕，两颗发亮的星球擦过去，碎片像一条橙色的尾巴甩了出去。它在讲一种月球起源的假说。翻开源码，那条尾巴还真有一份专门的数据文件。按制作记录，先用物理模拟软件算出撞击后碎片的位置和温度。画这段镜头的程序再读这些数据，决定碎片出现在什么地方、看起来有多亮。"
+        ],
+        "verdict": "pass",
+        "observation": "碎片运动的提问在下一段用公开代码和物理模拟回答，两部作品身份清楚"
+      },
+      {
+        "from_section": "impact",
+        "to_section": "inputs",
+        "boundary_beats": [
+          7,
+          8
+        ],
+        "spoken_excerpt": [
+          "所以你看到的这几秒，里面有两份工作。模拟负责碎片在这组假设下怎么飞。动画程序负责选镜头、打光，把那些数字变成你看得明白的画面。至于片里月亮后来出现的那个镜头，制作说明也交代了，那是跳到更晚的时间做的演示。动画把两个阶段接得很顺，讲解还是得把这次时间跳跃交代清楚。",
+          "再往后，同一部片演到阿波罗十一号，登月舱的画面是程序做的，通话却用的是 NASA 的历史录音。到这里，“全用代码”就好理解了。你可以用代码做镜头，也可以用代码把真实录音、地图、模拟数据放进同一部片。要知道 Claude 做了什么，得顺着一个镜头去看它用了什么。"
+        ],
+        "verdict": "pass",
+        "observation": "仍在同一部片内，从模拟数据推进到登月录音，让外部输入具体可辨"
+      },
+      {
+        "from_section": "inputs",
+        "to_section": "viewer",
+        "boundary_beats": [
+          9,
+          10
+        ],
+        "spoken_excerpt": [
+          "作者还提到一个挺实在的取舍。三维人物做出来效果不理想，他就让更多人物以剪影出现。一个讲早期人类的镜头，观众能认出人物的动作就够了。脸上多画几道纹理，对理解这段历史未必有帮助。",
+          "这也解释了我为什么喜欢热帖里那条嫌节奏太快的评论。一个镜头能连着缩放很远，已经挺酷。观众愿意跟着看，但他还想看清银河系和下一层到底差多大。如果是我做，我会先挑一个原来用嘴很难讲清的变化，拿可靠的资料，把这个变化做成一段能停、能改的动画。别人看完能说出来发生了什么，再做下一段。"
+        ],
+        "verdict": "pass",
+        "observation": "剪影取舍说明细节要服务理解，接回开头观众想多看一会的评论"
+      }
+    ]
+  }
+}

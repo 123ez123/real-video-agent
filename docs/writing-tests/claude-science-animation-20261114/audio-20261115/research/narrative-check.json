@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "semantic_quality_verified_by_program": false,
+  "limits": [
+    "Only structure and review bindings are checked; the host must judge meaning, warmth, and evidence honesty."
+  ],
+  "sha256": "7693ce0d89a2dd671fd8916f331e4bcec49ff03067538ae99652f1089810e12e",
+  "main_method": "mystery_causal",
+  "payoffs": 2,
+  "host_review_current": true,
+  "continuity": {
+    "enabled": true,
+    "boundaries": [
+      {
+        "from_section": "post",
+        "to_section": "movement",
+        "boundary_beats": [
+          2,
+          3
+        ],
+        "spoken_excerpt": [
+          "我是 EZ。咱们先从这个“慢点”拆起。",
+          "想一下你在手机地图上缩放。你一拉，街道变短，原来看不见的城区露出来。做这种动画，代码也能给镜头安排一条路线。什么时候看到整片星空，什么时候凑近看一颗星，经过某个地方多停一会儿，都是能改的设置。电脑根据当前时间画出画面，再把一张张画面连起来，这就是渲染。"
+        ]
+      },
+      {
+        "from_section": "movement",
+        "to_section": "impact",
+        "boundary_beats": [
+          5,
+          6
+        ],
+        "spoken_excerpt": [
+          "镜头节奏有了，接下来还有个更有意思的问题。星球怎么画可以写进代码，那撞出去的碎片怎么飞，谁决定？",
+          "我去找了另一部有公开源码的短片，叫《时间之箭》。作者说，他用 Claude Code 做了这部片，前后给过几轮反馈。里面有一幕，两颗发亮的星球擦过去，碎片像一条橙色的尾巴甩了出去。它在讲一种月球起源的假说。翻开源码，那条尾巴还真有一份专门的数据文件。按制作记录，先用物理模拟软件算出撞击后碎片的位置和温度。画这段镜头的程序再读这些数据，决定碎片出现在什么地方、看起来有多亮。"
+        ]
+      },
+      {
+        "from_section": "impact",
+        "to_section": "inputs",
+        "boundary_beats": [
+          7,
+          8
+        ],
+        "spoken_excerpt": [
+          "所以你看到的这几秒，里面有两份工作。模拟负责碎片在这组假设下怎么飞。动画程序负责选镜头、打光，把那些数字变成你看得明白的画面。至于片里月亮后来出现的那个镜头，制作说明也交代了，那是跳到更晚的时间做的演示。动画把两个阶段接得很顺，讲解还是得把这次时间跳跃交代清楚。",
+          "再往后，同一部片演到阿波罗十一号，登月舱的画面是程序做的，通话却用的是 NASA 的历史录音。到这里，“全用代码”就好理解了。你可以用代码做镜头，也可以用代码把真实录音、地图、模拟数据放进同一部片。要知道 Claude 做了什么，得顺着一个镜头去看它用了什么。"
+        ]
+      },
+      {
+        "from_section": "inputs",
+        "to_section": "viewer",
+        "boundary_beats": [
+          9,
+          10
+        ],
+        "spoken_excerpt": [
+          "作者还提到一个挺实在的取舍。三维人物做出来效果不理想，他就让更多人物以剪影出现。一个讲早期人类的镜头，观众能认出人物的动作就够了。脸上多画几道纹理，对理解这段历史未必有帮助。",
+          "这也解释了我为什么喜欢热帖里那条嫌节奏太快的评论。一个镜头能连着缩放很远，已经挺酷。观众愿意跟着看，但他还想看清银河系和下一层到底差多大。如果是我做，我会先挑一个原来用嘴很难讲清的变化，拿可靠的资料，把这个变化做成一段能停、能改的动画。别人看完能说出来发生了什么，再做下一段。"
+        ]
+      }
+    ],
+    "host_review_current": true,
+    "semantic_quality_verified_by_program": false
+  },
+  "reviewer": "host-self-review",
+  "observations": 5
+}

@@ -1,0 +1,37 @@
+{
+  "thread": {
+    "author": "Various-Affect4841 和 Reddit 评论者",
+    "url": "https://www.reddit.com/r/Anthropic/comments/1woy8ya/from_everything_we_can_ever_see_to_planck_length/",
+    "finding": "2026-09-24 原帖快照 +552 分，作者自述制作与交互。Forti22 希望宇宙尺度段放慢。"
+  },
+  "timing": {
+    "author": "Remotion",
+    "url": "https://www.remotion.dev/docs/timing",
+    "finding": "图形内容按时间定位。稿中手机地图是假设类比。"
+  },
+  "artist": {
+    "author": "usertheone / 《时间之箭》作者",
+    "url": "https://www.reddit.com/r/ClaudeAI/comments/1wssfic/the_arrow_of_time/",
+    "finding": "作者报告 Claude Code、反馈迭代及多用人类剪影的取舍。"
+  },
+  "moon": {
+    "author": "Abhishek Pradhan",
+    "url": "https://github.com/abhishekpradhan/the-arrow-of-time/blob/v1.1/film/shots/moon.ts",
+    "finding": "镜头读取模拟资源，位置与温度用于绘制。"
+  },
+  "making": {
+    "author": "Abhishek Pradhan",
+    "url": "https://github.com/abhishekpradhan/the-arrow-of-time/blob/v1.1/docs/making-of.md",
+    "finding": "制作资料区分撞击模拟与更晚的月亮镜头。"
+  },
+  "nasa": {
+    "author": "NASA Science",
+    "url": "https://science.nasa.gov/moon/formation/",
+    "finding": "大撞击为月球起源的主要解释，历史进程来自模型与证据。"
+  },
+  "film": {
+    "author": "Abhishek Pradhan",
+    "url": "https://github.com/abhishekpradhan/the-arrow-of-time",
+    "finding": "成片、渲染流程、历史通话和第三方素材的归属。"
+  }
+}
