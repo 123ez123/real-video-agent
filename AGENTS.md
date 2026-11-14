@@ -7,6 +7,9 @@ the legacy one-minute path for a new narration task. Research and prose review
 remain host duties; audio delivery stays awaiting real user listening.
 
 For script-only work, read `docs/spoken-editorial-workflow.md` and stop before TTS.
+Before drafting any new topic, follow `docs/topic-research.md`: broad discovery,
+original-source and discussion inspection, marketing screening and an audience-led
+synthesis in existing research notes. Popularity is not factual verification.
 For new EZ-hosted scripts follow its sourced hook, natural identity and specific
 closing invitation guidance; review the actual connected passages, not a slogan checklist.
 

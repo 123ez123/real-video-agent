@@ -19,6 +19,14 @@ from .fish_voice import FishVoiceError
 
 
 AUDIENCE_EDITORIAL_CONTRACT = (
+    'Before drafting a new topic, follow docs/topic-research.md: broad discovery, original-source '
+    'and substantive-comment inspection, then selection and synthesis for ordinary viewers. '
+    'Record source-linked engagement observations with collection times, marketing/conflict screening, '
+    'same-origin deduplication, exclusions, unresolved gaps and the audience payoff in '
+    'research/audience-questions.md. Main community cases need verifiable discussion signals; '
+    'primary fact-check sources need not be popular. Fame and engagement do not verify claims. '
+    'Supplement or change the angle when research is insufficient; do not draft first and backfill links. '
+    'Review the research handoff in research/editorial-review.md; never invent metrics or consensus. '
     'Read docs/spoken-editorial-workflow.md before choosing sources or rewriting narration. '
     'Resolve the intended viewers from the current request and confirmed audience context; '
     'the creator persona, repository and earlier technical topics do not define the viewers. '
