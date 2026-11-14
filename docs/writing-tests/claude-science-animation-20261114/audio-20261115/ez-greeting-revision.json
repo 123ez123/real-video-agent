@@ -1,0 +1,15 @@
+{
+  "parent_project": "claude-science-animation-audio-20261115",
+  "parent_audio_sha256": "0724e0387cc095e1fa20b0bad75defd35c9a92d09f94e5f017299d7e60161c29",
+  "replaced_paragraph": 3,
+  "original_text": "我是 EZ。咱们先从这个“慢点”拆起。",
+  "revised_text": "你好，我是 EZ。咱们先从这个“慢点”拆起。",
+  "delivery_path": "D:/自动自媒体/real-video-agent-runs/claude-science-animation-audio-20261115-ez-greeting/delivery/narration.mp3",
+  "mp3_sha256": "6297d01997e7b6a18574e53d53ac43e352212bed0296b07c9436a96f91d2ba79",
+  "duration_seconds": 177.63875,
+  "paragraphs": 12,
+  "reused_paragraphs_pcm_match": 11,
+  "tempo_ratio": 1.0,
+  "full_decode": "passed",
+  "actual_listening_verified": false
+}
