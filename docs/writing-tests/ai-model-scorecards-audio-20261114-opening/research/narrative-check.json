@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "semantic_quality_verified_by_program": false,
+  "limits": [
+    "Only structure and review bindings are checked; the host must judge meaning, warmth, and evidence honesty."
+  ],
+  "sha256": "2bd97197a35de3de5a0515972e9c3366db4f4802d88f61acb3bf480dca5f6e50",
+  "main_method": "real_contrast",
+  "payoffs": 1,
+  "host_review_current": true,
+  "continuity": {
+    "enabled": true,
+    "boundaries": [],
+    "host_review_current": true,
+    "semantic_quality_verified_by_program": false
+  },
+  "reviewer": "host-self-review",
+  "observations": 5
+}

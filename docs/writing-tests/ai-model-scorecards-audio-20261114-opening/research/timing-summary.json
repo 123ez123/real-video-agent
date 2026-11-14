@@ -1,0 +1,108 @@
+{
+  "provider": "fish",
+  "model": "s2.1-pro-free",
+  "voice": "41aafb356afe4d46925ab37fbb588c79",
+  "rate": 1.0,
+  "raw_seconds": 23.533395833333334,
+  "voice_profile": "expressive_natural",
+  "retiming": {
+    "target_seconds": 23.533395833333334,
+    "tempo_ratio": 1.0,
+    "speech_seconds": 23.533395833333334,
+    "tail_padding_seconds": 0,
+    "total_duration_seconds": 23.9,
+    "end_hold_seconds": 0.016604166666663644
+  },
+  "timing_mode": "natural",
+  "tempo_ratio": 1.0,
+  "target_speech_seconds": 23.533395833333334,
+  "start_offset": 0.35,
+  "clauses": [
+    {
+      "index": 0,
+      "text": "同一个大模型，同一档推理强度，在一套测试里，成绩可以从七十九点三，变成九十七点七。你要是只看最高分，会以为它突然开窍了。可翻开评测记录，运行它的那套配置，变了。",
+      "raw_start": 0,
+      "raw_end": 12.32,
+      "raw_seconds": 12.32,
+      "delivery": {
+        "intent": "hook",
+        "style": "excited",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "7a218bba2d01e9e618bdcc487b02e97230f4ceb59d4bac7d75b7f216f3222707",
+      "start": 0.35,
+      "end": 12.67
+    },
+    {
+      "index": 1,
+      "text": "我是 EZ。今天，咱们把大模型的成绩单看明白。",
+      "raw_start": 12.5,
+      "raw_end": 15.704354166666667,
+      "raw_seconds": 3.2043541666666666,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "f0a28552610078f95118891fc9582d2d8f4c5d74a373dd214f0ad43db42b92b1",
+      "start": 12.85,
+      "end": 16.054354166666666
+    },
+    {
+      "index": 2,
+      "text": "先记住一个细节：你看到的分数，连着考题、评分规则，还有模型考试时能用什么。买会员之前，这些小字值得看一眼。",
+      "raw_start": 15.824354166666666,
+      "raw_end": 23.533395833333334,
+      "raw_seconds": 7.709041666666667,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.0,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "cae2b9df1bf52d58974418a720a6e550b9fe497a1b16367df9ebc0b6c0ac3688",
+      "start": 16.174354166666667,
+      "end": 23.883395833333335
+    }
+  ],
+  "raw_speech_seconds": 23.233395833333333,
+  "regular_gap_seconds": 0.3,
+  "alignment_gap_seconds": 0,
+  "inserted_pause_seconds": 0,
+  "pause_windows": [],
+  "chapter_title_windows": [],
+  "chapter_title_seconds": 0,
+  "chapter_alignment_gap_seconds": 0,
+  "speech_windows": [
+    {
+      "clause_index": 0,
+      "start": 0.35,
+      "end": 12.67
+    },
+    {
+      "clause_index": 1,
+      "start": 12.85,
+      "end": 16.054354166666666
+    },
+    {
+      "clause_index": 2,
+      "start": 16.174354166666667,
+      "end": 23.883395833333335
+    }
+  ],
+  "total_duration_seconds": 23.9,
+  "timing_method": "Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.",
+  "subjective_listening_verified": false,
+  "sha256": "2801055eae5c62a942c9c08f1df0b879762d87298395aeb804b257b5f3e28c34"
+}

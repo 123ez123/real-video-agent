@@ -1,0 +1,122 @@
+{
+  "arc": {
+    "author": "ARC Prize",
+    "url": "https://arcprize.org/results/anthropic-claude-fable-5-2",
+    "date": "2026-11-09",
+    "checked_on": "2026-11-14",
+    "finding": "High行：Standard 79.3%，Provider Adapter 97.7%；分数不是正确率；早期checkpoint，High设置与发布版相同。",
+    "role": "primary_source"
+  },
+  "policy": {
+    "author": "ARC Prize",
+    "url": "https://arcprize.org/policy",
+    "date": "核验2026-11-14",
+    "checked_on": "2026-11-14",
+    "finding": "两类harness分别报告，状态保留和压缩不同；公开配置、输出、成本等。",
+    "role": "primary_source"
+  },
+  "arena": {
+    "author": "Arena",
+    "url": "https://arena.ai/blog/ranking-method",
+    "date": "更新2026-02-28",
+    "checked_on": "2026-11-14",
+    "finding": "成对人类偏好与排名区间。不要把极小排名差解释为确定胜负。",
+    "role": "primary_source"
+  },
+  "accuracy": {
+    "author": "Arena",
+    "url": "https://arena.ai/blog/factuality-in-arena",
+    "date": "更新2026-11-11",
+    "checked_on": "2026-11-14",
+    "finding": "Text/Search另有非默认事实性加权开关；非逐条人审，不能说完全不测真实性。",
+    "role": "primary_source"
+  },
+  "aa": {
+    "author": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "date": "核验2026-11-14",
+    "checked_on": "2026-11-14",
+    "finding": "v5.0.1，9项评测，四类各25%；主要英文文本，综合权重与任务有关。",
+    "role": "primary_source"
+  },
+  "metr": {
+    "author": "Thomas Kwa / METR",
+    "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+    "date": "2026-01-22",
+    "checked_on": "2026-11-14",
+    "finding": "50% time horizon按人类专家任务时长定义；任务分布和可靠性边界。",
+    "role": "primary_source"
+  },
+  "epoch": {
+    "author": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/about",
+    "date": "核验2026-11-14",
+    "checked_on": "2026-11-14",
+    "finding": "内部Inspect评测和外部成绩都收录，有数据来源区分；非全部自行复测。",
+    "role": "primary_source"
+  },
+  "audit": {
+    "author": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/arc-agi-3/review",
+    "date": "2026-10-30",
+    "checked_on": "2026-11-14",
+    "finding": "Flawed：评分解释、版本一致性、harness等。审查仅到该日，不外推全行业。",
+    "role": "primary_source"
+  },
+  "reviews": {
+    "author": "Epoch AI",
+    "url": "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks",
+    "date": "核验2026-11-14",
+    "checked_on": "2026-11-14",
+    "finding": "因利益冲突不审自身benchmark，信息不足单列。",
+    "role": "primary_source"
+  },
+  "paper": {
+    "author": "Singh等 / The Leaderboard Illusion",
+    "url": "https://arxiv.org/abs/2504.20879",
+    "date": "2025-04-29，修订05-12",
+    "checked_on": "2026-11-14",
+    "finding": "研究指出选择性公布和多变体测试风险；部分作者与模型开发方有关系。",
+    "role": "primary_source"
+  },
+  "reply": {
+    "author": "Arena",
+    "url": "https://arena.ai/blog/our-response",
+    "date": "2025-05-09，更新06-13",
+    "checked_on": "2026-11-14",
+    "finding": "回应研究，承认需改善并反驳部分事实与解释；争议不是定案。",
+    "role": "primary_source"
+  },
+  "simon": {
+    "author": "Simon Willison",
+    "url": "https://simonwillison.net/2025/Apr/30/criticism-of-the-chatbot-arena/",
+    "date": "2025-04-30",
+    "checked_on": "2026-11-14",
+    "finding": "本人评论关注公布前试过多少变体，要求透明；技术评论，不是他独立复测分数。",
+    "role": "attributed_commentary"
+  },
+  "hn": {
+    "author": "Hacker News讨论者",
+    "url": "https://news.ycombinator.com/item?id=43842380",
+    "date": "2025-04-30",
+    "checked_on": "2026-11-14",
+    "finding": "2026-11-14采集：184 points、51 comments；读顶部及Simon评论、质疑与纠正。历史讨论，不称本周热帖。",
+    "role": "community_discussion"
+  },
+  "helm": {
+    "author": "Stanford CRFM",
+    "url": "https://crfm.stanford.edu/2022/11/17/helm.html",
+    "date": "2022-11-17",
+    "checked_on": "2026-11-14",
+    "finding": "HELM多维评估框架，能力、稳健性等不简化为单分。",
+    "role": "primary_source"
+  },
+  "compass": {
+    "author": "OpenCompass / 上海人工智能实验室",
+    "url": "https://github.com/open-compass/opencompass",
+    "date": "核验2026-11-14",
+    "checked_on": "2026-11-14",
+    "finding": "开源评测工具与任务生态；使用同一工具不代表同一机构独立核验。",
+    "role": "primary_source"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "title": "大模型成绩单｜开头自然分段试听",
+  "beats": [
+    {
+      "text": "同一个大模型，同一档推理强度，在一套测试里，成绩可以从七十九点三，变成九十七点七。你要是只看最高分，会以为它突然开窍了。可翻开评测记录，运行它的那套配置，变了。",
+      "source_ids": [
+        "arc"
+      ],
+      "delivery": "hook"
+    },
+    {
+      "text": "我是 EZ。今天，咱们把大模型的成绩单看明白。",
+      "source_ids": [],
+      "delivery": "evidence"
+    },
+    {
+      "text": "先记住一个细节：你看到的分数，连着考题、评分规则，还有模型考试时能用什么。买会员之前，这些小字值得看一眼。",
+      "source_ids": [
+        "policy"
+      ],
+      "delivery": "evidence"
+    }
+  ],
+  "narrative_plan": {
+    "audience": {
+      "basis": "known",
+      "description": "希望看懂AI发布成绩单、选择工具的普通观众",
+      "basis_note": "用户明确要求让大家知道大模型评分是什么回事"
+    },
+    "situation": "发布会上都说领先，实际使用感受与名次可能不同",
+    "main_promise": "开头提出有依据的评分差异，给出看配置的初步解释；完整论证留在全文",
+    "main_method": "real_contrast",
+    "payoffs": [
+      {
+        "question": "为什么不能只看一个最高分",
+        "setup_beat": 0,
+        "answer_beats": [
+          0,
+          2
+        ],
+        "source_ids": [
+          "arc",
+          "policy"
+        ]
+      }
+    ],
+    "continuity": {
+      "throughline": "从同模型不同成绩，追查测试条件、裁判分工、可信依据，回到选工具",
+      "sections": [
+        {
+          "id": "开头",
+          "beat_indices": [
+            0,
+            1,
+            2
+          ],
+          "question": "开头",
+          "contribution": "承接主线：开头"
+        }
+      ],
+      "transitions": []
+    }
+  },
+  "narrative_review": {
+    "sha256": "2bd97197a35de3de5a0515972e9c3366db4f4802d88f61acb3bf480dca5f6e50",
+    "reviewer": "host-self-review",
+    "verdict": "pass",
+    "issues": [],
+    "observations": [
+      {
+        "aspect": "audience_relevance",
+        "beat_indices": [
+          0,
+          1,
+          2
+        ],
+        "observation": "会员选择引出看懂评分条件。"
+      },
+      {
+        "aspect": "promise_payoff",
+        "beat_indices": [
+          0,
+          1,
+          2
+        ],
+        "observation": "第一段数字对照，第三段初步解释配置；这是完整稿开头，未声称完成全篇承诺。"
+      },
+      {
+        "aspect": "progression",
+        "beat_indices": [
+          0,
+          1,
+          2
+        ],
+        "observation": "真实细节到完整身份介绍，再到观众用途。"
+      },
+      {
+        "aspect": "spoken_warmth",
+        "beat_indices": [
+          0,
+          1,
+          2
+        ],
+        "observation": "不改声音和速度，身份介绍独立成句；听感待用户核验。"
+      },
+      {
+        "aspect": "evidence_honesty",
+        "beat_indices": [
+          0,
+          1,
+          2
+        ],
+        "observation": "实际读过ARC同High两列，未把分数叫正确率，没有声称亲测。"
+      }
+    ],
+    "continuity_checks": []
+  },
+  "preview_of": {
+    "project": "D:\\自动自媒体\\real-video-agent-runs\\ai-model-scorecards-audio-20261114",
+    "beat_indices": [
+      0,
+      1,
+      2
+    ],
+    "scope": "opening_only; not a complete explanation"
+  }
+}

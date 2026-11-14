@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://arcprize.org/results/anthropic-claude-fable-5-2",
+    "captured_at": "2026-11-14T14:55:43.105637+00:00",
+    "error_type": "URLError",
+    "status": "fetch_failed; web-tool reading documented separately"
+  },
+  {
+    "url": "https://epoch.ai/benchmarks/arc-agi-3/review",
+    "captured_at": "2026-11-14T14:55:48.384548+00:00",
+    "status": 200,
+    "file": "source-snapshot-1.html",
+    "bytes": 145602,
+    "sha256": "dba77a2d13ad3e6a7490906ce2d85649a4fb664f8d8541e33760a1a52e8812ec"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=43842380",
+    "captured_at": "2026-11-14T14:55:49.744184+00:00",
+    "status": 200,
+    "file": "source-snapshot-2.html",
+    "bytes": 82972,
+    "sha256": "184558ac2b08b390acbcf134a84066169f0398455ac5b09f24f6a89b58fee53c"
+  }
+]
