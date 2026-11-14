@@ -1,0 +1,564 @@
+{
+  "provider": "fish",
+  "model": "s2.1-pro-free",
+  "voice": "41aafb356afe4d46925ab37fbb588c79",
+  "rate": 1.0,
+  "raw_seconds": 359.45375,
+  "voice_profile": "expressive_natural",
+  "retiming": {
+    "target_seconds": 359.45375,
+    "tempo_ratio": 1.0,
+    "speech_seconds": 359.45375,
+    "tail_padding_seconds": 0,
+    "total_duration_seconds": 359.8333333333333,
+    "end_hold_seconds": 0.029583333333278006
+  },
+  "timing_mode": "natural",
+  "tempo_ratio": 1.0,
+  "target_speech_seconds": 359.45375,
+  "start_offset": 0.35,
+  "clauses": [
+    {
+      "index": 0,
+      "text": "同一个大模型，同一档推理强度，在一套测试里，成绩可以从七十九点三，变成九十七点七。你要是只看最高分，会以为它突然开窍了。可翻开评测记录，运行它的那套配置，变了。",
+      "raw_start": 0,
+      "raw_end": 12.32,
+      "raw_seconds": 12.32,
+      "delivery": {
+        "intent": "hook",
+        "style": "excited",
+        "speed": 1.0,
+        "gap_seconds": 0.18
+      },
+      "applied_gap_seconds": 0.18,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "7a218bba2d01e9e618bdcc487b02e97230f4ceb59d4bac7d75b7f216f3222707",
+      "start": 0.35,
+      "end": 12.67
+    },
+    {
+      "index": 1,
+      "text": "我是 EZ。今天，咱们把大模型的成绩单看明白。",
+      "raw_start": 12.5,
+      "raw_end": 15.704354166666667,
+      "raw_seconds": 3.2043541666666666,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "f0a28552610078f95118891fc9582d2d8f4c5d74a373dd214f0ad43db42b92b1",
+      "start": 12.85,
+      "end": 16.054354166666666
+    },
+    {
+      "index": 2,
+      "text": "先记住一个细节：你看到的分数，连着考题、评分规则，还有模型考试时能用什么。买会员之前，这些小字值得看一眼。",
+      "raw_start": 15.824354166666666,
+      "raw_end": 23.533395833333334,
+      "raw_seconds": 7.709041666666667,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "cae2b9df1bf52d58974418a720a6e550b9fe497a1b16367df9ebc0b6c0ac3688",
+      "start": 16.174354166666667,
+      "end": 23.883395833333335
+    },
+    {
+      "index": 3,
+      "text": "刚才这组数字，来自 ARC Prize 在十一月九日公布的 Fable 五点二结果。两边都选了高推理档。一边用标准运行环境；另一边允许模型在多轮操作中保留内部推理状态，还能整理长对话。成绩差距就这么摆在表里。这里的分数综合了游戏完成情况和操作效率，不能读成答对了多少道题。",
+      "raw_start": 23.653395833333335,
+      "raw_end": 42.92510416666667,
+      "raw_seconds": 19.271708333333333,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "9a3095fe759644c0b7f904bc17b9d0254cc959c011e70f92ef882bb04b95c8d7",
+      "start": 24.003395833333336,
+      "end": 43.27510416666667
+    },
+    {
+      "index": 4,
+      "text": "想象你做一项复杂工作，一边能接着之前的思路往下做，另一边要靠留下的笔记重新接上，表现当然可能不同。这是帮助理解的比喻。具体差多少，要看实际测试。所以我看到高分，第一反应会是：这套本事，我平时用的产品也给我配齐了吗？",
+      "raw_start": 43.04510416666667,
+      "raw_end": 58.36241666666667,
+      "raw_seconds": 15.3173125,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "2a598a00d894bcc110b3b54f5444075a0ddd8499685cba75169f41283e4a7c33",
+      "start": 43.39510416666667,
+      "end": 58.71241666666667
+    },
+    {
+      "index": 5,
+      "text": "接下来，把发布会上容易挤在一起的几个身份分开。出题的，负责设计测试；跑测试的，负责把模型放进去；评分的，决定怎么算过关。最后，排行榜把成绩排出来。同一个组织可以兼任几项。厂商也可以自己拿别人出的题来测。因此，海报写着第三方基准，仍要追问一句：这次到底是谁亲自跑的？",
+      "raw_start": 58.58241666666667,
+      "raw_end": 77.78054166666666,
+      "raw_seconds": 19.198125,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "8cb9fb73f307856edd4fa39074cf995adac6edd1157c5c1355746d19d6537250",
+      "start": 58.93241666666667,
+      "end": 78.13054166666666
+    },
+    {
+      "index": 6,
+      "text": "知道谁跑，还得知道它考什么。先看你很可能见过的 Arena。它经典的文字对战，像一场隐藏品牌的试吃：同一个问题，给你两份回答，你选更喜欢的那份。很多次选择累积起来，就能比较参与者的偏好。你想找一个说话舒服、解释清楚的助手，这种信息很有参考价值。",
+      "raw_start": 77.90054166666667,
+      "raw_end": 94.98433333333334,
+      "raw_seconds": 17.083791666666666,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "3dc48874159098ac392b818c562c427b28677f9362fd747b50efa11960923f46",
+      "start": 78.25054166666666,
+      "end": 95.33433333333333
+    },
+    {
+      "index": 7,
+      "text": "但试吃的人喜欢，不代表营养表也查过。写得漂亮的回答，里面仍可能有错。Arena 现在已经加入事实性调整选项，所以也不能拿老印象说它完全不管事实。看榜时要认清选项。另外，榜上还有排名范围和不确定性。差一名就宣布谁碾压谁，容易把一张成绩表，读成球迷吵架。",
+      "raw_start": 95.10433333333333,
+      "raw_end": 113.12412499999999,
+      "raw_seconds": 18.019791666666666,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "e734ed157673eb5ec90bd06af9bbc4c952b612a0a9607dc9e721bce69dd1f84c",
+      "start": 95.45433333333332,
+      "end": 113.47412499999999
+    },
+    {
+      "index": 8,
+      "text": "如果你更想知道它能不能把题做出来，就要换一种成绩单。Artificial Analysis，你可以先记成 AA。它会把不同任务的表现汇成综合指标，公开用了哪些测试、怎样加权。它的价值，是让模型在一套说明过的规则里接受比较，你不用只听各家发布会分别报喜。",
+      "raw_start": 113.244125,
+      "raw_end": 130.641125,
+      "raw_seconds": 17.397,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "55c08060adc1becb5d7046a5925fdcbfa9a3dd603d8103d232d558d482fa1116",
+      "start": 113.59412499999999,
+      "end": 130.99112499999998
+    },
+    {
+      "index": 9,
+      "text": "这里藏着一个影响你选购的小细节：综合分，也有科目权重。数学、写作、编程，各占多少，都会影响总分。AA 当前这套智能指数主要围绕英文文本任务。你买它是为了写中文口播，就还得专门试中文表达。拿总分替你挑工具，有点像看全科成绩招厨师，结果入职第一天，西红柿炒鸡蛋还得你指导。",
+      "raw_start": 130.861125,
+      "raw_end": 152.1375,
+      "raw_seconds": 21.276375,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "23b5c028a9cfae87f665a971a9102610281249c27cb6c6181f82501a410f82e4",
+      "start": 131.21112499999998,
+      "end": 152.48749999999998
+    },
+    {
+      "index": 10,
+      "text": "讲到这儿，你可能已经有一个更实在的标准：别光展示答题，让它把活干完。METR 就在研究更长任务上的表现。不过，它那张经常被转发的任务时长图，也最需要把单位读清楚。",
+      "raw_start": 152.2575,
+      "raw_end": 164.04749999999999,
+      "raw_seconds": 11.79,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "f5451f78d41635c91c6620066f359134d582e51b4672fc0603d2595d4fd3cfba",
+      "start": 152.6075,
+      "end": 164.39749999999998
+    },
+    {
+      "index": 11,
+      "text": "举个只为解释指标的例子：假设图上写着两小时，成功率门槛是百分之五十。意思是，人类专家通常要做两小时的那类任务，模型大约能成功一半。这里的两小时，按人的工作时长算。它没有承诺，AI 可以替你连续上班两小时，还次次交差。",
+      "raw_start": 164.26749999999998,
+      "raw_end": 181.46749999999997,
+      "raw_seconds": 17.2,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "4a7f9a3768ba54c94bc841bb4094974476c37365583d56e22e4b2cf55bc632f7",
+      "start": 164.61749999999998,
+      "end": 181.81749999999997
+    },
+    {
+      "index": 12,
+      "text": "METR 自己也专门写了限制：测试任务的分布，和现实工作有距离；尤其不能忽略失败率。你让它起草方案，错了可以改；你让它自动交付客户，出错的代价就不同。我的选择是，把榜单当筛选简历，真正录用前，再让它试一段自己的工作。",
+      "raw_start": 181.58749999999998,
+      "raw_end": 198.0286875,
+      "raw_seconds": 16.4411875,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "f0f5e8b6c09f4b580ffb0858e48cd5e97a673578c8902f2501ba359dddec8065",
+      "start": 181.93749999999997,
+      "end": 198.37868749999998
+    },
+    {
+      "index": 13,
+      "text": "到这里，我们认识了几种裁判。还有一个很有意思的角色：检查考卷本身。Epoch AI 就做这件事。开头那套 ARC 测试，它也审过，而且在十月三十日把它标成了存在缺陷。",
+      "raw_start": 198.1486875,
+      "raw_end": 209.5086875,
+      "raw_seconds": 11.36,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "cec4f2a39519b8a980ddcd2f08c852a0624fea6e7dc8e0cefd4009696a55ac94",
+      "start": 198.4986875,
+      "end": 209.8586875
+    },
+    {
+      "index": 14,
+      "text": "Epoch 指出的一个问题是：得分同时混合了完成任务和操作效率，直觉上很容易读错；它也质疑不同运行环境与版本的一致性。ARC 则在自己的政策里解释，两种运行环境要分别报告，因为它们回答的问题不同。读到这里，你会发现，连裁判怎么出题，都是可以拿出来讨论的。",
+      "raw_start": 209.7286875,
+      "raw_end": 228.431875,
+      "raw_seconds": 18.7031875,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "c07427a2beeccaa6ef1e5ffdf747f53ca787f8b5121c5e10d8bff0ce49c694aa",
+      "start": 210.0786875,
+      "end": 228.78187499999999
+    },
+    {
+      "index": 15,
+      "text": "Epoch 也整理模型评测，但它汇总的成绩，有自己测的，也有外部来源；它还说明，为避免利益冲突，不给自己设计的测试做这套审查。学术界还有斯坦福的 HELM，国内有 OpenCompass 这样的开源评测体系，帮助大家在更透明的条件下比较。查资料时，可以把这些名字记下来；具体分数，还要沿着来源往回查。",
+      "raw_start": 228.551875,
+      "raw_end": 249.2415,
+      "raw_seconds": 20.689625,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "26967dc038ece66ac30234c68eb968be7ef578ec1c9e15647bc324d557718b04",
+      "start": 228.901875,
+      "end": 249.5915
+    },
+    {
+      "index": 16,
+      "text": "这也带出我最想聊的一点：权威，要靠什么维持？去年，一篇叫排行榜幻觉的研究，质疑了模型在公开排名前测试多个变体、再选择公布结果的做法。开发者 Simon Willison 特别关心的，是大家能不能知道，胜出的那个版本，背后到底试过多少次。",
+      "raw_start": 249.3615,
+      "raw_end": 266.7315,
+      "raw_seconds": 17.37,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "7b53e801aaf1976486fe415e7db6a6666b8ebae9f353c1604bc75e905648800c",
+      "start": 249.7115,
+      "end": 267.0815
+    },
+    {
+      "index": 17,
+      "text": "这个争议在 Hacker News 留下了一百八十四个积分、五十一条评论，采集时页面就是这个数。有人担心测试被针对性优化，也有人在楼里纠正对具体实验的误读。Arena 随后公开回应，反驳部分说法，也提出改进。研究团队中还有来自模型开发机构的作者，各方身份同样值得交代。把这段争议讲成谁已经实锤造假，就把证据讲过头了。",
+      "raw_start": 266.9515,
+      "raw_end": 287.89029166666666,
+      "raw_seconds": 20.938791666666667,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "5640fcb831999f0c8f729e7dc33d89cc7f37e1232b50399dfda6de24a59d41ff",
+      "start": 267.30150000000003,
+      "end": 288.2402916666667
+    },
+    {
+      "index": 18,
+      "text": "所以，我衡量一份评测靠不靠谱，会看它愿意交代多少细节：规则能不能查，版本和资源限制写没写，错误能不能被别人指出，争议有没有回应，商业关系有没有披露。机构名气可以帮你找到报告；让你敢用这个结论的，是报告里这些可以核对的东西。商业合作本身，也不能直接推导出分数被买通。",
+      "raw_start": 288.01029166666666,
+      "raw_end": 308.51029166666666,
+      "raw_seconds": 20.5,
+      "delivery": {
+        "intent": "evidence",
+        "style": null,
+        "speed": 1.0,
+        "gap_seconds": 0.12
+      },
+      "applied_gap_seconds": 0.12,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "248a8123867feb9abe191c6bf28c7f235971e9182ea2e916bb9f8ddabc03d3a7",
+      "start": 288.3602916666667,
+      "end": 308.8602916666667
+    },
+    {
+      "index": 19,
+      "text": "落到咱们身上，操作可以很简单。下次看到新模型霸榜，先看它赢的是哪一项。你要它写文案，就找写作和中文表现；你要它做表格，就看有没有贴近表格工作的测试。然后翻一下：谁测的，什么版本，允许用哪些工具，给了多少时间和资源。条件差太远，就先别拿那个大数字直接比较。",
+      "raw_start": 308.63029166666666,
+      "raw_end": 326.72375,
+      "raw_seconds": 18.093458333333334,
+      "delivery": {
+        "intent": "turn",
+        "style": "curious",
+        "speed": 1.0,
+        "gap_seconds": 0.22
+      },
+      "applied_gap_seconds": 0.22,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "c56bbe831935017866a7ff6fb8c8f75ccad6cc9e656383cc2f804fbd04d67772",
+      "start": 308.9802916666667,
+      "end": 327.07375
+    },
+    {
+      "index": 20,
+      "text": "最后，拿自己的三件真实小事试一遍。比如，一封不好回的邮件，一张有脏数据的表，一段你确实要发的文案。用同样材料，记录它做完多少，你又改了多少。三件事当然算不上科学测评，但能帮你发现，这个冠军来你这儿上班，到底顺不顺手。我的判断是，榜单负责缩小候选，最后那一票，留给你的实际任务。",
+      "raw_start": 326.94375,
+      "raw_end": 348.05375000000004,
+      "raw_seconds": 21.11,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.2
+      },
+      "applied_gap_seconds": 0.2,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "3b6d4e2fd9b440b5b5904efa2234ca591ec8b51a8a69bec5e39e7ef828515cfd",
+      "start": 327.29375000000005,
+      "end": 348.40375000000006
+    },
+    {
+      "index": 21,
+      "text": "你有没有遇到过这种情况：一个榜上排得不高的 AI，偏偏替你解决了最头疼的事？评论里说说是哪件事。比起再争一个总冠军，我更想看看，大家真正愿意把工作交给谁。",
+      "raw_start": 348.25375,
+      "raw_end": 359.45375,
+      "raw_seconds": 11.2,
+      "delivery": {
+        "intent": "verdict",
+        "style": "confident",
+        "speed": 1.0,
+        "gap_seconds": 0.2
+      },
+      "applied_gap_seconds": 0.0,
+      "inserted_pause_seconds": 0.0,
+      "alignment_gap_seconds": 0,
+      "synthesis_identity": "7912eed9dac0272e58e079ecad550174c28cec4b4c9ab1d9c6f580b737096cd7",
+      "start": 348.60375000000005,
+      "end": 359.80375000000004
+    }
+  ],
+  "raw_speech_seconds": 356.19375,
+  "regular_gap_seconds": 3.26,
+  "alignment_gap_seconds": 0,
+  "inserted_pause_seconds": 0,
+  "pause_windows": [],
+  "chapter_title_windows": [],
+  "chapter_title_seconds": 0,
+  "chapter_alignment_gap_seconds": 0,
+  "speech_windows": [
+    {
+      "clause_index": 0,
+      "start": 0.35,
+      "end": 12.67
+    },
+    {
+      "clause_index": 1,
+      "start": 12.85,
+      "end": 16.054354166666666
+    },
+    {
+      "clause_index": 2,
+      "start": 16.174354166666667,
+      "end": 23.883395833333335
+    },
+    {
+      "clause_index": 3,
+      "start": 24.003395833333336,
+      "end": 43.27510416666667
+    },
+    {
+      "clause_index": 4,
+      "start": 43.39510416666667,
+      "end": 58.71241666666667
+    },
+    {
+      "clause_index": 5,
+      "start": 58.93241666666667,
+      "end": 78.13054166666666
+    },
+    {
+      "clause_index": 6,
+      "start": 78.25054166666666,
+      "end": 95.33433333333333
+    },
+    {
+      "clause_index": 7,
+      "start": 95.45433333333332,
+      "end": 113.47412499999999
+    },
+    {
+      "clause_index": 8,
+      "start": 113.59412499999999,
+      "end": 130.99112499999998
+    },
+    {
+      "clause_index": 9,
+      "start": 131.21112499999998,
+      "end": 152.48749999999998
+    },
+    {
+      "clause_index": 10,
+      "start": 152.6075,
+      "end": 164.39749999999998
+    },
+    {
+      "clause_index": 11,
+      "start": 164.61749999999998,
+      "end": 181.81749999999997
+    },
+    {
+      "clause_index": 12,
+      "start": 181.93749999999997,
+      "end": 198.37868749999998
+    },
+    {
+      "clause_index": 13,
+      "start": 198.4986875,
+      "end": 209.8586875
+    },
+    {
+      "clause_index": 14,
+      "start": 210.0786875,
+      "end": 228.78187499999999
+    },
+    {
+      "clause_index": 15,
+      "start": 228.901875,
+      "end": 249.5915
+    },
+    {
+      "clause_index": 16,
+      "start": 249.7115,
+      "end": 267.0815
+    },
+    {
+      "clause_index": 17,
+      "start": 267.30150000000003,
+      "end": 288.2402916666667
+    },
+    {
+      "clause_index": 18,
+      "start": 288.3602916666667,
+      "end": 308.8602916666667
+    },
+    {
+      "clause_index": 19,
+      "start": 308.9802916666667,
+      "end": 327.07375
+    },
+    {
+      "clause_index": 20,
+      "start": 327.29375000000005,
+      "end": 348.40375000000006
+    },
+    {
+      "clause_index": 21,
+      "start": 348.60375000000005,
+      "end": 359.80375000000004
+    }
+  ],
+  "total_duration_seconds": 359.8333333333333,
+  "timing_method": "Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.",
+  "subjective_listening_verified": false,
+  "sha256": "40c3e8b6d0c5782b38783e65c6f885ed557b7656f07e2e7a4421c01f365de46e"
+}

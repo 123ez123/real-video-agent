@@ -1,0 +1,10 @@
+{
+  "clauses": 22,
+  "text_sequence_matches": true,
+  "request_speed": 1.0,
+  "tempo_ratio": 1.0,
+  "raw_and_final_pcm_file_identical": true,
+  "opening_three_cache_hashes_match": true,
+  "actual_listening_verified": false,
+  "scope": "Technical integrity only; no hearing claim"
+}
