@@ -10,6 +10,11 @@ For script-only work, read `docs/spoken-editorial-workflow.md` and stop before T
 Before drafting any new topic, follow `docs/topic-research.md`: broad discovery,
 original-source and discussion inspection, marketing screening and an audience-led
 synthesis in existing research notes. Popularity is not factual verification.
+Before outlining, follow the familiar-scene entry guidance in
+`docs/spoken-editorial-workflow.md`: establish a recognizable task or observed
+scene, then an evidence-backed question, before introducing unfamiliar mechanisms.
+Review the opening and each section for this connection; research categories are
+not a narration outline. Familiar brand names alone do not satisfy this duty.
 For new EZ-hosted scripts follow its sourced hook, natural identity and specific
 closing invitation guidance; review the actual connected passages, not a slogan checklist.
 
