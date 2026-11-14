@@ -1,0 +1,68 @@
+[
+  {
+    "clause_index": 0,
+    "extra_seconds": 0.65,
+    "reason": "钩子结束，进入EZ介绍"
+  },
+  {
+    "clause_index": 1,
+    "after_text": "这次我去翻了创作者的采访和评论区。",
+    "extra_seconds": 0.55,
+    "reason": "介绍结束后再给判断"
+  },
+  {
+    "clause_index": 1,
+    "extra_seconds": 0.8,
+    "reason": "正式案例开始前"
+  },
+  {
+    "clause_index": 2,
+    "extra_seconds": 0.4,
+    "reason": "收入数字消化"
+  },
+  {
+    "clause_index": 4,
+    "extra_seconds": 0.7,
+    "reason": "第二个案例前"
+  },
+  {
+    "clause_index": 6,
+    "extra_seconds": 0.4,
+    "reason": "收入与成本信息后"
+  },
+  {
+    "clause_index": 7,
+    "extra_seconds": 0.65,
+    "reason": "题材建议开始前"
+  },
+  {
+    "clause_index": 8,
+    "extra_seconds": 0.35,
+    "reason": "切换题材"
+  },
+  {
+    "clause_index": 9,
+    "extra_seconds": 0.35,
+    "reason": "切换题材"
+  },
+  {
+    "clause_index": 10,
+    "extra_seconds": 0.45,
+    "reason": "三种方向讲完"
+  },
+  {
+    "clause_index": 12,
+    "extra_seconds": 0.45,
+    "reason": "平台边界前"
+  },
+  {
+    "clause_index": 13,
+    "extra_seconds": 0.65,
+    "reason": "起步方案前"
+  },
+  {
+    "clause_index": 16,
+    "extra_seconds": 0.75,
+    "reason": "最终结论与互动前"
+  }
+]

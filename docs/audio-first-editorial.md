@@ -72,6 +72,20 @@ relation 可选 progression / contrast / parallel / cause / return。cause 必�
 
 ## 配音后的听审关口
 
+### 用户认可声音、只需调整停顿时
+
+先区分语速和信息密度：保留原速与已认可的演绎，在钩子到身份介绍、介绍到正题、案例切换、重要数字后及结论前按语义留出空隙。停顿位置和长短由实际稿件与听审反馈决定，不给每句统一套长静音，不把0.18–0.22秒普通句间间隔当成所有段落的上限。
+
+已有合成音频可使用离线复用入口，避免重新TTS导致语气漂移和额外请求：
+
+```powershell
+python -m real_video_agent.audio_pause_revision SOURCE_PROJECT NEW_AUDITION --plan pause-plan.json
+```
+
+计划是数组，元素含从零开始的`clause_index`、`extra_seconds`（额外插入0.1–2秒）及可选的`after_text`唯一文本锚点。没有文本锚点时在该段末尾插入；不在最后补静音凑时长。有锚点时必须落在实测词组之间且存在语音空隙，边界不安静就换到完整句末，不能强行切音节。
+
+该入口验证来源哈希、逐样本保留原PCM、完整解码新MP3，并输出从音频零点计时的新词级时间线和停顿记录。不改变稿子、语速或音色；它是单独的待听审试听，不能把源配音的认可继承为新停顿版认可，也不能直接当作旧`audio_workflow promote`兼容输入。未来做视频须显式接入新时间线并重新绑定审核；本命令不自动调用配音、配画面或发布。
+
 编译 → 配音 → `audio_review` 待办 → 配画面/补素材 → 渲染。
 
 任务绑定 `script.json`、`voice/timing.json`、`voice/narration.wav` 的字节哈希，时间戳必须属于当前音频。提交 artifacts 必须包含这三项。review 必填：

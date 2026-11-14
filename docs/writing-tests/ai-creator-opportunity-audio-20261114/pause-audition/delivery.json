@@ -1,0 +1,136 @@
+{
+  "status": "awaiting_user_listening_review",
+  "source": "D:\\自动自媒体\\real-video-agent-runs\\ai-creator-opportunity-audio-20261114",
+  "source_wav_sha256": "2974786d9f478c82475951b92a29eba4c6279d2c17c818482c22347e51d77bfb",
+  "wav_sha256": "4f4ff5d263b2c29d33f1edc94ecd56c558ccee2e8b5554f4aa1afd258752faab",
+  "mp3_sha256": "e0b922838bbd539430a22fd1c4d539008b19b86ac3d69afb96b8f0b1744b1783",
+  "seconds": 285.63435416666664,
+  "extra_seconds": 7.15,
+  "tempo_ratio": 1.0,
+  "tts_requests": 0,
+  "original_pcm_preserved": true,
+  "full_mp3_decode": "passed",
+  "actual_listening_verified": false,
+  "video_rendered": false,
+  "pauses": [
+    {
+      "clause_index": 0,
+      "extra_seconds": 0.65,
+      "reason": "钩子结束，进入EZ介绍",
+      "input_sample": 629091,
+      "extra_samples": 31200,
+      "output_start_sample": 629091,
+      "output_end_sample": 660291
+    },
+    {
+      "clause_index": 1,
+      "after_text": "这次我去翻了创作者的采访和评论区。",
+      "extra_seconds": 0.55,
+      "reason": "介绍结束后再给判断",
+      "input_sample": 776061,
+      "extra_samples": 26400,
+      "output_start_sample": 807261,
+      "output_end_sample": 833661
+    },
+    {
+      "clause_index": 1,
+      "extra_seconds": 0.8,
+      "reason": "正式案例开始前",
+      "input_sample": 1056806,
+      "extra_samples": 38400,
+      "output_start_sample": 1114406,
+      "output_end_sample": 1152806
+    },
+    {
+      "clause_index": 2,
+      "extra_seconds": 0.4,
+      "reason": "收入数字消化",
+      "input_sample": 1704893,
+      "extra_samples": 19200,
+      "output_start_sample": 1800893,
+      "output_end_sample": 1820093
+    },
+    {
+      "clause_index": 4,
+      "extra_seconds": 0.7,
+      "reason": "第二个案例前",
+      "input_sample": 3172486,
+      "extra_samples": 33600,
+      "output_start_sample": 3287686,
+      "output_end_sample": 3321286
+    },
+    {
+      "clause_index": 6,
+      "extra_seconds": 0.4,
+      "reason": "收入与成本信息后",
+      "input_sample": 4627663,
+      "extra_samples": 19200,
+      "output_start_sample": 4776463,
+      "output_end_sample": 4795663
+    },
+    {
+      "clause_index": 7,
+      "extra_seconds": 0.65,
+      "reason": "题材建议开始前",
+      "input_sample": 5316185,
+      "extra_samples": 31200,
+      "output_start_sample": 5484185,
+      "output_end_sample": 5515385
+    },
+    {
+      "clause_index": 8,
+      "extra_seconds": 0.35,
+      "reason": "切换题材",
+      "input_sample": 6143777,
+      "extra_samples": 16800,
+      "output_start_sample": 6342977,
+      "output_end_sample": 6359777
+    },
+    {
+      "clause_index": 9,
+      "extra_seconds": 0.35,
+      "reason": "切换题材",
+      "input_sample": 6915979,
+      "extra_samples": 16800,
+      "output_start_sample": 7131979,
+      "output_end_sample": 7148779
+    },
+    {
+      "clause_index": 10,
+      "extra_seconds": 0.45,
+      "reason": "三种方向讲完",
+      "input_sample": 7806859,
+      "extra_samples": 21600,
+      "output_start_sample": 8039659,
+      "output_end_sample": 8061259
+    },
+    {
+      "clause_index": 12,
+      "extra_seconds": 0.45,
+      "reason": "平台边界前",
+      "input_sample": 9273440,
+      "extra_samples": 21600,
+      "output_start_sample": 9527840,
+      "output_end_sample": 9549440
+    },
+    {
+      "clause_index": 13,
+      "extra_seconds": 0.65,
+      "reason": "起步方案前",
+      "input_sample": 10046858,
+      "extra_samples": 31200,
+      "output_start_sample": 10322858,
+      "output_end_sample": 10354058
+    },
+    {
+      "clause_index": 16,
+      "extra_seconds": 0.75,
+      "reason": "最终结论与互动前",
+      "input_sample": 12556200,
+      "extra_samples": 36000,
+      "output_start_sample": 12863400,
+      "output_end_sample": 12899400
+    }
+  ],
+  "scope": "Separate pause audition; not automatically approved or promoted to video"
+}
