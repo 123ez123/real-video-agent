@@ -19,6 +19,17 @@ from .fish_voice import FishVoiceError
 
 
 AUDIENCE_EDITORIAL_CONTRACT = (
+    'Manual and scheduled requests use the same deep-research and review standards in docs/topic-research.md. '
+    'Record trigger type, original task, execution date/timezone, research window and delivery scope in '
+    'research/audience-questions.md. Scheduled runs discover and select timely candidates within the configured '
+    'scope and check recent completed topics for repetition; manual runs preserve the requested topic and '
+    'compare angles or cases within it, not unrelated topics. Correct false premises with evidence. '
+    'For AI-hotspot topics, query the installed AIHOT skill as a default discovery step: latest/hot for '
+    'scheduled discovery and keyword search for a supplied topic. Record queries, times, results or failures '
+    'and fallbacks; then read original sources and substantive discussion. Aggregated summaries are not '
+    'verified evidence. If no suitable topic or sufficient evidence is found, supplement or report the gap; '
+    'never manufacture heat or lower standards to meet a schedule. Trigger mode cannot bypass listening '
+    'or visual review, authorize publishing or paid services, or imply a timer has been activated. '
     'Before drafting a new topic, follow docs/topic-research.md: broad discovery, original-source '
     'and substantive-comment inspection, then selection and synthesis for ordinary viewers. '
     'Record source-linked engagement observations with collection times, marketing/conflict screening, '

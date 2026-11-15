@@ -1,5 +1,16 @@
 # Keyword-to-film Agent entry point
 
+Scheduled and manual requests share the same research and production workflow.
+Follow docs/topic-research.md for trigger intake: scheduled runs discover and
+select timely topics within the configured scope; manual runs preserve the
+user's topic and compare angles within it. Neither trigger may bypass deep
+research, source verification, editorial review, listening or visual gates.
+For AI-hotspot topics, query the installed AIHOT skill as a default discovery
+step, then inspect original sources and substantive community discussion.
+Record unavailable services and fallbacks; never present a failed lookup as
+an empty news cycle. Scheduling must be configured separately at the user's
+specified time; these instructions do not create or activate a timer.
+
 Route by requested output before creating a project. For a script plus pure audio,
 use `python -m real_video_agent.audio_workflow start/check/reviewed/generate` and
 `docs/audio-first-editorial.md`. Do not use a `.cache` episode-specific helper or
