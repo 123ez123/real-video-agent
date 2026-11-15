@@ -610,6 +610,8 @@ def advance(project):
                 save(root,state,'motion_gate_rejected',report=packet['motion_audit']);continue
             return request(root,state,'review',packet)
         if stage=='complete':
+            from .post_delivery import reserve
+            state['post_delivery']=reserve(root,state=state)
             state['status']='complete';state['output']=str(root/'rendered/one-minute-final.mp4')
             save(root,state,'completed',sha256=digest(state['output']),published=False);return state
         raise ValueError('Unknown workflow stage')

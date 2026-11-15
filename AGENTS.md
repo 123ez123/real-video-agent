@@ -65,6 +65,14 @@ needed. Preserve earlier failed artifacts. Never invent listening verification.
 Do not publish, use paid services, bypass access controls or disable TLS checks.
 Only one process may mutate an episode at a time.
 
+After accepted video completion, follow docs/post-delivery-agents.md. The controller
+reserves disabled platform-packaging and performance-learning interfaces bound to
+the current film. They are not active workers. Packaging will prepare per-platform
+covers, titles and descriptions; analytics requires actual publication records,
+authorized data access and a separately configured schedule. Feedback yields
+reviewable proposals, not automatic rule changes. Do not publish, start monitoring
+or claim these workers ran merely because their handoff exists.
+
 For new narration tasks, the audio and natural-film entry points load
 `examples/voices/selected-narrator.json` and apply the selected Fish narrator unless
 the user requests another voice. This supersedes the earlier B-clone preference;
