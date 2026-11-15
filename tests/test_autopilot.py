@@ -45,15 +45,137 @@ def test_pending_job_is_stable_and_submission_hashes_artifacts(tmp_path):
     with pytest.raises(ValueError,match='Stale'):flow.submit(tmp_path,saved)
 
 
+def test_inspection_submission_rejects_unbound_canonical_shot_bank(tmp_path):
+    begin(tmp_path)
+    state=stage(tmp_path,'inspect')
+    job=flow.request(tmp_path,state,'inspect',{'contract':'Fixture inspection'})['pending']
+    write_json(tmp_path/'shot-bank.json',{'schema':'shot-bank/v1','assets':{},'scenes':[]})
+    result_value=result(tmp_path,job)  # only evidence.txt is reported as an artifact
+    with pytest.raises(ValueError,match='shot-bank.json'):
+        flow.submit(tmp_path,result_value)
+    after=flow.read(tmp_path/'flow/state.json')
+    assert after['pending']['id']==job['id'] and after['stage']=='inspect'
+
+
+def test_inspection_submission_rejects_malformed_root_shot_bank(tmp_path):
+    begin(tmp_path)
+    state=stage(tmp_path,'inspect')
+    job=flow.request(tmp_path,state,'inspect',{'contract':'Fixture inspection'})['pending']
+    write_json(tmp_path/'shot-bank.json',{'assets':{},'scenes':{}})
+    result_value=result(tmp_path,job)
+    result_value['artifacts'].append('shot-bank.json')
+    with pytest.raises(ValueError,match='assets and scenes structures'):
+        flow.submit(tmp_path,result_value)
+    assert flow.read(tmp_path/'flow/state.json')['pending']['id']==job['id']
+
+
+def _pending_draft_inspection_fixture(root):
+    (root/'flow/jobs').mkdir(parents=True)
+    (root/'research').mkdir()
+    (root/'flow/revisions').mkdir(parents=True)
+    for jid,kind in [('000','research'),('001','supplement'),('002','inspect'),('003','draft')]:
+        job={'id':jid,'kind':kind,'payload':{},'project':str(root.resolve())}
+        (root/f'flow/jobs/{jid}-request.json').write_text(json.dumps(job),encoding='utf-8')
+        if jid=='002':
+            (root/f'flow/jobs/{jid}-result.json').write_text(json.dumps({'job_id':jid,'status':'done'}),encoding='utf-8')
+    (root/'shot-bank.json').write_text(json.dumps({'schema':'shot-bank/v1','scenes':[]}),encoding='utf-8')
+    (root/'research/inspection-packet.json').write_text(json.dumps({'assets':[]}),encoding='utf-8')
+    (root/'research/frame.jpg').write_bytes(b'fixture visual evidence')
+    draft={'id':'003','kind':'draft','payload':{},'project':str(root.resolve())}
+    state={'schema':'keyword-to-film/v1','stage':'draft','status':'awaiting_agent_tools',
+        'pending':draft,'rounds':{'research':1,'supplement':2,'inspect':1,'draft':1},
+        'max_rounds':5,'history':[],'keywords':'Fixture topic'}
+    (root/'flow/jobs/003-request.json').write_text(json.dumps(draft),encoding='utf-8')
+    (root/'flow/state.json').write_text(json.dumps(state),encoding='utf-8')
+
+
+def test_invalidate_inspection_archives_hashes_supersedes_draft_and_preserves_audio_boundary(tmp_path):
+    _pending_draft_inspection_fixture(tmp_path)
+    evidence='research/frame.jpg';expected=digest(tmp_path/evidence)
+    state=flow.invalidate_inspection(tmp_path,[{'stage':'source_attribution',
+        'message':'Separate discovery page from original publisher.',
+        'evidence_artifacts':[evidence]}],[evidence])
+
+    assert state['status']=='awaiting_agent_tools' and state['stage']=='inspect'
+    assert state['pending']['kind']=='inspect' and state['pending']['supersedes_job']=='003'
+    assert state['rounds']=={'research':1,'supplement':2,'inspect':2,'draft':1}
+    assert state['max_rounds']==5
+    assert flow.read(tmp_path/'research/inspection-packet.json')['contract']==flow.INSPECTION_CONTRACT
+    assert flow.INSPECTION_CONTRACT in state['pending']['payload']['contract']
+    old=flow.read(tmp_path/'flow/jobs/003-request.json')
+    assert old['status']=='superseded' and old['superseded_by']==state['pending']['id']
+    archive=tmp_path/'flow/inspection-invalidations/003'
+    record=flow.read(archive/'invalidation.json')
+    assert record['evidence_artifacts'][evidence]==expected
+    assert record['archived_artifacts']['shot-bank.json']==digest(archive/'shot-bank.json')
+    assert record['archived_artifacts']['evidence/'+evidence]==digest(archive/'evidence'/evidence)
+    assert (archive/'flow/jobs/003-request.json').is_file()
+    assert (archive/'flow/jobs/002-result.json').is_file()
+    assert (tmp_path/'flow/jobs/002-result.json').is_file()  # old jobs remain intact
+    assert not (tmp_path/'research/audio-review.json').exists()
+    assert not (tmp_path/'voice/narration.wav').exists()
+
+
+def test_invalidate_inspection_rejects_non_draft_or_unbound_evidence_without_mutation(tmp_path):
+    _pending_draft_inspection_fixture(tmp_path)
+    state=flow.read(tmp_path/'flow/state.json');state['pending']['kind']='inspect'
+    write_json(tmp_path/'flow/state.json',state)
+    with pytest.raises(ValueError,match='pending draft'):
+        flow.invalidate_inspection(tmp_path,[{'stage':'x','message':'issue','evidence_artifacts':['research/frame.jpg']}],['research/frame.jpg'])
+    assert not (tmp_path/'flow/inspection-invalidations').exists()
+
+    state['pending']['kind']='draft';write_json(tmp_path/'flow/state.json',state)
+    request=flow.read(tmp_path/'flow/jobs/003-request.json');request['payload']={'stale':'different'}
+    write_json(tmp_path/'flow/jobs/003-request.json',request)
+    with pytest.raises(ValueError,match='missing or stale'):
+        flow.invalidate_inspection(tmp_path,[{'stage':'x','message':'issue','evidence_artifacts':['research/frame.jpg']}],['research/frame.jpg'])
+    assert not (tmp_path/'flow/inspection-invalidations').exists()
+    write_json(tmp_path/'flow/jobs/003-request.json',state['pending'])
+    with pytest.raises(ValueError,match='hash-bound'):
+        flow.invalidate_inspection(tmp_path,[{'stage':'x','message':'issue','evidence_artifacts':['missing.png']}],['research/frame.jpg'])
+    assert flow.read(tmp_path/'flow/state.json')['pending']['kind']=='draft'
+    assert not (tmp_path/'flow/inspection-invalidations').exists()
+
+
+def test_inspection_packet_contract_separates_discovery_source_and_action_proof(tmp_path):
+    packet=flow.inspect_packet(tmp_path,[])
+    contract=packet['contract']
+    assert contract==flow.INSPECTION_CONTRACT
+    for phrase in ('discovery page/community link','original video publisher/uploader',
+                   'not an independent test','locator samples only','do not establish continuous motion',
+                   'add closer source-bound frames','complete continuous source range',
+                   'mark that action unknown','time windows, not distinct visual scenes',
+                   'different URLs, file hashes, encodings, borders/crops',
+                   'do not count duplicate versions as independent footage'):
+        assert phrase in contract
+
+
 def test_promoted_audio_visual_inspection_skips_compile(tmp_path):
     begin(tmp_path)
     config=flow.read(tmp_path/'episode.json');config['audio_promoted']=True
     write_json(tmp_path/'episode.json',config)
+    write_json(tmp_path/'shot-bank.json',{'schema':'shot-bank/v1','assets':{},'scenes':[]})
     s=stage(tmp_path,'match')
     job=flow.request(tmp_path,s,'inspect',{'assets':[]})['pending']
     result_value=result(tmp_path,job)
     state=flow.submit(tmp_path,result_value)
     assert state['stage']=='match'
+    saved=flow.read(tmp_path/f'flow/jobs/{job["id"]}-result.json')
+    assert saved['artifact_sha256']['shot-bank.json']==digest(tmp_path/'shot-bank.json')
+
+
+def test_promoted_inspection_cannot_bind_changed_existing_shot_bank(tmp_path):
+    begin(tmp_path)
+    config=flow.read(tmp_path/'episode.json');config['audio_promoted']=True
+    write_json(tmp_path/'episode.json',config)
+    bank={'schema':'shot-bank/v1','assets':{},'scenes':[]}
+    write_json(tmp_path/'shot-bank.json',bank)
+    state=stage(tmp_path,'match')
+    job=flow.request(tmp_path,state,'inspect',{'assets':[]})['pending']
+    write_json(tmp_path/'shot-bank.json',{**bank,'scenes':[{'id':'changed'}]})
+    with pytest.raises(ValueError,match='bind canonical root shot-bank.json'):
+        flow.submit(tmp_path,result(tmp_path,job))
+    assert flow.read(tmp_path/'flow/state.json')['pending']['id']==job['id']
 
 
 def test_artifacts_cannot_escape_project(tmp_path):
@@ -72,6 +194,33 @@ def test_shortage_runs_discovery_and_requests_new_sources(tmp_path,monkeypatch):
     assert calls==['new topic real test comparison demo']
     assert s['pending']['kind']=='supplement'
     assert s['pending']['payload']['reason']['usable_seconds_upper_bound']==30
+
+
+def test_source_selection_failure_is_handed_off_before_broad_discovery(tmp_path,monkeypatch):
+    begin(tmp_path);stage(tmp_path,'acquire')
+    url='https://www.pi.website/blog/pi0'
+    write_json(tmp_path/'research/selection.json',{'selected':{'source_ids':['pi0-page'],'search_query':'robot folding'}})
+    write_json(tmp_path/'research/evidence.json',{'sources':[{'id':'pi0-page','video_url':url}]})
+    attempt=tmp_path/'acquisition-auto-000'/'000';attempt.mkdir(parents=True)
+    write_json(attempt/'attempt.json',{'status':'failed_or_blocked','failure_category':'source_selection_required',
+                                      'requested_url':url,'error':'playlist expansion requires selecting a concrete source'})
+    monkeypatch.setattr(flow.episode,'acquire',lambda r:{'new_candidates':1})
+    monkeypatch.setattr(flow,'inventory',lambda r:[])
+    discoveries=[]
+    monkeypatch.setattr(flow.episode,'discover',lambda *a,**k:(discoveries.append(a) or {'status':'ok','results':[]}))
+
+    state=flow.advance(tmp_path)
+
+    payload=state['pending']['payload']
+    assert payload['failed_source_selections']==[{
+        'attempt':'acquisition-auto-000/000/attempt.json',
+        'requested_page_url':url,
+        'failure_category':'source_selection_required'}]
+    assert not discoveries
+    assert 'public tool broker' in payload['contract'].lower()
+    assert 'currentSrc' in payload['contract']
+    assert 'choose the first embedded video automatically' in payload['contract']
+    assert 'authentication' in payload['contract'].lower()
 
 
 def test_missing_reviewed_clip_runs_targeted_discovery(tmp_path, monkeypatch):
@@ -299,13 +448,25 @@ def test_post_audio_supplement_revalidates_visuals_without_tts_or_reapproval(tmp
     monkeypatch.setattr(flow, 'inspect_packet', lambda root, rows: {'contract':'Inspect actual new windows'})
     inspection = flow.advance(tmp_path)['pending']
     assert inspection['kind'] == 'inspect' and calls == ['select','acquire']
+    # The inspect worker must return the canonical, structured root shot bank
+    # as a bound artifact; a packet summary alone is not a valid inspection.
+    write_json(tmp_path/'shot-bank.json', {
+        'schema':'shot-bank/v1',
+        'assets':{'fixture':'acquisition/fixture/attempt.json'},
+        'scenes':[dict(id='fixture-scene', asset='fixture', source_id='fixture',
+                       source_sha256='a'*64, start=0, end=1, tags=['fixture'],
+                       review_note='Synthetic artifact contract fixture',
+                       frame_evidence=['fixture-frame'], credit='Fixture')],
+    })
     brief = flow.read(tmp_path/'brief.json')
     brief['beats'][4]['reviewed_visual_sequence'] = [{'kind':'video','duration_frames':30,'scene_id':'fixture'}]
     brief['title'] = 'Updated visual title'
     write_json(tmp_path/'brief.json', brief)
     config = flow.read(tmp_path/'episode.json'); config.pop('target_duration_seconds', None)
     config['intro_overlay'] = {'visual_only':True}; write_json(tmp_path/'episode.json', config)
-    assert flow.submit(tmp_path, result(tmp_path, inspection))['stage'] == 'compile'
+    inspected_result = result(tmp_path, inspection)
+    inspected_result['artifacts'].append('shot-bank.json')
+    assert flow.submit(tmp_path, inspected_result)['stage'] == 'compile'
     compile_brief = flow.episode.compile_brief
     def checked_compile(root):
         calls.append('compile'); return compile_brief(root)

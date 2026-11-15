@@ -10,6 +10,7 @@ import re
 import shutil
 
 from .download_support import digest, write_json
+from .episode import asset_record_mapping
 
 
 def read(path):
@@ -82,7 +83,8 @@ def fork_revision(source,dest,round_number,objectives):
     if not qa.get('sha256') or qa['sha256']!=film_sha:raise ValueError('Parent output hash differs from completed QA')
     if state.get('output') and Path(state['output']).resolve()!=film:raise ValueError('Parent workflow points at a different output')
     bank=read(source/'shot-bank.json')
-    if not isinstance(bank.get('assets'),dict) or not bank['assets']:raise ValueError('Parent shot bank has no verified assets')
+    bank['assets']=asset_record_mapping(bank.get('assets'))
+    if not bank['assets']:raise ValueError('Parent shot bank has no verified assets')
 
     files={};asset_records={};assets=[];cache_entries=[];fish_records={};fish_audio_hashes={}
     def include(path):

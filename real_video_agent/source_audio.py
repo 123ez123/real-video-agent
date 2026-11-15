@@ -25,6 +25,23 @@ def _finite(value, name):
     return float(value)
 
 
+def reviewed_source_duration(shot):
+    """A whole reviewed quote may end inside its final output video frame."""
+    length=_finite(shot['duration'],'Window duration')
+    if 'source_duration' not in shot:return length
+    source_length=_finite(shot['source_duration'],'Reviewed source duration')
+    evidence=shot.get('quote_evidence') or {}
+    if (shot.get('mode')!='quote' or not isinstance(evidence,dict) or source_length<=0
+            or source_length>length or abs(length*30-round(length*30))>1e-7
+            or math.ceil(source_length*30-1e-7)!=round(length*30)):
+        raise ValueError('Quote was cut before or after its reviewed complete passage; only the ceil frame may hold')
+    start=_finite(shot['source_start'],'Source start')
+    if (abs(_finite(evidence.get('source_start'),'Quote boundary')-start)>1e-7
+            or abs(_finite(evidence.get('source_end'),'Quote boundary')-(start+source_length))>1e-7):
+        raise ValueError('Quote source duration differs from reviewed complete passage')
+    return source_length
+
+
 def _run(args):
     result = subprocess.run([str(a) for a in args], capture_output=True, timeout=300)
     if result.returncode:
@@ -65,12 +82,14 @@ def _window_audio(path, window, count):
     """Measure actual source PCM; silent demos never substitute for source sound."""
     silent = window['mode'] == 'silent_demo'
     present = _probe_audio(path, allow_missing=silent)
-    audio = (_decode(path, start=window['source_start'], duration=count/SAMPLE_RATE)
-             if present else np.zeros((count, 2), dtype=np.float32))
-    if len(audio) < count-round(.04*SAMPLE_RATE):
+    source_count=round((window['source_end']-window['source_start'])*SAMPLE_RATE)
+    if not 0<source_count<=count:raise ValueError('Source PCM duration exceeds its timeline window')
+    audio = (_decode(path, start=window['source_start'], duration=source_count/SAMPLE_RATE)
+             if present else np.zeros((source_count, 2), dtype=np.float32))
+    if len(audio) < source_count-round(.04*SAMPLE_RATE):
         raise ValueError('Original audio decoded shorter than its reviewed passage')
-    if len(audio) < count: audio = np.pad(audio, ((0,count-len(audio)),(0,0)))
-    audio = audio[:count]
+    if len(audio) < source_count: audio = np.pad(audio, ((0,source_count-len(audio)),(0,0)))
+    audio = audio[:source_count]
     peak = float(np.abs(audio).max()); rms = float(np.sqrt(np.mean(audio.astype(float)**2)))
     if silent:
         if peak > SILENT_PEAK_LIMIT:
@@ -85,6 +104,7 @@ def _window_audio(path, window, count):
     if edge:
         audio[:edge] *= np.linspace(0,1,edge,dtype=np.float32)[:,None]
         audio[-edge:] *= np.linspace(1,0,edge,dtype=np.float32)[:,None]
+    if source_count<count:audio=np.pad(audio,((0,count-source_count),(0,0)))
     return audio, peak, rms, gain, edge
 
 
@@ -101,13 +121,14 @@ def original_windows(shots, assets, duration):
         asset = assets[shot['asset']]
         start = _finite(shot.get('start', shot.get('start_frame', 0) / 30), 'Window start')
         length = _finite(shot['duration'], 'Window duration')
+        source_length=reviewed_source_duration(shot)
         source_start = _finite(shot['source_start'], 'Source start')
         if start < 0 or length <= 0 or start + length > duration + .001:
             raise ValueError('Original sound window is outside the episode')
-        if source_start < 0 or source_start + length > asset['duration_seconds'] + .001:
+        if source_start < 0 or source_start + source_length > asset['duration_seconds'] + .001:
             raise ValueError('Original sound range exceeds verified source')
         row = dict(mode=mode, asset=shot['asset'], start=start, end=start+length,
-                   source_start=source_start, source_end=source_start+length,
+                   source_start=source_start, source_end=source_start+source_length,
                    source_sha256=asset['sha256'], page_url=asset.get('page_url'),
                    quote_evidence=shot.get('quote_evidence'), silent_evidence=shot.get('silent_evidence'))
         if mode == 'silent_demo' and shot.get('footage_label') not in (SILENT_LABEL, SILENT_LABEL+' · 局部裁切'):
@@ -115,6 +136,7 @@ def original_windows(shots, assets, duration):
         if windows and row['start'] < windows[-1]['end']-.001:
             raise ValueError('Original sound windows overlap or are unordered')
         if windows and all((windows[-1]['asset'] == row['asset'], windows[-1]['mode'] == mode,
+                            abs((windows[-1]['end']-windows[-1]['start'])-(windows[-1]['source_end']-windows[-1]['source_start']))<1e-7,
                             abs(windows[-1]['end']-start) < .001,
                             abs(windows[-1]['source_end']-source_start) < .001,
                             windows[-1]['quote_evidence'] == row['quote_evidence'],
@@ -204,8 +226,8 @@ def mix_editorial_audio(project, out, timing, shots, assets, duration):
     for name, samples in [('source-bed.wav',original),('narration-bed.wav',narration),('music-bed.wav',music),('mix.wav',mixed)]:
         _write_stereo(out/name,samples)
     report = dict(duration_seconds=count/SAMPLE_RATE,sample_rate=SAMPLE_RATE,channels=2,windows=windows,
-                  source_seconds=sum(w['end']-w['start'] for w in windows),mix_gain=mix_gain,
-                  original_sound_seconds=sum(w['end']-w['start'] for w in windows if w['mode']!='silent_demo'),
+                  source_seconds=sum(w['source_end']-w['source_start'] for w in windows),mix_gain=mix_gain,
+                  original_sound_seconds=sum(w['source_end']-w['source_start'] for w in windows if w['mode']!='silent_demo'),
                   silent_demo_seconds=sum(w['end']-w['start'] for w in windows if w['mode']=='silent_demo'),
                   stems={name:digest(out/name) for name in ('source-bed.wav','narration-bed.wav','music-bed.wav','mix.wav')},
                   narration_silent_in_original_windows=all(w['narration_peak']==0 for w in windows),

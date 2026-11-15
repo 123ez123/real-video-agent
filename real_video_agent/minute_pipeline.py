@@ -448,6 +448,7 @@ def make_music(path,shot_starts,duration=60):
 
 
 def validate_ranges(shots,assets):
+    from .source_audio import reviewed_source_duration
     intervals={}
     for shot in shots:
         if not math.isfinite(shot['duration']) or shot['duration']<=0:raise ValueError('Shot duration must be positive and finite')
@@ -456,7 +457,7 @@ def validate_ranges(shots,assets):
             if not c.get('sha256') or digest(c['path'])!=c['sha256']:raise ValueError('Document source changed after review')
             if shot['duration']>8:raise ValueError('Document shot exceeds reading budget')
         if shot['kind']!='video':continue
-        asset=assets[shot['asset']];start=shot['source_start'];end=start+shot['duration']
+        asset=assets[shot['asset']];start=shot['source_start'];end=start+reviewed_source_duration(shot)
         if not math.isfinite(start) or start<0 or end>asset['duration_seconds']+.02:raise ValueError('Source range exceeds verified media')
         if not shot.get('review_note'):raise ValueError('Explicit visual review note required')
         for a,b in intervals.get(asset['sha256'],[]):
@@ -509,9 +510,19 @@ def video_composite_filter(shot,motion=None):
     from .source_framing import apply_reviewed_crop
     graph=apply_reviewed_crop(source_video_filter(shot),shot)
     picture='v'
+    if 'source_duration' in shot:
+        from .source_audio import reviewed_source_duration
+        source_duration=reviewed_source_duration(shot)
+        # Trim BEFORE fps/crop so the last output frame cannot sample beyond
+        # the reviewed source. Clone only the fractional final output frame.
+        graph=(f'[0:v]trim=duration={source_duration:.12g},setpts=PTS-STARTPTS[reviewedsource];'
+               +graph.replace('[0:v]','[reviewedsource]',1))
+        frames=round(shot['duration']*30)
+        graph+=f'[v]tpad=stop=1:stop_mode=clone,trim=end_frame={frames}[quantized];'
+        picture='quantized'
     if hold:=shot.get('tail_picture_hold_frames'):
         moving=shot['end_frame']-shot['start_frame']-hold
-        graph+=f'[v]trim=end_frame={moving},tpad=stop={hold}:stop_mode=clone[quote];'
+        graph+=f'[{picture}]trim=end_frame={moving},tpad=stop={hold}:stop_mode=clone[quote];'
         picture='quote'
     graph+=f'[{picture}][1:v]overlay=0:0:shortest=1[b];'
     if motion:

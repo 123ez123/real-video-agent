@@ -345,6 +345,24 @@ def test_delivery_same_binding_is_idempotent(tmp_path, monkeypatch):
     assert len(fake.calls) == count == 3
 
 
+def test_video_only_delivery_uses_video_type_and_current_frame_without_manifest(tmp_path,monkeypatch):
+    root,_,project,_=_delivery_fixture(tmp_path)
+    name='rendered/one-minute-final.mp4';sha=a.sha(project/name)
+    preview='rendered/preview.png'; (project/preview).write_bytes(b'current film frame')
+    binding={'schema':'video-delivery-binding/v1','video_sha256':sha,'preview':preview,
+             'files':{name:sha,preview:a.sha(project/preview)},'published':False}
+    fake=FakeDeliverySubprocess();monkeypatch.setattr(media.subprocess,'run',fake.run)
+    assert media.send_delivery(root,{'id':'fixture'},project,binding)=={'enabled':True,'sent_count':1}
+    media.send_delivery(root,{'id':'fixture'},project,binding)
+    assert len(fake.calls)==1 and '--video' in fake.sends[0] and '--file' not in fake.sends[0]
+    assert fake.sends[0][fake.sends[0].index('--video-cover')+1]==preview
+    assert '--image' not in fake.sends[0]
+    (project/name).write_bytes(b'changed film')
+    with pytest.raises(ValueError,match='asset changed'):
+        media.send_delivery(root,{'id':'fixture'},project,binding)
+    assert len(fake.calls)==1
+
+
 def test_delivery_partial_failure_records_only_success_and_resume_skips_it(tmp_path, monkeypatch):
     root, _, project, binding = _delivery_fixture(tmp_path)
     first = FakeDeliverySubprocess([0, 1]); monkeypatch.setattr(media.subprocess, 'run', first.run)
@@ -360,3 +378,42 @@ def test_delivery_partial_failure_records_only_success_and_resume_skips_it(tmp_p
     assert '--image' in retry.sends[0]
     assert '--text' in retry.sends[1]
     assert len(list((project / 'packaging/feishu').glob('*.json'))) == 3
+
+
+def test_delivery_api_230055_preserves_sanitized_failure_and_no_success_receipt(tmp_path,monkeypatch):
+    root,_,project,binding=_delivery_fixture(tmp_path)
+    def rejected(args,**kwargs):
+        raise subprocess.CalledProcessError(1,args,output='',stderr=
+            'code=230055 The type of file upload does not match the type of message being sent. '
+            'user=oc_private_owner Authorization: Bearer topsecret api_key=hiddenkey')
+    monkeypatch.setattr(media.subprocess,'run',rejected)
+    with pytest.raises(ValueError,match='sanitized diagnostics') as error:
+        media.send_delivery(root,{'id':'fixture'},project,binding)
+    folder=project/'packaging/feishu'
+    assert not list(folder.glob('*.json'))
+    records=list((folder/'failures').glob('*.json'));assert len(records)==1
+    saved=a.read(records[0]); text=json.dumps(saved)
+    assert saved['sent'] is False and saved['returncode']==1 and '230055' in text
+    assert 'does not match' in text
+    assert all(secret not in text+str(error.value) for secret in ['oc_private_owner','topsecret','hiddenkey'])
+
+
+def test_video_preview_real_frame_is_hash_bound_and_idempotent(tmp_path):
+    import shutil
+    if not shutil.which('ffmpeg'): pytest.skip('ffmpeg required')
+    project=tmp_path/'project';(project/'rendered').mkdir(parents=True)
+    video=project/'rendered/one-minute-final.mp4'
+    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=green:s=160x90:r=10',
+                    '-t','0.2','-c:v','libx264','-pix_fmt','yuv420p',str(video)],check=True,capture_output=True)
+    digest=a.sha(video)
+    name,sha=media.video_preview(project,digest)
+    from PIL import Image
+    with Image.open(project/name) as image:
+        assert image.width==1280 and image.height==720
+        r,g,b=image.getpixel((640,360)); assert g>80 and g>r+50 and g>b+50
+    before=(project/name).stat().st_mtime_ns
+    assert media.video_preview(project,digest)==(name,sha)
+    assert (project/name).stat().st_mtime_ns==before and a.sha(video)==digest
+    (project/name).write_bytes(b'tampered preview')
+    with pytest.raises(ValueError,match='preview changed'):
+        media.video_preview(project,digest)

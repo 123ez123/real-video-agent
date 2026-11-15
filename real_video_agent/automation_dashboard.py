@@ -7,6 +7,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from . import automation as a
+from . import automation_usage
 
 STATIC = Path(__file__).with_name('automation_ui')
 PUBLIC = ('id', 'keywords', 'mode', 'status', 'stage', 'action', 'reason', 'error', 'created_at',
@@ -17,6 +18,31 @@ ACTIVE_STAGES = {'research', 'select', 'promoted_select', 'acquire', 'draft',
 
 def display_job(root, row):
     public = {key: row.get(key) for key in PUBLIC}
+    # The usage ledger contains only measured metadata, never prompts or private
+    # owner logs. Older projects without a ledger are explicitly unrecorded.
+    public['usage'] = {'recorded': False}
+    if row.get('mode') == 'production':
+        try:
+            project = a.project_dir(root, row['id'])
+            ledger = project/'flow/usage.jsonl'
+            if ledger.is_file():
+                totals = automation_usage.aggregate(ledger)
+                events = automation_usage.read_events(ledger)
+                stages = {name: dict(values, model_calls=sum(
+                    ((event.get('count') if event.get('count') is not None else 1) or 0)
+                    for event in events
+                    if event.get('kind') == 'model_call'
+                    if event.get('stage') == name))
+                    for name, values in totals.items() if name != 'total'}
+                totals['total']['model_calls'] = sum(
+                    ((event.get('count') if event.get('count') is not None else 1) or 0)
+                    for event in events if event.get('kind') == 'model_call')
+                public['usage'] = {'recorded': True, 'by_stage': stages, 'total': totals['total'],
+                                   'models': sorted({event['model'] for event in events
+                                                     if event.get('kind') == 'model_call'
+                                                     and isinstance(event.get('model'), str)})}
+        except (OSError, ValueError, KeyError, TypeError):
+            public['usage'] = {'recorded': False, 'unavailable': True}
     # advance() can run several synchronous stages before returning to the bridge.
     # Only overlay a currently running controller; approvals and error states stay
     # owned by the durable bridge row, never inferred from older flow files.

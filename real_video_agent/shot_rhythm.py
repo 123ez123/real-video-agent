@@ -117,8 +117,9 @@ def _image_key(shot):
 def _continuous(left,right,left_length):
     if left.get('kind')!=right.get('kind'):return False
     if left.get('kind')=='video':
+        from .source_audio import reviewed_source_duration
         return (left.get('asset')==right.get('asset') and left.get('scene_id')==right.get('scene_id') and
-                abs(_number(left['source_start'],'Source start')+left_length-_number(right['source_start'],'Source start'))<=EPSILON)
+                abs(_number(left['source_start'],'Source start')+reviewed_source_duration(dict(left,duration=left_length))-_number(right['source_start'],'Source start'))<=EPSILON)
     return _image_key(left)==_image_key(right)
 
 
@@ -129,6 +130,7 @@ def rhythm_report(timeline):
     checking preservation against the planned windows. Without it the report
     only describes actual original-sound segments and leaves preservation null.
     """
+    from .source_audio import reviewed_source_duration
     shots=timeline.get('shots',[])
     if not shots:raise ValueError('Rhythm report requires a nonempty rendered timeline')
     bounds=[_bounds(s) for s in shots];runs=[];jumps=[];graphics=[];original=[]
@@ -142,7 +144,7 @@ def rhythm_report(timeline):
             previous=shots[i-1]
             if any(previous.get(k)!=shot.get(k) for k in GRAPHIC_KEYS):graphics.append(dict(at=start,before=i-1,after=i))
             if previous.get('kind')==shot.get('kind')=='video' and previous.get('asset')==shot.get('asset'):
-                prior_end=_number(previous['source_start'],'Source start')+bounds[i-1][1]-bounds[i-1][0]
+                prior_end=_number(previous['source_start'],'Source start')+reviewed_source_duration(dict(previous,duration=bounds[i-1][1]-bounds[i-1][0]))
                 current_start=_number(shot['source_start'],'Source start')
                 if abs(prior_end-current_start)>EPSILON:
                     jumps.append(dict(at=start,asset=shot.get('asset'),previous_source_end=prior_end,next_source_start=current_start,
@@ -150,8 +152,9 @@ def rhythm_report(timeline):
         if _mode(shot) in ORIGINAL_MODES:
             source_start=_number(shot['source_start'],'Source start')
             row=dict(start=start,end=end,duration=length,mode=_mode(shot),asset=shot.get('asset'),
-                     source_start=source_start,source_end=source_start+length,render_indices=[i],quote_evidence=shot.get('quote_evidence'),silent_evidence=shot.get('silent_evidence'))
+                     source_start=source_start,source_end=source_start+reviewed_source_duration(dict(shot,duration=length)),render_indices=[i],quote_evidence=shot.get('quote_evidence'),silent_evidence=shot.get('silent_evidence'))
             if (original and abs(original[-1]['end']-start)<=EPSILON and original[-1]['asset']==row['asset'] and
+                abs(original[-1]['duration']-(original[-1]['source_end']-original[-1]['source_start']))<=EPSILON and
                 original[-1]['mode']==row['mode'] and abs(original[-1]['source_end']-source_start)<=EPSILON and
                 original[-1]['quote_evidence']==row['quote_evidence'] and original[-1]['silent_evidence']==row['silent_evidence']):
                 original[-1].update(end=end,duration=end-original[-1]['start'],source_end=row['source_end']);original[-1]['render_indices'].append(i)

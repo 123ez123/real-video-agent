@@ -6,6 +6,7 @@ copied into episode files; only the configured bot sends, never the user identit
 from pathlib import Path
 import json
 import os
+import re
 import subprocess
 import uuid
 
@@ -75,6 +76,64 @@ def send_audio(root, row, project):
     return saved
 
 
+def video_preview(project, video_sha256):
+    """Extract a real first frame; reuse only a receipt bound to unchanged bytes."""
+    from .platform_packaging import safe_file
+    from PIL import Image
+    project = Path(project).resolve()
+    video = safe_file(project, 'rendered/one-minute-final.mp4')
+    if a.sha(video) != video_sha256:
+        raise ValueError('Video changed before preview extraction')
+    folder = project/'post-delivery'/video_sha256/'video-preview'
+    folder.mkdir(parents=True, exist_ok=True)
+    if folder.is_symlink() or not folder.resolve().is_relative_to(project):
+        raise ValueError('Video preview directory escapes project')
+    preview, record = folder/'first-frame.png', folder/'preview.json'
+    if preview.is_symlink() or record.is_symlink():
+        raise ValueError('Video preview must not be a symlink')
+    name = preview.relative_to(project).as_posix()
+    if record.exists():
+        saved = a.read(record)
+        if (saved.get('video_sha256') != video_sha256 or saved.get('frame_seconds') != 0 or
+                saved.get('path') != name or saved.get('sha256') != a.sha(safe_file(project, name))):
+            raise ValueError('Video preview changed; preserve and inspect')
+        return name, saved['sha256']
+    temporary = folder/f'working-{uuid.uuid4().hex}.png'
+    subprocess.run(['ffmpeg', '-v', 'error', '-n', '-i', str(video), '-map', '0:v:0',
+        '-frames:v', '1', '-vf', 'scale=1280:-2', str(temporary)], check=True,
+        capture_output=True, timeout=90, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+    with Image.open(temporary) as image:
+        image.verify()
+    if a.sha(video) != video_sha256:
+        raise ValueError('Video changed during preview extraction')
+    if preview.exists():
+        preview.rename(folder/f'orphan-{uuid.uuid4().hex}.png')
+    temporary.replace(preview)
+    digest = a.sha(preview)
+    a.write(record, dict(video_sha256=video_sha256, path=name, sha256=digest,
+                        frame_seconds=0, method='ffmpeg_first_decoded_frame'))
+    return name, digest
+
+
+def _delivery_failure(folder, identity, channel, *, stderr='', stdout='', returncode=None):
+    """Keep bounded diagnostic text, never the command, recipient or credentials."""
+    def clean(value):
+        if isinstance(value, bytes):
+            value = value.decode('utf-8', errors='replace')
+        value = str(value or '')
+        for secret in (channel.get('user'), channel.get('lark')):
+            if secret:
+                value = value.replace(str(secret), '[redacted]')
+        value = re.sub(r'(?i)(bearer\s+)[^\s"\']+', r'\1[redacted]', value)
+        value = re.sub(r'(?i)((?:token|secret|api[_-]?key|authorization)["\']?\s*[:=]\s*["\']?)[^\s,"\'}]+', r'\1[redacted]', value)
+        value = re.sub(r'\b(?:ou_|on_|oc_|cli_|sk-)[A-Za-z0-9_-]+', '[redacted]', value)
+        return value[:8000]
+    diagnostic = folder/'failures'/f'{identity}-{uuid.uuid4().hex}.json'
+    a.write(diagnostic, dict(binding=identity, sent=False, recorded_at=a.now(),
+                            returncode=returncode, stderr=clean(stderr), stdout=clean(stdout)))
+    return diagnostic
+
+
 def send_delivery(root, row, project, binding):
     """Deliver verified preview assets before asking the owner to accept them."""
     cfg = a.config(root)
@@ -82,24 +141,31 @@ def send_delivery(root, row, project, binding):
         return {'enabled': False}
     from .platform_packaging import safe_file
     project = Path(project).resolve()
-    if binding.get('manifest') not in binding.get('files', {}):
+    video_only=binding.get('schema')=='video-delivery-binding/v1'
+    if not video_only and binding.get('manifest') not in binding.get('files', {}):
         raise ValueError('Delivery manifest is not hash-bound')
     # Validate the whole package before any external side effect.
     for name, expected in binding['files'].items():
         if a.sha(safe_file(project, name)) != expected:
             raise ValueError('Delivery asset changed before Feishu preview')
-    manifest = a.read(safe_file(project, binding['manifest']))
     video = 'rendered/one-minute-final.mp4'
-    images = list(dict.fromkeys(c['path'] for item in manifest['platforms'].values() for c in item['covers']))
-    if video not in binding['files'] or not images or any(p not in binding['files'] for p in images):
-        raise ValueError('Delivery preview assets are not bound to reviewed package')
-    message = ['EZ 本次交付素材（尚未发布）', '封面为 GPT 概念插画，正文使用已核验原片。']
-    for platform, item in manifest['platforms'].items():
-        message.extend(['', platform, item['recommended_title'], item['description']])
-    payloads = [['--video', video, '--video-cover', images[0]],
-                *[['--image', name] for name in images], ['--text', '\n'.join(message)]]
+    if video_only:
+        preview=binding.get('preview')
+        if not preview or preview==video or binding.get('files')!={video:binding.get('video_sha256'),preview:binding['files'].get(preview)}:
+            raise ValueError('Video-only delivery must bind the accepted film and preview frame')
+        payloads=[['--video',video,'--video-cover',preview]]
+    else:
+        manifest = a.read(safe_file(project, binding['manifest']))
+        images = list(dict.fromkeys(c['path'] for item in manifest['platforms'].values() for c in item['covers']))
+        if video not in binding['files'] or not images or any(p not in binding['files'] for p in images):
+            raise ValueError('Delivery preview assets are not bound to reviewed package')
+        message = ['EZ 本次交付素材（尚未发布）', '封面为 GPT 概念插画，正文使用已核验原片。']
+        for platform, item in manifest['platforms'].items():
+            message.extend(['', platform, item['recommended_title'], item['description']])
+        payloads = [['--video', video, '--video-cover', images[0]],
+                    *[['--image', name] for name in images], ['--text', '\n'.join(message)]]
     channel = a.read(Path(cfg['hub_home'])/'config.json')['channels']['feishu']
-    folder = project/'packaging/feishu'; folder.mkdir(parents=True, exist_ok=True)
+    folder = project/('flow/feishu-video' if video_only else 'packaging/feishu'); folder.mkdir(parents=True, exist_ok=True)
     sent = []
     for payload in payloads:
         identity = a.fingerprint({'episode': row['id'], 'binding': binding, 'payload': payload})
@@ -109,14 +175,24 @@ def send_delivery(root, row, project, binding):
             if old.get('binding') != identity or old.get('sent') is not True:
                 raise ValueError('Feishu delivery receipt differs; preserve and inspect')
             sent.append(old); continue
-        run = subprocess.run([channel['lark'], 'im', '+messages-send', '--as', 'bot',
-            '--user-id', channel['user'], *payload, '--idempotency-key', 'ez-out-'+identity[:40]],
-            cwd=project, check=True, capture_output=True, text=True, encoding='utf-8',
-            errors='replace', timeout=180,
-            creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
-        response = json.loads(run.stdout)
+        try:
+            run = subprocess.run([channel['lark'], 'im', '+messages-send', '--as', 'bot',
+                '--user-id', channel['user'], *payload, '--idempotency-key', 'ez-out-'+identity[:40]],
+                cwd=project, check=True, capture_output=True, text=True, encoding='utf-8',
+                errors='replace', timeout=180,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            _delivery_failure(folder, identity, channel, stderr=exc.stderr, stdout=exc.stdout,
+                              returncode=getattr(exc, 'returncode', None))
+            raise ValueError('Feishu delivery failed; sanitized diagnostics saved') from None
+        try:
+            response = json.loads(run.stdout)
+        except (ValueError, TypeError):
+            _delivery_failure(folder, identity, channel, stderr=run.stderr, stdout=run.stdout, returncode=run.returncode)
+            raise ValueError('Feishu delivery response was invalid; sanitized diagnostics saved') from None
         if response.get('code') not in (None, 0):
-            raise ValueError('Feishu delivery preview was not accepted')
+            _delivery_failure(folder, identity, channel, stderr=run.stderr, stdout=run.stdout, returncode=run.returncode)
+            raise ValueError('Feishu delivery preview was not accepted; sanitized diagnostics saved')
         saved = dict(binding=identity, sent=True, sent_at=a.now(), kind=payload[0],
                      receiver='configured_authorized_owner')
         a.write(record, saved); sent.append(saved)

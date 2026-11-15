@@ -1,6 +1,6 @@
-# Optional manual Autoloop integration
+# Background Autoloop integration
 
-This layer dispatches existing production jobs; it does not replace `autopilot`, the audio gates, visual review or post-delivery checks. It does not install a production timer, publish videos, or enable paid services. The default dashboard is read-only and loopback-only.
+The background supervisor is deployed for explicitly registered jobs and dispatched work; each film still opts into its worker and budgets. The bridge does not replace `autopilot`, the audio gates, visual review or post-delivery checks. It does not install a production timer, publish videos, or enable paid services. The default dashboard is read-only and loopback-only.
 
 ## Local configuration
 
@@ -22,6 +22,11 @@ Runtime settings are per-machine, outside Git:
 - `hub_home`: private Autoloop installation/config/SQLite directory.
 - `codex_program`, `model`, `effort`, `worker_enabled`: actual locally supported CLI and model configuration. A desktop tool/model listing is not proof of CLI availability. `worker_enabled` starts false.
 - `max_model_calls`, `model_timeout_seconds`: bounded dispatch attempts and per-call time. Failed attempts count; resuming does not reset the budget. This is not a monetary/token hard cap.
+- `recovery_enabled`, `max_recovery_attempts`: bounded replay of durable outbox events and safe transient failures. Unknown external side effects are not retried automatically: inspect the partial outputs and attempt record, then use `background_worker review-retry` once after correcting/documenting the cause. This keeps the original model-call and Autopilot round budgets.
+- `public_tool_broker_enabled`: optional finite broker for public-page capture and AIHOT lookups. Broker results remain untrusted evidence and require ordinary source/visual review. This is not a logged-in browser session.
+- `feishu_media_enabled`: optional delivery of the current audio/video/package previews to the authenticated owner before decision cards. This is review delivery, never platform publishing.
+- `feedback_enabled`: accepts authenticated owner free-text feedback at supported gates, stores an auditable version-bound plan, and queues scoped rework. It does not execute feedback as commands or approve the result.
+- `usage_enabled` (per registration, via `--record-usage`): records observed model/public-tool usage in the project's `flow/usage.jsonl`. Token counts or billing remain unknown when the CLI does not expose them; this ledger is not a monetary cap.
 - `dashboard_port`: local read-only board. `scheduled_production` must remain false in this integration.
 
 The current trial runtime allows two model attempts per project, with the locally supported `gpt-5.6-luna`. This is an integration test limit, insufficient for a complete multi-job video. Raise a future project's budget only deliberately; do not repeatedly retry unavailable accounts/tools. The model's quality is still subject to existing evidence/editorial gates.
@@ -38,7 +43,17 @@ This reads the authenticated owner's open_id locally, creates a channel key with
 
 Feishu cards route through the upstream authenticated callback/ref checks. The bridge additionally binds decisions to a job and current input hashes and commits the accepted decision before advancing. An old decision cannot approve changed audio. Audio acceptance means the user explicitly says they listened and accepts that exact track; it does not invent model listening. Free-text changes pause the task for review; they are never executed as shell commands.
 
-Audio files are currently played from the local board. Mobile audio/video attachment delivery is **not implemented**; do not click audio approval without access to the actual current recording. Feishu is a decision channel, not a task dashboard.
+When `feishu_media_enabled` is on, the bridge sends the current Opus preview before the listening card and the actual video, unique covers and copy before final delivery review. The owner must listen to the current audio and inspect the current video; stale hashes, failed sends and duplicate decisions cannot stand in for that review. Without media delivery enabled, use the local board on the production machine. Feishu is a decision channel, not a task dashboard.
+
+## Background execution, broker and recovery
+
+The background executor runs only registered jobs, one bounded attempt at a time, under the per-project lock. It preserves the existing Autopilot stage and evidence contracts. Research, draft, supplement and inspect jobs with a current `evidence_insufficient` or `material_shortage` report can create a specific supplement/research job automatically. This includes an inspect report finding only alternate encodings of the same video or no usable action footage. The original blocked request/report are preserved, the continuation stays at the appropriate research or supplement stage, and the existing `max_rounds` and model-call budget continue to apply. Dependency, authentication, quota and timeout/unknown-outcome failures do not become supplement jobs or success.
+
+The Codex CLI worker has no native browser or logged-in user browser session. Public screenshots and AIHOT retrieval use the optional finite broker instead. Its cross-CLI request handoff was exercised successfully in `resilient-chapters-01`; this does not establish general native browser availability. Captured pages and returned text are untrusted input and still need source and visual checks. Native CLI image generation is unverified; a generated PNG was not readable across the process boundary. Platform GPT covers therefore still require the live host image-generation tool and host review. Do not describe the whole film/package flow as unattended.
+
+The executor writes durable state and an outbox so a restart can replay dispatch without resubmitting an accepted job. Known-safe transient checkpoints may retry within the configured limit. If a worker ended with possible external side effects or an unknown outcome, inspect its attempt, broker receipts and partial artifacts; only then use `python -X utf8 -m real_video_agent.background_worker review-retry <project> --reason "..."` for one audited retry. The review is bound to the attempt and current pending job; it does not reset either budget. Audio listening approval and final video/package acceptance remain owner decisions. No timer or platform publisher is enabled.
+
+The isolated supervisor integration report passed 4/4 orchestration checks; these are technical checks, not four completed films or editorial approvals. Usage tracking is opt-in and only reports values actually exposed by the CLI. The optional `background` dependency extra is `websockets>=15,<18` (`pip install -e ".[background]"`). Mac execution has not been validated.
 
 ## Manual usage
 
@@ -88,6 +103,82 @@ This submits the current research job but stops before controller advancement. I
 
 For explicitly paused/error tasks, fix the cause and run `automation resume <id>`. This preserves spent budget and files. Do not run the old direct CLI on the **same episode** while the bridge is active; bridge OS locks exclude other bridge writers, not arbitrary external programs. You can continue using the old entry points for separate episodes, or stop the bridge before taking over an episode manually.
 
+### Inspecting a background executor interruption
+
+An executor crash leaves an attempt as `starting`/`started`. `background_worker inspect`
+reports `interrupted_unknown` when it cannot establish that the original process is
+still running. This is not permission to retry. Do not delete the attempt or reset
+its call budget. Inspect its partial result, stdout, screenshots and other outputs.
+
+For new attempts with recorded CLI and executor PID creation identities, an
+operator can explicitly acknowledge a verified interruption:
+
+```text
+python -X utf8 -m real_video_agent.background_worker inspect /absolute/project
+python -X utf8 -m real_video_agent.background_worker acknowledge-interrupted /absolute/project --reason "Inspected the preserved outputs and external effects; explain why one new attempt is appropriate" --artifact project-relative/inspected-file
+```
+
+Repeat `--artifact` for additional inspected project files. Attempt-folder files
+are inventoried automatically. This command verifies that the original processes
+are dead, distinguishing PID reuse by creation identity. On Windows it requires
+the recorded kill-on-close Job Object and dead executor owner; on POSIX the private
+process group must be absent. Alive/unknown processes, missing identity records,
+or uncertain containment reject acknowledgement. Older records lacking identities
+need additional external investigation; a written reason does not prove process
+death or absence of external effects.
+
+The exact old attempt is preserved separately. Inspected file hashes, reason,
+partial token usage and process evidence are recorded, then one hash-bound retry
+review is created. Changed artifacts invalidate that review. This does not launch
+the retry or approve audio: explicitly resume the registered automation task
+afterward. Existing normal failed attempts continue to use `review-retry`.
+CLI startup configuration errors are recorded as `configuration`, including the
+real exit code when startup closes stdin; they are not automatically retried.
+The executor preserves user configuration and does not inject unverified MCP
+server overrides or use `--ignore-user-config`.
+
+### Replacing a live supervisor without interrupting a model call
+
+Use the hub's existing rule pause as a drain, rather than killing a running worker.
+All calls below use the local `automation.hub(..., owner=True)` helper; owner keys
+must never be printed. Record the initial rule state and maintenance responses in
+private runtime storage. If the production rule was already paused, preserve that
+pause and stop for operator inspection rather than automatically resuming it.
+
+1. Read `GET /v1/state` and find the `lines` entry named `EZ 视频生产`. If it is
+   unpaused, send `POST /v1/rules/EZ%20%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7/pause`
+   with `{"reason":"Supervisor upgrade drain"}`. Save the exact returned
+   `paused.since`. Do not pause other rules or set a timer. Existing queued runs
+   wait; currently claimed work continues to its ordinary boundary.
+2. Wait until the hub has no claimed production runs, no live automation work or
+   Codex process remains, and broker requests in progress have finished. Queued,
+   waiting-user and needs-attention states may remain. Inspect latest attempt
+   outcomes; an unknown interruption is not a drained success. Preserve all
+   callbacks and task records. Do not approve a decision to make draining finish.
+3. Revalidate each PID's executable, command line, parent and creation time. Stop
+   the **old supervisor interpreter first**, without a process-tree kill, so its
+   legacy cleanup cannot react to a stopped dashboard by stopping the hub.
+   Confirm its launcher exits. Then stop the known drained hub, dashboard
+   interpreter/launcher and independent broker interpreter/launcher. Do not kill
+   a broader terminal, Codex desktop or unrelated browser tree. Ensure the local
+   hub and board ports are released and the broker lock is free.
+4. Start `scripts/start_automation.py --home RUNTIME` using the repository Python
+   in a hidden process, with persistent private stdout/stderr logs. On Windows use
+   `Start-Process -WindowStyle Hidden`. Wait for fresh `supervisor-health.json`,
+   live hub/board/broker child identities, a working hub API and dashboard, and
+   `scheduled_production: false`. Verify the production rule is still paused.
+   If startup fails, keep the pause in place and repair/restart; do not erase queues.
+5. Send `POST /v1/rules/EZ%20%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7/resume` with `{}`,
+   then `POST /v1/rules/EZ%20%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7/replay` with
+   `{"since":"<saved paused.since>"}`. Events arriving during a pause are recorded
+   as skipped, not automatically queued on resume. Replay restores those existing
+   events once; merely re-emitting their original IDs returns duplicate and does
+   not recover them. Inspect `paused.skipped` in the resume response and replay
+   results. Never resume a pause that predates this maintenance.
+6. Verify original registered projects continue with their existing budgets,
+   pending jobs and approval bindings. Waiting-user rows remain waiting. Record
+   the new process identities and recovered event IDs; do not turn on scheduling.
+
 Rendering/download caching remains owned by the original production controller. The integration's real probe demonstrates restart/duplicate protection for its own checkpoint; it is not proof of exactly-once behavior of every remote TTS API. A timeout stops the bridge and requires inspection of partial artifacts, not blind replay. Hub workers may be detached: finish/pause active work before shutting down the supervisor.
 
 ## Validation commands
@@ -105,7 +196,7 @@ For a local storage move, private `project_locations` may map an episode ID to a
 
 1. Clone the tested Git commit; recreate Python/Node dependencies and install FFmpeg and the CLI on the Mac.
 2. Create fresh local runtime/hub configuration; log in to the CLI on that host. Configure the Mac's project/scratch paths and secret environment locally.
-3. Reconnect browser/tools. Verify download, screenshots, real listening capability or human acceptance, and Remotion browser execution. Background Notion authorization is separate from this desktop chat.
+3. Verify the finite public broker separately; the background Codex CLI has no native browser or logged-in session. Reconnect host tools, including the live image-generation tool for GPT covers. Verify download, actual listening/acceptance and Remotion browser execution. Background Notion authorization is separate from this desktop chat.
 4. Existing renderer font discovery currently includes Windows/Linux paths. Before making films on Mac, configure/test a common legally distributable Chinese font and verify line wrapping. The integration itself has no fixed Windows executable paths in its committed configuration, but the **whole film renderer is not yet Mac-validated**.
 5. Run these short tests, then a real short film; compare fonts, subtitles, timing, colors and playback before enabling any future schedule.
 6. Drain Windows jobs before transferring production. Do not assume running CLI sessions or old absolute paths migrate automatically. Stop the Windows Feishu listener before starting Mac's.

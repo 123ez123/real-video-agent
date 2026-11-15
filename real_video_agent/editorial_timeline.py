@@ -106,17 +106,23 @@ def original_shots(brief,bank,records,timing,*,root=None):
         requested=finite(event.get('duration'),'Original requested duration')
         if requested<=0 or round(requested*30)!=window['end_frame']-window['start_frame']:
             raise ValueError('Original requested duration differs from measured pause frames')
-        if start<scene_start or start+duration>scene_end+.001:
+        mode=event.get('mode','immersive')
+        source_duration=duration
+        if mode=='quote' and isinstance(event.get('quote_evidence'),dict):
+            exact=finite(event['quote_evidence'].get('source_end'),'Quote boundary')-start
+            if abs(exact-duration)>1e-7:
+                from .source_audio import reviewed_source_duration
+                source_duration=reviewed_source_duration(dict(event,duration=duration,source_duration=exact,source_start=start))
+        if start<scene_start or start+source_duration>scene_end+.001:
             raise ValueError('Original segment extends beyond reviewed scene')
         if event.get('source_id',scene['source_id'])!=scene['source_id']:raise ValueError('Original source identity differs from reviewed scene')
         if scene['source_id'] not in brief['beats'][window['clause']]['source_ids']:
             raise ValueError('Original segment does not support the preceding narration')
-        mode=event.get('mode','immersive')
         if mode not in ORIGINAL_MODES:raise ValueError('Unknown original-footage mode')
         if not isinstance(event.get('purpose'),str) or not event['purpose'].strip():raise ValueError('Original segment needs an editorial reason, not padding')
         for a,b in used.get(asset['sha256'],[]):
-            if max(a,start)<min(b,start+duration)-.001:raise ValueError('Original segments repeat source intervals')
-        used.setdefault(asset['sha256'],[]).append((start,start+duration))
+            if max(a,start)<min(b,start+source_duration)-.001:raise ValueError('Original segments repeat source intervals')
+        used.setdefault(asset['sha256'],[]).append((start,start+source_duration))
         scene_label=scene.get('footage_label')
         footage_label=(SILENT_LABEL if mode=='silent_demo' else
                        f'{scene_label.strip()} · 原声保留' if isinstance(scene_label,str) and scene_label.strip() else '原声保留')
@@ -125,6 +131,7 @@ def original_shots(brief,bank,records,timing,*,root=None):
                   headline='',credit=scene['credit'],footage_label=footage_label,
                   review_note=scene['review_note'],purpose=event['purpose'],quote_evidence=event.get('quote_evidence'),
                   silent_evidence=event.get('silent_evidence'))
+        if source_duration!=duration:shot['source_duration']=source_duration
         if 'tail_picture_hold_frames' in event:
             frames=event['tail_picture_hold_frames']
             if mode!='quote' or type(frames) is not int or not 1<=frames<=min(24,window['end_frame']-window['start_frame']-1):

@@ -10,6 +10,8 @@ requires-python = ">=3.10"
 dependencies = ["espeakng-loader==0.2.4"]
 
 [project.optional-dependencies]
+background = ["websockets>=15,<18"]
+transcription = ["faster-whisper>=1.2.1,<2", "av>=11,<19"]
 downloads = ["yt-dlp[default]==2026.10.26"]
 local-voice = ["sherpa-onnx>=1.12", "soundfile>=0.12", "numpy>=1.26,<3"]
 preview = ["numpy>=1.26,<3", "Pillow>=10,<13"]

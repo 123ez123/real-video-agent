@@ -60,6 +60,28 @@ def test_real_pcm_reconstruction_and_input_binding_pass(film):
     assert not result['details']['final_encoded_audio_verified']
 
 
+def test_fractional_quote_audit_uses_exact_source_span_not_output_frame_window(film):
+    root,out,timeline,_=film
+    shot=timeline['shots'][0]
+    shot.update(mode='quote',duration=20/30,source_duration=.64,
+        quote_evidence=dict(transcript='Complete sentence.',speaker='Speaker',
+            source_url=timeline['assets']['a']['page_url'],source_sha256=timeline['assets']['a']['sha256'],
+            source_start=.5,source_end=1.14,boundaries_reviewed=True,
+            review_method='original_caption_and_visual_context',review_note='Full caption passage checked'))
+    timing=json.loads((root/'voice/timing.json').read_text(encoding='utf-8'))
+    report=mix_editorial_audio(root,out,timing,timeline['shots'],timeline['assets'],4)
+    result=audit(film)
+    assert result['passed'],result
+    assert result['details']['original_audio_seconds']==pytest.approx(.64)
+    assert result['details']['original_window_seconds']==pytest.approx(20/30)
+    assert result['details']['original_tail_padding_seconds']==pytest.approx(20/30-.64)
+    report['source_seconds']=20/30
+    write_json(out/'source-audio.json',report)
+    rejected=audit(film)
+    assert not rejected['passed']
+    assert 'Original window total differs' in rejected['details']['error']
+
+
 @pytest.mark.parametrize('mutation',[
     lambda r:r.update(duration_seconds=3),
     lambda r:r.update(windows=[]),

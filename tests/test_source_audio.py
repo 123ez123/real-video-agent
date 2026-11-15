@@ -90,6 +90,28 @@ def test_quoted_complete_passage_can_span_contiguous_render_segments():
     assert len(windows)==1 and windows[0]['source_start']==4 and windows[0]['source_end']==10
 
 
+def test_fractional_quote_decodes_only_reviewed_pcm_and_pads_output_tail(audio_project,monkeypatch):
+    import real_video_agent.source_audio as module
+    root,out,timing,_,assets=audio_project
+    evidence=dict(transcript='Whole sentence.',speaker='Speaker',source_url=assets['a']['page_url'],
+        source_sha256=assets['a']['sha256'],source_start=.5,source_end=1.14,boundaries_reviewed=True,
+        review_method='original_caption_and_visual_context',review_note='Full caption boundaries checked')
+    shots=[dict(kind='video',mode='quote',asset='a',start=1,duration=20/30,source_start=.5,
+                source_duration=.64,quote_evidence=evidence)]
+    original_decode=module._decode;requests=[]
+    def decode(path,**kwargs):
+        if str(path)==assets['a']['file']:requests.append(kwargs)
+        return original_decode(path,**kwargs)
+    monkeypatch.setattr(module,'_decode',decode)
+    report=mix_editorial_audio(root,out,timing,shots,assets,6)
+    assert requests==[dict(start=.5,duration=.64)]
+    sound=pcm(out/'source-bed.wav');begin=48000;exact_end=begin+30720;frame_end=begin+32000
+    assert np.any(sound[exact_end-2400:exact_end-1440])
+    assert not np.any(sound[exact_end:frame_end])
+    assert report['windows'][0]['source_end']==pytest.approx(1.14)
+    assert report['source_seconds']==pytest.approx(.64)
+
+
 @pytest.mark.parametrize('change',[dict(transcript=''),dict(boundaries_reviewed=False),dict(source_sha256='wrong'),
                                   dict(source_end=11),dict(review_method='automatic_asr'),dict(speaker=''),dict(source_url='https://example.org/other')])
 def test_quote_rejects_missing_changed_or_unverified_passage(change):

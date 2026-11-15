@@ -63,12 +63,14 @@ def _revision_inputs(source,dest):
     if not isinstance(config,dict) or not isinstance(config.get('keywords'),str) or not config['keywords'].strip():
         raise ValueError('Parent episode needs nonempty keywords')
     bank=_json_input(source/'shot-bank.json')
-    if not isinstance(bank,dict) or not isinstance(bank.get('assets'),dict):raise ValueError('Parent shot bank needs an assets mapping')
+    if not isinstance(bank,dict):raise ValueError('Parent shot bank needs an assets mapping or inspection list')
+    assets=autopilot.episode.asset_record_mapping(bank.get('assets'))
+    if not assets:raise ValueError('Parent shot bank needs verified asset records')
     inputs={source/name for name in ('episode.json','brief.json','shot-bank.json','research/evidence.json','flow/state.json','rendered/qa.json')}
     if (source/'script.json').exists():inputs.add(source/'script.json')
     inputs.update(p for p in (source/'research').rglob('*.json') if _public(p.relative_to(source)))
     inputs.update(p for p in (source/'voice').glob('*.json') if p.stem.isdecimal())
-    for value in bank['assets'].values():
+    for value in assets.values():
         if not isinstance(value,str) or not value:raise ValueError('Parent asset records need project-local paths')
         record=(source/value).resolve()
         if not record.is_relative_to(source):raise ValueError('Parent asset record is outside project')
@@ -99,6 +101,10 @@ def start(project, keywords, as_of_date, *, free_online=False, model_review=True
     _apply_selected_voice(config,voice_config)
     if target_duration_seconds is not None:
         config['target_duration_seconds']=target_duration_seconds
+        # The old 24-second per-source ceiling was tuned for a one-minute
+        # piece. Longer case explanations need continuous source ranges; this
+        # remains an upper bound, never permission to loop or skip shot review.
+        config['max_source_seconds']=min(90,max(24,target_duration_seconds/3))
         if target_duration_seconds>90:config['require_chapter_pacing']=True
     config['acquisition_strategy']='evidence_first'
     write_json(root/'episode.json',config)

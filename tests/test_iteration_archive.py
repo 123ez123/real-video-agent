@@ -66,6 +66,15 @@ def test_fork_is_independent_hash_checked_and_does_not_inherit_completed_output(
     assert snapshot(source)==before
 
 
+def test_fork_normalizes_inspection_asset_list_without_changing_parent(tmp_path):
+    source=parent(tmp_path/'parent');bank=read(source/'shot-bank.json')
+    bank['assets']=[{'source_id':key,'record':value} for key,value in bank['assets'].items()]
+    write_json(source/'shot-bank.json',bank);before=snapshot(source)
+    result=fork_revision(source,tmp_path/'next',1,['Keep the current story'])
+    assert result['revision']['download_performed'] is False
+    assert snapshot(source)==before
+
+
 @pytest.mark.parametrize('change', ['state','qa','film','media','record_hash','capture','scene_hash','frame'])
 def test_invalid_parent_is_rejected_before_destination_creation(tmp_path,change):
     source=parent(tmp_path/'parent');dest=tmp_path/'next'

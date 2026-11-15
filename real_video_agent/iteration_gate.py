@@ -94,7 +94,8 @@ def compare_revision(parent_dir,current_dir,objectives):
             capture=s.get('community_capture')
             if capture:require(bind(capture['path'])==capture['sha256'],'Screenshot hash changed')
             if s.get('kind')!='video':continue
-            asset=timeline['assets'][s['asset']];start=_number(s['source_start']);end=start+_number(s['duration'])
+            from .source_audio import reviewed_source_duration
+            asset=timeline['assets'][s['asset']];start=_number(s['source_start']);end=start+reviewed_source_duration(s)
             require(0<=start<end<=_number(asset['duration_seconds'])+.02,'Source interval outside asset')
             for a,b in intervals.get(asset['sha256'],[]):require(max(a,start)>=min(b,end)-.001,'Source interval repeated')
             intervals.setdefault(asset['sha256'],[]).append((start,end))

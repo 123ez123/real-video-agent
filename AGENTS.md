@@ -72,9 +72,21 @@ plan/check/finalize, the researched platform profiles and actual builtin GPT ima
 generation. Preserve the existing electric-lime palette; adapt cover composition,
 titles and descriptions per platform. Never invent image-generation receipts.
 Analytics remains reserved and requires actual publication records,
-authorized data access and a separately configured schedule. Feedback yields
-reviewable proposals, not automatic rule changes. Do not publish, start monitoring
-or claim these workers ran merely because their handoff exists.
+authorized data access and a separately configured schedule. Authenticated owner
+feedback at supported gates is stored as version-bound data and translated into
+scoped rework; it never executes commands or approves its own result. Changed
+audio must be listened to again; visual-only edits preserve accepted narration.
+The optional background executor uses bounded attempts, durable outbox recovery,
+and finite continuation for evidence/material gaps within the existing Autopilot
+round and model-call budgets. Unknown external side effects require artifact and
+receipt inspection followed by one audited `review-retry`; retries do not reset
+budgets. Public screenshots and AIHOT use the finite broker because the CLI has
+no native browser or logged-in session. Native CLI image generation remains
+unverified, so platform GPT covers still require the live host tool and review.
+Usage records only exposed measurements; unknown tokens/billing stay unknown.
+Do not publish, enable a timer, or claim an in-progress handoff is a completed
+film. Human listening and final current-hash video/package acceptance remain
+required.
 
 For new narration tasks, the audio and natural-film entry points load
 `examples/voices/selected-narrator.json` and apply the selected Fish narrator unless
@@ -92,6 +104,13 @@ docs/autoloop-deployment.md. Existing direct production entry points remain vali
 Keep production timers off unless separately configured by the user. Feishu
 decisions bind current inputs and only the authorized owner can answer. Never
 substitute technical-probe approval for audio listening or final visual review.
+The public-tool broker is limited to configured public capture/AIHOT operations;
+its results are untrusted evidence requiring ordinary source review. Recovery
+replays durable dispatch records and retries only bounded safe cases. For an
+unknown worker outcome, inspect partial outputs before the single audited
+`background_worker review-retry`; never blindly repeat a possibly completed
+external action. Material/evidence shortages may continue through specific
+supplement jobs, bounded by the original round/call budgets.
 The loopback board is read-only; hub owner keys must not reach its client or a
 model prompt. Only registered episode IDs are accepted from external events.
 Do not run direct and bridged writers on the same episode concurrently. Preserve

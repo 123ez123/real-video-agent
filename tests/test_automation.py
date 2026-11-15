@@ -317,6 +317,8 @@ def package_fixture(runtime, *, enabled=True):
     from real_video_agent import platform_packaging as packaging
     from real_video_agent.download_support import digest
     row = a.register(runtime, 'package', 'Protocol fixture only', worker_mode='host', platform_packaging=enabled)
+    if not enabled:
+        a.write(runtime/'hub/config.json',{'channels':{'feishu':{'user':'fixture-owner'}}})
     project = a.project_dir(runtime, 'package')
     from test_platform_packaging import accepted_project
     plan = accepted_project(project, platforms=list(packaging.load_profiles()))
@@ -367,9 +369,61 @@ def test_optional_packaging_waits_for_actual_host_package_not_image_api(runtime,
     assert set(row['artifacts']) == {'rendered/one-minute-final.mp4','packaging/draft.json','flow/platform-request.json'}
 
 
+@pytest.fixture
+def fixture_video_preview(monkeypatch):
+    # Protocol-only film fixtures contain dummy MP4 bytes; real extraction is
+    # tested independently in test_automation_media with an encoded video.
+    def preview(project, sha):
+        path=project/'rendered/fixture-preview.png'
+        if not path.exists(): path.write_bytes(b'fixture preview')
+        return path.relative_to(project).as_posix(), a.sha(path)
+    monkeypatch.setattr('real_video_agent.automation_media.video_preview',preview)
+
+
+@pytest.mark.usefixtures("fixture_video_preview")
 def test_default_completion_does_not_enable_packaging(runtime):
     _, row, _ = package_fixture(runtime, enabled=False)
-    assert row['status'] == 'complete' and row.get('package_binding') is None
+    assert row['status'] == 'waiting_user' and row.get('package_binding') is None
+    assert row['stage']=='delivery_confirmation' and row['video_binding']['published'] is False
+
+
+@pytest.mark.usefixtures("fixture_video_preview")
+def test_video_only_acceptance_requires_current_owner_and_rechecks_terminal_version(runtime):
+    project,row,_=package_fixture(runtime,enabled=False)
+    question=a.decision(row,{'video':row['video_binding']},'','',[])
+    stale={'about':'package:old-version','choice':0,'by':'fixture-owner'}
+    a.production(runtime,row,{'answers':[stale]},project)
+    assert row['status']=='waiting_user'
+    with pytest.raises(ValueError,match='authenticated owner'):
+        a.production(runtime,row,{'answers':[{'about':question['about'],'choice':0,'by':'other-user'}]},project)
+    a.work(runtime,{'answers':[{'about':question['about'],'choice':0,'by':'fixture-owner'}]})
+    assert a.read(runtime/'jobs/package.json')['status']=='delivered'
+    assert '无重复执行' in a.work(runtime,{'events':[{'subject':'package'}]})
+    review=project/'flow/jobs/review-1-result.json'
+    changed=a.read(review);changed['review']['verdict']='revise';a.write(review,changed)
+    a.work(runtime,{'events':[{'subject':'package'}]})
+    assert a.read(runtime/'jobs/package.json')['status']=='needs_attention'
+
+
+@pytest.mark.usefixtures("fixture_video_preview")
+def test_video_only_feedback_binds_video_and_preserves_audio_on_visual_rework(runtime,monkeypatch):
+    from real_video_agent import automation_rework
+    project,row,_=package_fixture(runtime,enabled=False)
+    voice=project/'voice/narration.wav';voice.parent.mkdir(exist_ok=True);voice.write_bytes(b'fixture approved voice')
+    before=a.sha(voice)
+    monkeypatch.setattr('real_video_agent.editorial_gates.audio_packet',lambda _: {'sha256':before,'inputs':{'voice/narration.wav':before}})
+    cfg=a.read(runtime/'config.json');cfg['feedback_enabled']=True;a.write(runtime/'config.json',cfg)
+    binding={'video':row['video_binding']};q=a.decision(row,binding,'','',[])
+    response=a.wait_for(runtime,row,{'answers':[{'about':q['about'],'choice':1,'by':'fixture-owner','text':'配音不用改，只改字幕大小'}]},
+        binding,'请验收','当前视频',['接受','修改'],feedback_source='video')
+    assert response and row['status']=='feedback_queued'
+    plan=a.read(project/row['feedback_pending']['path'])
+    assert plan['source_type']=='video' and plan['scopes']==['visual']
+    assert plan['bound_versions']['input_snapshot']['audio']['sha256']==before
+    assert automation_rework.apply(runtime,row,project)
+    assert a.sha(voice)==before
+    assert a.read(project/'flow/state.json')['stage']=='repair'
+    assert row['feedback_active']['scopes']==['visual']
 
 
 def test_interrupted_video_completion_still_reaches_enabled_packaging(runtime):
@@ -380,6 +434,7 @@ def test_interrupted_video_completion_still_reaches_enabled_packaging(runtime):
     assert restored['status'] == 'awaiting_host_tools' and restored['stage'] == 'platform_packaging'
 
 
+@pytest.mark.usefixtures("fixture_video_preview")
 def test_enable_packaging_only_for_unfinished_full_production(runtime):
     a.register(runtime, 'one', 'topic')
     assert a.enable_packaging(runtime, 'one')['platform_packaging']

@@ -149,6 +149,65 @@ def test_empty_timeline_is_an_actionable_validation_error():
     with pytest.raises(ValueError,match='needs narration'):section_windows(dict(clauses=[]))
 
 
+def test_exact_non_frame_quote_uses_ceil_window_without_extending_source(tmp_path):
+    from real_video_agent.source_audio import original_windows
+    brief,bank,records,timing=fixture(tmp_path)
+    records['a']['duration_seconds']=200
+    bank['scenes'][1].update(start=168.22,end=174.86)
+    event=brief['beats'][0]['original_after']
+    event.update(source_start=168.22,duration=200/30,mode='quote',quote_evidence=dict(
+        transcript='A complete reviewed sentence.',speaker='Speaker',source_url=records['a']['page_url'],
+        source_sha256=records['a']['sha256'],source_start=168.22,source_end=174.86,
+        boundaries_reviewed=True,review_method='original_caption_and_visual_context',review_note='Caption checked'))
+    timing['pause_windows'][0].update(end=2+200/30,duration=200/30,end_frame=260)
+    timing['clauses'][1]['start']=9
+    originals,used=original_shots(brief,bank,records,timing,root=tmp_path)
+    shot=originals[0]['shots'][0]
+    assert shot['duration']==200/30
+    assert shot['source_duration']==pytest.approx(6.64)
+    assert used[records['a']['sha256']]==[(168.22,174.86)]
+    windows=original_windows([dict(shot,start_frame=60)],records,12)
+    assert windows[0]['source_end']==174.86
+    assert windows[0]['end']==2+200/30
+    validate_ranges([shot],records)
+    from real_video_agent.shot_rhythm import rhythm_report
+    report=rhythm_report(dict(shots=[dict(shot,start_frame=60,end_frame=260)],expected_original_windows=windows))
+    assert report['original_windows_preserved'] is True
+    assert report['original_windows'][0]['source_end']==174.86
+    # A falsely widened quote is still beyond visual review, not rounded down.
+    event['quote_evidence']['source_end']=174.88666666666666
+    with pytest.raises(ValueError,match='beyond reviewed scene'):
+        original_shots(brief,bank,records,timing,root=tmp_path)
+    event['quote_evidence']['source_end']=174.86
+    for bad_frames in (199,201):
+        event['duration']=bad_frames/30
+        timing['pause_windows'][0].update(end=2+bad_frames/30,duration=bad_frames/30,end_frame=60+bad_frames)
+        with pytest.raises(ValueError):original_shots(brief,bank,records,timing,root=tmp_path)
+
+
+def test_fractional_quote_video_tail_never_samples_next_unreviewed_frame(tmp_path):
+    import subprocess
+    import numpy as np
+    from PIL import Image
+    from real_video_agent.minute_pipeline import video_composite_filter
+    source=tmp_path/'source.mp4';clear=tmp_path/'clear.png';target=tmp_path/'result.mp4'
+    Image.new('RGBA',(1920,1080),(0,0,0,0)).save(clear)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',
+        "color=green:s=64x64:r=25:d=1,drawbox=color=red:t=fill:enable='gte(t,0.64)'",
+        '-c:v','libx264','-preset','ultrafast','-crf','0',str(source)],check=True,capture_output=True)
+    shot=dict(kind='video',mode='quote',duration=20/30,source_duration=.64,source_start=0,
+              start_frame=0,end_frame=20,headline='',quote_evidence=dict(source_start=0,source_end=.64))
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-loop','1','-framerate','30','-i',str(clear),
+        '-loop','1','-framerate','30','-i',str(clear),'-filter_complex',video_composite_filter(shot),
+        '-map','[out]','-frames:v','20','-c:v','libx264','-preset','ultrafast','-crf','0','-threads','2',str(target)],
+        check=True,capture_output=True,timeout=30)
+    raw=subprocess.run(['ffmpeg','-v','error','-i',str(target),'-vf','scale=1:1','-f','rawvideo','-pix_fmt','rgb24','-'],
+        check=True,capture_output=True,timeout=30).stdout
+    pixels=np.frombuffer(raw,dtype=np.uint8).reshape(-1,3)
+    assert len(pixels)==20
+    assert all(int(g)>int(r)*2 for r,g,_ in pixels), 'Unreviewed red frame leaked into quote tail'
+
+
 def test_missing_requested_duration_does_not_silently_use_another_pause_length(tmp_path):
     brief,bank,records,timing=fixture(tmp_path);brief['beats'][0]['original_after'].pop('duration')
     with pytest.raises(ValueError,match='requested duration'):original_shots(brief,bank,records,timing,root=tmp_path)

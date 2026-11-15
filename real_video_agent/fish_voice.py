@@ -1,9 +1,11 @@
 """Free Fish Audio synthesis with alignment from the same audio stream."""
 
 import base64
+import hashlib
 import http.client
 import io
 import json
+import math
 import os
 import re
 import ssl
@@ -20,12 +22,18 @@ STYLES = {'hook': 'excited', 'evidence': None, 'turn': 'curious', 'verdict': 'co
 
 
 class FishVoiceError(RuntimeError):
-    def __init__(self, category, message, *, retryable=False, retry_after=None):
+    def __init__(self, category, message, *, retryable=False, retry_after=None, diagnostic=None):
         super().__init__(f'Fish Audio [{category}]: {message}')
         self.category = category
         self.detail = message
         self.retryable = retryable
         self.retry_after = retry_after
+        self._diagnostic_json = json.dumps(diagnostic,ensure_ascii=False,allow_nan=False) if diagnostic is not None else None
+
+    @property
+    def diagnostic(self):
+        """An independent read-only snapshot; callers cannot mutate the error's evidence."""
+        return json.loads(self._diagnostic_json) if self._diagnostic_json is not None else None
 
 
 def voice_options(script):
@@ -177,9 +185,8 @@ def _boundaries(text, snapshots, audio_seconds):
     expected, offsets = _text_units(text)
     cursor = 0
     previous_end = 0
-    boundaries = []
+    measured_segments = []
     for sequence in sorted(snapshots):
-        measured_segments = []
         chunk = snapshots[sequence]
         base = chunk.get('chunk_audio_offset_sec')
         alignment = chunk['alignment']
@@ -213,7 +220,10 @@ def _boundaries(text, snapshots, audio_seconds):
                                           offset=offset, duration=end_tick - offset))
             cursor = end_cursor
             previous_end = base + end
-        boundaries.extend(_coalesce_boundaries(measured_segments, text))
+    # Chunk boundaries are transport boundaries, not breaks in the measured
+    # speech. Preserve strict absolute-tick/text adjacency across chunks before
+    # grouping zero-duration characters with their real measured neighbors.
+    boundaries = _coalesce_boundaries(measured_segments, text)
     if not boundaries or cursor != len(expected):
         raise FishVoiceError('alignment', 'Generated audio lacks complete word or character timestamps')
     return boundaries
@@ -245,6 +255,44 @@ def _read_stream(response, text):
                 snapshots[seq] = event
     except (KeyError, TypeError, ValueError):
         raise FishVoiceError('protocol', 'Malformed timestamp stream payload') from None
+    try:
+        return _finish_stream(audio,snapshots,sequences,text)
+    except FishVoiceError as exc:
+        if exc.category != 'alignment':
+            raise
+        raise FishVoiceError(exc.category,exc.detail,retryable=exc.retryable,retry_after=exc.retry_after,
+                             diagnostic=_alignment_diagnostic(text,audio,snapshots,sequences,exc)) from None
+
+
+def _alignment_diagnostic(text,audio,snapshots,sequences,error):
+    # Whitelist only the fields actually used by alignment validation. Never
+    # retain an SSE event wholesale: it contains audio_base64 and may have extras.
+    def scalar(value):
+        if value is None or isinstance(value,(str,bool,int)):return value
+        if isinstance(value,float):return value if math.isfinite(value) else str(value)
+        return {'invalid_type':type(value).__name__}
+    chunks=[]
+    for seq,chunk in sorted(snapshots.items()):
+        alignment=chunk['alignment'];segments=alignment.get('segments')
+        chunks.append({'chunk_seq':seq,'chunk_audio_offset_sec':scalar(chunk.get('chunk_audio_offset_sec')),
+            'audio_duration':scalar(alignment.get('audio_duration')),
+            'segments':[{key:scalar(segment.get(key)) for key in ('text','start','end')}
+                        if isinstance(segment,dict) else {'invalid_type':type(segment).__name__}
+                        for segment in segments] if isinstance(segments,list) else {'invalid_type':type(segments).__name__}})
+    seconds=None
+    try:
+        with wave.open(io.BytesIO(audio),'rb') as wav:
+            seconds=len(wav.readframes(len(audio)))/(wav.getsampwidth()*wav.getnchannels()*wav.getframerate())
+    except (wave.Error,EOFError,ZeroDivisionError):
+        pass
+    return {'schema':'fish-alignment-failure/v1','captured_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+            'category':error.category,'error':error.detail,
+            'narration_text':text,'audio_duration_seconds':seconds,'audio_bytes':len(audio),
+            'audio_sha256':hashlib.sha256(audio).hexdigest(),'received_chunk_sequences':sorted(sequences),
+            'latest_snapshot_per_chunk':True,'chunks':chunks,'listening_reviewed':False}
+
+
+def _finish_stream(audio,snapshots,sequences,text):
     if not snapshots or set(snapshots) != sequences:
         raise FishVoiceError('alignment', 'Generated audio is missing one or more timestamp snapshots')
     try:

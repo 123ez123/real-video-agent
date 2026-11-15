@@ -94,6 +94,58 @@ def test_collapsed_character_without_two_contiguous_neighbors_still_fails(text, 
         fish_voice._read_stream(io.BytesIO(sse(wav_bytes(1), 0, 0, 1, segments)), text)
 
 
+@pytest.mark.parametrize('zero_in_previous_chunk',[False,True])
+def test_collapsed_character_can_share_measured_neighbors_across_sse_chunks(zero_in_previous_chunk):
+    audio=wav_bytes(1)
+    first=[('第',.08,.32)]
+    second=[('个',0,.24),('人',.32,.56)]
+    if zero_in_previous_chunk:first.append(('一',.32,.32))
+    else:second.insert(0,('一',0,0))
+    stream=io.BytesIO(sse(audio[:4096],0,0,.32,first)+sse(audio[4096:],1,.32,.68,second))
+    returned,words=fish_voice._read_stream(stream,'第一个人。')
+    assert returned==audio
+    assert [(w['text'],w['offset'],w['duration']) for w in words]==[
+        ('第一个',800000,4800000),('人',6400000,2400000)]
+    assert words[0]['collapsed_segments'][0]['offset']==3200000
+    # Moving the next measured segment away from that boundary still fails;
+    # crossing an SSE chunk is not permission to invent a duration or close gaps.
+    bad=[(text,.01 if text=='个' else start,end) for text,start,end in second]
+    with pytest.raises(fish_voice.FishVoiceError,match='alignment'):
+        fish_voice._read_stream(io.BytesIO(sse(audio[:4096],0,0,.32,first)+
+            sse(audio[4096:],1,.32,.68,bad)),'第一个人。')
+
+
+def test_alignment_failure_preserves_consumed_timestamps_without_secrets_or_audio_and_never_overwrites(tmp_path,monkeypatch):
+    audio=wav_bytes(1)
+    segments=[('第',.08,.32),('一',.4,.4),('个',.4,.6),('人',.65,.9)]
+    event=json.loads(sse(audio,0,0,1,segments).split(b'data: ',1)[1])
+    event.update(headers={'Authorization':'Bearer synthetic-secret'},token='synthetic-secret')
+    raw=b'event: message\ndata: '+json.dumps(event).encode()+b'\n\n'
+    def synthesize(config):
+        return fish_voice._read_stream(io.BytesIO(raw),config['text'])
+    monkeypatch.setattr(fish_voice,'synthesize',synthesize)
+    monkeypatch.setattr(minute_voice,'command',lambda *args:pytest.fail('Failed alignment must not assemble audio'))
+    write_json(tmp_path/'script.json',fish_script(clauses=['第一个人。'],prosody=['evidence']))
+    with pytest.raises(fish_voice.FishVoiceError,match='Clause 1: Zero-duration') as captured:
+        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True))
+    files=list((tmp_path/'voice').glob('000-fish-alignment-failure-*.json'))
+    assert len(files)==1
+    original=files[0].read_bytes();doc=json.loads(original)
+    assert doc['category']=='alignment' and doc['audio_duration_seconds']==1
+    assert doc['clause_number']==1 and doc['narration_text']=='第一个人。'
+    assert doc['chunks'][0]['segments']==[{'text':t,'start':s,'end':e} for t,s,e in segments]
+    assert doc['chunks'][0]['chunk_audio_offset_sec']==0
+    assert all(value not in original.decode('utf-8') for value in ('synthetic-secret','Authorization','headers','audio_base64'))
+    snapshot=captured.value.diagnostic;snapshot['chunks'].clear()
+    assert captured.value.diagnostic['chunks']  # external edits cannot change the exception snapshot
+    with pytest.raises(AttributeError):captured.value.diagnostic={}
+    with pytest.raises(fish_voice.FishVoiceError,match='alignment'):
+        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True))
+    assert len(list((tmp_path/'voice').glob('000-fish-alignment-failure-*.json')))==2
+    assert files[0].read_bytes()==original
+    assert not (tmp_path/'voice/000-fish.wav').exists() and not (tmp_path/'voice/000.json').exists()
+
+
 @pytest.mark.parametrize('words', [None, [], [('甲', .2, .6)], [('甲', 0, .4), ('乙', .3, .5)],
                                   [('甲', 0, .2), ('丙', .2, .6)], [('甲', 0, .2), ('乙', .2, 1.1)]])
 def test_absent_partial_misaligned_and_out_of_order_timing_fails(words):

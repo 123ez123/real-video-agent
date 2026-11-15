@@ -13,11 +13,44 @@ import subprocess
 import sys
 from urllib.parse import urlparse
 
-from .download_support import digest, write_json
+from .download_support import digest, media_identity_matches, write_json
 
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def asset_record_mapping(assets):
+    """Normalize supported shot-bank asset encodings without rewriting inputs.
+
+    Inspection workers may return the serialized list form (source_id/record)
+    or the legacy mapping form (asset id -> record path). Matching/render plans
+    use the mapping form internally.
+    """
+    if isinstance(assets, dict):
+        rows=assets.items()
+    elif isinstance(assets, list):
+        rows=[]
+        seen=set()
+        for row in assets:
+            if not isinstance(row,dict):
+                raise ValueError('Shot-bank asset list entries must be objects')
+            asset=row.get('source_id');record=row.get('record')
+            if not isinstance(asset,str) or not asset.strip() or not isinstance(record,str) or not record.strip():
+                raise ValueError('Shot-bank asset list entries need source_id and record paths')
+            if asset in seen:
+                raise ValueError('Shot-bank asset list source_id values must be unique')
+            seen.add(asset);rows.append((asset,record))
+    else:
+        raise ValueError('Shot-bank assets must be a mapping or source_id/record list')
+    result={}
+    for asset,record in rows:
+        if not isinstance(asset,str) or not asset.strip() or not isinstance(record,str) or not record.strip():
+            raise ValueError('Shot-bank asset mappings need nonempty ids and record paths')
+        if asset in result:
+            raise ValueError('Shot-bank asset IDs must be unique')
+        result[asset]=record
+    return result
 
 
 class UnavailableVisualAsset(ValueError):
@@ -68,23 +101,58 @@ def discover(project, query, limit=6):
 def acquire(project):
     """Download newly researched video candidates, preserving prior failures."""
     root=Path(project).resolve();sources=evidence_map(root)
-    selected=read(root/'research/selection.json')['selected'];seen=set();blocked=set()
+    selected=read(root/'research/selection.json')['selected'];seen=set();verified_seen=set();blocked=set()
     implementation=digest(Path(__file__).resolve().parents[1]/'skills/download-source-video/scripts/acquire.py')
     for path in root.rglob('attempt.json'):
         row=read(path)
         if not retry_after_tool_fix(row,implementation):seen.add(row.get('requested_url'))
+        if row.get('status') in ('downloaded_and_decode_verified','verified_local_import'):
+            media=Path(row.get('file',''))
+            if not media.is_absolute():media=path.parent/media
+            try:
+                if (media.is_file() and media.stat().st_size==row.get('size_bytes')
+                        and digest(media)==row.get('sha256')
+                        and media_identity_matches(row,row.get('expected_media_id'))):
+                    verified_seen.add(row.get('requested_url'))
+            except (OSError,ValueError):
+                pass
         if row.get('failure_category') in ('access_restriction','authentication_required','drm_restricted'):
             blocked.add(urlparse(row.get('requested_url','')).hostname)
-    items=[];skipped=[]
+    config=read(root/'episode.json');cache_index=config.get('source_cache_index')
+    items=[];skipped=[];imported=[]
     for sid in selected['source_ids']:
         row=sources[sid];url=row.get('video_url')
-        if not url or url in seen:continue
+        if not url:continue
+        if url in verified_seen:
+            seen.add(url)
+            continue
+        if cache_index:
+            try:
+                from .source_cache import find_exact
+                candidate=find_exact(cache_index,url)
+                if candidate:
+                    from .verified_source_import import import_verified_source
+                    source_attempt=Path(candidate['source_attempt'])
+                    if digest(source_attempt)!=candidate['attempt_sha256']:
+                        raise ValueError('Source attempt record changed since index creation')
+                    n=0
+                    while (root/f'acquisition-import-cache-{n:03}').exists():n+=1
+                    target=root/f'acquisition-import-cache-{n:03}'
+                    result=import_verified_source(source_attempt,target,url,candidate['recorded_sha256'])
+                    imported.append({'source_id':sid,'url':url,'out':target.name,
+                                     'sha256':result['sha256'],'network_download_performed':False})
+                    seen.add(url);verified_seen.add(url)
+                    continue
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                skipped.append({'source_id':sid,'url':url,'reason':'source cache candidate failed revalidation',
+                                'detail':str(exc)[:300]})
+        if url in seen:continue
         if urlparse(url).hostname in blocked:
             skipped.append({'source_id':sid,'url':url,'reason':'prior host restriction; no automatic retry'});continue
         seen.add(url);items.append(dict(url=url,page=row['url'],author=row.get('video_author',row['author']),title=row['title'],
                                        max_height=1080,max_bytes=700000000,footage_type=row['kind'],reuse_permission='private_preview_not_cleared'))
         if row.get('expected_media_id'):items[-1]['expected_media_id']=row['expected_media_id']
-    config=read(root/'episode.json');deferred=[]
+    deferred=[]
     if config.get('acquisition_strategy')=='evidence_first' and not (root/'voice/timing.json').exists():
         deferred=items[3:];items=items[:3]
     batches=[]
@@ -95,7 +163,7 @@ def acquire(project):
                             capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=2400)
         (root/f'research/auto-acquire-{index:03}.log').write_text(proc.stdout+proc.stderr,encoding='utf-8')
         batches.append({'out':str(out),'returncode':proc.returncode})
-    result={'batches':batches,'skipped':skipped,'new_candidates':len(items),'deferred_until_voice':len(deferred)};write_json(root/'research/acquisition-status.json',result);return result
+    result={'batches':batches,'imported':imported,'skipped':skipped,'new_candidates':len(items),'deferred_until_voice':len(deferred)};write_json(root/'research/acquisition-status.json',result);return result
 
 
 def retry_after_tool_fix(attempt, implementation):
@@ -338,6 +406,7 @@ def match(project):
     if config.get('require_audio_review'):
         from .editorial_gates import require_audio_approval
         require_audio_approval(root)
+    bank['assets']=asset_record_mapping(bank.get('assets'))
     records={}
     unavailable=[]
     for asset, record_path in bank['assets'].items():

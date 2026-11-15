@@ -60,6 +60,28 @@ def test_default_legacy_matching_retains_diversity_and_separate_jobs(tmp_path):
     assert all('coalesced_input_segments' not in s for s in actual)
 
 
+def test_match_normalizes_inspection_asset_list_to_render_mapping(tmp_path):
+    fixture(tmp_path)
+    bank=read(tmp_path/'shot-bank.json')
+    bank['assets']=[{'source_id':source_id,'record':record} for source_id,record in bank['assets'].items()]
+    write_json(tmp_path/'shot-bank.json',bank)
+
+    result=match(tmp_path)
+
+    plan=read(tmp_path/'edit-plan.json')
+    assert result['gaps']==0
+    assert plan['assets']=={'a':'a.json','b':'b.json'}
+
+
+def test_match_rejects_duplicate_asset_ids_in_inspection_asset_list(tmp_path):
+    fixture(tmp_path)
+    bank=read(tmp_path/'shot-bank.json')
+    bank['assets']=[{'source_id':'a','record':'a.json'},{'source_id':'a','record':'b.json'}]
+    write_json(tmp_path/'shot-bank.json',bank)
+    with pytest.raises(ValueError,match='source_id values must be unique'):
+        match(tmp_path)
+
+
 def test_preferred_scene_order_is_stronger_than_bank_order_or_asset_diversity(tmp_path):
     records=fixture(tmp_path,total=7,preferred=['second','first'],scenes=[
         ('generic','b',0,80,['scene']),('first','a',10,14.04,['scene']),('second','a',30,33.04,['scene'])])

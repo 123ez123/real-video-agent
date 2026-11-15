@@ -225,8 +225,22 @@ async def prepare(project, *, allow_free_online=False):
                 try:
                     audio,boundaries=await asyncio.to_thread(fish_voice.synthesize,config)
                 except fish_voice.FishVoiceError as exc:
-                    raise fish_voice.FishVoiceError(exc.category,f'Clause {index+1}: {exc.detail}',
-                                                    retryable=exc.retryable,retry_after=exc.retry_after) from None
+                    diagnostic=exc.diagnostic
+                    save_error=None
+                    if diagnostic is not None:
+                        diagnostic.update(clause_index=index,clause_number=index+1,synthesis_identity=identity)
+                        try:
+                            # Exclusive random filename preserves all failed attempts;
+                            # do not create a successful audio cache or overwrite one.
+                            fd,name=tempfile.mkstemp(prefix=f'{index:03}-fish-alignment-failure-',suffix='.json',dir=out)
+                            with os.fdopen(fd,'w',encoding='utf-8') as stream:
+                                json.dump(diagnostic,stream,ensure_ascii=False,indent=2,allow_nan=False)
+                                stream.flush();os.fsync(stream.fileno())
+                        except OSError:
+                            save_error=' (could not persist alignment evidence; original validation still failed)'
+                    raise fish_voice.FishVoiceError(exc.category,f'Clause {index+1}: {exc.detail}'+(save_error or ''),
+                                                    retryable=exc.retryable,retry_after=exc.retry_after,
+                                                    diagnostic=diagnostic) from None
                 write_audio(encoded,audio)
             else:
                 stream=edge_tts.Communicate(text,voice=config['voice'],rate=config['rate'],pitch=config['pitch'],boundary='WordBoundary')

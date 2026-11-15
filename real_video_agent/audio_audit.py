@@ -91,10 +91,14 @@ def audit_editorial_audio(project, out, timeline, duration):
                 require(expected_window[key] == actual_window.get(key), f'Original window identity differs: {key}')
             for key in ('start', 'end', 'source_start', 'source_end'):
                 require(abs(expected_window[key]-_number(actual_window[key])) < 1e-7, f'Original window range differs: {key}')
-        require(abs(sum(w['end']-w['start'] for w in expected)-_number(sound['source_seconds'])) < 1e-7, 'Original window total differs from report')
+        source_seconds=sum(w['source_end']-w['source_start'] for w in expected)
+        window_seconds=sum(w['end']-w['start'] for w in expected)
+        require(abs(source_seconds-_number(sound['source_seconds'])) < 1e-7, 'Original window total differs from report')
         checks['audio_windows_bound'] = True
-        details['original_audio_seconds'] = sum(w['end']-w['start'] for w in expected if w['mode']!='silent_demo')
-        details['silent_demo_seconds'] = sum(w['end']-w['start'] for w in expected if w['mode']=='silent_demo')
+        details['original_audio_seconds'] = sum(w['source_end']-w['source_start'] for w in expected if w['mode']!='silent_demo')
+        details['silent_demo_seconds'] = sum(w['source_end']-w['source_start'] for w in expected if w['mode']=='silent_demo')
+        details['original_window_seconds'] = window_seconds
+        details['original_tail_padding_seconds'] = max(0.0,window_seconds-source_seconds)
         for window in expected:
             asset = timeline['assets'][window['asset']]
             require(bind(asset['file']) == asset['sha256'], 'Original source bytes changed')
