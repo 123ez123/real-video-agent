@@ -110,4 +110,3 @@ def test_cache_requires_exact_url_and_index_scans_only_explicit_roots(cached_sou
     result = episode.acquire(project)
     assert not result['imported']
     assert not list(project.glob('acquisition-import-cache-*'))
-

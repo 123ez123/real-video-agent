@@ -217,4 +217,3 @@ def test_partial_archive_creation_can_resume_after_copy_failure(tmp_path, monkey
     persisted_row = a.read(runtime / 'jobs/episode-1.json')
     # Recovery should resume the same prepared plan without overwriting evidence.
     assert automation_rework.apply(runtime, persisted_row, project) is True
-

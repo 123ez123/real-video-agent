@@ -1,10 +1,14 @@
 # 真实素材视频 Agent
 
+**另一台电脑部署：**请从 `codex/autoloop-feishu-dashboard` 分支开始，按 [Mac 部署与继续测试](docs/mac-deployment.md) 操作；当前任务、素材位置、未完成事项见 [2026-11-15 交接记录](docs/mac-handoff-20261115.md)。Git 不包含素材、声音文件、模型、账号或密钥。Mac 全链路尚未实机验证。
+
+**最新验证：**2026-11-15 Windows 全回归 1289 passed、15 skipped、83 subtests passed；随后章节路径与字体兼容相关回归 86 passed，Remotion 类型检查通过。三条功能影片目前一条本人验收完成、一条等待最终验收、一条审核提交受阻；详见 [后台验证状态](docs/background-three-video-validation.md)，不能宣称三条无人值守通过。
+
 新增可选 [Autoloop + 飞书确认 + 本地任务看板](docs/autoloop-deployment.md)：保留原生产入口，只接手动触发，未开启定时生产。三次真实中台技术短流程和真实飞书确认续办已验证；它们不等于完整无人值守成片通过。计划见 [接入计划](docs/autoloop-integration-plan.md)，实测和剩余限制见 [验收记录](docs/automation-evidence/README.md)。2026-11-15 接入阶段完整回归 1025 passed、14 skipped、83 subtests passed；后续相关模块回归 88 passed。
 
 当前阶段：**关键词入口已接入带进度记录的自动调度器：选题、检索、下载、原帖截图、逐句配画面、配音、剪辑、素材不足补搜和审核返工。宿主 Agent 执行搜索/截图/视觉判断，本地程序执行确定性阶段；尚不是脱离宿主 Agent 的无人值守服务。**
 
-最新代码回归：984 passed、14 skipped、83 subtests passed（2026-11-14 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
+2026-11-14 历史回归：984 passed、14 skipped、83 subtests passed。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。
 
 **先按交付范围选入口。** 只做稿件和试听时，使用 `python -m real_video_agent.audio_workflow start`，按 [纯音频工作流](docs/audio-first-editorial.md) 完成事实、内容和衔接审核，再执行 `reviewed`、`check`、`generate --free-online`。它自动加载当前已选 Fish 音色；审核绑定失效则停止，不回退旧音色，也不为纯音频启动素材下载或渲染。下方 `editorial_workflow` 用于完整视频。旧固定一分钟入口仅供明确要求固定时长或历史复现，不能当成新口播的默认流程。
 

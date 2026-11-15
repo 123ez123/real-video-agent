@@ -228,10 +228,11 @@ def submit(project, result):
             if job['payload'].get('chapter_boundaries'):
                 if review.get('chapter_motion_review') is not True:
                     raise ValueError('Chapter entrances and returns require current motion review')
-                boundary=read(root/job['payload']['chapter_boundaries'])
-                if boundary['sha256']!=review['sha256'] or any(digest(root[c['path']])!=c['sha256'] for c in boundary['clips']):
+                boundary_name=job['payload']['chapter_boundaries'].replace('\\','/')
+                if boundary_name not in artifacts:raise ValueError('Bind chapter boundary review artifacts')
+                boundary=read(root/boundary_name)
+                if boundary['sha256']!=review['sha256'] or any(digest(root/c['path'])!=c['sha256'] for c in boundary['clips']):
                     raise ValueError('Chapter boundary review clips are stale')
-                if job['payload']['chapter_boundaries'] not in artifacts:raise ValueError('Bind chapter boundary review artifacts')
             qa=read(root/'rendered/qa.json')
             if not qa.get('passed') or qa.get('sha256')!=review['sha256']:raise ValueError('Technical QA has not passed for current output')
             if read(root/'episode.json').get('require_audio_review'):

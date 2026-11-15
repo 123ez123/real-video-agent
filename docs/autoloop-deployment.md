@@ -1,5 +1,7 @@
 # Background Autoloop integration
 
+For executable macOS setup, separate test/production identities and the current handoff, see [Mac deployment](mac-deployment.md) and [2026-11-15 handoff](mac-handoff-20261115.md). Mac end-to-end execution is still unverified.
+
 The background supervisor is deployed for explicitly registered jobs and dispatched work; each film still opts into its worker and budgets. The bridge does not replace `autopilot`, the audio gates, visual review or post-delivery checks. It does not install a production timer, publish videos, or enable paid services. The default dashboard is read-only and loopback-only.
 
 ## Local configuration
@@ -29,7 +31,7 @@ Runtime settings are per-machine, outside Git:
 - `usage_enabled` (per registration, via `--record-usage`): records observed model/public-tool usage in the project's `flow/usage.jsonl`. Token counts or billing remain unknown when the CLI does not expose them; this ledger is not a monetary cap.
 - `dashboard_port`: local read-only board. `scheduled_production` must remain false in this integration.
 
-The current trial runtime allows two model attempts per project, with the locally supported `gpt-5.6-luna`. This is an integration test limit, insufficient for a complete multi-job video. Raise a future project's budget only deliberately; do not repeatedly retry unavailable accounts/tools. The model's quality is still subject to existing evidence/editorial gates.
+Fresh `init` defaults to three model attempts and a disabled worker; existing projects can have different explicit budgets. Check the actual private configuration and account-supported CLI model on each machine rather than copying a historical model name. This small default is insufficient for a complete multi-job video. Raise a future project's budget only deliberately; do not repeatedly retry unavailable accounts/tools. The model's quality is still subject to existing evidence/editorial gates.
 
 ## Feishu
 
@@ -197,7 +199,7 @@ For a local storage move, private `project_locations` may map an episode ID to a
 1. Clone the tested Git commit; recreate Python/Node dependencies and install FFmpeg and the CLI on the Mac.
 2. Create fresh local runtime/hub configuration; log in to the CLI on that host. Configure the Mac's project/scratch paths and secret environment locally.
 3. Verify the finite public broker separately; the background Codex CLI has no native browser or logged-in session. Reconnect host tools, including the live image-generation tool for GPT covers. Verify download, actual listening/acceptance and Remotion browser execution. Background Notion authorization is separate from this desktop chat.
-4. Existing renderer font discovery currently includes Windows/Linux paths. Before making films on Mac, configure/test a common legally distributable Chinese font and verify line wrapping. The integration itself has no fixed Windows executable paths in its committed configuration, but the **whole film renderer is not yet Mac-validated**.
+4. Raster renderer font discovery now includes Mac Noto/PingFang and explicit `REAL_VIDEO_FONT_REGULAR` / `REAL_VIDEO_FONT_BOLD` paths. Configure/test legally distributable Chinese fonts and verify line wrapping. ASS and Remotion still have separate font selection/cache concerns; see the Mac guide. The **whole film renderer is not yet Mac-validated**.
 5. Run these short tests, then a real short film; compare fonts, subtitles, timing, colors and playback before enabling any future schedule.
 6. Drain Windows jobs before transferring production. Do not assume running CLI sessions or old absolute paths migrate automatically. Stop the Windows Feishu listener before starting Mac's.
 

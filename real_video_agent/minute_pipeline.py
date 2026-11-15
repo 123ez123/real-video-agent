@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from .download_support import digest, write_json
+from .font_resolver import resolve_font
 from .fish_voice import _text_units
 from .minute_voice import prepare, write_wav
 
@@ -38,11 +39,7 @@ def probe(path):
 
 
 def font(size,bold=False):
-    candidates=['C:/Windows/Fonts/msyhbd.ttc' if bold else 'C:/Windows/Fonts/msyh.ttc',
-                '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc' if bold else '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']
-    for p in candidates:
-        if Path(p).exists():return ImageFont.truetype(p,size)
-    raise RuntimeError('Chinese font not available')
+    return ImageFont.truetype(resolve_font(bold),size)
 
 
 def text(d,xy,value,size=36,color=WHITE,bold=False):

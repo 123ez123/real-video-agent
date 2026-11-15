@@ -512,3 +512,31 @@ def test_visual_audio_reuse_does_not_bypass_source_validation(tmp_path, monkeypa
     state = flow.advance(tmp_path)
     assert state['pending']['kind'] == 'repair'
     assert 'Unknown evidence' in state['pending']['payload']['issues'][0]['message']
+
+
+@pytest.mark.parametrize('stale', [False, True])
+@pytest.mark.parametrize('windows_path', [False, True])
+def test_chapter_boundary_review_accepts_current_clips_and_rejects_stale_hash(tmp_path, stale, windows_path):
+    _, sha = review_job(tmp_path)
+    clip = tmp_path/'rendered/chapter-boundary.mp4'
+    clip.write_bytes(b'reviewed chapter entrance and return fixture')
+    boundary_name = 'rendered/chapter-boundaries.json'
+    write_json(tmp_path/boundary_name, dict(sha256=sha, clips=[
+        dict(path=clip.relative_to(tmp_path).as_posix(), sha256=digest(clip))]))
+    requested_name = boundary_name.replace('/', '\\') if windows_path else boundary_name
+    job = flow.request(tmp_path, stage(tmp_path, 'render'), 'review',
+                       dict(sha256=sha, chapter_boundaries=requested_name))['pending']
+    review = dict(sha256=sha, verdict='pass', claim_visual_match=True, source_labels=True,
+                  screenshots_readable=True, narrative_complete=True, no_padding=True,
+                  chapter_motion_review=True)
+    submission = result(tmp_path, job, review=review)
+    submission['artifacts'].append(boundary_name)
+    if stale:
+        clip.write_bytes(b'changed after chapter motion review')
+        with pytest.raises(ValueError, match='Chapter boundary review clips are stale'):
+            flow.submit(tmp_path, submission)
+        assert flow.read(tmp_path/'flow/state.json')['pending']['id'] == job['id']
+        assert not (tmp_path/f'flow/jobs/{job["id"]}-result.json').exists()
+    else:
+        assert flow.submit(tmp_path, submission)['stage'] == 'complete'
+        assert flow.advance(tmp_path)['status'] == 'complete'

@@ -1,6 +1,6 @@
 # Background automation: three-video validation status
 
-**Status updated after the 2026-11-15 09:19:02 UTC owner acceptance: 1/3 functional films accepted; no 3/3 validation pass.**
+**2026-11-15 deployment handoff: 1/3 functional films accepted; NASA awaits owner acceptance and robot review submission is blocked. No 3/3 validation pass.** See [Mac handoff](mac-handoff-20261115.md) for exact continuation and private data locations.
 The current scope is three functional film validations: lighting tutorial,
 robot chapters and the NASA replacement topic. No new covers are generated in
 this round. The existing platform-packaging workflow remains available; it is
@@ -13,8 +13,8 @@ or publishing is enabled. Technical recovery checks are not film acceptance.
 |---|---|---|
 | `resilient-news-01` — Nod news | Four model calls recorded. The project remains in supplement/acquire after material shortage and access/authentication restrictions. No script or film is complete. | Find sufficient eligible footage through permitted sources or keep the gap visible. Do not retry a blocked host automatically or lower source requirements. |
 | `resilient-tutorial-01` — lighting tutorial | Current MP4 measured by ffprobe: **71.800000 seconds, 1920×1080, video and audio streams**. Full QA and encoded-audio verification pass; host review `015` passed and the film controller is complete. Existing owner audio approval remains bound. | The corrected video message was actually sent; the authenticated owner accepted the current film at **09:19:02 UTC** (`choice=0`). Row status is **`delivered`**, bound to SHA-256 `b5557034d0d6365a67b72bab0a6592cf25d55d1adcc5516ca35f31f13ef24245`. No publication occurred. |
-| `resilient-chapters-01` — robot folding | Current narration has owner listening approval; timing is 143.167 seconds, with 142.3146 seconds of pure speech at tempo 1.0. The earlier 180-second target was not met. | Current host job is `016 repair`. This reduced functional scope is not a three-minute stability pass; no final owner-approved film exists. |
-| `resilient-space-01` — NASA replacement | Eight CLI attempts recorded. Narration previously passed real owner listening; current timing is 47.967 seconds. | The original approved script bytes were restored by exact SHA match and the approval binding is valid. A later disk preflight found 2.27 GB free on C against a 3.30 GB estimate. The project was copied with full hash verification to the D-volume workspace, preserving the C copy and approval, then registered through `project_locations`. Job `012` was submitted; resume event `87` is rendering. No final video acceptance yet. |
+| `resilient-chapters-01` — robot folding | Current 143.1667-second MP4 passed technical QA; approved narration was preserved. SHA `8489d33daa730f6f4209b9686858fe2df1ba8a6f40b363ac4bcc7850062d7b8f`. The earlier 180-second target was not met. | Review `017` was rejected by a Windows separator mismatch in chapter artifact binding. Generic Path and normalization fixes pass regression; failed journal remains preserved, pending audited recovery. No final owner-approved film exists; this is not a three-minute stability pass. |
+| `resilient-space-01` — NASA replacement | Eight CLI attempts recorded. Approved script restored by exact SHA; narration approval preserved through verified D-volume relocation. Current 47.9667-second MP4 passed QA and host review, SHA `8f34cc31e184cc97051172a3598688cb0a8799657d0423d2de1de37840de88db`. | The actual film was sent through Feishu. Current row is `waiting_user / delivery_confirmation`; only the owner can accept it. No final video acceptance yet. |
 
 The NASA topic replaces the blocked news topic for the three-film functional
 exercise. The original news attempts remain part of the recorded cost and
@@ -71,7 +71,7 @@ still require source, decode, probe and current hash verification.
 The current B and C narration have real owner listening approval. B also has a
 current host visual review pass and real final owner video acceptance.
 NASA's earlier owner listening decision is valid again after exact restoration
-of its approved script bytes; its film is still rendering and not accepted. No task may
+of its approved script bytes; its film was sent and awaits acceptance. No task may
 replace a real final owner decision with a host review or technical QA.
 No earlier approval carries over after bound content changes. Do not publish or
 enable timers as part of this validation. Mac behavior remains untested.
@@ -87,6 +87,8 @@ Validation evidence is under the external
 and each project's own flow, worker-attempt, and usage records. The latest
 full-suite log is
 `release-final-corrected/pytest.log`.
+Subsequent chapter-path and Mac raster-font changes passed 86 targeted tests;
+Remotion type checking passed. These are Windows checks, not Mac execution.
 The two-project live snapshot is in
 `real-video-agent-probes/queue-and-broker-20261115/two-projects-live.json`.
 Keep those records append-only; retain blocked attempts and pending human

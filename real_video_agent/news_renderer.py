@@ -11,15 +11,13 @@ import re
 import subprocess
 from datetime import date
 from PIL import Image, ImageDraw, ImageFont
+from .font_resolver import resolve_font
 from .core import ROOT, PipelineError, run, probe, duration, sha, write_json, read_json, ass_time, ass_escape, validate_script
-
-FONT='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
-BOLD='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 BG='#131820'; CREAM='#ece5d6'; ORANGE='#ff9955'; GRAY='#9ea9b5'
 
 
 def text(draw,xy,value,size=32,fill=CREAM,bold=False):
-    draw.text(xy,value,font=ImageFont.truetype(BOLD if bold else FONT,size),fill=fill)
+    draw.text(xy,value,font=ImageFont.truetype(resolve_font(bold),size),fill=fill)
 
 
 def source_card(path, source_name, headline, bullets, source_url, published_at):

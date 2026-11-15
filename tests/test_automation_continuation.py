@@ -169,4 +169,3 @@ def test_supplement_preserves_already_approved_audio_bytes(tmp_path):
     continuation.apply(project, plan)
     assert {name: digest(project / name) for name in paths} == before
     assert 'Keep its script, timing, narration bytes' in autopilot.read(project / 'flow/state.json')['pending']['payload']['contract']
-
