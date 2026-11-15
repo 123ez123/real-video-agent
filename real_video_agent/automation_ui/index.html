@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EZ · 制作工作台</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand">EZ<span>制作工作台</span></div><div class="pill">手动触发 · 定时生产关闭</div></header>
+<main><section class="intro"><div><p class="eyebrow">PRODUCTION / 实时任务</p><h1>每一步，都看得见。</h1><p class="muted">关键决定交给你，其余交给流程。此看板只读，确认请在飞书完成。</p></div><button id="refresh">刷新状态</button></section>
+<div id="connection" role="status" aria-live="polite">正在连接本机服务…</div>
+<p id="acceptance" class="muted" hidden></p>
+<section class="metrics" aria-label="任务概览"><div><span>正在执行</span><strong id="running">—</strong></div><div><span>等待你决定</span><strong id="waiting">—</strong></div><div><span>需要处理</span><strong id="attention">—</strong></div><div><span>已完成</span><strong id="completed">—</strong></div></section>
+<div class="toolbar"><h2>制作队列</h2><label>显示 <select id="filter"><option value="all">全部任务</option><option value="production">视频生产</option><option value="probe">技术验证</option></select></label></div>
+<section id="jobs" class="jobs" aria-label="任务列表"></section><p id="empty" hidden>还没有任务。通过命令行登记选题后，任务会出现在这里。</p>
+<section id="detail" hidden aria-label="任务详情"><button id="close">收起详情</button><h2 id="detail-title"></h2><p id="detail-description"></p><div id="artifacts"></div><h3>执行记录</h3><ol id="history"></ol></section>
+<footer>本机只读看板 · 不自动发布 · 技术验证通过不等于成片通过 <span id="updated"></span></footer></main><script src="/app.js"></script></body></html>

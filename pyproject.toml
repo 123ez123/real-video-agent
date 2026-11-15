@@ -21,3 +21,6 @@ real-video = "real_video_agent.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["real_video_agent*"]
+
+[tool.setuptools.package-data]
+real_video_agent = ["automation_ui/*.html", "automation_ui/*.css", "automation_ui/*.js"]

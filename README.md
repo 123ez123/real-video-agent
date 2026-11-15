@@ -1,5 +1,7 @@
 # 真实素材视频 Agent
 
+新增可选 [Autoloop + 飞书确认 + 本地任务看板](docs/autoloop-deployment.md)：保留原生产入口，只接手动触发，未开启定时生产。三次真实中台技术短流程和真实飞书确认续办已验证；它们不等于完整无人值守成片通过。计划见 [接入计划](docs/autoloop-integration-plan.md)，实测和剩余限制见 [验收记录](docs/automation-evidence/README.md)。2026-11-15 接入阶段完整回归 1025 passed、14 skipped、83 subtests passed；后续相关模块回归 88 passed。
+
 当前阶段：**关键词入口已接入带进度记录的自动调度器：选题、检索、下载、原帖截图、逐句配画面、配音、剪辑、素材不足补搜和审核返工。宿主 Agent 执行搜索/截图/视觉判断，本地程序执行确定性阶段；尚不是脱离宿主 Agent 的无人值守服务。**
 
 最新代码回归：984 passed、14 skipped、83 subtests passed（2026-11-14 实跑）。通用入口见 [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)，四轮记录见 [迭代交付](docs/iterations/README.md)，极端检查见 [STRESS_TEST_PLAN.md](docs/STRESS_TEST_PLAN.md)。

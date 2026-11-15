@@ -1,0 +1,18 @@
+{
+  "kind": "real_feishu_card_callback",
+  "test_project": "feishu-confirm-01",
+  "card_id": 1,
+  "owner_identity_matched": true,
+  "selected_option": "确认收到，继续技术验证",
+  "answered_at": "2026-11-15T04:04:08.333Z",
+  "resumed_status": "probe_complete",
+  "output": {
+    "sha256": "7d477ec1f908a9224f2932381d575c820ac82ddd459ce918bf8ee33d13fb6a47",
+    "bytes": 198296,
+    "duration": 2.0,
+    "decoded": true,
+    "kind": "technical_probe_not_editorial_video"
+  },
+  "simulated": false,
+  "editorial_approval": false
+}

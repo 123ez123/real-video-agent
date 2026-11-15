@@ -1,0 +1,33 @@
+{
+  "browser": "Codex in-app browser",
+  "checked_at": "2026-11-15T04:23:41.075285+00:00",
+  "desktop_viewport": [
+    1280,
+    900
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "mobile_document_width": 375,
+  "horizontal_overflow": false,
+  "filter_and_keyboard_focus": true,
+  "empty_and_disconnected_states": true,
+  "media_playback": {
+    "readyState": 4,
+    "ended": true,
+    "currentTime": 2,
+    "duration": 2,
+    "error": null,
+    "retained_after_poll": true
+  },
+  "dashboard_url": "http://127.0.0.1:3362/",
+  "screenshots": [
+    "dashboard-desktop.jpg",
+    "dashboard-mobile.jpg"
+  ],
+  "limits": [
+    "No real listening claimed",
+    "Localhost board not exposed to phone or public internet"
+  ]
+}

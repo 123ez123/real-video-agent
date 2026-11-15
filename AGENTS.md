@@ -83,3 +83,14 @@ For requested iterations, use `editorial_workflow revise` with explicit goals an
 a completed parent. Preserve original-sound passages and verify current output
 against its parent. Each improvement needs a concrete host observation and bound
 frame evidence; passing technical tests alone is not an aesthetic improvement.
+
+For explicitly requested background dispatch, use the optional integration in
+docs/autoloop-deployment.md. Existing direct production entry points remain valid.
+Keep production timers off unless separately configured by the user. Feishu
+decisions bind current inputs and only the authorized owner can answer. Never
+substitute technical-probe approval for audio listening or final visual review.
+The loopback board is read-only; hub owner keys must not reach its client or a
+model prompt. Only registered episode IDs are accepted from external events.
+Do not run direct and bridged writers on the same episode concurrently. Preserve
+budget exhaustion and failed research as visible states; a model's success text
+or a hub done status is not evidence that a film or research checkpoint passed.
