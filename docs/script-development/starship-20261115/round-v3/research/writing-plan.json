@@ -1,0 +1,189 @@
+{
+  "schema": "script-development/v1",
+  "writer": "/root/video_setup/starship_rewrite",
+  "angles": [
+    {
+      "id": "return-destination",
+      "core_question": "同样是塔臂捕获，2024与2026的飞船分别回到了哪里？",
+      "promise": "认清助推器与飞船，并用2024飞船海上溅落、2026飞船回塔的可核对照解释变化。",
+      "visual_opportunity": "原创上下两级示意；原创2024飞船海上终点示意，明确非实拍；官方入轨片2–12秒；官方捕获片58–72秒",
+      "limitation": "旧视频媒体下载失败，不能展示为已取得的2024实拍；当前只核看抽帧，不称完整连续观看或原声听审；Flight15细节仍依研究交接，独立事实审查需复核该引用",
+      "evidence_chain": [
+        {
+          "source_id": "flight5-description",
+          "claim": "2024-10-13助推器捕获；飞船再入后印度洋目标海域溅落",
+          "locator": "source.info.json description 第2–4段"
+        },
+        {
+          "source_id": "orbit",
+          "claim": "官方标注同次飞船入轨点火，实拍可见发动机火焰",
+          "locator": "source.info.json description；源片2–12秒抽帧"
+        },
+        {
+          "source_id": "catch",
+          "claim": "当前飞船接近塔边、被塔臂承托",
+          "locator": "source.info.json description；源片58–72秒抽帧"
+        },
+        {
+          "source_id": "reuters",
+          "claim": "2026-11-14 Flight15返回捕获；同次助推器未捕获，当前写稿者未重新打开报道正文",
+          "locator": "现有research/evidence.json及fact-check.md中的研究交接"
+        }
+      ]
+    },
+    {
+      "id": "read-the-catch",
+      "core_question": "塔边下降、切到机载视角与停靠结果，哪些可直接观察，哪些不能由画面推出？",
+      "promise": "带观众看懂一个具体动作及镜头切换的证据边界。",
+      "visual_opportunity": "单一官方原片58–72秒；必要时只做一次小箭头定位塔臂，避免遮挡",
+      "limitation": "未完整连续观看或听审，不能签动态审核通过；没有控制系统遥测或机械臂动作细节，不解释毫米精度/控制算法/捕获点受力；主讲仅一段素材，需要更充分直接观察后才成完整节目",
+      "evidence_chain": [
+        {
+          "source_id": "catch",
+          "claim": "近塔下降、约66秒切机载视角、72秒回稳定远景",
+          "locator": "源片58、60、62、64、66、68、70、72秒实际抽帧"
+        }
+      ]
+    },
+    {
+      "id": "catch-is-not-reflight",
+      "core_question": "一次捕获视频能证明回收成功，为什么还不能回答复飞速度与成本？",
+      "promise": "把已经观察到的结果和仍需实测的周转问题分开。",
+      "visual_opportunity": "捕获完成后的少量实拍；原创“捕获—检查—再飞”流程图，后两项标待数据",
+      "limitation": "没有本舰后续检查耗时、维修量、复飞日期或成本数据；若没有新原始记录，容易写成抽象验收道理；不宜当本期主体；不能宣称重复使用已低成本成熟，也不能宣称必然昂贵失败",
+      "evidence_chain": [
+        {
+          "source_id": "catch",
+          "claim": "捕获结果",
+          "locator": "官方捕获描述与实拍"
+        },
+        {
+          "source_id": "reuters",
+          "claim": "同次助推器未捕获，不等于两级全回收",
+          "locator": "已有研究交接"
+        }
+      ]
+    }
+  ],
+  "selected_angle_id": "return-destination",
+  "selection_reason": "官方旧视频完整描述新增了“飞船当时溅落海面”的具体对照；配合当前入轨与回塔两段实拍，有比旧稿更多的实际信息。其他角度分别缺连续观察和复飞实测，不能硬讲机制或成本。",
+  "question_chain": [
+    {
+      "question": "2024助推器接住时，上面飞船去了哪里？",
+      "answer_beats": [
+        0,
+        1,
+        2
+      ],
+      "source_ids": [
+        "flight5-description"
+      ]
+    },
+    {
+      "question": "本次飞船的终点有何变化？",
+      "answer_beats": [
+        3,
+        4
+      ],
+      "source_ids": [
+        "orbit",
+        "catch",
+        "reuters"
+      ]
+    },
+    {
+      "question": "是否两级全回收，是否已证明同舰复飞？",
+      "answer_beats": [
+        5,
+        6,
+        7
+      ],
+      "source_ids": [
+        "catch",
+        "reuters"
+      ]
+    }
+  ],
+  "visual_plan": [
+    {
+      "beat_index": 0,
+      "mode": "diagram",
+      "asset_status": "needs_asset",
+      "description": "原创上下两级示意；先亮助推器再指向飞船，标2024 Flight5；非实拍、非按比例。",
+      "why_this_visual": "问题涉及2024旧对象，旧媒体不可用，不能用本次实拍误导。",
+      "source_ids": [
+        "flight5-description"
+      ]
+    },
+    {
+      "beat_index": 1,
+      "mode": "diagram",
+      "asset_status": "needs_asset",
+      "description": "原创上级飞船终点指向海面，标印度洋与示意；不画未核实精确轨迹。",
+      "why_this_visual": "把官方文字记录变成可理解的终点，而不冒充旧实拍。",
+      "source_ids": [
+        "flight5-description"
+      ]
+    },
+    {
+      "beat_index": 2,
+      "mode": "diagram",
+      "asset_status": "needs_asset",
+      "description": "同一2024示意图中，下级指向塔，上级指向海面；按旁白分时强调。",
+      "why_this_visual": "帮助普通观众区分两级和两种去处，避免指代混淆。",
+      "source_ids": [
+        "flight5-description"
+      ]
+    },
+    {
+      "beat_index": 3,
+      "mode": "source_video",
+      "asset_status": "available",
+      "description": "orbit源2–8秒内选必要段，标同次Flight15入轨段；源文件已下载，但本写稿者只查看过抽帧。",
+      "why_this_visual": "旁白说入轨点火，必须使用真正入轨片，不能混成返回燃烧。",
+      "source_ids": [
+        "orbit"
+      ]
+    },
+    {
+      "beat_index": 4,
+      "mode": "source_video",
+      "asset_status": "available",
+      "description": "一说返回画面立即切catch源，58–72秒只是候选观察区间；实际长度和原声须连续看听后决定，图注完整2026-11-14美国当地及Flight15。",
+      "why_this_visual": "直接展示本次上面级返回与停靠结果，不让入轨镜头替代捕获证据。",
+      "source_ids": [
+        "catch",
+        "reuters"
+      ]
+    },
+    {
+      "beat_index": 5,
+      "mode": "diagram",
+      "asset_status": "needs_asset",
+      "description": "原创同次两级结果图，飞船已捕获，助推器捕获中止；不编造故障动画或新闻截图。",
+      "why_this_visual": "限制来自同任务不同对象，应把结果区分清楚而非给未知原因配画面。",
+      "source_ids": [
+        "catch",
+        "reuters"
+      ]
+    },
+    {
+      "beat_index": 6,
+      "mode": "diagram",
+      "asset_status": "needs_asset",
+      "description": "简洁捕获→再飞示意，捕获高亮，再飞保留未确认状态，不标无依据效率数字。",
+      "why_this_visual": "让一次回收与同舰再使用的证据层级清楚，非技术预测。",
+      "source_ids": [
+        "catch"
+      ]
+    },
+    {
+      "beat_index": 7,
+      "mode": "none",
+      "asset_status": "not_required",
+      "description": "不额外强配所谓后续复飞证据；可结束在上一概念图，正常字幕保留。",
+      "why_this_visual": "这是应寻找的后续证据问题；现有资料没有本舰复飞记录，不可拿别次飞行代替。",
+      "source_ids": []
+    }
+  ]
+}

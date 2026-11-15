@@ -1,0 +1,21 @@
+{
+  "angles": 3,
+  "beats": 8,
+  "visual_gaps": [
+    0,
+    1,
+    2,
+    5,
+    6
+  ],
+  "sha256": "11de8b373731a1af7a01ab4b83cae10cdef75b9231079bf2da404a6c39c09ef6",
+  "status": "text_ready_for_host_compile",
+  "semantic_quality_verified_by_program": false,
+  "actual_listening_verified": false,
+  "user_approved": false,
+  "reviews": {
+    "fact": "pass",
+    "cold": "pass"
+  },
+  "repair_requests": []
+}

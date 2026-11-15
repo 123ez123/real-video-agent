@@ -1,0 +1,49 @@
+{
+  "role": "fact",
+  "sha256": "11de8b373731a1af7a01ab4b83cae10cdef75b9231079bf2da404a6c39c09ef6",
+  "reviewer": "/root/draft_review",
+  "method": "independent_agent_text_review",
+  "verdict": "pass",
+  "issues": [],
+  "observations": [
+    {
+      "aspect": "source_support",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observation": "原报告逐段0–7通过文本事实及计划层：直接重读三份官方description；Flight15日期/助推器中止沿用既有研究并保留未再次全文核验的边界。"
+    },
+    {
+      "aspect": "claim_scope",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "observation": "标题明确上面级和海面溅落；图注保留2026完整日期；入轨和返回画面明确分离，不声称旧实拍已取得，不用其他飞船发射证明本舰复飞。"
+    },
+    {
+      "aspect": "fact_inference",
+      "beat_indices": [
+        2,
+        6,
+        7
+      ],
+      "observation": "两级终点是限定的任务归纳；一次捕获与重复使用的证据分开；检查、是否维修和再次起飞是待观察问题，不是假定已经发生。"
+    }
+  ],
+  "original_report": "research/fact-v3-independent.md",
+  "original_report_sha256": "a663aac6de60ab5675e7a4a92baec0535a6a202394f565db987884b2b6a4ad4f",
+  "conversion_note": "依据独立事实审稿者保存的完整v3报告结构化摘录，保留其文字/计划层pass范围；非动态、音频或用户验收。"
+}

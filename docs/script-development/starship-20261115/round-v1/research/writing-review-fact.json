@@ -1,0 +1,81 @@
+{
+  "role": "fact",
+  "sha256": "b7232387a643155e40837b71d0ab9f3b0112a101fc3c87a4e13ec728dc654267",
+  "reviewer": "/root/draft_review",
+  "method": "independent_agent_text_review",
+  "verdict": "revise",
+  "issues": [
+    {
+      "beat_indices": [
+        0,
+        7
+      ],
+      "change": "标题明确上面级飞船及溅落，避免误解2024助推器捕获失败。"
+    },
+    {
+      "beat_indices": [
+        6
+      ],
+      "change": "补2026年份；不把14秒片段描述为轨道返回全过程。"
+    },
+    {
+      "beat_indices": [
+        10
+      ],
+      "change": "落地以后改接住以后或回收以后。"
+    },
+    {
+      "beat_indices": [
+        5
+      ],
+      "change": "说捕获时必须切换捕获证据或明确示意，不持续入轨画面。"
+    }
+  ],
+  "observations": [
+    {
+      "aspect": "source_support",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observation": "原报告逐段审查0–10：官方元数据支持旧任务助推器捕获与印度洋溅落；本次新闻细节交叉支持但完整正文未重新取得，须如实保留读取范围。"
+    },
+    {
+      "aspect": "claim_scope",
+      "beat_indices": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observation": "标题对象、年份、落地措辞需修；两次任务对照不是同一硬件，也不概括中间所有任务，不能补写助推器中止原因。"
+    },
+    {
+      "aspect": "fact_inference",
+      "beat_indices": [
+        1,
+        7,
+        9,
+        10
+      ],
+      "observation": "主持句/结尾不是亲历；捕获不自动证明复飞效率，观点边界合理，不能宣称全世界没有数据。"
+    }
+  ],
+  "original_report": "research/fact-v1-independent.md",
+  "original_report_sha256": "e8c70231b92ca1f0c3ff19e3ce523c879d100cf2fd54efcba19d50dbf19f052e",
+  "conversion_note": "根据独立审稿者自行保存的完整报告做结构化摘录；非原话逐字导出，不新增通过判断。"
+}

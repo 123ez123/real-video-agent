@@ -1,0 +1,496 @@
+{
+  "schema": "writing-revision/v1",
+  "sha256": "b7232387a643155e40837b71d0ab9f3b0112a101fc3c87a4e13ec728dc654267",
+  "plan": {
+    "schema": "script-development/v1",
+    "writer": "/root/video_setup/starship_rewrite",
+    "angles": [
+      {
+        "id": "return-destination",
+        "core_question": "同样是塔臂捕获，2024与2026的飞船分别回到了哪里？",
+        "promise": "认清助推器与飞船，并用2024飞船海上溅落、2026飞船回塔的可核对照解释变化。",
+        "visual_opportunity": "原创上下两级示意；原创2024飞船海上终点示意，明确非实拍；官方入轨片2–12秒；官方捕获片58–72秒",
+        "limitation": "旧视频媒体下载失败，不能展示为已取得的2024实拍；当前只核看抽帧，不称完整连续观看或原声听审；Flight15细节仍依研究交接，独立事实审查需复核该引用",
+        "evidence_chain": [
+          {
+            "source_id": "flight5-description",
+            "claim": "2024-10-13助推器捕获；飞船再入后印度洋目标海域溅落",
+            "locator": "source.info.json description 第2–4段"
+          },
+          {
+            "source_id": "orbit",
+            "claim": "官方标注同次飞船入轨点火，实拍可见发动机火焰",
+            "locator": "source.info.json description；源片2–12秒抽帧"
+          },
+          {
+            "source_id": "catch",
+            "claim": "当前飞船接近塔边、被塔臂承托",
+            "locator": "source.info.json description；源片58–72秒抽帧"
+          },
+          {
+            "source_id": "reuters",
+            "claim": "2026-11-14 Flight15返回捕获；同次助推器未捕获，当前写稿者未重新打开报道正文",
+            "locator": "现有research/evidence.json及fact-check.md中的研究交接"
+          }
+        ]
+      },
+      {
+        "id": "read-the-catch",
+        "core_question": "塔边下降、切到机载视角与停靠结果，哪些可直接观察，哪些不能由画面推出？",
+        "promise": "带观众看懂一个具体动作及镜头切换的证据边界。",
+        "visual_opportunity": "单一官方原片58–72秒；必要时只做一次小箭头定位塔臂，避免遮挡",
+        "limitation": "未完整连续观看或听审，不能签动态审核通过；没有控制系统遥测或机械臂动作细节，不解释毫米精度/控制算法/捕获点受力；主讲仅一段素材，需要更充分直接观察后才成完整节目",
+        "evidence_chain": [
+          {
+            "source_id": "catch",
+            "claim": "近塔下降、约66秒切机载视角、72秒回稳定远景",
+            "locator": "源片58、60、62、64、66、68、70、72秒实际抽帧"
+          }
+        ]
+      },
+      {
+        "id": "catch-is-not-reflight",
+        "core_question": "一次捕获视频能证明回收成功，为什么还不能回答复飞速度与成本？",
+        "promise": "把已经观察到的结果和仍需实测的周转问题分开。",
+        "visual_opportunity": "捕获完成后的少量实拍；原创“捕获—检查—再飞”流程图，后两项标待数据",
+        "limitation": "没有本舰后续检查耗时、维修量、复飞日期或成本数据；若没有新原始记录，容易写成抽象验收道理；不宜当本期主体；不能宣称重复使用已低成本成熟，也不能宣称必然昂贵失败",
+        "evidence_chain": [
+          {
+            "source_id": "catch",
+            "claim": "捕获结果",
+            "locator": "官方捕获描述与实拍"
+          },
+          {
+            "source_id": "reuters",
+            "claim": "同次助推器未捕获，不等于两级全回收",
+            "locator": "已有研究交接"
+          }
+        ]
+      }
+    ],
+    "selected_angle_id": "return-destination",
+    "selection_reason": "官方旧视频完整描述新增了“飞船当时溅落海面”的具体对照；配合当前入轨与回塔两段实拍，有比旧稿更多的实际信息。其他角度分别缺连续观察和复飞实测，不能硬讲机制或成本。",
+    "question_chain": [
+      {
+        "question": "两次捕获中飞船到底去了哪里？",
+        "answer_beats": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source_ids": [
+          "flight5-description",
+          "catch",
+          "orbit",
+          "reuters"
+        ]
+      },
+      {
+        "question": "接住是否等于两级全回收和快速复飞？",
+        "answer_beats": [
+          8,
+          9
+        ],
+        "source_ids": [
+          "catch",
+          "reuters"
+        ]
+      }
+    ],
+    "visual_plan": [
+      {
+        "beat_index": 0,
+        "mode": "source_video",
+        "asset_status": "needs_asset",
+        "description": "catch52–55秒与待制两级示意；不冒充历史实录",
+        "why_this_visual": "用明确对象先给答案，立刻建立对比。",
+        "source_ids": [
+          "flight5-description",
+          "catch",
+          "reuters"
+        ]
+      },
+      {
+        "beat_index": 1,
+        "mode": "none",
+        "asset_status": "not_required",
+        "description": "问候时不强配新证据画面",
+        "why_this_visual": "自然介绍，提出要追的行程对照。",
+        "source_ids": [
+          "catch"
+        ]
+      },
+      {
+        "beat_index": 2,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "原创上下两级结构示意",
+        "why_this_visual": "只在需要解释捕获对象时引入两级。",
+        "source_ids": [
+          "flight5-description"
+        ]
+      },
+      {
+        "beat_index": 3,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "2024下级捕获示意，不用当前实拍冒充",
+        "why_this_visual": "给旧画面一个可核日期和对象。",
+        "source_ids": [
+          "flight5-description"
+        ]
+      },
+      {
+        "beat_index": 4,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "飞船印度洋目标海域示意，不画精确轨迹",
+        "why_this_visual": "新增旧稿没有的具体事实，让行程对照有实质内容。",
+        "source_ids": [
+          "flight5-description"
+        ]
+      },
+      {
+        "beat_index": 5,
+        "mode": "source_video",
+        "asset_status": "needs_asset",
+        "description": "入轨2–10秒并转原创箭头；独立审稿指出捕获句须换捕获证据",
+        "why_this_visual": "用现有两段不同阶段实拍串起回塔之前的行程。",
+        "source_ids": [
+          "orbit",
+          "catch"
+        ]
+      },
+      {
+        "beat_index": 6,
+        "mode": "source_video",
+        "asset_status": "available",
+        "description": "捕获58–72秒候选；尚未连续听看",
+        "why_this_visual": "落到本次具体事件，再让真实动作承担展示。",
+        "source_ids": [
+          "reuters",
+          "catch"
+        ]
+      },
+      {
+        "beat_index": 7,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "两次不同飞船的海面/塔边终点对照",
+        "why_this_visual": "从事实对照提炼“终点改变”，不讲未经核实的工程机制。",
+        "source_ids": [
+          "flight5-description",
+          "catch",
+          "reuters"
+        ]
+      },
+      {
+        "beat_index": 8,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "本次助推器未捕获，不虚构故障",
+        "why_this_visual": "在影响理解处嵌入同任务限制，不铺陈社区猜测。",
+        "source_ids": [
+          "catch",
+          "reuters"
+        ]
+      },
+      {
+        "beat_index": 9,
+        "mode": "diagram",
+        "asset_status": "needs_asset",
+        "description": "捕获/检查/再飞界限，不填未知耗时",
+        "why_this_visual": "把捕获画面能回答的范围收住，不虚报复飞成本或时间。",
+        "source_ids": [
+          "catch"
+        ]
+      },
+      {
+        "beat_index": 10,
+        "mode": "none",
+        "asset_status": "not_required",
+        "description": "短结束问题，不承诺自动跟进",
+        "why_this_visual": "一个具体、非考试式邀请，不承诺自动跟进。",
+        "source_ids": [
+          "catch"
+        ]
+      }
+    ]
+  },
+  "brief": {
+    "title": "2024落海，2026回塔：这次星舰捕获新在哪？",
+    "topic_id": "return-destination",
+    "beats": [
+      {
+        "index": 0,
+        "text": "两年前那次塔臂捕获，接住的是把飞船送上去的助推器。这一次，接住的是从轨道回来的飞船。",
+        "claim_type": "fact",
+        "source_ids": [
+          "flight5-description",
+          "catch",
+          "reuters"
+        ],
+        "contribution": "用明确对象先给答案，立刻建立对比。",
+        "evidence_note": "旧任务“助推器捕获”官方描述；当前轨道返回事实沿用研究交接。",
+        "claim_basis": "旧任务“助推器捕获”官方描述；当前轨道返回事实沿用研究交接。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 1,
+        "text": "你好，我是 EZ。把这两次飞行放在一起，变化不只在最后那一下。",
+        "claim_type": "commentary",
+        "source_ids": [
+          "catch"
+        ],
+        "contribution": "自然介绍，提出要追的行程对照。",
+        "evidence_note": "主持人组织叙事，不冒充现场经历。",
+        "claim_basis": "主持人组织叙事，不冒充现场经历。 source_ids仅指上下文画面，不把主持语句当技术事实。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 2,
+        "text": "先把星舰分成上下两段看：下面是超重型助推器，上面是飞船。",
+        "claim_type": "fact",
+        "source_ids": [
+          "flight5-description"
+        ],
+        "contribution": "只在需要解释捕获对象时引入两级。",
+        "evidence_note": "官方描述区分Super Heavy booster与Starship，并记录分离。",
+        "claim_basis": "官方描述区分Super Heavy booster与Starship，并记录分离。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 3,
+        "text": "二〇二四年十月十三日，SpaceX 第一次用塔臂接住的，是下面的助推器。",
+        "claim_type": "fact",
+        "source_ids": [
+          "flight5-description"
+        ],
+        "contribution": "给旧画面一个可核日期和对象。",
+        "evidence_note": "完整官方描述开头写事件日及首次尝试成功；不使用2024-11-06上传日替代。",
+        "claim_basis": "完整官方描述开头写事件日及首次尝试成功；不使用2024-11-06上传日替代。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 4,
+        "text": "上面的飞船呢？那次官方记录写的是：再入之后，在印度洋的目标海域溅落。",
+        "claim_type": "fact",
+        "source_ids": [
+          "flight5-description"
+        ],
+        "contribution": "新增旧稿没有的具体事实，让行程对照有实质内容。",
+        "evidence_note": "官方完整描述最后一段，明确Indian Ocean splashdown；不编造旧视频已观看。",
+        "claim_basis": "官方完整描述最后一段，明确Indian Ocean splashdown；不编造旧视频已观看。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 5,
+        "text": "这次，有两段官方画面可以对着看：一段是飞船入轨点火，一段是它回到发射场，被塔臂接住。",
+        "claim_type": "fact",
+        "source_ids": [
+          "orbit",
+          "catch"
+        ],
+        "contribution": "用现有两段不同阶段实拍串起回塔之前的行程。",
+        "evidence_note": "两个官方源描述分别标入轨点火/捕获；画面必须分别标入轨段/返回段，不混为一个燃烧过程。不声称已把完整任务连续看完。",
+        "claim_basis": "两个官方源描述分别标入轨点火/捕获；画面必须分别标入轨段/返回段，不混为一个燃烧过程。不声称已把完整任务连续看完。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 6,
+        "text": "这是美国当地十一月十四日，第十五次星舰飞行的返回画面。先让它把这个动作做完。",
+        "claim_type": "fact",
+        "source_ids": [
+          "reuters",
+          "catch"
+        ],
+        "contribution": "落到本次具体事件，再让真实动作承担展示。",
+        "evidence_note": "日期与Flight15来自现有研究交接；源片58–72秒建议留白，未实际听审。",
+        "claim_basis": "日期与Flight15来自现有研究交接；源片58–72秒建议留白，未实际听审。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 7,
+        "text": "对照这两次试飞，变化就清楚了：第五次试飞的飞船落在海里，这一次，飞船回到了发射场。",
+        "claim_type": "inference",
+        "source_ids": [
+          "flight5-description",
+          "catch",
+          "reuters"
+        ],
+        "contribution": "从事实对照提炼“终点改变”，不讲未经核实的工程机制。",
+        "evidence_note": "由已列两次任务事实作有限对比；并非同一枚飞船，也不声称中间所有任务都落海。",
+        "claim_basis": "由已列两次任务事实作有限对比；并非同一枚飞船，也不声称中间所有任务都落海。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence",
+        "inference_boundary": "由已列两次任务事实作有限对比；并非同一枚飞船，也不声称中间所有任务都落海。"
+      },
+      {
+        "index": 8,
+        "text": "飞船这一边接住了；不过，这次助推器的捕获尝试中止了。不能把这一趟写成两级都成功回收。",
+        "claim_type": "fact",
+        "source_ids": [
+          "catch",
+          "reuters"
+        ],
+        "contribution": "在影响理解处嵌入同任务限制，不铺陈社区猜测。",
+        "evidence_note": "依据研究代理已读报道；不补写中止原因。",
+        "claim_basis": "依据研究代理已读报道；不补写中止原因。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      },
+      {
+        "index": 9,
+        "text": "至于接住以后要检查多久、多久能再飞，得看后续记录，不能只从这一夹里判断。",
+        "claim_type": "inference",
+        "source_ids": [
+          "catch"
+        ],
+        "contribution": "把捕获画面能回答的范围收住，不虚报复飞成本或时间。",
+        "evidence_note": "目前两条源片无检查/复飞数据；这是证据边界判断，不宣称数据永远不存在。",
+        "claim_basis": "目前两条源片无检查/复飞数据；这是证据边界判断，不宣称数据永远不存在。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence",
+        "inference_boundary": "目前两条源片无检查/复飞数据；这是证据边界判断，不宣称数据永远不存在。"
+      },
+      {
+        "index": 10,
+        "text": "如果下一次只能选一段完整过程看，你想看它怎么回来，还是落地以后怎么检查？",
+        "claim_type": "commentary",
+        "source_ids": [
+          "catch"
+        ],
+        "contribution": "一个具体、非考试式邀请，不承诺自动跟进。",
+        "evidence_note": "观点/偏好邀请，无额外事实断言。",
+        "claim_basis": "观点/偏好邀请，无额外事实断言。 source_ids仅指上下文画面，不把主持语句当技术事实。",
+        "tags": [
+          "上面级",
+          "返回终点"
+        ],
+        "phase": "evidence"
+      }
+    ],
+    "editorial_note": "文字工作稿；已独立审阅要求返修，不是听审/用户批准。"
+  },
+  "evidence": {
+    "catch": {
+      "id": "catch",
+      "url": "https://x.com/SpaceX/status/2121715216597827756",
+      "author": "SpaceX",
+      "title": "Mechazilla catches Starship",
+      "kind": "primary",
+      "summary": "官方视频直接展示上面级返回发射场并被塔臂承托；视频已下载、全量解码及抽样视觉核验。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Project downloader metadata, attempt.json, source.mp4 and 12-frame contact sheet",
+      "original_page_read": true,
+      "read_scope": "Original video and author/upload-date metadata; webpage body and comments not readable",
+      "video_url": "https://x.com/SpaceX/status/2121715216597827756",
+      "post_date": "2026-11-14"
+    },
+    "orbit": {
+      "id": "orbit",
+      "url": "https://x.com/SpaceX/status/2121381593768186362",
+      "author": "SpaceX",
+      "title": "Flight 15 orbital insertion candidate",
+      "kind": "primary",
+      "summary": "官方视频元数据标入轨燃烧；抽样前段可见发动机火焰，随后暗画面和现场讲述。不可把本片当成返回捕获画面。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Project downloader full decode and 8-frame contact sheet",
+      "original_page_read": true,
+      "video_url": "https://x.com/SpaceX/status/2121381593768186362",
+      "read_scope": "Original video and verified uploader/upload-date metadata; no full webpage text/comments",
+      "post_date": "2026-11-13"
+    },
+    "community-catch": {
+      "id": "community-catch",
+      "url": "https://www.reddit.com/r/spaceporn/comments/1xwdr5k/mechazilla_has_successfully_caught_ship_42/",
+      "author": "Busy_Yesterday9455; commenter estrogenbloodclot",
+      "title": "Mechazilla has successfully caught Ship 42",
+      "kind": "community",
+      "summary": "作者祝贺SpaceX，媒体标Credit: SpaceX。评论者原以为助推器未捕获后不会尝试上面级，承认判断错了；仅是反应，不是独立验证。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker direct original read",
+      "original_page_read": true,
+      "stance": "positive",
+      "independently_reproduced": false,
+      "media_origin": "SpaceX, same-origin as catch; not a new independent video"
+    },
+    "community-flight": {
+      "id": "community-flight",
+      "url": "https://www.reddit.com/r/spacex/comments/1xw5v3s/spacex_official_updates_on_starship_flight_15/",
+      "author": "rustybeancake",
+      "title": "SpaceX official updates on Starship Flight 15",
+      "kind": "community",
+      "summary": "讨论助推器捕获中止与燃料疑问。作者明确不知回推后燃料不足原因，不把猜测写成事实。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker direct original read",
+      "original_page_read": true,
+      "stance": "mixed",
+      "independently_reproduced": false
+    },
+    "reuters": {
+      "id": "reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/spacexs-starship-aces-first-return-texas-2026-11-14/",
+      "author": "Reuters",
+      "title": "SpaceX Starship aces first return to Texas",
+      "kind": "reporting",
+      "summary": "研究代理核验：美国当地11月14日上面级首次返回捕获，同次助推器未捕获。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker source read",
+      "original_page_read": true
+    },
+    "flight5-description": {
+      "id": "flight5-description",
+      "url": "https://www.youtube.com/watch?v=hI9HQfCAw64",
+      "author": "SpaceX",
+      "title": "Starship's Fifth Flight Test",
+      "kind": "primary",
+      "summary": "官方完整视频描述明确事件为2024年10月13日、首次捕获Super Heavy助推器；不把2024年11月6日视频上传日当事件日。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "acquisition/spacex-flight5/source.info.json full description read",
+      "original_page_read": true,
+      "read_scope": "Full original description and uploader metadata; media download failed and was NOT watched"
+    }
+  }
+}

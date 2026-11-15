@@ -1,0 +1,115 @@
+{
+  "role": "cold",
+  "sha256": "b7232387a643155e40837b71d0ab9f3b0112a101fc3c87a4e13ec728dc654267",
+  "reviewer": "/root/cold_reader",
+  "method": "independent_agent_text_review",
+  "verdict": "revise",
+  "issues": [
+    {
+      "beat_indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "change": "把2024上面飞船去了哪里的问题提前，删模糊承诺与重复总结，压缩日期堆叠。"
+    },
+    {
+      "beat_indices": [
+        5,
+        6
+      ],
+      "change": "画音明确分离入轨和捕获，14秒时长须实际连续听看后决定。"
+    },
+    {
+      "beat_indices": [
+        9,
+        10
+      ],
+      "change": "删除模板投票，收束于同一艘返回硬件的后续复飞证据，不承诺未来已经发生。"
+    }
+  ],
+  "observations": [
+    {
+      "aspect": "angle_distinction",
+      "beat_indices": [
+        0,
+        4,
+        5,
+        7,
+        9
+      ],
+      "observation": "三个角度实质不同：任务终点、动作证据、运行复用边界；选第一个合理，另外两项分别缺连续观察和复飞数据。"
+    },
+    {
+      "aspect": "hook",
+      "beat_indices": [
+        0,
+        1,
+        2
+      ],
+      "observation": "开头一次说完答案，身份与模糊承诺打断推进；最佳新增问题应前置。"
+    },
+    {
+      "aspect": "progression",
+      "beat_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "observation": "旧任务上面飞船的终点是最佳递进；日期和对象多次重述，捕获后转助推器限制需要明确衔接。"
+    },
+    {
+      "aspect": "spoken",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observation": "整体清楚但像按年份解释；长日期专名和证据包说明压低口语自然度，重复和末尾模板应删。"
+    },
+    {
+      "aspect": "payoff",
+      "beat_indices": [
+        0,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observation": "终点对照回答新在哪；末尾投票引入新问题而不是收束开头，应说明已经展示什么与还缺哪种证据。"
+    },
+    {
+      "aspect": "visual_alignment",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observation": "两级图重复，入轨画面不能支持捕获句；原创图未制成，末尾连续图卡有讲义风险；未听音频或连续看素材，不签视听通过。"
+    }
+  ],
+  "original_report": "research/cold-v1-independent.md",
+  "original_report_sha256": "fddf7713e26d61a907f88646b8a03d55b721f266ec08bad0de93118bd08a5fdd",
+  "conversion_note": "根据独立审稿者自行保存的完整报告做结构化摘录；非原话逐字导出，不新增通过判断。"
+}

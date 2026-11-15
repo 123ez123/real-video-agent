@@ -1,0 +1,82 @@
+[
+  {
+    "beat_index": 0,
+    "mode": "diagram",
+    "asset_status": "needs_asset",
+    "description": "原创上下两级示意；先亮助推器再指向飞船，标2024 Flight5；非实拍、非按比例。",
+    "why_this_visual": "问题涉及2024旧对象，旧媒体不可用，不能用本次实拍误导。",
+    "source_ids": [
+      "flight5-description"
+    ]
+  },
+  {
+    "beat_index": 1,
+    "mode": "diagram",
+    "asset_status": "needs_asset",
+    "description": "原创上级飞船终点指向海面，标印度洋与示意；不画未核实精确轨迹。",
+    "why_this_visual": "把官方文字记录变成可理解的终点，而不冒充旧实拍。",
+    "source_ids": [
+      "flight5-description"
+    ]
+  },
+  {
+    "beat_index": 2,
+    "mode": "diagram",
+    "asset_status": "needs_asset",
+    "description": "同一2024示意图中，下级指向塔，上级指向海面；按旁白分时强调。",
+    "why_this_visual": "帮助普通观众区分两级和两种去处，避免指代混淆。",
+    "source_ids": [
+      "flight5-description"
+    ]
+  },
+  {
+    "beat_index": 3,
+    "mode": "source_video",
+    "asset_status": "available",
+    "description": "orbit源2–8秒内选必要段，标同次Flight15入轨段；源文件已下载，但本写稿者只查看过抽帧。",
+    "why_this_visual": "旁白说入轨点火，必须使用真正入轨片，不能混成返回燃烧。",
+    "source_ids": [
+      "orbit"
+    ]
+  },
+  {
+    "beat_index": 4,
+    "mode": "source_video",
+    "asset_status": "available",
+    "description": "一说返回画面立即切catch源，58–72秒只是候选观察区间；实际长度和原声须连续看听后决定，图注完整2026-11-14美国当地及Flight15。",
+    "why_this_visual": "直接展示本次上面级返回与停靠结果，不让入轨镜头替代捕获证据。",
+    "source_ids": [
+      "catch",
+      "reuters"
+    ]
+  },
+  {
+    "beat_index": 5,
+    "mode": "diagram",
+    "asset_status": "needs_asset",
+    "description": "原创同次两级结果图，飞船已捕获，助推器捕获中止；不编造故障动画或新闻截图。",
+    "why_this_visual": "限制来自同任务不同对象，应把结果区分清楚而非给未知原因配画面。",
+    "source_ids": [
+      "catch",
+      "reuters"
+    ]
+  },
+  {
+    "beat_index": 6,
+    "mode": "diagram",
+    "asset_status": "needs_asset",
+    "description": "简洁捕获→再飞示意，捕获高亮，再飞保留未确认状态，不标无依据效率数字。",
+    "why_this_visual": "让一次回收与同舰再使用的证据层级清楚，非技术预测。",
+    "source_ids": [
+      "catch"
+    ]
+  },
+  {
+    "beat_index": 7,
+    "mode": "none",
+    "asset_status": "not_required",
+    "description": "不额外强配所谓后续复飞证据；可结束在上一概念图，正常字幕保留。",
+    "why_this_visual": "这是应寻找的后续证据问题；现有资料没有本舰复飞记录，不可拿别次飞行代替。",
+    "source_ids": []
+  }
+]

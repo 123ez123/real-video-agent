@@ -1,0 +1,82 @@
+{
+  "sources": [
+    {
+      "id": "catch",
+      "url": "https://x.com/SpaceX/status/2121715216597827756",
+      "author": "SpaceX",
+      "title": "Mechazilla catches Starship",
+      "kind": "primary",
+      "summary": "官方视频直接展示上面级返回发射场并被塔臂承托；视频已下载、全量解码及抽样视觉核验。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Project downloader metadata, attempt.json, source.mp4 and 12-frame contact sheet",
+      "original_page_read": true,
+      "read_scope": "Original video and author/upload-date metadata; webpage body and comments not readable",
+      "video_url": "https://x.com/SpaceX/status/2121715216597827756",
+      "post_date": "2026-11-14"
+    },
+    {
+      "id": "orbit",
+      "url": "https://x.com/SpaceX/status/2121381593768186362",
+      "author": "SpaceX",
+      "title": "Flight 15 orbital insertion candidate",
+      "kind": "primary",
+      "summary": "官方视频元数据标入轨燃烧；抽样前段可见发动机火焰，随后暗画面和现场讲述。不可把本片当成返回捕获画面。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Project downloader full decode and 8-frame contact sheet",
+      "original_page_read": true,
+      "video_url": "https://x.com/SpaceX/status/2121381593768186362",
+      "read_scope": "Original video and verified uploader/upload-date metadata; no full webpage text/comments",
+      "post_date": "2026-11-13"
+    },
+    {
+      "id": "community-catch",
+      "url": "https://www.reddit.com/r/spaceporn/comments/1xwdr5k/mechazilla_has_successfully_caught_ship_42/",
+      "author": "Busy_Yesterday9455; commenter estrogenbloodclot",
+      "title": "Mechazilla has successfully caught Ship 42",
+      "kind": "community",
+      "summary": "作者祝贺SpaceX，媒体标Credit: SpaceX。评论者原以为助推器未捕获后不会尝试上面级，承认判断错了；仅是反应，不是独立验证。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker direct original read",
+      "original_page_read": true,
+      "stance": "positive",
+      "independently_reproduced": false,
+      "media_origin": "SpaceX, same-origin as catch; not a new independent video"
+    },
+    {
+      "id": "community-flight",
+      "url": "https://www.reddit.com/r/spacex/comments/1xw5v3s/spacex_official_updates_on_starship_flight_15/",
+      "author": "rustybeancake",
+      "title": "SpaceX official updates on Starship Flight 15",
+      "kind": "community",
+      "summary": "讨论助推器捕获中止与燃料疑问。作者明确不知回推后燃料不足原因，不把猜测写成事实。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker direct original read",
+      "original_page_read": true,
+      "stance": "mixed",
+      "independently_reproduced": false
+    },
+    {
+      "id": "reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/spacexs-starship-aces-first-return-texas-2026-11-14/",
+      "author": "Reuters",
+      "title": "SpaceX Starship aces first return to Texas",
+      "kind": "reporting",
+      "summary": "研究代理核验：美国当地11月14日上面级首次返回捕获，同次助推器未捕获。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "Research worker source read",
+      "original_page_read": true
+    },
+    {
+      "id": "flight5-description",
+      "url": "https://www.youtube.com/watch?v=hI9HQfCAw64",
+      "author": "SpaceX",
+      "title": "Starship's Fifth Flight Test",
+      "kind": "primary",
+      "summary": "官方完整视频描述明确事件为2024年10月13日、首次捕获Super Heavy助推器；不把2024年11月6日视频上传日当事件日。",
+      "retrieved_at": "2026-11-15",
+      "tool_reference": "acquisition/spacex-flight5/source.info.json full description read",
+      "original_page_read": true,
+      "read_scope": "Full original description and uploader metadata; media download failed and was NOT watched"
+    }
+  ]
+}

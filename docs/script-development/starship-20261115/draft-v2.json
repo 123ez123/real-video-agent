@@ -1,0 +1,128 @@
+{
+  "schema": "host-writing-draft/v1",
+  "writer": "starship_rewrite",
+  "revision": 2,
+  "selected_angle": "return-destination",
+  "title": "星舰上面级飞船：2024海面溅落，2026回塔捕获",
+  "main_question": "两次捕获画面相似，飞船完成的返回过程有什么不同？",
+  "beats": [
+    {
+      "index": 0,
+      "text": "两年前那次塔臂捕获，接住的是把飞船送上去的助推器。这一次，接住的是从轨道回来的飞船。",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description",
+        "catch",
+        "reuters"
+      ],
+      "contribution": "用明确对象先给答案，立刻建立对比。",
+      "evidence_note": "旧任务“助推器捕获”官方描述；当前轨道返回事实沿用研究交接。"
+    },
+    {
+      "index": 1,
+      "text": "你好，我是 EZ。把这两次飞行放在一起，变化不只在最后那一下。",
+      "claim_type": "commentary",
+      "source_ids": [],
+      "contribution": "自然介绍，提出要追的行程对照。",
+      "evidence_note": "主持人组织叙事，不冒充现场经历。"
+    },
+    {
+      "index": 2,
+      "text": "先把星舰分成上下两段看：下面是超重型助推器，上面是飞船。",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "只在需要解释捕获对象时引入两级。",
+      "evidence_note": "官方描述区分Super Heavy booster与Starship，并记录分离。"
+    },
+    {
+      "index": 3,
+      "text": "二〇二四年十月十三日，SpaceX 第一次用塔臂接住的，是下面的助推器。",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "给旧画面一个可核日期和对象。",
+      "evidence_note": "完整官方描述开头写事件日及首次尝试成功；不使用2024-11-06上传日替代。"
+    },
+    {
+      "index": 4,
+      "text": "上面的飞船呢？那次官方记录写的是：再入之后，在印度洋的目标海域溅落。",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "新增旧稿没有的具体事实，让行程对照有实质内容。",
+      "evidence_note": "官方完整描述最后一段，明确Indian Ocean splashdown；不编造旧视频已观看。"
+    },
+    {
+      "index": 5,
+      "text": "这次，有两段官方画面可以对着看：一段是飞船入轨点火，一段是它回到发射场，被塔臂接住。",
+      "claim_type": "fact",
+      "source_ids": [
+        "orbit",
+        "catch"
+      ],
+      "contribution": "用现有两段不同阶段实拍串起回塔之前的行程。",
+      "evidence_note": "两个官方源描述分别标入轨点火/捕获；画面必须分别标入轨段/返回段，不混为一个燃烧过程。不声称已把完整任务连续看完。"
+    },
+    {
+      "index": 6,
+      "text": "这是美国当地二〇二六年十一月十四日，第十五次星舰飞行的返回画面。先让它把这个动作做完。",
+      "claim_type": "fact",
+      "source_ids": [
+        "reuters",
+        "catch"
+      ],
+      "contribution": "落到本次具体事件，再让真实动作承担展示。",
+      "evidence_note": "日期与Flight15来自现有研究交接；源片58–72秒建议留白，未实际听审。"
+    },
+    {
+      "index": 7,
+      "text": "对照这两次试飞，变化就清楚了：第五次试飞的飞船落在海里，这一次，飞船回到了发射场。",
+      "claim_type": "inference",
+      "source_ids": [
+        "flight5-description",
+        "catch",
+        "reuters"
+      ],
+      "contribution": "从事实对照提炼“终点改变”，不讲未经核实的工程机制。",
+      "evidence_note": "由已列两次任务事实作有限对比；并非同一枚飞船，也不声称中间所有任务都落海。"
+    },
+    {
+      "index": 8,
+      "text": "飞船这一边接住了；不过，这次助推器的捕获尝试中止了。不能把这一趟写成两级都成功回收。",
+      "claim_type": "fact",
+      "source_ids": [
+        "catch",
+        "reuters"
+      ],
+      "contribution": "在影响理解处嵌入同任务限制，不铺陈社区猜测。",
+      "evidence_note": "依据研究代理已读报道；不补写中止原因。"
+    },
+    {
+      "index": 9,
+      "text": "至于接住以后要检查多久、多久能再飞，得看后续记录，不能只从这一夹里判断。",
+      "claim_type": "inference",
+      "source_ids": [
+        "catch"
+      ],
+      "contribution": "把捕获画面能回答的范围收住，不虚报复飞成本或时间。",
+      "evidence_note": "目前两条源片无检查/复飞数据；这是证据边界判断，不宣称数据永远不存在。"
+    },
+    {
+      "index": 10,
+      "text": "如果下一次只能选一段完整过程看，你想看它怎么回来，还是接住以后怎么检查？",
+      "claim_type": "commentary",
+      "source_ids": [],
+      "contribution": "一个具体、非考试式邀请，不承诺自动跟进。",
+      "evidence_note": "观点/偏好邀请，无额外事实断言。"
+    }
+  ],
+  "original_pause_after_beat": 6,
+  "original_pause_seconds_proposed": 14,
+  "status": "revised_awaiting_independent_fact_and_cold_read",
+  "actual_listening_verified": false,
+  "user_approved": false
+}

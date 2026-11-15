@@ -1,0 +1,105 @@
+{
+  "schema": "host-angle-options/v1",
+  "writer": "starship_rewrite",
+  "status": "awaiting_independent_review",
+  "audience": {
+    "basis": "assumed",
+    "description": "见过筷子夹火箭画面、但不熟悉两级分工的普通中文观众",
+    "basis_note": "用户指定公众新闻选题，未指定航天专业受众；不声称调查过观众。"
+  },
+  "angles": [
+    {
+      "id": "return-destination",
+      "title": "星舰回收，这次改变的是哪一段旅程？",
+      "core_question": "同样是塔臂捕获，2024与2026的飞船分别回到了哪里？",
+      "promise": "认清助推器与飞船，并用2024飞船海上溅落、2026飞船回塔的可核对照解释变化。",
+      "evidence_chain": [
+        {
+          "source_id": "flight5-description",
+          "locator": "source.info.json description 第2–4段",
+          "supports": "2024-10-13助推器捕获；飞船再入后印度洋目标海域溅落"
+        },
+        {
+          "source_id": "orbit",
+          "locator": "source.info.json description；源片2–12秒抽帧",
+          "supports": "官方标注同次飞船入轨点火，实拍可见发动机火焰"
+        },
+        {
+          "source_id": "catch",
+          "locator": "source.info.json description；源片58–72秒抽帧",
+          "supports": "当前飞船接近塔边、被塔臂承托"
+        },
+        {
+          "source_id": "reuters",
+          "locator": "现有research/evidence.json及fact-check.md中的研究交接",
+          "supports": "2026-11-14 Flight15返回捕获；同次助推器未捕获，当前写稿者未重新打开报道正文"
+        }
+      ],
+      "visuals": [
+        "原创上下两级示意",
+        "原创2024飞船海上终点示意，明确非实拍",
+        "官方入轨片2–12秒",
+        "官方捕获片58–72秒"
+      ],
+      "gaps": [
+        "旧视频媒体下载失败，不能展示为已取得的2024实拍",
+        "当前只核看抽帧，不称完整连续观看或原声听审",
+        "Flight15细节仍依研究交接，独立事实审查需复核该引用"
+      ],
+      "why_distinct": "用两个任务的不同终点和飞船行程组织故事，不只是复述哪一级被夹住，也不解释未知控制机制。"
+    },
+    {
+      "id": "read-the-catch",
+      "title": "最后十四秒，画面真正告诉了我们什么？",
+      "core_question": "塔边下降、切到机载视角与停靠结果，哪些可直接观察，哪些不能由画面推出？",
+      "promise": "带观众看懂一个具体动作及镜头切换的证据边界。",
+      "evidence_chain": [
+        {
+          "source_id": "catch",
+          "locator": "源片58、60、62、64、66、68、70、72秒实际抽帧",
+          "supports": "近塔下降、约66秒切机载视角、72秒回稳定远景"
+        }
+      ],
+      "visuals": [
+        "单一官方原片58–72秒",
+        "必要时只做一次小箭头定位塔臂，避免遮挡"
+      ],
+      "gaps": [
+        "未完整连续观看或听审，不能签动态审核通过",
+        "没有控制系统遥测或机械臂动作细节，不解释毫米精度/控制算法/捕获点受力",
+        "主讲仅一段素材，需要更充分直接观察后才成完整节目"
+      ],
+      "why_distinct": "这是镜头证据解读，不走历史对照，也不讨论复飞商业性。"
+    },
+    {
+      "id": "catch-is-not-reflight",
+      "title": "接住之后，离下一次起飞还差哪些答案？",
+      "core_question": "一次捕获视频能证明回收成功，为什么还不能回答复飞速度与成本？",
+      "promise": "把已经观察到的结果和仍需实测的周转问题分开。",
+      "evidence_chain": [
+        {
+          "source_id": "catch",
+          "locator": "官方捕获描述与实拍",
+          "supports": "捕获结果"
+        },
+        {
+          "source_id": "reuters",
+          "locator": "已有研究交接",
+          "supports": "同次助推器未捕获，不等于两级全回收"
+        }
+      ],
+      "visuals": [
+        "捕获完成后的少量实拍",
+        "原创“捕获—检查—再飞”流程图，后两项标待数据"
+      ],
+      "gaps": [
+        "没有本舰后续检查耗时、维修量、复飞日期或成本数据",
+        "若没有新原始记录，容易写成抽象验收道理；不宜当本期主体",
+        "不能宣称重复使用已低成本成熟，也不能宣称必然昂贵失败"
+      ],
+      "why_distinct": "它问的是运行周转证据，不是捕获对象或动作机制；当前资料不足，适合一句结尾边界而非独立主讲。"
+    }
+  ],
+  "selected_angle": "return-destination",
+  "selection_reason": "官方旧视频完整描述新增了“飞船当时溅落海面”的具体对照；配合当前入轨与回塔两段实拍，有比旧稿更多的实际信息。其他角度分别缺连续观察和复飞实测，不能硬讲机制或成本。"
+}

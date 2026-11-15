@@ -1,0 +1,83 @@
+{
+  "angles": 3,
+  "beats": 11,
+  "visual_gaps": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+  ],
+  "sha256": "b7232387a643155e40837b71d0ab9f3b0112a101fc3c87a4e13ec728dc654267",
+  "status": "revision_requested",
+  "semantic_quality_verified_by_program": false,
+  "actual_listening_verified": false,
+  "user_approved": false,
+  "reviews": {
+    "fact": "revise",
+    "cold": "revise"
+  },
+  "repair_requests": [
+    {
+      "role": "fact",
+      "issues": [
+        {
+          "beat_indices": [
+            0,
+            7
+          ],
+          "change": "标题明确上面级飞船及溅落，避免误解2024助推器捕获失败。"
+        },
+        {
+          "beat_indices": [
+            6
+          ],
+          "change": "补2026年份；不把14秒片段描述为轨道返回全过程。"
+        },
+        {
+          "beat_indices": [
+            10
+          ],
+          "change": "落地以后改接住以后或回收以后。"
+        },
+        {
+          "beat_indices": [
+            5
+          ],
+          "change": "说捕获时必须切换捕获证据或明确示意，不持续入轨画面。"
+        }
+      ]
+    },
+    {
+      "role": "cold",
+      "issues": [
+        {
+          "beat_indices": [
+            0,
+            1,
+            3,
+            7
+          ],
+          "change": "把2024上面飞船去了哪里的问题提前，删模糊承诺与重复总结，压缩日期堆叠。"
+        },
+        {
+          "beat_indices": [
+            5,
+            6
+          ],
+          "change": "画音明确分离入轨和捕获，14秒时长须实际连续听看后决定。"
+        },
+        {
+          "beat_indices": [
+            9,
+            10
+          ],
+          "change": "删除模板投票，收束于同一艘返回硬件的后续复飞证据，不承诺未来已经发生。"
+        }
+      ]
+    }
+  ]
+}

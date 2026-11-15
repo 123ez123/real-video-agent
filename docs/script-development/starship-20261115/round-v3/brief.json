@@ -1,0 +1,139 @@
+{
+  "title": "星舰上面级飞船：2024海面溅落，2026回塔捕获",
+  "topic_id": "return-destination",
+  "beats": [
+    {
+      "index": 0,
+      "text": "二〇二四年，SpaceX第一次用机械臂接住助推器时，上面的飞船去了哪里？",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "先提出有具体对象、可由现有证据回答的问题；不是模糊预告。",
+      "evidence_note": "官方Flight5描述确认2024-10-13首次助推器捕获；飞船去处作为问题，不制造假冲突。",
+      "claim_basis": "官方Flight5描述确认2024-10-13首次助推器捕获；飞船去处作为问题，不制造假冲突。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    },
+    {
+      "index": 1,
+      "text": "按SpaceX当时的官方记录，飞船再入后，溅落在印度洋的目标海域。",
+      "claim_type": "fact",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "直接回答开头，带来旧稿缺少的具体去处。",
+      "evidence_note": "官方完整description最后一段；不是已观看的旧视频。",
+      "claim_basis": "官方完整description最后一段；不是已观看的旧视频。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    },
+    {
+      "index": 2,
+      "text": "下面的助推器回了塔边，上面的飞船去了海上。同一趟发射，两段飞行器，回来的地方不一样。",
+      "claim_type": "inference",
+      "source_ids": [
+        "flight5-description"
+      ],
+      "contribution": "把事实收成普通观众能理解的上下级分工与不同终点，为新任务对照建立基准。",
+      "evidence_note": "只归纳2024 Flight5两个已记录结果；不概括所有历史飞行。",
+      "claim_basis": "只归纳2024 Flight5两个已记录结果；不概括所有历史飞行。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence",
+      "inference_boundary": "只归纳2024 Flight5两个已记录结果；不概括所有历史飞行。"
+    },
+    {
+      "index": 3,
+      "text": "再看这次任务的飞船。这段官方画面，记录的是它入轨点火。",
+      "claim_type": "fact",
+      "source_ids": [
+        "orbit"
+      ],
+      "contribution": "先呈现本次飞船在轨道阶段的真实证据，不把入轨片当降落。",
+      "evidence_note": "orbit源description明确orbital insertion burn；写稿者仅看过精确抽帧，不称连续观看。",
+      "claim_basis": "orbit源description明确orbital insertion burn；写稿者仅看过精确抽帧，不称连续观看。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    },
+    {
+      "index": 4,
+      "text": "而在返回画面里，它降到发射塔旁，最后停在机械臂之间。这回，飞船也回到了塔边。",
+      "claim_type": "fact",
+      "source_ids": [
+        "catch",
+        "reuters"
+      ],
+      "contribution": "兑现2024海面与本次回塔对照，让捕获画面承担结果展示。",
+      "evidence_note": "catch精确抽帧58–72秒可见下降与停靠；日期、Flight15及轨道返回沿用研究交接，口播不堆日期，图注必须保留。",
+      "claim_basis": "catch精确抽帧58–72秒可见下降与停靠；日期、Flight15及轨道返回沿用研究交接，口播不堆日期，图注必须保留。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    },
+    {
+      "index": 5,
+      "text": "这一趟，飞船接住了，助推器的捕获尝试却中止了。还不是同一次任务的两级都回收成功。",
+      "claim_type": "fact",
+      "source_ids": [
+        "catch",
+        "reuters"
+      ],
+      "contribution": "在具体结果后交代同次任务限制，不展开未核实原因。",
+      "evidence_note": "同次助推器中止仍依原研究交接；不使用社区燃料猜测。",
+      "claim_basis": "同次助推器中止仍依原研究交接；不使用社区燃料猜测。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    },
+    {
+      "index": 6,
+      "text": "接住，证明的是这次返回与捕获做到了；要判断能不能重复使用，还得往后看。",
+      "claim_type": "inference",
+      "source_ids": [
+        "catch"
+      ],
+      "contribution": "区分一次捕获与同一飞行器再使用，给下句明确证据问题。",
+      "evidence_note": "有限证据判断，不等于断言无法复用，也不宣称官方没有更完整数据。",
+      "claim_basis": "有限证据判断，不等于断言无法复用，也不宣称官方没有更完整数据。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence",
+      "inference_boundary": "有限证据判断，不等于断言无法复用，也不宣称官方没有更完整数据。"
+    },
+    {
+      "index": 7,
+      "text": "关键是这同一艘飞船：接住以后，做了哪些检查、有没有维修，又在什么时候真正再次起飞。",
+      "claim_type": "commentary",
+      "source_ids": [
+        "catch"
+      ],
+      "contribution": "用可核的后续同舰复飞记录收束，不做模板投票、不承诺跟踪更新。",
+      "evidence_note": "提出应查的后续证据，不假定已做某项维修、不提供虚构时间或成本。",
+      "claim_basis": "提出应查的后续证据，不假定已做某项维修、不提供虚构时间或成本。",
+      "tags": [
+        "上面级",
+        "返回终点"
+      ],
+      "phase": "evidence"
+    }
+  ],
+  "editorial_note": "新文字稿；未生成语音、未视听验收，等待实际独立复审。"
+}

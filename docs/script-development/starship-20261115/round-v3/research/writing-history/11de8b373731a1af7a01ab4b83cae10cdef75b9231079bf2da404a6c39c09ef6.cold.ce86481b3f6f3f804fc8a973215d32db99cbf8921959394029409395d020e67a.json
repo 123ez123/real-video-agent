@@ -1,0 +1,94 @@
+{
+  "role": "cold",
+  "sha256": "11de8b373731a1af7a01ab4b83cae10cdef75b9231079bf2da404a6c39c09ef6",
+  "reviewer": "/root/cold_reader",
+  "method": "independent_agent_text_review",
+  "verdict": "pass",
+  "issues": [],
+  "observations": [
+    {
+      "aspect": "angle_distinction",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "observation": "补审实际读取angles和MD/JSON分镜，确认三个角度分别问改变在哪、看到了什么、还缺什么；第一主导，第二展示，第三收束，取舍成立。"
+    },
+    {
+      "aspect": "hook",
+      "beat_indices": [
+        0,
+        1
+      ],
+      "observation": "开头具体提问，第二段及时回答，不刻意吊胃口；官方记录和目标海域承担证据限定。"
+    },
+    {
+      "aspect": "progression",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observation": "正文从当年上级去处到本次回塔，再到本次未全回收及同舰后续证据，完整紧凑；定位短篇解释，不冒充深度长节目。"
+    },
+    {
+      "aspect": "spoken",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observation": "可试读；第3段轻微重复和入轨介绍的说明书感为可选微调，不构成返工硬条件；未听音频或测量时长。"
+    },
+    {
+      "aspect": "payoff",
+      "beat_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "observation": "回应返回目的地差异，结尾给同舰后续检查和再飞证据标准，不以模板投票逃避答案；建议以后把是否再飞保留不确定性。"
+    },
+    {
+      "aspect": "visual_alignment",
+      "beat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observation": "补审文字计划通过：旧任务示意、入轨/返回来源分离、当前日期图注和无故障臆画逻辑成立。五处示意未制成；beat7 none/沿用上一图的实施语义需要落地前明确，不能当已查出渲染故障或视听已通过。"
+    }
+  ],
+  "original_reports": [
+    {
+      "path": "research/cold-v3-independent.md",
+      "sha256": "39cab894aebd43bbd4e38bade0125b479f8aa561532c8fd3e74a27f4454807ca"
+    },
+    {
+      "path": "research/cold-v3-addendum.md",
+      "sha256": "c523737478c2ddb4869faa2f7005757b57cbc92fd6924d97445111afc0b3aeed"
+    }
+  ],
+  "conversion_note": "据独立冷读的v3全文报告及实际补读后的补充报告摘录；只保留文字/计划层pass，不升格成视听或用户验收。"
+}
