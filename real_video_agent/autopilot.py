@@ -457,6 +457,40 @@ def replenish_unavailable_visual(root, state, error):
     return replenish(root,state,reason)
 
 
+def _approved_audio_before_compile(root):
+    """Keep the exact approved script, not just equivalent narration strings."""
+    if not read(root/'episode.json').get('require_audio_review'):
+        return None
+    from .editorial_gates import require_audio_approval
+    try:
+        packet = require_audio_approval(root)
+        return {'script_bytes': (root/'script.json').read_bytes(), 'packet': packet}
+    except (ValueError, KeyError, FileNotFoundError):
+        return None  # Missing/stale approval must still use the ordinary voice/listening path.
+
+
+def _reuse_approved_audio_after_compile(root, previous):
+    """Compilation still runs every editorial check; visual metadata cannot force TTS."""
+    if previous is None:
+        return False
+    original = json.loads(previous['script_bytes'].decode('utf-8-sig'))
+    compiled = read(root/'script.json')
+    # These describe the video or its evidence, never speech synthesis or assembly.
+    # Compare every other key, including unknown future sound options, fail-closed.
+    visual_metadata = {'title', 'source_pages', 'editorial_note', 'subtitle_limit'}
+    projection = lambda value: {key: item for key, item in value.items() if key not in visual_metadata}
+    if projection(original) != projection(compiled):
+        return False
+    # Approval hashes the complete script file. Retain its exact byte encoding and
+    # formatting; updated source/visual facts remain in the checked brief/evidence.
+    (root/'script.json').write_bytes(previous['script_bytes'])
+    from .editorial_gates import require_audio_approval
+    packet = require_audio_approval(root)
+    if packet['sha256'] != previous['packet']['sha256']:
+        raise ValueError('Approved audio changed during visual compilation')
+    return True
+
+
 def advance(project):
     root=Path(project).resolve();state=read(root/'flow/state.json')
     pending=state.get('pending')
@@ -546,10 +580,17 @@ def advance(project):
         if stage=='repair':return request(root,state,'repair',{'issues':state.get('repair_issues',[]),'contract':'Fix the actual failing input or generic Agent module. Keep evidence standards; no fabricated source, loops or unchecked claims. Submit changed artifacts.'})
         if stage=='compile':
             try:
+                approved_audio = _approved_audio_before_compile(root)
                 episode.compile_brief(root)
-                if not state['free_online']:
-                    state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
-                asyncio.run(prepare(root,allow_free_online=True))
+                reused_audio = _reuse_approved_audio_after_compile(root, approved_audio)
+                if reused_audio:
+                    save(root,state,'approved_audio_reused_after_visual_compile',
+                         sha256=approved_audio['packet']['sha256'],
+                         inputs=approved_audio['packet']['inputs'])
+                else:
+                    if not state['free_online']:
+                        state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
+                    asyncio.run(prepare(root,allow_free_online=True))
             except FishVoiceError as exc:
                 issue=dict(stage='voice',provider='fish',category=exc.category,
                            retryable=exc.retryable,message=str(exc))
@@ -559,7 +600,7 @@ def advance(project):
             except (ValueError,KeyError,FileNotFoundError) as exc:
                 state['repair_issues']=[{'stage':'compile','message':str(exc)}];state['stage']='repair'
                 save(root,state,'validation_rejected',reason=str(exc));continue
-            state['stage']='match';save(root,state,'voice_prepared');continue
+            state['stage']='match';save(root,state,'voice_reused' if reused_audio else 'voice_prepared');continue
         if stage=='match':
             try:
                 config=read(root/'episode.json')

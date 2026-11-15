@@ -1,0 +1,20 @@
+{
+  "schema": "host-film-review/v1",
+  "video_sha256": "43e4f050efb27948488ea5cab744d9a54c7ae228489ba8c4632f0796e792f0bd",
+  "review_method": "Viewed all nine clause contact frames, full-size screenshot frame, and additional intro/source-step/end frames; compared with original source contact sheets. Technical full decode and exact interval checks are separate.",
+  "observations": [
+    "三份真实视频，旅行路径/官方手机教程/Dave手机演示角色区分；旅行是官方署名转发，不当作独立实测。",
+    "35.5秒视频，5.6秒单张真实原帖，0秒源区间重复；官方原片加速标签保留。",
+    "亮绿EZ入场时背景整体模糊，退出回到清晰主体；源竖屏保留完整UI和水印，两侧为压暗模糊源画面。",
+    "第4句有采集、处理按钮、完成结果三个窗口，未将拼接演示当连续耗时；时机是句内编辑匹配，不宣称逐词独立强制对齐。",
+    "截图作者和原帖保留，中文摘要与原文分开；英文小字不是要求观众逐字阅读，字幕解释同一个毛边案例。",
+    "截图单段缓慢推近，前后抽帧可见变化；自动同图切点检测此片无适用切点，不据此声称全部运动听感审完。",
+    "开场旅行结果，转采集动作，再以毛边限定用途，最后回到想留下的地点；作为短流程验证可以交用户终审。"
+  ],
+  "limits": [
+    "宿主没有直接听感接口，声音采用飞书用户已听完接受的同一sha版本；最终混音仅完成技术检查，整体听感交用户终审。",
+    "帧审核和自动运动指标不是逐帧主观观看；最终完整播放体验待用户验收。",
+    "历史公开案例，不宣称本周热帖；本次没有人物原声交接段。"
+  ],
+  "verdict": "pass_for_user_delivery"
+}

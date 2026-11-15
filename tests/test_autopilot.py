@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import wave
 
 import pytest
 
@@ -253,3 +254,100 @@ def test_comparison_crop_cannot_remove_identity_or_escape_source():
     with pytest.raises(ValueError,match='outside source'):source_video_filter(dict(comparison_panels=panels))
     panels[0]['crop']=[.2,.05,.6,.4];panels[0]['label']=''
     with pytest.raises(ValueError,match='identity'):source_video_filter(dict(comparison_panels=panels))
+
+
+def approved_visual_fixture(root):
+    """Offline valid WAV and explicit protocol approval, not actual listening evidence."""
+    from real_video_agent.editorial_gates import audio_packet
+    flow.start(root, 'Visual recovery fixture', '2026-11-15', free_online=True, model_review=False)
+    config = flow.read(root/'episode.json')
+    config.update(require_audio_review=True, timing_mode='natural', voice_provider='fish',
+                  fish_voice_id='a'*32, voice_profile='expressive_natural', max_duration_seconds=90,
+                  acquisition_strategy='evidence_first')
+    write_json(root/'episode.json', config)
+    source = dict(id='source', url='https://example.org/fixture', author='Fixture', title='Fixture source',
+                  kind='primary', summary='Protocol only', retrieved_at='2026-11-15',
+                  tool_reference='synthetic fixture', original_page_read=True)
+    write_json(root/'research/evidence.json', {'sources':[source]})
+    write_json(root/'research/selection.json', {'selected':{'id':'fixture','source_ids':['source']}})
+    write_json(root/'brief.json', dict(topic_id='fixture', title='Fixture', editorial_note='Protocol fixture',
+        beats=[dict(text=f'Offline test clause {i}.', tags=['fixture'], source_ids=['source']) for i in range(8)]))
+    flow.episode.compile_brief(root)
+    (root/'voice').mkdir()
+    with wave.open(str(root/'voice/narration.wav'), 'wb') as stream:
+        stream.setparams((1, 2, 8000, 0, 'NONE', 'not compressed'))
+        stream.writeframes(b'\0\0'*8000)
+    write_json(root/'voice/timing.json', dict(sha256=digest(root/'voice/narration.wav'), total_duration_seconds=1))
+    write_json(root/'research/audio-review.json', dict(sha256=audio_packet(root)['sha256'],
+        reviewer='synthetic protocol fixture', verdict='pass', issues=[], listening_method='user_acceptance',
+        user_acceptance=True, approval_note='Fixture only; no real listening claim'))
+    return config
+
+
+def test_post_audio_supplement_revalidates_visuals_without_tts_or_reapproval(tmp_path, monkeypatch):
+    from real_video_agent.editorial_gates import AUDIO_INPUTS, require_audio_approval
+    approved_visual_fixture(tmp_path)
+    before = {name:digest(tmp_path/name) for name in AUDIO_INPUTS}
+    approved = require_audio_approval(tmp_path)['sha256']
+    state = stage(tmp_path, 'match')
+    job = flow.request(tmp_path, state, 'supplement', {'reason':{'kind':'required_visual_not_shown'}})['pending']
+    flow.submit(tmp_path, result(tmp_path, job))
+    calls = []
+    monkeypatch.setattr(flow.episode, 'select', lambda root: calls.append('select'))
+    monkeypatch.setattr(flow.episode, 'acquire', lambda root: calls.append('acquire') or {})
+    monkeypatch.setattr(flow, 'inventory', lambda root: [{'duration_seconds':24}]*3)
+    monkeypatch.setattr(flow, 'inspect_packet', lambda root, rows: {'contract':'Inspect actual new windows'})
+    inspection = flow.advance(tmp_path)['pending']
+    assert inspection['kind'] == 'inspect' and calls == ['select','acquire']
+    brief = flow.read(tmp_path/'brief.json')
+    brief['beats'][4]['reviewed_visual_sequence'] = [{'kind':'video','duration_frames':30,'scene_id':'fixture'}]
+    brief['title'] = 'Updated visual title'
+    write_json(tmp_path/'brief.json', brief)
+    config = flow.read(tmp_path/'episode.json'); config.pop('target_duration_seconds', None)
+    config['intro_overlay'] = {'visual_only':True}; write_json(tmp_path/'episode.json', config)
+    assert flow.submit(tmp_path, result(tmp_path, inspection))['stage'] == 'compile'
+    compile_brief = flow.episode.compile_brief
+    def checked_compile(root):
+        calls.append('compile'); return compile_brief(root)
+    monkeypatch.setattr(flow.episode, 'compile_brief', checked_compile)
+    async def forbidden_voice(*args, **kwargs): pytest.fail('Approved voice must not be regenerated for visuals')
+    monkeypatch.setattr(flow, 'prepare', forbidden_voice)
+    monkeypatch.setattr(flow.episode, 'match', lambda root: calls.append('match'))
+    class ReachedRender(Exception): pass
+    monkeypatch.setattr(flow, 'render', lambda root: (_ for _ in ()).throw(ReachedRender()))
+    with pytest.raises(ReachedRender): flow.advance(tmp_path)
+    assert calls == ['select','acquire','compile','match']
+    assert {name:digest(tmp_path/name) for name in AUDIO_INPUTS} == before
+    assert require_audio_approval(tmp_path)['sha256'] == approved
+    state = flow.read(tmp_path/'flow/state.json')
+    assert state['pending'] is None and state['stage'] == 'render'
+    assert any(event['event']=='approved_audio_reused_after_visual_compile' for event in state['history'])
+
+
+@pytest.mark.parametrize('change', ['text', 'delivery', 'voice', 'pause', 'stale_approval'])
+def test_audible_change_or_stale_approval_keeps_regular_voice_path(tmp_path, monkeypatch, change):
+    approved_visual_fixture(tmp_path); stage(tmp_path, 'compile')
+    brief = flow.read(tmp_path/'brief.json'); config = flow.read(tmp_path/'episode.json')
+    if change == 'text': brief['beats'][0]['text'] += 'New audible words.'
+    elif change == 'delivery': brief['beats'][0]['delivery'] = 'turn'
+    elif change == 'voice': config['fish_voice_id'] = 'b'*32
+    elif change == 'pause': brief['beats'][0]['original_after'] = {'duration':3}
+    else:
+        review = flow.read(tmp_path/'research/audio-review.json'); review['sha256'] = 'stale'
+        write_json(tmp_path/'research/audio-review.json', review)
+    write_json(tmp_path/'brief.json', brief); write_json(tmp_path/'episode.json', config)
+    class ReachedVoice(Exception): pass
+    async def stop_before_voice(*args, **kwargs): raise ReachedVoice()
+    monkeypatch.setattr(flow, 'prepare', stop_before_voice)
+    monkeypatch.setattr(flow.episode, 'match', lambda root: pytest.fail('Changed audio cannot bypass synthesis/listening'))
+    with pytest.raises(ReachedVoice): flow.advance(tmp_path)
+
+
+def test_visual_audio_reuse_does_not_bypass_source_validation(tmp_path, monkeypatch):
+    approved_visual_fixture(tmp_path); stage(tmp_path, 'compile')
+    brief = flow.read(tmp_path/'brief.json'); brief['beats'][0]['source_ids'] = ['invented']
+    write_json(tmp_path/'brief.json', brief)
+    monkeypatch.setattr(flow, 'prepare', lambda *args, **kwargs: pytest.fail('Invalid evidence must stop before voice'))
+    state = flow.advance(tmp_path)
+    assert state['pending']['kind'] == 'repair'
+    assert 'Unknown evidence' in state['pending']['payload']['issues'][0]['message']

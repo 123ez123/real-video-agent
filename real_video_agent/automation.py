@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from datetime import date, datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -21,7 +22,7 @@ import urllib.request
 
 REPO = Path(__file__).resolve().parents[1]
 ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,63}$')
-TERMINAL = {'complete', 'probe_complete', 'checkpoint_complete', 'paused', 'needs_attention'}
+TERMINAL = {'complete', 'delivered', 'probe_complete', 'checkpoint_complete', 'research_complete_with_gaps', 'paused', 'needs_attention'}
 
 
 def now():
@@ -77,8 +78,17 @@ def checked_id(value):
 
 
 def project_dir(root, episode_id):
-    parent = Path(config(root)['projects_dir']).expanduser().resolve()
-    path = (parent/checked_id(episode_id)).resolve()
+    episode_id = checked_id(episode_id)
+    cfg = config(root)
+    location = cfg.get('project_locations', {}).get(episode_id)
+    if location is not None:
+        configured = Path(location).expanduser()
+        if not configured.is_absolute() or configured.name != episode_id:
+            raise ValueError('Configured project location must be absolute and retain episode ID')
+        parent = configured.parent.resolve()
+    else:
+        parent = Path(cfg['projects_dir']).expanduser().resolve()
+    path = (parent/episode_id).resolve()
     if path.parent != parent:
         raise ValueError('Project escapes configured directory')
     return path
@@ -111,7 +121,7 @@ def locked(path):
 
 
 def save(root, row, action, **changes):
-    if changes.get('status') in ('running', 'queued', 'complete', 'probe_complete', 'checkpoint_complete'):
+    if changes.get('status') in ('running', 'queued', 'complete', 'delivered', 'probe_complete', 'checkpoint_complete', 'research_complete_with_gaps'):
         row.update(reason=None, error=None)
     row.update(changes, updated_at=now(), action=action)
     row.setdefault('history', []).append({'at': row['updated_at'], 'action': action,
@@ -141,10 +151,22 @@ def initialize(root, hub_home, projects=None):
     return {'configured': True, 'scheduled_production': False}
 
 
-def register(root, episode_id, keywords, *, mode='production', gate=False, require_source=False, stop_after_job=None, model_review=False):
+def register(root, episode_id, keywords, *, mode='production', gate=False, require_source=False, stop_after_job=None, model_review=False,
+             worker_mode='codex', target_duration_seconds=None, max_duration_seconds=180, platform_packaging=False):
     checked_id(episode_id)
     if mode not in ('production', 'probe') or not keywords.strip():
         raise ValueError('Invalid mode or empty topic')
+    if worker_mode not in ('codex', 'host'):
+        raise ValueError('Worker mode must be codex or host')
+    if not isinstance(platform_packaging, bool) or (platform_packaging and (mode != 'production' or stop_after_job)):
+        raise ValueError('Platform packaging is only available for a full production task')
+    if (isinstance(max_duration_seconds, bool) or not isinstance(max_duration_seconds, (int, float))
+            or not math.isfinite(max_duration_seconds) or not 5 <= max_duration_seconds <= 480):
+        raise ValueError('Natural film duration cap must be 5..480 seconds')
+    if target_duration_seconds is not None and (isinstance(target_duration_seconds, bool)
+            or not isinstance(target_duration_seconds, (int, float)) or not math.isfinite(target_duration_seconds)
+            or not 30 <= target_duration_seconds <= max_duration_seconds):
+        raise ValueError('Target duration must be 30 seconds or more and within the cap')
     with locked(root/'registry.lock'):
         path = root/'jobs'/f'{episode_id}.json'
         if path.exists() or project_dir(root, episode_id).exists():
@@ -152,6 +174,8 @@ def register(root, episode_id, keywords, *, mode='production', gate=False, requi
         if stop_after_job not in (None, 'research'):
             raise ValueError('Only an explicit research checkpoint is supported')
         row = dict(id=episode_id, keywords=keywords, mode=mode, gate_required=gate, stop_after_job=stop_after_job, model_review=model_review,
+                   worker_mode=worker_mode, target_duration_seconds=target_duration_seconds, max_duration_seconds=max_duration_seconds,
+                   platform_packaging=platform_packaging,
                    require_source=require_source, status='queued', stage='intake', calls=0,
                    created_at=now(), artifacts=[], history=[])
         save(root, row, '已登记，等待手动派发')
@@ -261,14 +285,19 @@ def production(root, row, context, project):
         if project.exists() and any(project.iterdir()):
             raise ValueError('Partial project initialization needs inspection')
         editorial_workflow.start(project, row['keywords'], date.today().isoformat(), free_online=True,
-                                 model_review=row.get('model_review', False))
+                                 model_review=row.get('model_review', False),
+                                 target_duration_seconds=row.get('target_duration_seconds'),
+                                 max_duration_seconds=row.get('max_duration_seconds', 180))
     while True:
         state = read(project/'flow/state.json')
         save(root, row, '读取现有生产控制器状态',
-             stage=(state.get('pending') or {}).get('kind', state['stage']), status=state['status'])
+             stage=(state.get('pending') or {}).get('kind', state['stage']),
+             status='running' if state['status'] == 'complete' and row.get('platform_packaging') else state['status'])
         if state['status'] == 'complete':
             from .post_delivery import reserve
             reserve(project, state=state)  # verifies actual current output + accepted review
+            if row.get('platform_packaging'):
+                return package_stage(root, row, context, project)
             save(root, row, '成片及当前审核记录校验通过', status='complete', stage='complete',
                  artifacts=['rendered/one-minute-final.mp4'])
             return receipt('生产控制器与当前成片审核已通过；未发布。')
@@ -282,8 +311,14 @@ def production(root, row, context, project):
         if job['kind'] == 'audio_review':
             from .editorial_gates import audio_packet, AUDIO_INPUTS
             packet = audio_packet(project)
+            if cfg.get('feishu_media_enabled'):
+                from .automation_media import send_audio
+                send_audio(root, row, project)
+            listening_note = ('请听完机器人发来的当前完整配音，再确认此版本。'
+                              if cfg.get('feishu_media_enabled') else
+                              '请先通过本机看板试听完整配音，再确认此版本。手机媒体发送尚未配置时不要盲点通过。')
             result = wait_for(root, row, context, {'job_id': job['id'], 'audio': packet['sha256']},
-                '请听审当前完整配音', '请先通过本机看板试听完整配音，再确认此版本。手机媒体发送尚未配置时不要盲点通过。',
+                '请听审当前完整配音', listening_note,
                 ['我已听完并接受此版配音', '暂停，配音需要修改'])
             row['artifacts'] = list(AUDIO_INPUTS)
             if result:
@@ -299,6 +334,17 @@ def production(root, row, context, project):
             write(project/f'flow/jobs/{job["id"]}-automation-result.json', result)
             autopilot.submit(project, result)
             continue
+        if row.get('worker_mode', 'codex') == 'host':
+            # Host tools belong to the live Agent session, not the background CLI.
+            # Never consume its model budget or mistake a prepared result for acceptance.
+            request = dict(schema='host-tool-request/v1', episode_id=row['id'], job=job,
+                           job_sha256=fingerprint(job), result_contract='autopilot.submit',
+                           audio_acceptance='authenticated Feishu decision only')
+            write(project/'flow/host-request.json', request)
+            save(root, row, f'等待宿主 Agent 使用实际工具完成 {job["kind"]}',
+                 status='awaiting_host_tools', stage=job['kind'],
+                 artifacts=list(dict.fromkeys([*row.get('artifacts', []), 'flow/host-request.json'])))
+            return receipt('宿主工具任务已就绪；须提交当前任务的真实产物后继续。')
         result_file = project/f'flow/jobs/{job["id"]}-automation-result.json'
         if result_file.exists():
             result = read(result_file)
@@ -359,6 +405,284 @@ def production(root, row, context, project):
             return receipt('待处理：工作器仍未提交结果，不能继续。')
 
 
+def enable_packaging(root, episode_id):
+    checked_id(episode_id)
+    with locked(root/'locks'/f'{episode_id}.lock'):
+        row = read(root/'jobs'/f'{episode_id}.json')
+        project = project_dir(root, episode_id)
+        state = read(project/'flow/state.json') if (project/'flow/state.json').is_file() else {}
+        if (row['mode'] != 'production' or row.get('stop_after_job')
+                or row['status'] in ('complete', 'delivered', 'checkpoint_complete', 'research_complete_with_gaps')
+                or state.get('status') == 'complete'):
+            raise ValueError('Enable packaging only before a full production task completes')
+        row['platform_packaging'] = True
+        save(root, row, '已启用成片后的平台包装与飞书交付确认')
+        return {'episode_id': episode_id, 'platform_packaging': True}
+
+
+def package_binding(project, manifest_file=None):
+    """Validate finalized copy against its reviewed draft and accepted film."""
+    from . import platform_packaging as packaging
+    project = project.resolve()
+    checked = packaging.check(project)  # Includes reserve, provenance, ratios and current claims.
+    draft = read(project/checked['draft'])
+    relative = f'post-delivery/{draft["video_sha256"]}/packaging/final/manifest.json'
+    if manifest_file is not None and Path(manifest_file).resolve() != (project/relative).resolve():
+        raise ValueError('Use the finalized manifest for the current accepted film')
+    manifest_path = packaging.safe_file(project, relative)
+    manifest = read(manifest_path)
+    review = read(packaging.safe_file(project, 'packaging/review.json'))
+    image_hashes = sorted(c['sha256'] for row in draft['platforms'].values() for c in row['covers'])
+    if (review.get('verdict') != 'pass' or review.get('draft_sha256') != checked['draft_sha256']
+            or sorted(review.get('image_hashes', [])) != image_hashes):
+        raise ValueError('Package review is stale or incomplete')
+    if (manifest.get('schema') != 'platform-packages/v1' or manifest.get('published') is not False
+            or manifest.get('status') != 'reviewed_ready_for_user'
+            or manifest.get('video_sha256') != draft['video_sha256']
+            or manifest.get('draft_sha256') != checked['draft_sha256']
+            or manifest.get('review_sha256') != sha(project/'packaging/review.json')
+            or not manifest.get('platforms') or set(manifest['platforms']) != set(draft['platforms'])):
+        raise ValueError('Final manifest is not bound to the current reviewed package')
+    names = ['rendered/one-minute-final.mp4', checked['draft'], 'packaging/review.json', relative]
+    for platform, row in draft['platforms'].items():
+        if not ID.fullmatch(platform):
+            raise ValueError('Platform identifier must be a safe ASCII name')
+        expected = {key: row[key] for key in ('title_candidates', 'recommended_title', 'description',
+                    'source_links', 'covers', 'claim_ids', 'source_ids', 'editorial_rules', 'generation_requests')}
+        if manifest['platforms'][platform] != expected:
+            raise ValueError('Final platform copy differs from the reviewed draft')
+        prefix = Path(relative).parent.as_posix()
+        json_name = f'{prefix}/{platform}.json'; text_name = f'{prefix}/{platform}.txt'
+        if read(packaging.safe_file(project, json_name)) != expected:
+            raise ValueError('Exported platform JSON differs from manifest')
+        text = packaging.safe_file(project, text_name).read_text(encoding='utf-8')
+        if text != f'Title: {row["recommended_title"]}\n\nDescription:\n{row["description"]}\n':
+            raise ValueError('Exported platform text differs from manifest')
+        names.extend([json_name, text_name])
+        names.extend(c['path'] for c in row['covers'])
+    # Serve only public handoff assets; never include generation logs or arbitrary artifacts.
+    public_files = {}
+    for name in names:
+        path = packaging.safe_file(project, name)
+        public_files[path.relative_to(project).as_posix()] = sha(path)
+    return dict(schema='platform-delivery-binding/v1', video_sha256=draft['video_sha256'],
+                manifest=relative, files=public_files, published=False)
+
+
+def verify_package(project, row):
+    current = package_binding(project)
+    if current != row.get('package_binding'):
+        raise ValueError('Current video or package changed after submission')
+    return current
+
+
+def package_stage(root, row, context, project):
+    from .platform_packaging import plan
+    planned = plan(project)
+    if not row.get('package_binding'):
+        request = dict(schema='platform-tool-request/v1', episode_id=row['id'], draft=planned['draft'],
+                       video_sha256=sha(project/'rendered/one-minute-final.mp4'),
+                       worker='live host with builtin image generation and visual review',
+                       next='Complete draft, actual GPT covers, check and finalize, then submit-package',
+                       published=False)
+        write(project/'flow/platform-request.json', request)
+        save(root, row, '成片已通过；等待宿主完成各平台封面、标题和简介',
+             status='awaiting_host_tools', stage='platform_packaging',
+             artifacts=['rendered/one-minute-final.mp4', planned['draft'], 'flow/platform-request.json'])
+        return receipt('成片已完成，平台包装等待实际生成与审核；尚未交付或发布。')
+    binding = verify_package(project, row)
+    row['artifacts'] = list(binding['files'])
+    row['stage'] = 'delivery_confirmation'
+    from .automation_media import send_delivery
+    send_delivery(root, row, project, binding)
+    response = wait_for(root, row, context, {'package': binding}, '请验收当前视频与平台发布素材',
+        '请通过本机看板查看当前完整视频、各平台封面、标题和简介。确认只代表接受这版交付，不会自动发布。',
+        ['我已查看并接受当前视频和平台素材', '暂停，需要修改'])
+    if response:
+        return response
+    # wait_for persists the exact authenticated decision before this terminal write.
+    save(root, row, '当前视频与平台素材已由用户验收，交付完成；未发布',
+         status='delivered', stage='delivered', artifacts=list(binding['files']), decision=None)
+    return receipt('已完成视频和平台素材交付，当前版本通过用户确认；未发布。')
+
+
+def submit_package(root, episode_id, manifest_file=None):
+    checked_id(episode_id)
+    with locked(root/'locks'/f'{episode_id}.lock'):
+        row = read(root/'jobs'/f'{episode_id}.json')
+        if (not row.get('platform_packaging') or row['mode'] != 'production'
+                or row['status'] != 'awaiting_host_tools' or row['stage'] != 'platform_packaging'
+                or row.get('package_binding')):
+            raise ValueError('Only a pending platform package may be submitted')
+        binding = package_binding(project_dir(root, episode_id), manifest_file)
+        row['package_binding'] = binding
+        row['host_dispatch'] = dict(event_id=f'{episode_id}:package:{fingerprint(binding)}', status='pending')
+        save(root, row, '平台素材已审核并绑定当前版本，等待派发飞书验收', status='queued',
+             stage='delivery_confirmation', artifacts=list(binding['files']))
+    return {'accepted': True, **dispatch_host(root, episode_id)}
+
+
+def dispatch_host(root, episode_id):
+    """Replay a persisted event only; never repeat an accepted controller submission."""
+    checked_id(episode_id)
+    with locked(root/'locks'/f'{episode_id}.lock'):
+        row = read(root/'jobs'/f'{episode_id}.json')
+        dispatch = row.get('host_dispatch')
+        if (row.get('worker_mode') != 'host' and not row.get('platform_packaging')) or not dispatch:
+            raise ValueError('No host dispatch to recover')
+        if dispatch['status'] == 'sent':
+            return {'episode_id': episode_id, 'event_id': dispatch['event_id'], 'dispatched': True, 'duplicate': True}
+        if row['status'] != 'queued':
+            raise ValueError('Host dispatch is no longer queued; inspect current state')
+        event_id = dispatch['event_id']
+    # A worker may begin immediately when the event reaches the hub. Never hold
+    # its non-blocking episode lock while performing this network operation.
+    try:
+        response = emit(root, episode_id, event_id)
+    except Exception as exc:
+        with locked(root/'locks'/f'{episode_id}.lock'):
+            row = read(root/'jobs'/f'{episode_id}.json')
+            if row['status'] == 'queued' and row.get('host_dispatch', {}).get('event_id') == event_id:
+                save(root, row, '宿主结果已接受，派发失败；可重发同一事件，无需重复提交',
+                     status='queued', reason='host_dispatch_failed', error=f'{type(exc).__name__}: {str(exc)[:300]}')
+        raise
+    try:
+        with locked(root/'locks'/f'{episode_id}.lock'):
+            row = read(root/'jobs'/f'{episode_id}.json')
+            if row.get('host_dispatch', {}).get('event_id') == event_id:
+                row['host_dispatch']['status'] = 'sent'
+                save(root, row, '宿主后续事件已派发')
+    except OSError:
+        # The live worker owns the lock. The pending outbox can replay this same
+        # deduplicated event; it must never make us repeat autopilot.submit.
+        pass
+    return {'episode_id': episode_id, 'event_id': event_id, 'dispatched': True, 'hub': response}
+
+
+def submit_host(root, episode_id, result_file):
+    """Submit one current host job under the same OS lock as the hub worker."""
+    from . import autopilot
+    checked_id(episode_id)
+    with locked(root/'locks'/f'{episode_id}.lock'):
+        row = read(root/'jobs'/f'{episode_id}.json')
+        if row.get('worker_mode') != 'host' or row['status'] != 'awaiting_host_tools':
+            raise ValueError('Only an awaiting host-tools job can accept a host result')
+        project = project_dir(root, episode_id)
+        state = read(project/'flow/state.json')
+        job = state.get('pending')
+        if not job or job['kind'] == 'audio_review':
+            raise ValueError('No host job, or audio acceptance requires authenticated Feishu confirmation')
+        request = read(project/'flow/host-request.json')
+        if request.get('job_sha256') != fingerprint(job) or request.get('episode_id') != episode_id:
+            raise ValueError('Host request is stale; reload the current job')
+        result = read(result_file)
+        if result.get('job_id') != job['id']:
+            raise ValueError('Stale or unknown host result')
+        journal = project/f'flow/host-submissions/{job["id"]}.json'
+        if journal.exists():
+            raise ValueError('Host submission already attempted; inspect journal, never blindly resubmit')
+        # Match controller validation before journaling, without bypassing its own checks.
+        if result.get('status') != 'done' or result.get('worker') != 'active_agent' or not result.get('summary'):
+            raise ValueError('Host result needs completed actual-worker evidence and summary')
+        artifacts = autopilot.checked_artifacts(project.resolve(), result.get('artifacts', []))
+        checkpoint = row.get('stop_after_job') == job['kind']
+        if checkpoint:
+            from .episode import select
+            select(project)  # The same strict film-ready evidence gate as the CLI worker.
+        entry = dict(job_id=job['id'], job_sha256=fingerprint(job), result_sha256=fingerprint(result),
+                     artifact_sha256=artifacts, state='prepared', result=result, prepared_at=now())
+        write(journal, entry)
+        try:
+            autopilot.submit(project, result)
+        except Exception as exc:
+            # A validation failure can have controller side effects: do not erase it.
+            entry.update(state='submission_failed', error=f'{type(exc).__name__}: {str(exc)[:300]}')
+            write(journal, entry)
+            save(root, row, '宿主提交未通过；保留记录供检查', status='needs_attention', reason='host_submission_failed', error=entry['error'])
+            raise
+        entry.update(state='accepted', accepted_at=now())
+        write(journal, entry)
+        if checkpoint:
+            save(root, row, '已完成指定调研检查点；按任务范围停止，未制作视频',
+                 status='checkpoint_complete', artifacts=result['artifacts'], stage='research_complete')
+            return {'episode_id': episode_id, 'accepted': True, 'checkpoint_complete': True}
+        row['host_dispatch'] = dict(event_id=f'{episode_id}:host:{job["id"]}:{fingerprint(result)}', status='pending')
+        save(root, row, '宿主结果已接受，等待派发下一阶段', status='queued', artifacts=result['artifacts'])
+    # Release the episode lock before sending; the hub will acquire it to continue.
+    return {'accepted': True, **dispatch_host(root, episode_id)}
+
+
+def research_conclusion(project, report_file):
+    """A negative research finding is valid evidence, but never film readiness."""
+    from .episode import evidence_map
+    project = project.resolve()
+    path = Path(report_file).resolve()
+    if not path.is_relative_to(project) or not path.is_file():
+        raise ValueError('Research conclusion must be a real file inside the project')
+    report = read(path)
+    if report.get('schema') != 'research-conclusion/v1' or report.get('video_ready') is not False:
+        raise ValueError('Explicit research-only conclusion must declare video_ready=false')
+    if not isinstance(report.get('conclusion'), str) or not report['conclusion'].strip():
+        raise ValueError('Research conclusion needs a substantive host finding')
+    gaps = report.get('unresolved_gaps')
+    if not isinstance(gaps, list) or not gaps or any(not isinstance(g, str) or not g.strip() for g in gaps):
+        raise ValueError('Research conclusion must identify unresolved gaps')
+    sources = evidence_map(project)
+    ids = report.get('source_ids')
+    if (not isinstance(ids, list) or not ids or any(not isinstance(s, str) for s in ids)
+            or len(set(ids)) != len(ids) or not set(ids) <= set(sources)):
+        raise ValueError('Research conclusion must cite real, unique evidence IDs')
+    if report.get('evidence_sha256') != sha(project/'research/evidence.json'):
+        raise ValueError('Research conclusion evidence hash is stale')
+    if report.get('source_sha256') != {sid: fingerprint(sources[sid]) for sid in ids}:
+        raise ValueError('Research conclusion source bindings are stale')
+    return dict(report=path.relative_to(project).as_posix(), report_sha256=sha(path),
+                evidence_sha256=report['evidence_sha256'], video_ready=False,
+                unresolved_gaps=gaps, source_ids=ids)
+
+
+def verify_research_closure(project, row):
+    closure = row['research_closure']
+    checked = research_conclusion(project, project/closure['report'])
+    if checked != closure:
+        raise ValueError('Completed research conclusion changed after acceptance')
+    return checked
+
+
+def close_research(root, episode_id, result_file, report_file):
+    """Explicitly close only a research-scoped task without claiming a film can run."""
+    from . import autopilot
+    checked_id(episode_id)
+    with locked(root/'locks'/f'{episode_id}.lock'):
+        row = read(root/'jobs'/f'{episode_id}.json')
+        if (row['mode'] != 'production' or row.get('stop_after_job') != 'research'
+                or row['status'] in ('complete', 'checkpoint_complete', 'research_complete_with_gaps', 'probe_complete')):
+            raise ValueError('Only an unfinished explicitly research-only task may close with gaps')
+        project = project_dir(root, episode_id)
+        job = read(project/'flow/state.json').get('pending')
+        if not job or job['kind'] != 'research':
+            raise ValueError('Research closure requires a current pending research job')
+        closure = research_conclusion(project, report_file)
+        result = read(result_file)
+        if result.get('job_id') != job['id']:
+            raise ValueError('Research closure result is stale')
+        if not {'research/evidence.json', closure['report']} <= set(result.get('artifacts', [])):
+            raise ValueError('Research closure must bind evidence and conclusion artifacts')
+        # Persist the scope before submission. A crash after the controller moves
+        # to select must never accidentally turn this closure into film production.
+        row['research_closure'] = closure
+        row['research_closure_pending'] = dict(job_id=job['id'], result_sha256=fingerprint(result),
+                                               artifacts=result['artifacts'])
+        save(root, row, '保存仅调研结项意图，等待当前任务提交', status='closing_research')
+        autopilot.submit(project, result)
+        row.pop('research_closure_pending')
+        save(root, row, '调研已完成并记录素材缺口；不具备成片条件，未进入下载或配音',
+             status='research_complete_with_gaps', stage='research_complete_with_gaps',
+             artifacts=result['artifacts'], decision=None)
+        return {'episode_id': episode_id, 'status': row['status'], 'video_ready': False,
+                'unresolved_gaps': closure['unresolved_gaps']}
+
+
 def work(root, context):
     subjects = {e.get('subject') for e in context.get('events', []) if e.get('subject')}
     # Answers retain the exact registered ID in about, even if source event is absent.
@@ -375,16 +699,36 @@ def work(root, context):
         row = read(root/'jobs'/f'{episode_id}.json')
         try:
             project = project_dir(root, episode_id)
-            if row['status'] in TERMINAL:
+            closure_pending = row.get('research_closure_pending')
+            if closure_pending:
+                verify_research_closure(project, row)
+                state = read(project/'flow/state.json')
+                result_path = project/f'flow/jobs/{closure_pending["job_id"]}-result.json'
+                if state.get('pending') or not result_path.exists():
+                    raise ValueError('Research closure interrupted before acceptance; inspect pending job before retry')
+                submitted = read(result_path)
+                submitted.pop('artifact_sha256', None)
+                if fingerprint(submitted) != closure_pending['result_sha256']:
+                    raise ValueError('Research closure result changed during recovery')
+                row.pop('research_closure_pending')
+                save(root, row, '恢复已接受的仅调研结项；保留素材缺口，不进入制作',
+                     status='research_complete_with_gaps', stage='research_complete_with_gaps',
+                     artifacts=closure_pending['artifacts'], decision=None)
+                return receipt('已恢复调研结项；没有执行下载、配音或渲染。')
+            if row['status'] in TERMINAL and not (row['status'] == 'complete' and row.get('platform_packaging')):
                 if row['status'] == 'probe_complete':
                     if sha(project/'technical-probe.mp4') != read(project/'probe-checkpoint.json')['sha256']:
                         raise ValueError('Completed probe changed after validation')
                 elif row['status'] == 'complete':
                     from .post_delivery import reserve
                     reserve(project, state=read(project/'flow/state.json'))
+                elif row['status'] == 'delivered':
+                    verify_package(project, row)
                 elif row['status'] == 'checkpoint_complete':
                     from .episode import select
                     select(project)
+                elif row['status'] == 'research_complete_with_gaps':
+                    verify_research_closure(project, row)
                 return receipt(f'无重复执行：{episode_id} 当前状态 {row["status"]}。')
             return probe(root, row, context, project) if row['mode']=='probe' else production(root, row, context, project)
         except Exception as exc:
@@ -457,18 +801,31 @@ def main(argv=None):
     p = sub.add_parser('init'); p.add_argument('--hub-home', required=True); p.add_argument('--projects')
     p = sub.add_parser('register'); p.add_argument('id'); p.add_argument('--keywords', required=True)
     p.add_argument('--mode', choices=['production', 'probe'], default='production'); p.add_argument('--gate', action='store_true'); p.add_argument('--require-source', action='store_true'); p.add_argument('--stop-after-job', choices=['research']); p.add_argument('--model-review', action='store_true')
+    p.add_argument('--worker-mode', choices=['codex', 'host'], default='codex')
+    p.add_argument('--platform-packaging', action='store_true')
+    p.add_argument('--target-duration', type=float); p.add_argument('--max-duration', type=float, default=180)
     p = sub.add_parser('emit'); p.add_argument('id'); p.add_argument('--event-id')
     p = sub.add_parser('work'); p.add_argument('--context', required=True)
     p = sub.add_parser('resume'); p.add_argument('id')
+    p = sub.add_parser('submit-host'); p.add_argument('id'); p.add_argument('--result', required=True)
+    p = sub.add_parser('dispatch-host'); p.add_argument('id')
+    p = sub.add_parser('close-research'); p.add_argument('id'); p.add_argument('--result', required=True); p.add_argument('--report', required=True)
+    p = sub.add_parser('enable-packaging'); p.add_argument('id')
+    p = sub.add_parser('submit-package'); p.add_argument('id'); p.add_argument('--manifest')
     sub.add_parser('configure-hub'); sub.add_parser('configure-feishu'); sub.add_parser('status')
     args = parser.parse_args(argv); root = home(args.home)
     if args.action == 'init': result = initialize(root, args.hub_home, args.projects)
-    elif args.action == 'register': result = register(root, args.id, args.keywords, mode=args.mode, gate=args.gate, require_source=args.require_source, stop_after_job=args.stop_after_job, model_review=args.model_review)
+    elif args.action == 'register': result = register(root, args.id, args.keywords, mode=args.mode, gate=args.gate, require_source=args.require_source, stop_after_job=args.stop_after_job, model_review=args.model_review, worker_mode=args.worker_mode, target_duration_seconds=args.target_duration, max_duration_seconds=args.max_duration, platform_packaging=args.platform_packaging)
     elif args.action == 'emit': result = emit(root, args.id, args.event_id)
     elif args.action == 'work':
         print(work(root, read(args.context))); return
     elif args.action == 'configure-hub': result = configure_hub(root)
     elif args.action == 'configure-feishu': result = configure_feishu(root)
+    elif args.action == 'submit-host': result = submit_host(root, args.id, args.result)
+    elif args.action == 'dispatch-host': result = dispatch_host(root, args.id)
+    elif args.action == 'close-research': result = close_research(root, args.id, args.result, args.report)
+    elif args.action == 'enable-packaging': result = enable_packaging(root, args.id)
+    elif args.action == 'submit-package': result = submit_package(root, args.id, args.manifest)
     elif args.action == 'resume':
         with locked(root/'locks'/f'{checked_id(args.id)}.lock'):
             row = read(root/'jobs'/f'{args.id}.json')

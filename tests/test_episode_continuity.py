@@ -83,6 +83,71 @@ def test_missing_mandatory_detail_is_not_hidden_by_scene_preference(tmp_path):
     assert not (tmp_path/'edit-plan.json').exists()
 
 
+def test_short_clause_expands_for_ordered_must_show_tags_when_reviewed_clips_fit(tmp_path):
+    fixture(tmp_path,total=5.2,continuity=False,required=['capture','process','result'],scenes=[
+        ('capture','a',0,2.1,['scene','capture']),
+        ('process','b',0,2.1,['scene','process']),
+        ('result','a',4,6.1,['scene','result']),
+    ])
+
+    match(tmp_path)
+
+    actual=shots(tmp_path)
+    report=read(tmp_path/'research/matching.json')
+    assert [shot['scene_id'] for shot in actual]==['capture','process','result']
+    assert [row['required_tag'] for row in report['matches']]==['capture','process','result']
+    assert all(row['matching_method'].startswith('ordered must_show_tags') for row in report['matches'])
+    assert all(shot['weight']>=30 for shot in actual)
+
+
+def test_short_clause_does_not_force_subsecond_required_tag_cuts(tmp_path):
+    fixture(tmp_path,total=3.2,continuity=False,required=['capture','process','result'],scenes=[
+        ('capture','a',0,2.1,['scene','capture']),
+        ('process','b',0,2.1,['scene','process']),
+        ('result','a',4,6.1,['scene','result']),
+    ])
+    brief=read(tmp_path/'brief.json')
+    brief['beats'][0]['original_after']={'scene_id':'pause','source_start':20,'duration':2.4,
+        'mode':'immersive','purpose':'fixture original-footage window'}
+    write_json(tmp_path/'brief.json',brief)
+    timing=read(tmp_path/'voice/timing.json')
+    timing.update(total_duration_seconds=5.2,clauses=[{'start':.35,'end':2.65}],
+        pause_windows=[{'clause_index':0,'start':2.8,'end':5.2,'duration':2.4,
+                        'start_frame':84,'end_frame':156}])
+    write_json(tmp_path/'voice/timing.json',timing)
+    bank=read(tmp_path/'shot-bank.json')
+    bank['scenes'].append({'id':'pause','asset':'b','source_id':'b','source_sha256':read(tmp_path/'b.json')['sha256'],
+        'start':20,'end':24.5,'tags':['scene'],'review_note':'Reviewed original window',
+        'frame_evidence':['frame.bin'],'credit':'b'})
+    write_json(tmp_path/'shot-bank.json',bank)
+
+    with pytest.raises(ValueError,match='visual gaps'):
+        match(tmp_path)
+
+    gaps=read(tmp_path/'research/gaps.json')['gaps']
+    assert any(gap.get('reason')=='required_visual_not_shown' and gap.get('tags')==['result'] for gap in gaps)
+    assert not (tmp_path/'edit-plan.json').exists()
+
+
+def test_required_tag_expansion_needs_a_reviewed_scene_for_every_tag(tmp_path):
+    scenes=[
+        ('capture','a',0,2.1,['scene','capture']),
+        ('process','b',0,2.1,['scene','process']),
+        ('unreviewed-result','a',4,6.1,['scene','result']),
+    ]
+    fixture(tmp_path,total=5.2,continuity=False,required=['capture','process','result'],scenes=scenes)
+    bank=read(tmp_path/'shot-bank.json')
+    bank['scenes'][2].pop('review_note')
+    write_json(tmp_path/'shot-bank.json',bank)
+
+    with pytest.raises(ValueError,match='visual gaps'):
+        match(tmp_path)
+
+    gaps=read(tmp_path/'research/gaps.json')['gaps']
+    assert any(gap.get('reason')=='required_visual_not_shown' and gap.get('tags')==['result'] for gap in gaps)
+    assert not (tmp_path/'edit-plan.json').exists()
+
+
 @pytest.mark.parametrize('tail_frames',[1,9,17,18,29])
 def test_no_subsecond_tail_from_partial_reviewed_source_windows(tmp_path,tail_frames):
     # The first free scene supplies 48 frames, then only 48 frames remain in

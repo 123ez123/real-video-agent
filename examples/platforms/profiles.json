@@ -1,0 +1,80 @@
+{
+  "schema": "platform-profiles/v1",
+  "brand": {
+    "name": "electric_lime",
+    "palette": {"bright_green": "#d1fe17", "deep_gray": "#101113", "white": "#f1f2ed"},
+    "application": "Shared brand identity across platform variants; platform crops and copy may differ."
+  },
+  "platforms": {
+    "bilibili": {
+      "display_name": "B站",
+      "cover_variants": {
+        "16:9": {"recommended": [1920, 1080], "minimum": [640, 360], "basis": "project recommendation; ratio follows current Bilibili support examples"},
+        "4:3": {"recommended": [1440, 1080], "minimum": [480, 360], "basis": "project recommendation; ratio follows current Bilibili support examples"}
+      },
+      "max_file_bytes": null,
+      "specifications": {"cover_ratio": "official guidance: common 16:9 and 4:3 placements", "cover_pixels": "unknown", "cover_bytes": "unknown", "title_hard_limit": "80 characters per official Open Platform error codes", "description_hard_limit": "unknown"},
+      "editorial_title_budget": 40,
+      "editorial_description_budget": 1200,
+      "editorial_strategy": {
+        "title": "Use a topic phrase plus a concrete question, mechanism, or observed result; keep the payoff specific and avoid fabricated first-person claims.",
+        "description": "Give a short episode summary, scope/limitations, and source links. Avoid keyword piles.",
+        "cover": "Readable landscape editorial key art; keep title brief and reserve safe area for platform overlays.",
+        "examples": ["https://www.bilibili.com/video/BV1RC4y1A7ZU/", "https://www.bilibili.com/video/BV1uu4y1m7ak/"],
+        "strategy_basis": "editorial strategy inferred from public science-video title examples, not platform algorithm guidance"
+      }
+    },
+    "youtube": {
+      "display_name": "YouTube",
+      "cover_variants": {"16:9": {"recommended": [3840, 2160], "minimum": [640, 360], "basis": "3840x2160 recommended; minimum width 640 from official help"}},
+      "max_file_bytes": 2097152,
+      "specifications": {"cover_ratio": "16:9 recommended for videos", "cover_pixels": "3840x2160 recommended; min width 640", "cover_bytes": "mobile 2 MB; desktop 50 MB", "title_hard_limit": 100, "description_hard_limit": 5000},
+      "editorial_title_budget": 60,
+      "editorial_description_budget": 1200,
+      "editorial_strategy": {
+        "title": "Choose either a searchable clear promise or a curiosity question; put the key subject first and keep the wording accurate.",
+        "description": "Write a unique concise summary, explain the scope, and link primary sources; use one or two central terms naturally.",
+        "cover": "Single clear focal point, high contrast, minimal readable text; never suggest a scene or result absent from the approved film.",
+        "examples": ["https://support.google.com/youtube/answer/12340300?hl=en"],
+        "strategy_basis": "official YouTube creator guidance; not an algorithm guarantee"
+      }
+    },
+    "douyin": {
+      "display_name": "抖音",
+      "cover_variants": {
+        "3:4": {"recommended": [1080, 1440], "minimum": [540, 720], "basis": "observed creator publish UI option; pixel values are project recommendations"},
+        "4:3": {"recommended": [1440, 1080], "minimum": [720, 540], "basis": "observed creator publish UI option; pixel values are project recommendations"}
+      },
+      "max_file_bytes": null,
+      "specifications": {"cover_ratio": "publicly indexed creator publishing UI shows vertical 3:4 and horizontal 4:3; not found in accessible official API spec", "cover_pixels": "unknown", "cover_bytes": "unknown", "title_hard_limit": "1000 characters in video text field", "description_hard_limit": "unknown; no separate description field confirmed"},
+      "editorial_title_budget": 30,
+      "editorial_description_budget": 1200,
+      "editorial_strategy": {
+        "title": "Lead with a concrete situation, question, or visible change; use spoken, compact wording and only relevant topic tags. Do not claim a personal test or outcome unless supported.",
+        "description": "Use a short plain-language summary and a small set of relevant tags; include source links where the composer permits them.",
+        "cover": "Prepare both portrait 3:4 and landscape 4:3 canvases, matching the indexed publishing UI choices. Keep the subject and short caption away from crop edges.",
+        "examples": ["https://www.douyin.com/video/7671656352938315060", "https://trust.douyin.com/transparency"],
+        "strategy_basis": "editorial strategy; ratios are observed interface evidence, not a publicly documented technical spec"
+      }
+    },
+    "xiaohongshu": {
+      "display_name": "小红书",
+      "cover_variants": {
+        "9:16": {"recommended": [1080, 1920], "minimum": [540, 960], "basis": "project recommendation; official commerce course recommends 9:16 for video-note covers"},
+        "3:4": {"recommended": [1080, 1440], "minimum": [540, 720], "basis": "project recommendation for feed crop; official commerce course recommends 3:4 note covers"}
+      },
+      "max_file_bytes": null,
+      "specifications": {"cover_ratio": "9:16 recommended for video note; 3:4 for image note", "cover_pixels": "unknown", "cover_bytes": "unknown", "title_hard_limit": "unknown; commerce learning guidance recommends within 20 Chinese characters", "description_hard_limit": "unknown; commerce learning guidance recommends video body within 200 characters"},
+      "editorial_title_budget": 20,
+      "editorial_description_budget": 1200,
+      "editorial_strategy": {
+        "title": "Use a concise, useful proposition or question grounded in the clip; avoid bait, exaggerated contrast, and invented personal experience.",
+        "description": "Keep it practical and direct, give context and limitations, and cite original sources. The 200-character guidance is a recommendation for commerce video notes, not a universal hard limit.",
+        "cover": "Create 9:16 video cover and 3:4 feed-safe variant; keep the image clean, green brand accent consistent, text minimal, and avoid UI-like click lures.",
+        "examples": ["https://school.xiaohongshu.com/lesson/normal/af0fe7e97bb0433fac9da5d1df52b07f?fromPage=LessonList&jumpFrom=school&uba_index=8&uba_index=9&uba_ppre=8.school_course_detail..1730185003086&uba_ppre=8.school_home..1730192228688&uba_pre=8.school_course_list..1730278866212&uba_pre=8.school_home..1730192228688&viewSource=Lesson", "https://school.xiaohongshu.com/rule/detail/10101"],
+        "strategy_basis": "official creator education and content rules; not platform algorithm guidance"
+      }
+    }
+  }
+}
+

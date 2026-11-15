@@ -1,0 +1,566 @@
+{
+  "schema": "platform-copy-exploration/v1",
+  "status": "exploration_only_not_final_package",
+  "project": "scaniverse-short-01",
+  "note": "Prepared from the reviewed brief and evidence. This is copy input only; after the film passes its final review, transfer selected text into a new hash-bound packaging draft and recheck support against that exact film. No claim of EZ personal testing, currentness, popularity, comparative performance, or independent benchmark is made.",
+  "claim_register": {
+    "beat-01": {
+      "summary": "The travel footage depicts a real location presented as an explorable scene.",
+      "source_ids": [
+        "travel"
+      ]
+    },
+    "beat-02": {
+      "summary": "The credited creator says a phone scan and simple editing let viewers revisit the place from another angle.",
+      "source_ids": [
+        "travel"
+      ]
+    },
+    "beat-03": {
+      "summary": "Editorial framing: a phone scan can be tried as a way to keep a place.",
+      "source_ids": [
+        "travel"
+      ]
+    },
+    "beat-04": {
+      "summary": "The official tutorial demonstrates moving around the object to collect multiple views.",
+      "source_ids": [
+        "official"
+      ]
+    },
+    "beat-05": {
+      "summary": "Dave Yu's edited iPhone screen recording shows scan, processing, and a rotatable result.",
+      "source_ids": [
+        "dave"
+      ]
+    },
+    "beat-06": {
+      "summary": "The official tutorial demonstrates processing and detail enhancement.",
+      "source_ids": [
+        "official"
+      ]
+    },
+    "beat-07": {
+      "summary": "One Reddit author reports fuzzy edges while trying to make a room plan from a scan.",
+      "source_ids": [
+        "fuzz"
+      ]
+    },
+    "beat-08": {
+      "summary": "Viewing a scene is not the same as precision editing; capture method, sensors, coverage, and processing matter, and the room-edge example is one report.",
+      "source_ids": [
+        "travel",
+        "capture-faq",
+        "fuzz"
+      ]
+    },
+    "beat-09": {
+      "summary": "Editorial invitation asking which place viewers would want to preserve.",
+      "source_ids": [
+        "travel"
+      ]
+    }
+  },
+  "sources": {
+    "travel": {
+      "author": "Scaniverse (credits Nathan C. Bowser)",
+      "title": "Travel scan fly-throughs",
+      "url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r",
+      "scope": "Official account shared a creator's travel-scan demonstration; not an independent product comparison."
+    },
+    "official": {
+      "author": "Niantic Scaniverse",
+      "title": "How to make a 3D Gaussian Splat - Scaniverse",
+      "url": "https://www.youtube.com/watch?v=nk0f4FTcdmM",
+      "scope": "Official tutorial demonstration; portions are marked 4x/8x and do not establish real-time duration or universal device performance."
+    },
+    "dave": {
+      "author": "Dave Yu",
+      "title": "3D Gaussian Splatting on iPhone",
+      "url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU",
+      "scope": "Creator's edited demonstration; device model, number of attempts, and elapsed time are unknown."
+    },
+    "fuzz": {
+      "author": "WaterBearYeah",
+      "title": "Do splats always have fuzziness on reverse side of scanned surfaces?",
+      "url": "https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/",
+      "scope": "One author's report about fuzzy room boundaries; not a population claim or proof that all scans share the limitation."
+    },
+    "capture-faq": {
+      "author": "Niantic Spatial",
+      "title": "Capture - mobile and multi-sensor mapping",
+      "url": "https://www.nianticspatial.com/products/capture",
+      "scope": "Official FAQ says capture outcomes depend on method, sensors, coverage, and processing; it distinguishes splats and meshes."
+    }
+  },
+  "platforms": {
+    "bilibili": {
+      "editorial_budget_chars": 40,
+      "title_candidates": [
+        {
+          "text": "手机把现实扫成3D，能逛就能随便改吗？",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-03",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "旅行结束了，还能换个角度再逛一次？",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-03",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "手机扫描：能留下回忆，也可能留下毛边",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-03",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        }
+      ],
+      "recommended_title": "手机把现实扫成3D，能逛就能随便改吗？",
+      "description": "旅行结束，还想换个角度再逛一次？这期从 Nathan C. Bowser 的旅行扫描说起，再看官方教程和 Dave Yu 的手机演示：多角度采集、处理、转着看。但一位网友做房间平面图时，遇到了边界毛边——能观看的效果，还不能直接当作精确改造结果。你最想留下哪个地方？\n这是公开案例拆解，不是 EZ 亲测。旅行片由 Scaniverse 官方账号署名转发；原教程含加速，毛边是单一用户报告。本期为历史案例，不是新品新闻。\n\n来源：\nScaniverse (credits Nathan C. Bowser) https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r\nNiantic Scaniverse https://www.youtube.com/watch?v=nk0f4FTcdmM\nDave Yu https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU\nWaterBearYeah https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/\nNiantic Spatial https://www.nianticspatial.com/products/capture",
+      "description_claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-03",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "source_ids": [
+        "travel",
+        "official",
+        "dave",
+        "fuzz",
+        "capture-faq"
+      ],
+      "source_links": [
+        {
+          "source_id": "travel",
+          "author": "Scaniverse (credits Nathan C. Bowser)",
+          "url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r"
+        },
+        {
+          "source_id": "official",
+          "author": "Niantic Scaniverse",
+          "url": "https://www.youtube.com/watch?v=nk0f4FTcdmM"
+        },
+        {
+          "source_id": "dave",
+          "author": "Dave Yu",
+          "url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU"
+        },
+        {
+          "source_id": "fuzz",
+          "author": "WaterBearYeah",
+          "url": "https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/"
+        },
+        {
+          "source_id": "capture-faq",
+          "author": "Niantic Spatial",
+          "url": "https://www.nianticspatial.com/products/capture"
+        }
+      ]
+    },
+    "youtube": {
+      "editorial_budget_chars": 60,
+      "title_candidates": [
+        {
+          "text": "手机扫描能把旅行带回家吗？看完结果，再说限制",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "Scaniverse手机扫描：怎样留下能再逛一次的旅行？",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "手机扫成3D，为什么能看不代表好改？",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        }
+      ],
+      "recommended_title": "手机扫描能把旅行带回家吗？看完结果，再说限制",
+      "description": "手机扫描能留下什么？Nathan C. Bowser 的旅行片给了一个直观答案：换个角度，再逛一次。本期结合 Scaniverse 官方教程、Dave Yu 的演示和一位网友遇到的房间毛边，讲清“可以看”和“方便改”的区别。\nEZ 拆解公开案例，并非亲测；旅行素材为官方署名转发。源片的剪辑和加速不代表实际处理耗时，单一毛边报告不代表所有扫描。你最想留下哪个地方？\n\n来源：\nScaniverse (credits Nathan C. Bowser) https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r\nNiantic Scaniverse https://www.youtube.com/watch?v=nk0f4FTcdmM\nDave Yu https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU\nWaterBearYeah https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/\nNiantic Spatial https://www.nianticspatial.com/products/capture",
+      "description_claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "source_ids": [
+        "travel",
+        "official",
+        "dave",
+        "fuzz",
+        "capture-faq"
+      ],
+      "source_links": [
+        {
+          "source_id": "travel",
+          "author": "Scaniverse (credits Nathan C. Bowser)",
+          "url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r"
+        },
+        {
+          "source_id": "official",
+          "author": "Niantic Scaniverse",
+          "url": "https://www.youtube.com/watch?v=nk0f4FTcdmM"
+        },
+        {
+          "source_id": "dave",
+          "author": "Dave Yu",
+          "url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU"
+        },
+        {
+          "source_id": "fuzz",
+          "author": "WaterBearYeah",
+          "url": "https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/"
+        },
+        {
+          "source_id": "capture-faq",
+          "author": "Niantic Spatial",
+          "url": "https://www.nianticspatial.com/products/capture"
+        }
+      ]
+    },
+    "douyin": {
+      "editorial_budget_chars": 30,
+      "title_candidates": [
+        {
+          "text": "手机扫描，能把旅行留下吗？",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "旅行结束了，这个地方还能再逛",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "手机扫成3D，先看看结果和毛边",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        }
+      ],
+      "recommended_title": "手机扫描，能把旅行留下吗？",
+      "description": "旅行结束，还能换个角度再逛一次？看 Nathan C. Bowser 的扫描、Dave Yu 的手机演示，也看一位网友遇到的毛边。能逛，不等于拿来就能精确改造。你最想留下哪里？\n公开案例拆解，非本人亲测；旅行片由 Scaniverse 署名转发，原教程含加速。",
+      "description_claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "source_ids": [
+        "travel",
+        "official",
+        "dave",
+        "fuzz",
+        "capture-faq"
+      ],
+      "source_links": [
+        {
+          "source_id": "travel",
+          "author": "Scaniverse (credits Nathan C. Bowser)",
+          "url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r"
+        },
+        {
+          "source_id": "official",
+          "author": "Niantic Scaniverse",
+          "url": "https://www.youtube.com/watch?v=nk0f4FTcdmM"
+        },
+        {
+          "source_id": "dave",
+          "author": "Dave Yu",
+          "url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU"
+        },
+        {
+          "source_id": "fuzz",
+          "author": "WaterBearYeah",
+          "url": "https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/"
+        },
+        {
+          "source_id": "capture-faq",
+          "author": "Niantic Spatial",
+          "url": "https://www.nianticspatial.com/products/capture"
+        }
+      ]
+    },
+    "xiaohongshu": {
+      "editorial_budget_chars": 20,
+      "title_candidates": [
+        {
+          "text": "想把舍不得的地方留下来",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "手机扫描，留住一段回忆",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        },
+        {
+          "text": "把旅行装进手机，能做到吗",
+          "claim_ids": [
+            "beat-01",
+            "beat-02",
+            "beat-04",
+            "beat-05",
+            "beat-06",
+            "beat-07",
+            "beat-08"
+          ],
+          "source_ids": [
+            "travel",
+            "official",
+            "dave",
+            "fuzz",
+            "capture-faq"
+          ]
+        }
+      ],
+      "recommended_title": "想把舍不得的地方留下来",
+      "description": "舍不得结束的旅行，除了拍照，还能试着留下一个可以换角度看的场景。\n这期拆解 Nathan C. Bowser 的旅行扫描和 Dave Yu 的手机演示，也讲一位网友遇到的房间毛边。留回忆很有意思，做精确改造还得核对精度和后处理。\n你最想留下老家的哪个角落？\n公开案例，非本人亲测；旅行片为 Scaniverse 署名转发，毛边为个案。",
+      "description_claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "claim_ids": [
+        "beat-01",
+        "beat-02",
+        "beat-04",
+        "beat-05",
+        "beat-06",
+        "beat-07",
+        "beat-08"
+      ],
+      "source_ids": [
+        "travel",
+        "official",
+        "dave",
+        "fuzz",
+        "capture-faq"
+      ],
+      "source_links": [
+        {
+          "source_id": "travel",
+          "author": "Scaniverse (credits Nathan C. Bowser)",
+          "url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r"
+        },
+        {
+          "source_id": "official",
+          "author": "Niantic Scaniverse",
+          "url": "https://www.youtube.com/watch?v=nk0f4FTcdmM"
+        },
+        {
+          "source_id": "dave",
+          "author": "Dave Yu",
+          "url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU"
+        },
+        {
+          "source_id": "fuzz",
+          "author": "WaterBearYeah",
+          "url": "https://www.reddit.com/r/GaussianSplatting/comments/1u4s4db/do_splats_always_have_fuzziness_on_reverse_side/"
+        },
+        {
+          "source_id": "capture-faq",
+          "author": "Niantic Spatial",
+          "url": "https://www.nianticspatial.com/products/capture"
+        }
+      ]
+    }
+  }
+}

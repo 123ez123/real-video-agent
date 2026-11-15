@@ -66,9 +66,12 @@ Do not publish, use paid services, bypass access controls or disable TLS checks.
 Only one process may mutate an episode at a time.
 
 After accepted video completion, follow docs/post-delivery-agents.md. The controller
-reserves disabled platform-packaging and performance-learning interfaces bound to
-the current film. They are not active workers. Packaging will prepare per-platform
-covers, titles and descriptions; analytics requires actual publication records,
+retains the original reserved handoff. The optional automation bridge activates
+platform packaging only for explicitly enabled projects: use platform_packaging
+plan/check/finalize, the researched platform profiles and actual builtin GPT image
+generation. Preserve the existing electric-lime palette; adapt cover composition,
+titles and descriptions per platform. Never invent image-generation receipts.
+Analytics remains reserved and requires actual publication records,
 authorized data access and a separately configured schedule. Feedback yields
 reviewable proposals, not automatic rule changes. Do not publish, start monitoring
 or claim these workers ran merely because their handoff exists.

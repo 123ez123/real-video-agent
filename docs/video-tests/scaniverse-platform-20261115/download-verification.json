@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-11-15",
+  "attempts": [
+    {
+      "attempt": "official",
+      "page_url": "https://www.youtube.com/watch?v=nk0f4FTcdmM",
+      "observed_author": "Niantic Scaniverse",
+      "observed_title": "How to make a 3D Gaussian Splat - Scaniverse",
+      "source_title": "How to make a 3D Gaussian Splat - Scaniverse",
+      "source_author": "Niantic Scaniverse",
+      "requested_url": "https://www.youtube.com/watch?v=nk0f4FTcdmM",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "stage": "decode",
+      "size_bytes": 9420481,
+      "duration_seconds": 116.454,
+      "video_streams": [
+        {
+          "codec_name": "av1",
+          "width": 608,
+          "height": 1080
+        }
+      ],
+      "sha256": "b25031b01270ef3131aece795e54f2866a2f6700e417ac1ba138ed702473ebb2",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      },
+      "failure_category": null,
+      "finished_utc": "2026-11-15T04:46:41.975069+00:00",
+      "reuse_permission": "not_determined",
+      "footage_type": "unreviewed"
+    },
+    {
+      "attempt": "linkedin-dave",
+      "page_url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU",
+      "observed_author": "Dave Yu",
+      "observed_title": "3D Gaussian Splatting on iPhone! \n\nHere's a quick demo on how to use it.\nRealtime preview of the points and it process the training on device and no need to upload to cloud.\nYou can measure and also… | Dave Yu",
+      "source_title": "3D Gaussian Splatting on iPhone! \n\nHere's a quick demo on how to use it.\nRealtime preview of the points and it process the training on device and no need to upload to cloud.\nYou can measure and also… | Dave Yu",
+      "source_author": null,
+      "requested_url": "https://www.linkedin.com/posts/dave-yu-30a43212b_3d-gaussian-splatting-on-iphone-heres-activity-7187816893292908544-x1yU",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "stage": "decode",
+      "size_bytes": 3821623,
+      "duration_seconds": 39.82,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 442,
+          "height": 960
+        }
+      ],
+      "sha256": "1292794c2e754672bcb204160d8a85907f2048792c910505b10aa68878e86408",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      },
+      "failure_category": null,
+      "finished_utc": "2026-11-15T04:50:45.211278+00:00",
+      "reuse_permission": "not_determined",
+      "footage_type": "unreviewed"
+    },
+    {
+      "attempt": "travel-1920",
+      "page_url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r",
+      "observed_author": "Scaniverse (Nathan C Bowser credited)",
+      "observed_title": "#3dgs #3dgaussiansplatting #3dgaussiansplats #splat #3d #3dscan #3dphoto #travel #documentation | Scaniverse",
+      "source_title": "#3dgs #3dgaussiansplatting #3dgaussiansplats #splat #3d #3dscan #3dphoto #travel #documentation | Scaniverse",
+      "source_author": null,
+      "requested_url": "https://www.linkedin.com/posts/scaniverse_3dgs-3dgaussiansplatting-3dgaussiansplats-activity-7298434960439328769-ra8r",
+      "route": "yt-dlp",
+      "status": "downloaded_and_decode_verified",
+      "stage": "decode",
+      "size_bytes": 9107241,
+      "duration_seconds": 52.290998,
+      "video_streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280
+        }
+      ],
+      "sha256": "72cadd8d8b752b47a0d4976853e5fc0aa3e2fa5250f3e91fe2920c80ae585d70",
+      "decode": {
+        "status": "passed",
+        "returncode": 0,
+        "all_video_audio_streams": true,
+        "log": "decode.log"
+      },
+      "failure_category": null,
+      "finished_utc": "2026-11-15T04:52:00.080541+00:00",
+      "reuse_permission": "not_determined",
+      "footage_type": "unreviewed"
+    },
+    {
+      "attempt": "olli",
+      "page_url": "https://www.youtube.com/watch?v=Cz60jPdK0so",
+      "observed_author": "Olli Huttunen",
+      "observed_title": "Gaussian Splatting in IKEA",
+      "source_title": "Gaussian Splatting in IKEA",
+      "source_author": "Olli Huttunen",
+      "requested_url": "https://www.youtube.com/watch?v=Cz60jPdK0so",
+      "route": "yt-dlp",
+      "status": "failed_or_blocked",
+      "stage": "download",
+      "size_bytes": null,
+      "duration_seconds": null,
+      "video_streams": [],
+      "sha256": null,
+      "decode": {
+        "status": "not_run"
+      },
+      "failure_category": "access_restriction",
+      "finished_utc": "2026-11-15T04:45:43.303285+00:00",
+      "reuse_permission": "not_determined",
+      "footage_type": "unreviewed"
+    },
+    {
+      "attempt": "david",
+      "page_url": "https://www.youtube.com/watch?v=tjNHzT1o-ck",
+      "observed_author": "David Yu",
+      "observed_title": "3D Gaussian Splatting on Iphone (Scaniverse App)",
+      "source_title": "3D Gaussian Splatting on Iphone (Scaniverse App)",
+      "source_author": "David Yu",
+      "requested_url": "https://www.youtube.com/watch?v=tjNHzT1o-ck",
+      "route": "yt-dlp",
+      "status": "failed_or_blocked",
+      "stage": "download",
+      "size_bytes": null,
+      "duration_seconds": null,
+      "video_streams": [],
+      "sha256": null,
+      "decode": {
+        "status": "not_run"
+      },
+      "failure_category": "access_restriction",
+      "finished_utc": "2026-11-15T04:46:37.872447+00:00",
+      "reuse_permission": "not_determined",
+      "footage_type": "unreviewed"
+    }
+  ],
+  "note": "Source vs page-observed identity preserved separately. Full private extraction receipts retained locally. Failed downloads have no invented file hash/dimensions or decode result."
+}

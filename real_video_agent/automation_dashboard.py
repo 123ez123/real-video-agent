@@ -11,11 +11,37 @@ from . import automation as a
 STATIC = Path(__file__).with_name('automation_ui')
 PUBLIC = ('id', 'keywords', 'mode', 'status', 'stage', 'action', 'reason', 'error', 'created_at',
           'updated_at', 'calls', 'history', 'artifacts', 'decision')
+ACTIVE_STAGES = {'research', 'select', 'promoted_select', 'acquire', 'draft',
+                 'repair', 'compile', 'match', 'render'}
+
+
+def display_job(root, row):
+    public = {key: row.get(key) for key in PUBLIC}
+    # advance() can run several synchronous stages before returning to the bridge.
+    # Only overlay a currently running controller; approvals and error states stay
+    # owned by the durable bridge row, never inferred from older flow files.
+    if row.get('mode') != 'production' or row.get('status') != 'running':
+        return public
+    try:
+        project = a.project_dir(root, row['id'])
+        path = (project/'flow/state.json').resolve()
+        if not path.is_relative_to(project) or not path.is_file():
+            return public
+        flow = a.read(path)
+        if (isinstance(flow, dict) and flow.get('schema') == 'keyword-to-film/v1'
+                and flow.get('keywords') == row.get('keywords')
+                and flow.get('status') == 'running' and flow.get('pending') is None
+                and isinstance(flow.get('stage'), str) and flow['stage'] in ACTIVE_STAGES):
+            public['stage'] = flow['stage']
+            public['stage_source'] = 'current_production_controller'
+    except (OSError, ValueError, KeyError, TypeError):
+        pass  # A concurrent partial write is not evidence of a new production stage.
+    return public
 
 
 def snapshot(root):
     cfg = a.config(root)
-    rows = [{k: row.get(k) for k in PUBLIC} for p in sorted((root/'jobs').glob('*.json'))
+    rows = [display_job(root, row) for p in sorted((root/'jobs').glob('*.json'))
             for row in [a.read(p)]]
     try:
         state = a.hub(root, '/v1/state', owner=True)

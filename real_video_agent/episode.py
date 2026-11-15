@@ -270,6 +270,68 @@ def _tail_fits_one_scene(bank,records,beat,required,used,budget,chosen,start,tak
     return False
 
 
+def _required_visual_plan(required,beat,bank,records,root,used,budget,total_frames):
+    """Reserve distinct reviewed footage for each required tag, in order.
+
+    This is a conservative pacing policy for short clauses, not a platform limit.
+    Each cut gets an even share of the clause duration, with a one-second floor
+    and no more than five required cuts. These are conservative project pacing
+    choices, not platform limits. If a simple ordered plan does not fit, leave
+    the baseline shot count and let the ordinary gap/supplement gate ask for
+    more footage.
+    """
+    minimum_frames=30
+    if not required or len(required)>5 or total_frames<minimum_frames*len(required):
+        return None
+    per_shot=math.ceil(total_frames/len(required))
+    targets=[per_shot]*(len(required)-1)
+    targets.append(total_frames-sum(targets))
+    if len({scene.get('id') for scene in bank['scenes']})!=len(bank['scenes']):
+        return None
+    plan=[];reserved=[];used_scenes=set()
+    visual_sources=set(beat.get('visual_source_ids') or [])
+    for tag,target_frames in zip(required,targets):
+        target_seconds=target_frames/30
+        options=[]
+        for scene in bank['scenes']:
+            if scene.get('id') in used_scenes or tag not in scene.get('tags',[]):
+                continue
+            if not scene.get('review_note') or not scene.get('frame_evidence'):
+                continue
+            if visual_sources and scene['source_id'] not in visual_sources:
+                continue
+            asset=records[scene['asset']]
+            if scene.get('source_sha256')!=asset['sha256']:
+                raise ValueError('Visual annotation is not bound to current source bytes')
+            for frame in scene['frame_evidence']:
+                fp=(root/frame).resolve()
+                if not fp.is_relative_to(root.resolve()) or not fp.is_file():
+                    raise ValueError('Visual evidence frame missing or outside project')
+            start=scene['start'];end=scene['end']
+            if start<0 or end>asset['duration_seconds'] or end<=start:
+                raise ValueError('Annotated scene outside media')
+            sha=asset['sha256']
+            occupied=list(used.get(sha,[]))+[(x['start'],x['end']) for x in reserved if x['sha256']==sha]
+            source_used=sum(b-a for a,b in used.get(sha,[]))+sum(
+                x['end']-x['start'] for x in reserved if x['sha256']==sha)
+            if budget-source_used<target_seconds-.0001:
+                continue
+            for free_start,free_end in _free_scene_intervals(start,end-.04,occupied):
+                if free_end-free_start>=target_seconds-.0001:
+                    options.append((scene,free_start,free_end,sha))
+        if not options:
+            return None
+        # Keep the preflight deterministic. The normal matcher will be pinned to
+        # these choices while it consumes must_show_tags in their declared order.
+        scene,start,free_end,sha=options[0]
+        stop=start+target_seconds
+        used_scenes.add(scene['id'])
+        item={'tag':tag,'scene_id':scene['id'],'asset':scene['asset'],'sha256':sha,
+              'start':start,'end':stop}
+        plan.append(item);reserved.append(item)
+    return plan
+
+
 def match(project):
     """Match narrated beats to visually annotated ranges; emit gaps, never loops."""
     root=Path(project);config=read(root/'episode.json');brief=read(root/'brief.json');bank=read(root/'shot-bank.json');timing=read(root/'voice/timing.json')
@@ -405,10 +467,17 @@ def match(project):
             raise ValueError('Shot pacing must be 0.6..3.5 seconds')
         required=list(beat.get('must_show_tags',[]))
         if any(not isinstance(t,str) or not t for t in required):raise ValueError('Required visual tags must be nonempty strings')
-        n=max(1,math.ceil(total/shot_limit));parts=[];previous_scene=None;previous_source_end=None
-        remaining=round(total*30);part=0
+        total_frames=narration[i]['end_frame']-narration[i]['start_frame']
+        n=max(1,math.ceil(total/shot_limit));required_plan=None
+        if len(required)>n:
+            required_plan=_required_visual_plan(required,beat,bank,records,root,used,
+                config.get('max_source_seconds',24),total_frames)
+            if required_plan:n=len(required)
+        parts=[];previous_scene=None;previous_source_end=None
+        remaining=total_frames;part=0;required_index=0
         while remaining>0:
             frames=min(remaining,math.ceil(total*30/n));duration=frames/30;candidates=[]
+            planned=required_plan[required_index] if required_plan and required_index<len(required_plan) else None
             for scene in bank['scenes']:
                 if not scene.get('review_note') or not scene.get('frame_evidence'):continue
                 if scene.get('source_sha256')!=records[scene['asset']]['sha256']:raise ValueError('Visual annotation is not bound to current source bytes')
@@ -417,18 +486,25 @@ def match(project):
                     if not fp.is_relative_to(root.resolve()) or not fp.is_file():raise ValueError('Visual evidence frame missing or outside project')
                 if beat.get('visual_source_ids') and scene['source_id'] not in beat['visual_source_ids']:continue
                 if required and required[0] not in scene['tags']:continue
+                if planned and scene['id']!=planned['scene_id']:continue
                 overlap=len((set(beat['tags'])|set(required[:1]))&set(scene['tags']))
                 if not overlap:continue
                 asset=records[scene['asset']];start=scene['start'];end=scene['end']
+                if planned:
+                    start=planned['start']
                 source_used=sum(b-a for a,b in used.get(asset['sha256'],[]))
+                future_reservations=[x for x in (required_plan or [])[required_index+1:]
+                                     if x['sha256']==asset['sha256']]
+                source_used+=sum(x['end']-x['start'] for x in future_reservations)
                 source_budget=config.get('max_source_seconds',24)-source_used
                 if source_budget<=0:continue
                 if start<0 or end>asset['duration_seconds']:raise ValueError('Annotated scene outside media')
-                intervals=sorted(used.get(asset['sha256'],[]))
+                intervals=sorted(list(used.get(asset['sha256'],[]))+
+                                  [(x['start'],x['end']) for x in future_reservations])
                 # Short reviewed windows remain usable: fit to the next free
                 # interval instead of requiring every slot to be equally long.
                 free_end=end-.04;is_continuation=False
-                if continuity:
+                if continuity and not planned:
                     free=_free_scene_intervals(start,free_end,intervals)
                     # Prefer the exact next frame in the same inspected moment.
                     # A reserved original-sound interval cannot be crossed.
@@ -455,7 +531,7 @@ def match(project):
                     if take<30 and not is_continuation and remaining>=30:continue
                 # Do not strand a 1–17 frame tail: that becomes a visible flash
                 # even though the source intervals themselves are valid.
-                if 0<remaining-take<18:take=remaining-18
+                if not planned and 0<remaining-take<18:take=remaining-18
                 if take<18:continue
                 score=overlap*10+(12 if scene['asset']!=last_asset else 0)-source_used*.35-(start-scene['start'])*.1
                 # Keep a coherent inspected moment within a sentence; seek a new
@@ -468,13 +544,18 @@ def match(project):
                 rank=(priority,int(is_continuation),score) if continuity else (priority,0,score)
                 candidates.append((rank,scene,start,take))
             if not candidates:
-                gaps.append({'clause':i,'tags':beat['tags'],'seconds':remaining/30,'reason':'no_unused_matching_visual',
-                             'query':f"{brief['search_name']} {' '.join(beat['tags'])} real footage"});break
+                missing_tags=required or beat['tags']
+                reason='required_visual_not_shown' if required else 'no_unused_matching_visual'
+                gaps.append({'clause':i,'tags':list(missing_tags),'seconds':remaining/30,'reason':reason,
+                             'query':f"{brief['search_name']} {' '.join(missing_tags)} real footage"});break
             _,scene,start,frames=max(candidates,key=lambda c:c[0]);duration=frames/30;asset=records[scene['asset']]
             used.setdefault(asset['sha256'],[]).append((start,start+duration));last_asset=scene['asset']
             previous_scene=scene['id'];previous_source_end=start+duration
             scene_last_clause[scene['id']]=i
-            if required:required.pop(0)
+            matched_required_tag=required[0] if required else None
+            if matched_required_tag:
+                required.pop(0)
+                if planned:required_index+=1
             capture=None
             if beat.get('community_source_id'):
                 from .community_evidence import validate_capture
@@ -495,7 +576,12 @@ def match(project):
             parts[-1]['metrics']=beat.get('metrics')
             parts[-1]['headline_accent']=beat.get('headline_accent')
             if beat.get('takeaway'):parts[-1]['takeaway']=beat['takeaway']
-            matches.append({'clause':i,'scene_id':scene['id'],'source_start':start,'duration':duration,'tag_overlap':list(set(beat['tags'])&set(scene['tags']))})
+            match_record={'clause':i,'scene_id':scene['id'],'source_start':start,'duration':duration,
+                          'tag_overlap':list(set(beat['tags'])&set(scene['tags']))}
+            if matched_required_tag:
+                match_record.update(required_tag=matched_required_tag,
+                    matching_method='ordered must_show_tags on host-reviewed scene; human visual review remains required')
+            matches.append(match_record)
             remaining-=frames;part+=1
         if required and remaining==0:
             gaps.append({'clause':i,'reason':'required_visual_not_shown','tags':required,

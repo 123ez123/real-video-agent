@@ -1,0 +1,20 @@
+{
+  "schema": "research-conclusion/v1",
+  "video_ready": false,
+  "conclusion": "已完成编排层能力和边界调研；尚无可核验作者视频与创作者提效案例，不进入写稿制作。",
+  "unresolved_gaps": [
+    "未找到可核验原作者视频",
+    "未证明视频创作者提效"
+  ],
+  "source_ids": [
+    "repo",
+    "receipt-report",
+    "windows-report"
+  ],
+  "evidence_sha256": "36c7f3b205fcedb3a872d37789c2e7eb535431ad14df6f0fd4aea43d646b47b4",
+  "source_sha256": {
+    "repo": "a8ef9b907a9c1bee10b5e9d7c45bed6e37ebed2b1cd2138dfc1a7b1d52c05c51",
+    "receipt-report": "7fed57b76e972de0c4b8c256828b62368eac33abf85275066fe4b49f17f0015f",
+    "windows-report": "e9d2dc1b22049cc66b3e61d06f96a5ea4bad1e519c579b59e18f15260ff7b9a3"
+  }
+}

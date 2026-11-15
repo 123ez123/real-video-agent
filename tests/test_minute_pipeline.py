@@ -92,3 +92,11 @@ def test_takeaway_footage_stays_below_text_without_crop():
     graph=source_video_filter(dict(kind='video',takeaway=['净时间','验收']))
     assert 'scale=1760:610' in graph and ':260:color=' in graph
     assert 'crop=' not in graph
+def test_source_background_blur_alias_and_unknown_style():
+    from real_video_agent.minute_pipeline import source_video_filter
+    import pytest
+    assert source_video_filter({'background_style': 'blur'}) == source_video_filter({'background_style': 'blurred_source'})
+    assert 'boxblur=' in source_video_filter({'background_style': 'blur'})
+    assert 'boxblur=' not in source_video_filter({'background_style': 'black'})
+    with pytest.raises(ValueError, match='Unknown source background'):
+        source_video_filter({'background_style': 'blurred_typo'})

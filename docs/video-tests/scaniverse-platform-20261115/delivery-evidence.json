@@ -1,0 +1,80 @@
+{
+  "schema": "local-delivery-evidence/v1",
+  "video_sha256": "43e4f050efb27948488ea5cab744d9a54c7ae228489ba8c4632f0796e792f0bd",
+  "duration_seconds": 41.1,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "full_decode": true,
+  "video_seconds": 35.5,
+  "document_seconds": 5.6,
+  "unique_source_files": 3,
+  "source_repeated_seconds": 0,
+  "narration_speed": 1.0,
+  "audio_approval": "authenticated_owner_accepted_current_binding",
+  "platforms": [
+    "bilibili",
+    "youtube",
+    "douyin",
+    "xiaohongshu"
+  ],
+  "cover_assets": [
+    {
+      "ratio": "16:9",
+      "path": "packaging/covers/16x9.png",
+      "sha256": "597e839069c041055ce17ee1cc4b47e6e281701e6484e15cf344cb25c0d60fa4",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2024718,
+      "generation": {
+        "provider": "builtin_imagegen",
+        "record_path": "packaging/covers/16x9-generation.json",
+        "record_sha256": "89b20e462a46c91adce51fd7be4b487381ba71497f213cbae625e13c1527ac22"
+      }
+    },
+    {
+      "ratio": "4:3",
+      "path": "packaging/covers/4x3.png",
+      "sha256": "3c9fb46ad986836400061b7f484ab8e82395a126aae2802485c6348451cef2cd",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1875918,
+      "generation": {
+        "provider": "builtin_imagegen",
+        "record_path": "packaging/covers/4x3-generation.json",
+        "record_sha256": "0f23f5df3cb0d67401ffcd744c2f61b82277fcba739a85a87be18dde5fe52ba2"
+      }
+    },
+    {
+      "ratio": "3:4",
+      "path": "packaging/covers/3x4.png",
+      "sha256": "aa9fc7e4189f9cfd44d97a214289a3a36f2aa491c99c22c8f121a3535a9655be",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 1903688,
+      "generation": {
+        "provider": "builtin_imagegen",
+        "record_path": "packaging/covers/3x4-generation.json",
+        "record_sha256": "70f685bae3be9bad6103b127ae9d5f83ccfa02dae6a18f0ee3dee7a0ba274967"
+      }
+    },
+    {
+      "ratio": "9:16",
+      "path": "packaging/covers/9x16.png",
+      "sha256": "591c43038924ac33ee98cc173e57f6607015768d59e2037b28de07585a2501f3",
+      "width": 941,
+      "height": 1672,
+      "bytes": 1516584,
+      "generation": {
+        "provider": "builtin_imagegen",
+        "record_path": "packaging/covers/9x16-generation.json",
+        "record_sha256": "26c21e6808e4848d4ccf38192ba1ca6a3d5b591d7168a8f2dab44be2737e5b69"
+      }
+    }
+  ],
+  "feishu_preview_receipts": 6,
+  "delivery_status": "waiting_for_authenticated_owner",
+  "published": false,
+  "scheduled_production": false
+}

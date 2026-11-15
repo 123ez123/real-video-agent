@@ -1,0 +1,59 @@
+{
+  "started_at": "2026-11-15T05:26:05.158523+00:00",
+  "kind": "real_hub_technical_probes_not_editorial_videos",
+  "model_calls": 0,
+  "feishu_callbacks": "not tested here; separate real account acceptance required",
+  "tests": [
+    {
+      "case": "normal_encode_decode",
+      "passed": true,
+      "event": 1,
+      "sha256": "7d477ec1f908a9224f2932381d575c820ac82ddd459ce918bf8ee33d13fb6a47",
+      "bytes": 198296,
+      "duration": 2.0,
+      "decoded": true,
+      "kind": "technical_probe_not_editorial_video"
+    },
+    {
+      "case": "duplicate_and_hub_restart",
+      "passed": true,
+      "sha256": "7d477ec1f908a9224f2932381d575c820ac82ddd459ce918bf8ee33d13fb6a47",
+      "mtime_unchanged": true
+    },
+    {
+      "case": "missing_input_wait_recover",
+      "passed": true,
+      "simulated_owner": true,
+      "duplicate_answer_ignored": true
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-11-15T05:26:15.356519+00:00",
+  "runs": [
+    {
+      "id": 5,
+      "state": "done",
+      "attempts": 0
+    },
+    {
+      "id": 4,
+      "state": "done",
+      "attempts": 0
+    },
+    {
+      "id": 3,
+      "state": "done",
+      "attempts": 0
+    },
+    {
+      "id": 2,
+      "state": "done",
+      "attempts": 0
+    },
+    {
+      "id": 1,
+      "state": "done",
+      "attempts": 0
+    }
+  ]
+}

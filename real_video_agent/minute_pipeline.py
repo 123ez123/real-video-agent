@@ -470,6 +470,9 @@ def validate_ranges(shots,assets):
 
 def source_video_filter(shot):
     """Keep model labels in view; optionally rearrange a reviewed stacked comparison."""
+    background = shot.get('background_style')
+    if background not in (None, 'black', 'blur', 'blurred_source'):
+        raise ValueError('Unknown source background style; use black or blurred_source')
     prefix='[0:v]'
     layout=shot.get('comparison_layout')
     if shot.get('comparison_panels') and not shot.get('community_capture'):
@@ -482,7 +485,7 @@ def source_video_filter(shot):
             if not p.get('label') or len(p['label'])>40:raise ValueError('Comparison needs readable source panel identity')
             chunks.append(f'[p{i}]crop=trunc(iw*{w}/2)*2:trunc(ih*{h}/2)*2:trunc(iw*{x}/2)*2:trunc(ih*{y}/2)*2,scale=880:550:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=880:550:(ow-iw)/2:(oh-ih)/2:color=0x101719[c{i}];')
         return ''.join(chunks)+'[c0][c1]hstack=inputs=2,pad=1920:1080:80:310:color=0x101719,setsar=1,fps=30,setpts=PTS-STARTPTS[v];'
-    if shot.get('background_style')=='blurred_source' and not shot.get('community_capture'):
+    if background in ('blur', 'blurred_source') and not shot.get('community_capture'):
         return '[0:v]split=2[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:2,eq=brightness=-0.22:saturation=0.5[b];[fg]scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2[f];[b][f]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,setpts=PTS-STARTPTS[v];'
     if layout=='stacked_to_side_by_side' and not shot.get('community_capture'):
         prefix='[0:v]split=2[upper][lower];[upper]crop=iw:ih/2:0:0[u];[lower]crop=iw:ih/2:0:ih/2[l];[u][l]hstack=inputs=2[paired];[paired]'

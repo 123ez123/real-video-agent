@@ -1,0 +1,26 @@
+{
+  "full_run": {
+    "passed": 1089,
+    "failed": 5,
+    "skipped": 14,
+    "subtests_passed": 83,
+    "failure_cause": "Older fixtures planned YouTube only while bridge requests all four platforms"
+  },
+  "targeted_revalidation": {
+    "tests": [
+      "tests/test_automation.py",
+      "tests/test_platform_packaging.py",
+      "tests/test_automation_media.py"
+    ],
+    "passed": 76,
+    "failed": 0,
+    "fix": "Fixtures now create the real four-platform contract with maximum per-ratio minimum dimensions"
+  },
+  "unattended": {
+    "passed": 3,
+    "total": 3,
+    "isolated_hub": true,
+    "real_owner_approval_simulated_only_in_isolated_test": true
+  },
+  "remaining_unresolved_test_failures": 0
+}
