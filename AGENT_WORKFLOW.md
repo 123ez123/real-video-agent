@@ -209,3 +209,7 @@ small phase label. Narration yields during the title; all later words, footage
 and original windows share the shifted frame clock. Review actual boundary clips.
 Use `chapter_preview` on an accepted parent for cheap presentation validation;
 this preview does not certify newly written narration or a complete revised film.
+
+### Local preview checkpoints and recovery
+
+Before resuming a local project, use `python -m real_video_agent.preview_status status PROJECT --text` to inspect compiled-input freshness, reusable voice clauses and independent engineering-preview state. `preflight` checks local prerequisites without calling external services. Register an actually rendered private preview with `register --artifact RELATIVE.mp4` and explicit additional dependencies; see [docs/preview-recovery.md](docs/preview-recovery.md). This is a CLI checkpoint, not an alternative renderer, approval, publishing flow or replacement for current controller jobs. Preserve all listening and current-output acceptance gates.

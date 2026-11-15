@@ -91,6 +91,31 @@ def synthesis_identity(config):
     return hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
 
 
+
+def cached_synthesis(project, index, config):
+    """Return a byte-bound reusable clause, or None; never read credentials.
+
+    Shared by preparation and read-only recovery planning so progress cannot
+    claim reuse that the actual synthesizer would reject. A broken/partial
+    record is a cache miss, not an instruction to trust or delete the audio.
+    """
+    root=Path(project).resolve()
+    out=root/'voice'
+    fish=config.get('provider')=='fish'
+    encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
+    record=out/f'{index:03}.json'
+    if any(not path.resolve().is_relative_to(root) for path in (out,encoded,record)):
+        raise ValueError('Voice cache paths must stay inside the project')
+    try:
+        prior=json.loads(record.read_text(encoding='utf-8'))
+        if not isinstance(prior,dict) or prior.get('identity')!=synthesis_identity(config):return None
+        if not encoded.is_file() or prior.get('sha256')!=digest(encoded):return None
+        if fish and (not prior.get('boundaries') or prior.get('boundaries_sha256')!=synthesis_identity(prior['boundaries'])):return None
+        return prior
+    except (OSError,ValueError,TypeError):
+        return None
+
+
 def resolve_timing(script):
     """Validate assembly-only pauses before any remote synthesis request.
 
@@ -216,11 +241,8 @@ async def prepare(project, *, allow_free_online=False):
         identity=synthesis_identity(config)
         encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
         wav=out/f'{index:03}.wav';record=out/f'{index:03}.json'
-        prior=json.loads(record.read_text(encoding='utf-8')) if record.exists() else {}
-        cached=encoded.exists() and prior.get('identity')==identity and prior.get('sha256')==digest(encoded)
-        if cached and fish:
-            cached=bool(prior.get('boundaries')) and prior.get('boundaries_sha256')==synthesis_identity(prior['boundaries'])
-        if not cached:
+        prior=cached_synthesis(project,index,config)
+        if prior is None:
             if fish:
                 try:
                     audio,boundaries=await asyncio.to_thread(fish_voice.synthesize,config)
