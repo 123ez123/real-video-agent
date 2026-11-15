@@ -213,3 +213,7 @@ this preview does not certify newly written narration or a complete revised film
 ### Local preview checkpoints and recovery
 
 Before resuming a local project, use `python -m real_video_agent.preview_status status PROJECT --text` to inspect compiled-input freshness, reusable voice clauses and independent engineering-preview state. `preflight` checks local prerequisites without calling external services. Register an actually rendered private preview with `register --artifact RELATIVE.mp4` and explicit additional dependencies; see [docs/preview-recovery.md](docs/preview-recovery.md). This is a CLI checkpoint, not an alternative renderer, approval, publishing flow or replacement for current controller jobs. Preserve all listening and current-output acceptance gates.
+
+### Three-angle script development
+
+For new or substantially rewritten scripts, follow [docs/script-development.md](docs/script-development.md): develop three genuinely different evidence-led angles, select and explain one, map the question chain and every beat's visuals, distinguish facts/inferences/commentary, then obtain actual separate fact and cold-read reviews. Use `script_development checkpoint/check` to preserve revisions and bind reviews. A current plan activates this contract at video/audio compile; no self-authored fake independent approval, imitated creator wording, invented listening or automatic publishing is allowed. Return actionable reviews to the writer and re-review changed drafts rather than relabeling stale reports.

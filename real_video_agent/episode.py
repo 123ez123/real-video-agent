@@ -231,6 +231,8 @@ def select(project):
 def compile_brief(project):
     root=Path(project);evidence=evidence_map(root);config=read(root/'episode.json');brief=read(root/'brief.json')
     selected=read(root/'research/selection.json')['selected']
+    from .script_development import require_current_reviews
+    require_current_reviews(root,config)
     if brief['topic_id']!=selected['id']:raise ValueError('Brief does not match selected topic')
     if config.get('review_type')=='model':
         from .model_review import validate_review

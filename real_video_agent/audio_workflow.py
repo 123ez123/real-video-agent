@@ -81,6 +81,8 @@ def compile_brief(project):
         if not (root/name).is_file() or not (root/name).read_text(encoding='utf-8-sig').strip():
             raise ValueError(f'Missing host review artifact: {name}')
     brief, evidence = read(root/'brief.json'), read(root/'research/evidence.json')
+    from .script_development import require_current_reviews
+    require_current_reviews(root,config)
     report = validate_narrative_quality(brief, evidence, required=True, continuity_required=True)
     binding=root/'research/text-review-binding.json'
     if not binding.is_file() or read(binding).get('inputs') != {name:digest(root/name) for name in INPUT_FILES}:
