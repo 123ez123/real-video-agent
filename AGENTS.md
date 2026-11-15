@@ -9,6 +9,12 @@ remain host duties; audio delivery stays awaiting real user listening.
 For script-only work, read `docs/spoken-editorial-workflow.md` and stop before TTS.
 For a requested breakdown of a specific video, apply the video-breakdown section
 of that document before choosing the angle, including for script-only work.
+For tutorial breakdowns, default to the creator's goal, concrete observed problems
+and their consequences before introducing how the creator solved them. Follow
+the problem-led hook with the EZ greeting, then explain attempts, changes and
+demonstrated results. Reveal techniques when they address the corresponding
+problem; end with reusable takeaways and limits. This is a narrative structure,
+not fixed wording; never invent failures to fit it.
 Before drafting any new topic, follow `docs/topic-research.md`: broad discovery,
 original-source and discussion inspection, marketing screening and an audience-led
 synthesis in existing research notes. Popularity is not factual verification.
