@@ -74,7 +74,10 @@
     }
   ],
   "feishu_preview_receipts": 6,
-  "delivery_status": "waiting_for_authenticated_owner",
+  "delivery_status": "delivered",
   "published": false,
-  "scheduled_production": false
+  "scheduled_production": false,
+  "delivery_accepted_at": "2026-11-15T13:50:18.304903+08:00",
+  "current_package_verified": true,
+  "terminal_reentry_no_changes": true
 }

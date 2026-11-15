@@ -8,7 +8,7 @@ The current corrected film is 41.1 seconds at 1920×1080, SHA-256 `43e4f050efb27
 
 All four platform packages were generated and validated. Actual GPT cover variants are 16:9, 4:3, 3:4 and 9:16 with matching bright-lime EZ identity and separate compositions. Their original pixels are preserved; generated dimensions satisfy configured minimum checks but are not all the recommended export sizes. See [platform evidence](../../platform-packaging-research.md) for official requirements versus project choices and remaining unknowns. No platform upload is implied.
 
-Feishu delivered the actual video, four unique cover images and platform copy (six successful media/message receipts). Final version-bound user delivery confirmation is pending at this report revision. No publishing, paid service activation or scheduled production occurred. Local source videos, voice, credentials, receiver IDs and hub databases are excluded from this archive.
+Feishu delivered the actual video, four unique cover images and platform copy (six successful media/message receipts). The authenticated owner accepted the exact current package at 2026-11-15 13:50:18 Asia/Shanghai. The bridge reached `delivered`; closeout reverified every package file and the owner/decision binding. No publishing, paid service activation or scheduled production occurred. Local source videos, voice, credentials, receiver IDs and hub databases are excluded from this archive.
 
 ## Reusable defects found and repaired
 
@@ -29,8 +29,12 @@ The full regression invocation completed with 1089 passed, 14 skipped and 83 sub
 
 The actual short-film technical QA passed full decode, planned duration, 1080p, no source interval reuse, caption bounds/overlap, audio level, multiple source files and intro asset integrity. Screenshot motion audit had no adjacent same-capture cuts and explicitly reports not-applicable for that metric; it does not certify subjective motion quality.
 
-Source download attempts, hashes and failure categories are in `download-verification.json`; two additional YouTube candidates returned HTTP 403 and were not used. The successful public LinkedIn clips were separately retrieved and decoded. Success is not a reuse licence. Actual playback acceptance remains the user's decision.
+Source download attempts, hashes and failure categories are in `download-verification.json`; two additional YouTube candidates returned HTTP 403 and were not used. The successful public LinkedIn clips were separately retrieved and decoded. Success is not a reuse licence. The final complete-film and package acceptance was subsequently received from the authenticated owner; the host does not substitute its own listening claim.
 
 A fresh isolated unattended run after these changes passed all three scenarios: actual encode/decode, duplicate-event plus hub-restart reuse, and missing-input wait/recovery. It used zero model calls. The recovery approval is simulated only in that isolated test hub; see `unattended-technical-tests.json`. The separate live Feishu narration approval and delivery card use the real owner account.
 
 Final targeted revalidation after correcting the platform fixtures: **76 passed** across automation, platform packaging and media delivery tests. This includes the five previously failing cases and the dashboard status checks. The rest of the full regression run is recorded above; no failed test remains unresolved.
+
+## Final closeout
+
+`delivery-closeout.json` records the actual owner acceptance, current film/package fingerprints and file-count verification without exposing the private owner identifier. Re-entering the completed bridge returned without rewriting the job, video, narration or six Feishu delivery receipts. GitHub archives code, GPT covers and sanitized reports; downloaded source footage, narration, account data and secrets stay local.

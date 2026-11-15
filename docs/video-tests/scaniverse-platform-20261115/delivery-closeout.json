@@ -1,0 +1,18 @@
+{
+  "schema": "delivery-closeout/v1",
+  "episode_id": "scaniverse-short-01",
+  "status": "delivered",
+  "authorized_owner_verified": true,
+  "decision_choice": 0,
+  "decision_binding": "4860436ac11c1e0f3df457029b307f1ed406247dbe22e397568cf15b5c60387e",
+  "video_sha256": "43e4f050efb27948488ea5cab744d9a54c7ae228489ba8c4632f0796e792f0bd",
+  "package_fingerprint": "3386993155b06366b89815956348c07feea0ebe5a3bc3c9ee8ff031400df385a",
+  "verified_file_count": 16,
+  "completed_at": "2026-11-15T13:50:18.304903+08:00",
+  "timezone": "Asia/Shanghai",
+  "verified_at": "2026-11-15T05:51:43.418047+00:00",
+  "published": false,
+  "scheduled_production": false,
+  "terminal_reentry_no_changes": true,
+  "feishu_delivery_receipts": 6
+}
