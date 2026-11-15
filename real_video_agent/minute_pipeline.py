@@ -531,7 +531,9 @@ def video_composite_filter(shot,motion=None):
 
 def intermediate_video_options():
     """Keep evidence edges intact until the single final delivery encode."""
-    return ['-an','-c:v','libx264','-preset','veryfast','-crf','0','-threads','4']
+    # Explicit output CFR prevents FFmpeg 7.1 MP4 muxing from discarding the
+    # final packet of short filter-produced clips (the pipeline clock is 30 fps).
+    return ['-an','-r','30','-c:v','libx264','-preset','veryfast','-crf','0','-threads','4']
 
 
 def intro_overlay_input(project, overlay, total_frames):

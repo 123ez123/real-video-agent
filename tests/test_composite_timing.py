@@ -84,9 +84,12 @@ def test_seeked_source_fps_cannot_consume_the_evidence_plane_before_its_frame_cl
     assert all(ImageChops.difference(a,b).getbbox() is None for a,b in zip(decoded_a+decoded_b,expected))
 
 
-def test_removing_clock_reset_reproduces_nonzero_start_and_wrong_evidence_phase(tmp_path):
+def test_output_cfr_does_not_repair_missing_source_clock_reset(tmp_path):
     source=assets(tmp_path,'24');expected=reference(tmp_path,0)
     broken,start,decoded=composite(tmp_path,source,.8,0,broken=True)
-    assert start>0
+    # Output CFR normalizes timestamps, but cannot undo evidence frames
+    # already consumed by the source clock before compositing.
+    assert start==0
+    assert len(broken)==len(decoded)==FRAMES
     assert any(ImageChops.difference(a,b).getbbox() is not None for a,b in zip(broken,expected))
     assert any(ImageChops.difference(a,b).getbbox() is not None for a,b in zip(decoded,expected))
