@@ -93,3 +93,41 @@ def test_within_caption_time_backtracking_rejected(project):
     words[0].update(raw_start=.6,raw_end=.9)
     words[1].update(raw_start=.1,raw_end=.4)
     with pytest.raises(ValueError,match='Non-monotonic'):p.captions(t,1)
+
+
+def measured_clause(text,start=0,step=.08):
+    words=[];clock=start
+    for i,char in enumerate(text):
+        if char in '。；，！？':continue
+        words.append(dict(text=char,char_start=i,char_end=i+1,raw_start=clock,raw_end=clock+step));clock+=step
+    return {'text':text,'words':words},clock
+
+
+@pytest.mark.parametrize('length',[23,24,25,26,27])
+def test_measured_short_tail_merged_or_rebalanced_without_flash(length):
+    clause,end=measured_clause('甲'*(length-1)+'测',start=6.48)
+    caps=p.captions({'clauses':[clause]},end)
+    assert ''.join(c['text'] for c in caps)==clause['text']
+    assert all(len(c['text'])<=25 and c['end']-c['start']>=.45 for c in caps)
+    assert caps[-1]['end']==end
+    assert all(a['end']<=b['start']+.001 for a,b in zip(caps,caps[1:]))
+
+
+def test_sentence_boundary_never_borrows_next_scene_words_or_time():
+    text='输出是四百八十或七百二十P。画面是Dreamina官方Flash生成样例，不是本次接口实测。下一条消息。'
+    clause,end=measured_clause(text,start=65)
+    words=clause['words'];start=text.index('画面');stop=text.index('。',start)
+    first=next(w['raw_start'] for w in words if w['char_start']==start)
+    last=max(w['raw_end'] for w in words if start<=w['char_start']<stop)
+    caps=p.captions({'clauses':[clause]},end)
+    selected=[c for c in caps if c['start']>=first and c['end']<=last+.001]
+    assert selected and ''.join(c['text'] for c in selected).replace('，','')==text[start:stop].replace('，','')
+    assert all(c['end']<=first or c['start']>=first for c in caps)
+    assert all(c['end']<=last+.001 or c['start']>=last for c in caps)
+
+
+def test_short_sentence_not_merged_across_semicolon_or_clause():
+    a,end=measured_clause('甲'*22+'；不对。')
+    b,finish=measured_clause('下一句',end)
+    caps=p.captions({'clauses':[a,b]},finish)
+    assert [c['text'] for c in caps]==['甲'*22,'不对','下一句']
