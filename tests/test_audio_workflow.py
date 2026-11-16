@@ -18,6 +18,10 @@ BASE = Path(__file__).resolve().parents[1]/'docs/writing-tests/ai-weekly-narrato
 def project(tmp_path):
     root=tmp_path/'audio'
     flow.start(root,'A different topic','2026-11-14')
+    # Existing fixtures represent legacy projects predating independent writing gates.
+    config=flow.read(root/'episode.json')
+    config.pop('require_script_development')
+    write_json(root/'episode.json',config)
     for name in ('brief.json','research/evidence.json',*flow.REVIEW_FILES):
         shutil.copyfile(BASE/name, root/name)
     flow.record_text_review(root)
@@ -134,3 +138,28 @@ def test_user_acceptance_gate_requires_explicit_flag(tmp_path):
         listening_method='user_acceptance',approval_note='Use this audio.')
     with pytest.raises(ValueError,match='explicit'):
         validate_audio_review(tmp_path,review)
+
+
+def test_new_audio_requires_independent_writing_reviews_before_provider(tmp_path, monkeypatch):
+    root=project(tmp_path)
+    # Replace only the config with a new entry-point config; keep valid legacy
+    # prose/self-review to prove it cannot silently bypass independent reviews.
+    fresh=tmp_path/'fresh'
+    flow.start(fresh,'New audio','2026-11-16')
+    config=flow.read(fresh/'episode.json')
+    assert config['require_script_development'] is True
+    write_json(root/'episode.json',config)
+    flow.record_text_review(root)
+    async def forbidden(*args, **kwargs):
+        pytest.fail('Independent writing review must precede provider call')
+    monkeypatch.setattr(flow,'prepare',forbidden)
+    with pytest.raises(FileNotFoundError):
+        asyncio.run(flow.generate(root,allow_free_online=True))
+    assert not (root/'voice').exists()
+
+
+def test_legacy_audio_without_independent_gate_remains_compatible(tmp_path):
+    root=project(tmp_path)
+    assert 'require_script_development' not in flow.read(root/'episode.json')
+    flow.compile_brief(root)
+    assert (root/'script.json').is_file()
