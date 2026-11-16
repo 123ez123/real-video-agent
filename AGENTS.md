@@ -129,3 +129,11 @@ model prompt. Only registered episode IDs are accepted from external events.
 Do not run direct and bridged writers on the same episode concurrently. Preserve
 budget exhaustion and failed research as visible states; a model's success text
 or a hub done status is not evidence that a film or research checkpoint passed.
+
+For new multi-story video production, read docs/motion-style-audition.md.
+New promote/prepare-video-draft records require an explicit continuous-motion
+plan, concrete non-subtitle shot observations, output motion diagnostics and
+independent visual review. Old projects remain compatible. Particle movement,
+subtitle motion or a video container do not establish narrative motion or taste.
+A newly proposed style remains sample-only until the user confirms it; never
+silently replace the default, remake the whole program, publish or schedule.
