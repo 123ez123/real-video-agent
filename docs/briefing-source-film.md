@@ -67,6 +67,38 @@ python -m real_video_agent.briefing_film runs/VIDEO_PROJECT
 
 ### 跨新闻编辑归纳的署名
 
-开场或结尾综合多条消息时，可为 `editorial` shot 添加 `source_ids: ["story-a", "story-b"]`，至少两个不重复来源 ID 和两个不同原始 URL，必须包含该 shot 的 `source_id`，全部存在于 `plan.sources` 且绑定当前 beat。其他画面类型禁止此字段。每个来源仍须具有完整 metadata；ID/URL 不同并不能自动证明新闻事实具有独立佐证，语义审核仍由宿主负责。
+开场或结尾综合多条消息时，可为 `editorial` 或 `motion_graphic` shot 添加 `source_ids: ["story-a", "story-b"]`，至少两个不重复来源 ID 和两个不同原始 URL，必须包含该 shot 的 `source_id`，全部存在于 `plan.sources` 且绑定当前 beat。真实视频、截图、配图等其他画面类型禁止此字段。每个来源仍须具有完整 metadata；ID/URL 不同并不能自动证明新闻事实具有独立佐证，语义审核仍由宿主负责。
 
-此时画面署名改为“中文摘要 · EZ编辑归纳 · 多来源”，底部为“多来源 / 各条来源见对应画面 · 期次”，不将整期编辑结论错误署给第一家机构。单一来源 shot 保留该原作者署名。
+此时画面署名改为“中文摘要 · EZ编辑归纳 · 多来源”或“原创机制示意 · EZ编辑归纳 · 多来源”，底部为“多来源 / 各条来源见对应画面 · 期次”，不将整期编辑结论错误署给第一家机构。单一来源 shot 保留该原作者署名。
+
+### 可选动态版：不以截图推拉或视频容器充数
+
+旧计划仍可渲染资料版；动态版须显式提供 `dynamic_policy: {"max_static_ratio": 0.2}`，阈值只能设为 0 至 0.2。静态图像/编辑字卡占比超过阈值即拒绝。视频 shot 必须同时给出宿主实际查看后写的 `motion_observation`（具体发生什么动作或信息变化）和 `motion_class`：
+
+- `official_demo`，标签 `官方演示`；
+- `screen_recording`，标签 `来源操作实录（非本方实测）`；
+- `official_animation`，标签 `官方动态图解`，不归入操作实录。
+
+新增 `motion_graphic` shot，标签 `原创机制示意`，不需要媒体 path，使用白名单参数，例如 `motion: {"mechanism":"flow_check", "labels":["请求","工具执行","结果检查"], "step_seconds":1, "rework":true}`。它解释令牌传递、工具处理、结果检查及返工，明确不是产品界面或实测；单段最多30秒。文字标签固定，不使用截图慢推或字幕运动冒充动态。参数只接受 mechanism、labels、step_seconds、rework 和可选 status_labels，不执行外部代码。
+
+10秒独立演示入口：`python -m real_video_agent.briefing_motion /tmp/NEW-flow-demo.mp4`。拒绝覆盖已有文件。
+
+QA 的 `motion_coverage` 分别统计官方演示、操作实录、官方动画、原创机制动画、静态及未核实视频的秒数。宿主观察文字是可追责记录，不是程序对真实运动的自动认证。静态≤20%也不保证好看或足够以实录为主体，仍须独立审核当前成片的真实动作、图解解释价值、旁白对应及全片节奏；不得用全片原创动画取代缺失的真实演示。
+
+机制语义必须与新闻相符。`mechanism: "sequence"` 是无返工、无返回环的三阶段串行机制，适合资格→领取→账单等顺序关系；`flow_check` 才包含工具处理、检查及可选返工。可选 `status_labels` 只接受 `process/check/retry/return` 四个键，每条1至20字符且无换行，以适配人工协作等语义；节点改名不能掩盖不相符的过程说明。
+
+动态计划自动使用紧凑上边栏与 `1200×520` 媒体区域（画布 `1280×720`，左上角 `40,80`），保留固定中文字幕区。真实视频不再叠加重复长免责声明，但画面类型、来源作者和日期仍明确；原创机制画面自带非界面/非实测标识。可选摘要合并成底部一条短行，过长报错而不挤小媒体。旧资料版布局不变。
+
+### 用户委托直接制作，但新配音尚未听审
+
+“直接做成片给我看”是私人制作委托，不是用户已经听过新稿配音。不得用这类原话调用 `promote --user-acceptance` 来写听审通过。独立私人草片入口：
+
+```sh
+python -m real_video_agent.audio_workflow prepare-video-draft runs/NEW_AUDIO runs/PRIVATE_VIDEO --production-authorization "填写实际的私人直接制作委托说明"
+```
+
+源项目必须为当前独立事实/冷读双审通过的音频项目；编译稿、文字审核绑定、原配音与 timing 必须一致。此入口只读检查源项目、复制精确文件，不生成 `audio-review.json` 通过记录，不创建原正式控制器 flow，不调用 TTS。目标的 `research/production-authorization.json` 绑定音频包及全部当前稿件/审核输入，限定 `scope=private-draft-render`，明确 `actual_listening_verified=false`、`user_audio_acceptance=false`。
+
+私人目标的 `film-plan.json` 须显式添加 `"authorization_mode": "private-draft-render"`。未指定时仍要求默认已认可音频门禁；错误 scope、缺授权、旧哈希、修改稿件/配音/审核文件均拒绝。目标的 brief、evidence、episode 和审核记录保持原字节不变，新增视觉编排放在 film-plan 与素材目录中。
+
+该通道仅允许私人草片渲染，结果仍待独立画面审核，明确未听审、非正式电影控制器完成，不授予公开发布、定时或免除最终声音质量检查的权限。真实听审不可由机器解码、文字审稿或制作委托替代。
