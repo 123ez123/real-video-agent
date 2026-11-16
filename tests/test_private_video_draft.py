@@ -53,7 +53,11 @@ def test_film_requires_explicit_private_mode_and_default_stays_strict(audio,tmp_
     write_json(dest/'research/film-plan.json',plan)
     with pytest.raises((ValueError,FileNotFoundError)):f.validate(dest)
     plan['authorization_mode']='private-draft-render';write_json(dest/'research/film-plan.json',plan)
-    f.validate(dest)
+    with pytest.raises(ValueError,match='continuous motion'):f.validate(dest)
+    plan['dynamic_policy']={'max_static_ratio':.2}
+    plan['continuous_motion_policy']={'scope':'continuous-narrative-motion','independent_visual_review':'required','style_status':'existing_confirmed','style_confirmation_note':'Synthetic test fixture only'}
+    for shot in plan['shots']:shot.update(kind='motion_graphic',label='原创机制示意',motion={'mechanism':'sequence'},motion_observation='Synthetic stage progression')
+    write_json(dest/'research/film-plan.json',plan);f.validate(dest)
     plan['authorization_mode']='publish';write_json(dest/'research/film-plan.json',plan)
     with pytest.raises(ValueError,match='authorization mode'):f.validate(dest)
 
