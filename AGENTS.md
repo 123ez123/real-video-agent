@@ -158,3 +158,11 @@ user style overrides and other program modes remain supported. This supersedes
 prior pending-approval statements only for this exact v4 baseline. New outputs
 still require current-hash independent visual review and applicable listening.
 Do not copy third-party branding/assets or claim a new film passed from baseline approval.
+
+Later owner requirement: no entire shot may be absolutely still. Stable reading
+text and source UI are allowed only while a non-subtitle background, light or other
+visual layer continues moving smoothly. Plan and inspect every shot, transitions,
+reading holds and ending; subtitles alone do not satisfy motion. Preserve the exact
+historical v4 reference, but adapt future production to this added requirement.
+Do not distort evidence, disguise PPT with particles or substitute pixel metrics
+for actual continuous visual review. Full-frame stillness requires repair.
