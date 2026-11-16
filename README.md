@@ -32,9 +32,11 @@ python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
 
 `--edition evening` 只选择晚报标签，不创建闹钟。配音凭据按获准用途另行提供，不写入仓库；沿用当前已选声音，不自动切换收费模型。新音频需要真实听审。
 
+**直接制作但新配音尚未听审：**仅在用户实际委托私人直接制作时，用 `audio_workflow prepare-video-draft SOURCE_AUDIO DEST_VIDEO --production-authorization "实际制作委托说明"`，并在 `film-plan.json` 显式指定 `authorization_mode: "private-draft-render"`。此通道要求当前稿件独立双审、绑定音频和授权输入，不写音频认可或听审通过，不进入正式控制器完成状态。新配音尚未听审必须如实标明；制作委托不等于用户听过。详见 [资料解读版与私人草片](docs/briefing-source-film.md)。动态模式区分真实演示、来源实录、官方动画、原创机制和静态占比，需要宿主实际运动观察与独立审片，不能靠截图缩放或视频容器冒充动态。
+
 **从已认可配音进入视频：**使用 `audio_workflow promote SOURCE_AUDIO DEST_VIDEO --user-acceptance "用户当前认可原话"`，原样保留声音并进入素材研究，不重新写稿或合成。单题与多条均须保留实际授权范围；认可配音不等于批准最终成片或发布。可选 [结构样片入口](docs/briefing-storyboard-preview.md) `python -m real_video_agent.briefing_preview DEST_VIDEO` 需要另行编写逐段 `research/preview-plan.json`，只输出标明性质的原创示意与字幕，不能冒充真实产品截图、实测录像或正式素材电影完成。
 
-**本轮验证与剩余范围：**2026-11-16 新增真实资料解读入口及多来源归纳署名校验后，Linux 全回归 1402 passed、10 skipped、83 subtests passed；十条稿件和配音已交付，约 5 分 56 秒结构样片完成技术检查及抽帧修正。技术通过不代表宿主实际听过或完成整片观看。正式片仍需真实来源素材、使用权审查、逐句画面匹配与当前输出的最终视觉验收；控制器仍保留素材研究待办。计划中的早 7 点 / 晚 17 点不代表已启用定时，当前未设置定时、未自动发布，也不是脱离宿主的无人值守服务。
+**本轮验证与剩余范围：**2026-11-16 新增动态资料解读、机制动画与未听审私人草片通道后，Linux 全回归 1430 passed、10 skipped、83 subtests passed；十条稿件和配音已交付，约 5 分 56 秒结构样片完成技术检查及抽帧修正。技术通过不代表宿主实际听过或完成整片观看。正式片仍需真实来源素材、使用权审查、逐句画面匹配与当前输出的最终视觉验收；控制器仍保留素材研究待办。计划中的早 7 点 / 晚 17 点不代表已启用定时，当前未设置定时、未自动发布，也不是脱离宿主的无人值守服务。
 
 ## 历史部署与验证记录
 
