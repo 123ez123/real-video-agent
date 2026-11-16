@@ -1,0 +1,35 @@
+{
+  "id": "lime-lively-v4",
+  "approval_scope": "visual_style_baseline_only",
+  "owner_confirmation": "这个好太多了，后面的都以这个为标杆，写到agent里边",
+  "output_sha256": "85bfc37a6caca6e92f6be3e33eb80cb4a9e807c8b094f9dc9b04bf8ef325289b",
+  "bytes": 1028963,
+  "duration_seconds": 18,
+  "audio": false,
+  "library": {
+    "library_file_id": "libfile_1e06fce035d08191868999259dfb298d",
+    "version": 4,
+    "file_id": "file_000000007b4881f5a8da41bcae025ba9",
+    "filename": "科技新闻MG样片-亮绿活泼版-18秒.mp4"
+  },
+  "renderer_commit": "64054e22f16815bf5d2fb5f2d29dc40b3d551c0e",
+  "renderer_module": "real_video_agent.briefing_type_style",
+  "parameters": {
+    "palette": "electric_lime",
+    "motion": "lively"
+  },
+  "palette": {
+    "accent": "#D1FE17",
+    "background": "#131517",
+    "ink": "#F1F2ED"
+  },
+  "source": {
+    "url": "https://openai.com/index/introducing-chatgpt-wallet/",
+    "sha256": "306a55dd08d3efe3f452340eecde0c80419c8d17225ea4e766fac5aba8c89036",
+    "start_seconds": 30,
+    "duration_seconds": 11
+  },
+  "reference_media_in_repository": false,
+  "new_output_review_required": true,
+  "rights": "Private review reference only; no source redistribution or publication rights inferred."
+}
