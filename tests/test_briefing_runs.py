@@ -219,3 +219,61 @@ os._exit(17)
     with pytest.raises(ValueError):r.begin_attempt(tmp_path,row['id'],'research')
     r.reconcile_no_effect(tmp_path,row['id'],row['attempts'][-1]['id'],inspection_sha256='a'*64)
     assert r.begin_attempt(tmp_path,row['id'],'research')['id']!=row['attempts'][-1]['id']
+
+
+def partial_audio(root):
+    run = ready(root)
+    for stage in ('research', 'script'):
+        a = b.begin_attempt(root, run, stage)
+        b.finish_attempt(root, run, a['id'], receipt_sha256=sha(stage))
+    a = b.begin_attempt(root, run, 'audio', may_have_external_effects=True)
+    b.fail_attempt(root, run, a['id'], 'validation')
+    return run, a
+
+
+def inspect_partial(root, run, token, **overrides):
+    args = dict(inspection_sha256=sha('inspection'), checkpoint_sha256=sha('checkpoint'),
+                preserved_artifacts=[dict(artifact_id='segment-0', sha256=sha('cached-audio'))],
+                inspection_note='Executor stopped; first segment cache verified; failed alignment response inspected.',
+                executor_stopped=True, effects_accounted=True)
+    args.update(overrides)
+    return b.reconcile_partial(root, run, token, **args)
+
+
+def test_partial_inspected_recovery_preserves_cache_and_does_not_complete_stage(tmp_path):
+    run, a = partial_audio(tmp_path)
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'audio')
+    r = inspect_partial(tmp_path, run, a['id'])
+    assert r['status'] == 'ready' and r['notification_required']
+    assert r['attempts'][-1]['status'] == 'reconciled_partial'
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'visuals')
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'audio', may_have_external_effects=True)
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'audio', may_have_external_effects=True, resume_checkpoint_sha256=sha('wrong'))
+    resumed = b.begin_attempt(tmp_path, run, 'audio', may_have_external_effects=True, resume_checkpoint_sha256=sha('checkpoint'))
+    assert resumed['resumes_attempt_id'] == a['id']
+    assert resumed['preserved_artifacts'] == r['attempts'][-1]['preserved_artifacts']
+    assert not any(x['stage']=='audio' and x['status']=='succeeded' for x in b.snapshot(tmp_path)['runs'][run]['attempts'])
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'audio')
+    b.finish_attempt(tmp_path, run, resumed['id'], receipt_sha256=sha('full-audio'))
+    assert b.begin_attempt(tmp_path, run, 'visuals')['stage'] == 'visuals'
+
+
+@pytest.mark.parametrize('override', [dict(executor_stopped=False), dict(effects_accounted=False),
+ dict(inspection_sha256='bad'), dict(checkpoint_sha256='bad'), dict(inspection_note=' '),
+ dict(preserved_artifacts=[]), dict(preserved_artifacts=[{'artifact_id':'s','sha256':'bad'}])])
+def test_partial_recovery_needs_explicit_inspected_evidence(tmp_path, override):
+    run, a = partial_audio(tmp_path)
+    with pytest.raises(ValueError): inspect_partial(tmp_path, run, a['id'], **override)
+    assert b.snapshot(tmp_path)['runs'][run]['status'] == 'blocked_unknown'
+    with pytest.raises(ValueError): b.begin_attempt(tmp_path, run, 'audio')
+
+
+def test_partial_recovery_cannot_discard_prior_cache_or_resolve_stale_attempt(tmp_path):
+    run, a = partial_audio(tmp_path); inspect_partial(tmp_path, run, a['id'])
+    with pytest.raises(ValueError): inspect_partial(tmp_path, run, a['id'])
+    resumed = b.begin_attempt(tmp_path, run, 'audio', may_have_external_effects=True, resume_checkpoint_sha256=sha('checkpoint'))
+    b.fail_attempt(tmp_path, run, resumed['id'], 'unknown_outcome')
+    with pytest.raises(ValueError): b.reconcile_no_effect(tmp_path, run, resumed['id'], inspection_sha256=sha('inspect'))
+    with pytest.raises(ValueError): inspect_partial(tmp_path, run, resumed['id'], preserved_artifacts=[{'artifact_id':'different','sha256':sha('new')}])
+    assert b.snapshot(tmp_path)['runs'][run]['status'] == 'blocked_unknown'
+    inspect_partial(tmp_path, run, resumed['id'])

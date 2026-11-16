@@ -11,7 +11,7 @@ Branch: `dot/briefing-readiness-20261116`. Production scheduling remains disable
 ## Actual validation and limits
 - Real anonymous AIHOT latest and hot returned HTTP 200; repeat edition invocation did not recollect.
 - New five-story script covers November 9–16, not five same-day events. Independent text reviews are separate gates.
-- Available verified dynamic footage is approximately 70 seconds, insufficient for a roughly four-minute edition at the intended real-footage ratio. Qwen source URLs returned HTML, not video; health study has no corresponding video found. Do not substitute unrelated footage or loop a short preview to claim coverage.
+- Available verified dynamic footage is approximately 70 seconds, insufficient for a roughly four-minute edition under the initially assumed external-footage ratio (this assumption was corrected below). Qwen source URLs returned HTML, not video; health study has no corresponding video found. Do not substitute unrelated footage or loop a short preview to claim coverage.
 - Three-second encoded typical sourceboard test at global second 60 in a 600-second program passed motion audit. Other sampled global times can still trigger conservative quiet warnings; this is not whole-program acceptance. Do not weaken thresholds to manufacture a pass.
 - No complete new edition is certified. No timers or public posting are authorized by this status.
 
@@ -28,3 +28,11 @@ Branch: `dot/briefing-readiness-20261116`. Production scheduling remains disable
 The independent fact reviewer rejected the new script: Qwen's archived official page date conflicts with the proposed November 16 release date. The writer removed the unsupported date and added HomeView's paired-device presence/recent-unlock privacy conditions. Qwen remains date-unverified; the existing requirement for a verified publication date intentionally blocks this edition. No schema relaxation, synthesis, full film, or publication followed. The prior cold-read approval is stale after this edit. A replacement fifth eligible story or resolved primary-source date is required, followed by fresh independent reviews.
 
 Targeted integration result: 88 tests passed, covering intake, run ledger, continuous motion, film and motion renderer. This test count does not certify unattended production.
+
+## Subsequent investigation and real synthesis checkpoint
+- The 80% external-footage assumption was incorrect: actual policy limits static coverage to 20%; original, source-bound explanatory MG also counts as dynamic. Background motion alone does not verify narrative quality.
+- Qwen date was independently resolved using the official QwenCloud changelog (November 16 formal release, November 11 preview). Blog metadata conflict remains recorded; its cause is unknown.
+- LongCat Avatar 1.6 replaced the health study. Its November 15 date was checked against official repository/model card. Official 80-second introduction and long examples were downloaded/decoded. Additional HomeView 187.52-second official film was downloaded/decoded through public unencrypted HLS. These are official demonstrations, not our own reproduction; publication rights remain unverified.
+- Updated v3 script passed separate factual and cold-read reviews against its current fingerprint.
+- Real Fish synthesis produced clause 1, then rejected a zero-duration timestamp across punctuation in clause 2. Existing alignment rules were retained, with a new regression test. A verified cache checkpoint preserves successful clause 1; only failed/missing clauses may be requested again. This is a real inspected partial recovery, not an assertion that external effects were absent.
+- The ledger now supports explicit partial checkpoint reconciliation requiring inspection, artifact hashes, stopped executor, accounted outcomes, and checkpoint acknowledgment before a new attempt. It does not itself prove cache contents; the host must verify and honor them.

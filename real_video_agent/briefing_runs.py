@@ -130,7 +130,8 @@ def select_stories(root, run_id, candidates):
     return _mutate(root, change)
 
 
-def begin_attempt(root, run_id, stage, *, may_have_external_effects=False):
+def begin_attempt(root, run_id, stage, *, may_have_external_effects=False,
+                  resume_checkpoint_sha256=None):
     if stage not in STAGES:
         raise ValueError('Unknown stage')
     if type(may_have_external_effects) is not bool:
@@ -145,9 +146,22 @@ def begin_attempt(root, run_id, stage, *, may_have_external_effects=False):
         expected = next((s for s in STAGES if s not in completed), None)
         if stage != expected:
             raise ValueError('Stage already completed or earlier stage incomplete')
+        previous = row['attempts'][-1] if row['attempts'] else None
+        partial = previous and previous['status'] == 'reconciled_partial'
+        if partial:
+            if resume_checkpoint_sha256 != previous['checkpoint_sha256']:
+                raise ValueError('Explicit inspected checkpoint acknowledgment required')
+            if previous['may_have_external_effects'] and not may_have_external_effects:
+                raise ValueError('Resumed stage must retain external-effects flag')
+        elif resume_checkpoint_sha256 is not None:
+            raise ValueError('No partial checkpoint pending')
         attempt = {'id': uuid4().hex, 'stage': stage, 'status': 'running',
                    'started_at': _instant().isoformat(),
                    'may_have_external_effects': may_have_external_effects}
+        if partial:
+            attempt.update(resumes_attempt_id=previous['id'],
+                           checkpoint_sha256=previous['checkpoint_sha256'],
+                           preserved_artifacts=deepcopy(previous['preserved_artifacts']))
         row['attempts'].append(attempt); row['status'] = 'running'
         return attempt
     return _mutate(root, change)
@@ -204,6 +218,8 @@ def reconcile_no_effect(root, run_id, attempt_id, *, inspection_sha256):
         row = state['runs'][run_id]; attempt = row['attempts'][-1]
         if attempt['id'] != attempt_id or attempt['status'] not in ('running', 'failed', 'blocked_unknown'):
             raise ValueError('Only current unfinished attempt may be reconciled')
+        if attempt.get('preserved_artifacts'):
+            raise ValueError('Partial checkpoint work must be preserved via reconcile_partial')
         attempt.update(status='reconciled_no_effect', inspection_sha256=inspection_sha256,
                        reconciled_at=_instant().isoformat())
         row['status'] = 'ready'
@@ -234,5 +250,57 @@ def reconcile_result(root, run_id, attempt_id, *, receipt_sha256, inspection_sha
             for story in row['stories']:
                 state['events'][story['event_id']] = {
                     'content_sha256': story['content_sha256'], 'run_id': run_id}
+        return row
+    return _mutate(root, change)
+
+
+def reconcile_partial(root, run_id, attempt_id, *, inspection_sha256,
+                      checkpoint_sha256, preserved_artifacts, inspection_note,
+                      executor_stopped, effects_accounted):
+    """Explicit host-inspected partial recovery, never a stage success or retry.
+
+    The host must verify every completed/cache artifact and provider outcome,
+    stop the old executor, and save an immutable checkpoint manifest describing
+    what must be reused and what remains. Hashes identify that private evidence;
+    this ledger does not read files or prove claims. No unresolved external
+    outcome may be dismissed as a partial failure. The next caller must pass
+    resume_checkpoint_sha256 to begin_attempt and actually honor the checkpoint.
+    Use a concise non-sensitive inspection note, never provider logs or secrets.
+    """
+    if any(not isinstance(x, str) or not SHA.fullmatch(x)
+           for x in (inspection_sha256, checkpoint_sha256)):
+        raise ValueError('Inspection and partial checkpoint SHA-256 required')
+    if executor_stopped is not True or effects_accounted is not True:
+        raise ValueError('Stopped executor and all external outcomes must be inspected')
+    if (not isinstance(inspection_note, str) or not inspection_note.strip()
+            or len(inspection_note) > 1000):
+        raise ValueError('Concise non-sensitive inspection explanation required')
+    if not isinstance(preserved_artifacts, list) or not preserved_artifacts:
+        raise ValueError('Verified preserved artifact hashes required')
+    artifacts = []
+    seen = set()
+    for item in preserved_artifacts:
+        if not isinstance(item, dict) or set(item) != {'artifact_id', 'sha256'}:
+            raise ValueError('Use artifact identifier and hash only')
+        key = _id(item['artifact_id'])
+        if key in seen or not isinstance(item['sha256'], str) or not SHA.fullmatch(item['sha256']):
+            raise ValueError('Unique artifact identifiers and SHA-256 required')
+        seen.add(key); artifacts.append(dict(item))
+    def change(state):
+        row = state['runs'][run_id]; attempt = row['attempts'][-1]
+        if (attempt['id'] != attempt_id
+                or attempt['status'] not in ('running', 'failed', 'blocked_unknown')):
+            raise ValueError('Only current unfinished attempt may be reconciled')
+        # Resumed failures cannot silently discard earlier preserved work.
+        previous = {a['artifact_id']: a['sha256'] for a in attempt.get('preserved_artifacts', [])}
+        current = {a['artifact_id']: a['sha256'] for a in artifacts}
+        if any(current.get(k) != v for k, v in previous.items()):
+            raise ValueError('Previously preserved artifacts must remain intact')
+        attempt.update(status='reconciled_partial', inspection_sha256=inspection_sha256,
+                       checkpoint_sha256=checkpoint_sha256,
+                       preserved_artifacts=artifacts, inspection_note=inspection_note.strip(),
+                       executor_stopped=True, effects_accounted=True,
+                       reconciled_at=_instant().isoformat())
+        row.update(status='ready', notification_required=True)
         return row
     return _mutate(root, change)

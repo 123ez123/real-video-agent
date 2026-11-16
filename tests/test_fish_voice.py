@@ -94,6 +94,20 @@ def test_collapsed_character_without_two_contiguous_neighbors_still_fails(text, 
         fish_voice._read_stream(io.BytesIO(sse(wav_bytes(1), 0, 0, 1, segments)), text)
 
 
+def test_ordinal_zero_length_before_comma_is_not_assumed_spoken():
+    # Regression for a real provider response: 第 0-.16, 一 .16-.16,
+    # 腾 .16-.40 in "第一，腾讯". Its clock is contiguous, but the
+    # punctuation breaks the two-neighbor text contract. Do not invent time
+    # for 一 or silently accept a possibly missing spoken ordinal.
+    segments = [('第', 0., .16), ('一', .16, .16), ('腾', .16, .40), ('讯', .40, .56)]
+    with pytest.raises(fish_voice.FishVoiceError, match='second adjacent measured neighbor') as error:
+        fish_voice._read_stream(io.BytesIO(sse(wav_bytes(1), 0, 0, 1, segments)), '第一，腾讯。')
+    assert error.value.category == 'alignment'
+    assert error.value.retryable is False
+    assert error.value.diagnostic['chunks'][0]['segments'][1] == {
+        'text': '一', 'start': .16, 'end': .16}
+
+
 @pytest.mark.parametrize('zero_in_previous_chunk',[False,True])
 def test_collapsed_character_can_share_measured_neighbors_across_sse_chunks(zero_in_previous_chunk):
     audio=wav_bytes(1)
