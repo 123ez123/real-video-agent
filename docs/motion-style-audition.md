@@ -73,3 +73,11 @@ python -m real_video_agent.briefing_style_fallback LOCAL_WALLET_MP4 VERIFIED_SHA
 QA记录 `reference_source`、`original_motion_intent`、`storyboard_times` 和当前检查范围。
 关键帧只能确认构图方向，不代表动画审核。字形的稳定阅读落点和源UI停留允许由独立审查解释，
 不得为通过像素指标抖字或晃动源窗。保留保守报警，不以粒子或每秒像素变化替代叙事/审美判断。
+
+### 仅配色对照，动画保持v2
+
+追加第四参数可独立选择 `cobalt`（A冷白/石墨/克制钴蓝）、`ice`（B深石墨/白/柔冰蓝）、
+`olive`（C奶油白/墨棕/低饱和橄榄）；省略仍为 `legacy`，不改变历史默认。
+主次字色、来源角标、底注全部适配背景，动画、位置、字号、时间和素材不变。
+仅包装色可改变，官方UI没有调色滤镜或重绘；入退透明度仍沿用v2，不等于修改源UI。
+每种18秒实际输出独立哈希/完整解码/QA，选择仍待用户确认，不能以内部审查代替用户选色。
