@@ -1,0 +1,121 @@
+"""Original typographic news audition, reference-informed but no reference assets."""
+from functools import lru_cache
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+from .font_resolver import resolve_font
+W,H,S=1280,720,2
+BG=(247,246,242);INK=(23,25,29);BLUE=(42,81,220)
+
+
+def ease(x):
+    x=max(0.,min(1.,x));return 1-(1-x)**3
+
+
+def smooth(x):
+    x=max(0.,min(1.,x));return x*x*(3-2*x)
+
+
+@lru_cache(maxsize=40)
+def font(size,bold=False):return ImageFont.truetype(resolve_font(bold),round(size*S))
+
+
+def frame(t,source=None):
+    im=Image.new('RGBA',(W*S,H*S),(*BG,255))
+    def text(value,x,y,size=24,color=INK,alpha=1,bold=False,center=False):
+        if alpha<=0:return
+        layer=Image.new('RGBA',im.size);d=ImageDraw.Draw(layer);f=font(size,bold)
+        box=d.textbbox((0,0),value,font=f)
+        if center:x-=d.textlength(value,font=f)/(2*S)
+        d.text((round(x*S),round(y*S)-box[1]),value,font=f,fill=(*color,round(255*min(1,alpha))))
+        im.alpha_composite(layer)
+    def rect(box,fill,radius=0,alpha=1):
+        layer=Image.new('RGBA',im.size);d=ImageDraw.Draw(layer)
+        d.rounded_rectangle(tuple(round(x*S) for x in box),radius=round(radius*S),fill=(*fill,round(255*alpha)));im.alpha_composite(layer)
+    text('EZ / 科技与 AI',52,34,22,bold=True)
+    text('动效样式预览 · 待确认',992,37,15,(119,120,124))
+    if t<3:
+        # Three distinct information classes become one intentional editorial focus.
+        labels=['新模型','新工具','新变化']
+        for i,label in enumerate(labels):
+            enter=ease((t-i*.13)/.65);select=smooth((t-1.35)/.9)
+            y=176+i*116
+            if i!=1:y+=(-1 if i==0 else 1)*select*76
+            alpha=enter*(1-select if i!=1 else 1)*(1-smooth((t-2.2)/.65))
+            x=640-95*(1-enter)
+            text(label,x,y,88 if i!=1 else 96,BLUE if i==1 else INK,alpha,True,True)
+            if i==1 and t>1.35:text('这一条，值得展开。',640,433,22,(116,118,124),smooth((t-1.7)/.35)*(1-smooth((t-2.15)/.6)),center=True)
+    title_in=ease((t-2.85)/.65);title_out=smooth((t-4.65)/.75)
+    if 2.85<=t<5.4:
+        # Glyph layer moves through a fixed reading mask, not a flashing selection box.
+        layer=Image.new('RGBA',im.size);d=ImageDraw.Draw(layer);f=font(116,True);value='只看重点'
+        width=d.textlength(value,font=f);box=d.textbbox((0,0),value,font=f)
+        y=270+(1-title_in)*125
+        d.text(((W*S-width)/2,y*S-box[1]),value,font=f,fill=(*INK,round(255*(1-title_out))))
+        mask=Image.new('L',im.size);ImageDraw.Draw(mask).rectangle((100*S,264*S,1180*S,397*S),fill=255)
+        import PIL.ImageChops
+        layer.putalpha(PIL.ImageChops.multiply(layer.getchannel('A'),mask));im.alpha_composite(layer)
+        text('少一点干扰。多一点看懂。',640,419,25,(108,110,116),title_in*(1-title_out),center=True)
+    # The same compact blue editorial marker becomes the evidence window.
+    marker=smooth((t-2.9)/.4)
+    grow=ease((t-4.8)/1.2)
+    if t>=2.9:
+        x=600+(120-600)*grow;y=482+(87-482)*grow
+        w=80+(1040-80)*grow;h=8+(585-8)*grow
+        closing=1-smooth((t-17)/.8)
+        rect((x,y,x+w,y+h),BLUE,4+4*grow,marker*closing)
+        if source is not None and t>=4.85:
+            source_alpha=smooth((t-4.85)/.3)*closing
+            pic=ImageOps.contain(source,(round(w*S),round(h*S)),Image.Resampling.LANCZOS).convert('RGBA');pic.putalpha(round(255*source_alpha))
+            im.alpha_composite(pic,(round(x*S+(w*S-pic.width)/2),round(y*S+(h*S-pic.height)/2)))
+            text('ChatGPT Wallet · OpenAI 官方演示',346,36,20,INK,source_alpha)
+    text('原创字形动效 / 官方资料片段 · 静音预览，不是独立产品实测',52,690,15,(137,138,142))
+    return im.convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
+
+
+def render(source, expected, out_parent):
+    import json, subprocess, uuid
+    from pathlib import Path
+    from .briefing_preview import sha
+    from .briefing_motion_style import audit_video
+    source = Path(source).resolve()
+    if sha(source) != expected:
+        raise ValueError("Source changed")
+    out = Path(out_parent).resolve() / ("type-" + uuid.uuid4().hex)
+    out.mkdir(parents=True)
+    target = out / "type-style-preview.mp4"
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", "30", "-i", str(source), "-t", "11", "-vf", "fps=25,scale=1040:585", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pixel_format", "rgb24", "-video_size", "1280x720", "-framerate", "25", "-i", "pipe:0", "-an", "-frames:v", "450", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(target)], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    def read_frame():
+        raw = dec.stdout.read(1040*585*3)
+        if len(raw) != 1040*585*3:
+            raise ValueError("Short source; no frozen padding")
+        return Image.frombytes("RGB", (1040,585), raw)
+    try:
+        source_frame = read_frame()
+        for n in range(450):
+            if 150 < n < 425:
+                source_frame = read_frame()
+            enc.stdin.write(frame(n/25, source_frame if n >= 122 else None).tobytes())
+        enc.stdin.close()
+        error = enc.stderr.read()
+        if enc.wait(): raise RuntimeError(error.decode(errors="replace"))
+        if dec.wait(): raise RuntimeError(dec.stderr.read().decode(errors="replace"))
+    finally:
+        for proc in (dec, enc):
+            if proc.poll() is None: proc.kill(); proc.wait()
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(target), "-f", "null", "-"], check=True, capture_output=True)
+    if sha(source) != expected: raise ValueError("Source changed during render")
+    report = audit_video(target)
+    report.update(renderer="Pillow/FFmpeg 2x supersampled original typography", seconds=18, output_sha256=sha(target), source_sha256=expected,
+        source_start=30, source_seconds=11, source_playback_start=6, first_source_frame_transition_hold_seconds=1.15, closing_result_hold_seconds=1,
+        reference_source="https://center.design/project/apple-2/", reference_assets_in_output=False,
+        original_motion_intent="Information classes arrive, non-selected classes leave, focus is revealed through a glyph mask, editorial marker becomes an intact evidence window.",
+        storyboard_times=[.9,2.1,2.85,3.9,4.85,5.15,6.3,17,17.9], independent_visual_review="pending", review_scope="Keyframes inspected; continuous-frame rhythm and final encoded clip await independent review.",
+        style_approved=False, default_style_changed=False, no_audio=True, tts_called=False, full_decode=True, formal_film_complete=False, published=False, scheduled=False,
+        source_url="https://openai.com/index/introducing-chatgpt-wallet/", rights_note="Private source commentary/style evaluation; not public redistribution clearance", remotion_verified=False)
+    (out/"style-qa.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    return {"output":str(target), **report}
+
+
+if __name__ == "__main__":
+    import json, sys
+    print(json.dumps(render(*sys.argv[1:]), ensure_ascii=False))
