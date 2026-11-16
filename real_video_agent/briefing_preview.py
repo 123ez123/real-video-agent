@@ -35,11 +35,36 @@ def captions(timing,duration):
             if w['raw_start']<last_time-.001:raise ValueError('Non-monotonic measured words')
             last_time=w['raw_end']
             if not 0<=w['raw_start']<w['raw_end']<=duration+.03: raise ValueError('Invalid raw word interval')
-            group.append(w)
-            if sum(len(x['text']) for x in group)>=22 or w is words[-1]:
+        # Sentence boundaries have priority over length. Never borrow time or words
+        # from the next sentence merely to make a short caption look longer.
+        sentences=[];sentence=[]
+        for i,w in enumerate(words):
+            sentence.append(w)
+            next_start=words[i+1]['char_start'] if i+1<len(words) else len(clause['text'])
+            boundary=clause['text'][w['char_end']:next_start]
+            if any(c in '。；！？;!?\n' for c in boundary+w['text'][-1:]) or i+1==len(words):
+                sentences.append(sentence);sentence=[]
+        for sentence in sentences:
+            groups=[];group=[]
+            for w in sentence:
+                if group and w['char_end']-group[0]['char_start']>22:
+                    groups.append(group);group=[]
+                group.append(w)
+            if group:groups.append(group)
+            if len(groups)>1:
+                tail=groups[-1];prev=groups[-2]
+                def tiny(items):
+                    return sum(len(x['text']) for x in items)<=3 or items[-1]['raw_end']-items[0]['raw_start']<.45
+                if tiny(tail):
+                    if tail[-1]['char_end']-prev[0]['char_start']<=25:
+                        groups[-2:]=[prev+tail]
+                    else:
+                        # Rebalance only at measured word boundaries, within this sentence.
+                        while tiny(tail) and len(prev)>1 and tail[-1]['char_end']-prev[-1]['char_start']<=25:
+                            tail.insert(0,prev.pop())
+            for group in groups:
                 text=clause['text'][group[0]['char_start']:group[-1]['char_end']]
                 out.append({'start':group[0]['raw_start'],'end':min(duration,group[-1]['raw_end']),'text':text})
-                group=[]
     for a,b in zip(out,out[1:]):
         if a['end']>b['start']+.001:raise ValueError('Overlapping subtitle groups')
     return out
