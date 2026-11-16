@@ -25,6 +25,8 @@ python -m real_video_agent.audio_workflow promote runs/APPROVED_AUDIO runs/NEW_V
 
 `reviewed` 只能在宿主实际读稿、核查来源之后执行，记录当时输入和审核文档哈希，不替宿主审事实。`check/generate` 拒绝缺失/过期的绑定、事实核查文档、内容审核文档、连续性计划。不能只运行绑定命令就宣称语义质量提高。
 
+新建纯音频项目默认开启 `require_script_development`：三角度写稿计划及当前指纹绑定的独立事实、冷读审核必须通过后才能编译配音。缺计划不会退回只做作者自审的旧通道。旧项目未声明该门禁且没有写稿计划时保持兼容；本开关不是独立审核完成的证明。
+
 新项目自动应用当前所选音色，默认原速、自然时长，没有一分钟/三分钟填充配额。现有合成器技术上限为 480 秒，这只是单次资源保护；内容超过时应规划分集或明确扩展长音频支持，不偷偷删掉核心问题或加速。用户不限时长时，不设置倒推字数的 target；先写完有证据的论述。
 
 交付在项目 `delivery/narration.mp3`，附 `recording-script.txt`、`script.md`、`research/delivery.json` 和 `audio-review-request.json`。状态固定为待真实听审；纯音频任务不等待截图/画面，也不冒称视频流程完成。失败保留分类和缓存，重试只生成缺失/变更段落，不用旧成片的审核批准新声音。
