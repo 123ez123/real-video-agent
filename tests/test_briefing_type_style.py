@@ -1,0 +1,43 @@
+import numpy as np
+import pytest
+from PIL import Image
+from real_video_agent.briefing_type_style import frame, render
+
+
+def test_deterministic_supersampled_typography():
+    a = frame(3.9)
+    assert a.size == (1280,720)
+    assert a.tobytes() == frame(3.9).tobytes()
+    assert a.tobytes() != frame(2.1).tobytes()
+
+
+def test_source_is_immutable_and_reading_plane_stable():
+    source = Image.new('RGB',(1040,585),(221,121,75))
+    before = source.tobytes()
+    a, b = frame(7,source), frame(12,source)
+    assert source.tobytes() == before
+    assert a.crop((130,100,1150,660)).tobytes() == b.crop((130,100,1150,660)).tobytes()
+
+
+def test_entry_source_fades_during_expansion_not_white_jump():
+    source = Image.new('RGB',(1040,585),'white')
+    # Source alpha begins at zero, before full-size blue panel can hold.
+    assert frame(4.85,source).tobytes() == frame(4.85).tobytes()
+    frames = [np.asarray(frame(t,source),dtype=float) for t in (4.84,4.88,4.92,4.96,5.0,5.04,5.08,5.12,5.16,5.2)]
+    assert max(abs(b.mean()-a.mean()) for a,b in zip(frames,frames[1:])) < 25
+    assert frame(6,source).getpixel((640,360)) == (255,255,255)
+
+
+def test_source_sha_mismatch_rejected_before_output(tmp_path):
+    path=tmp_path/'source.mp4';path.write_bytes(b'not video')
+    with pytest.raises(ValueError,match='Source changed'):
+        render(path,'bad',tmp_path/'out')
+    assert not (tmp_path/'out').exists()
+
+
+def test_old_label_clears_before_new_glyph_reveal():
+    # Old blue label is absent when black glyph reveal starts.
+    a=np.asarray(frame(2.85))
+    region=a[270:398,300:980]
+    assert not ((region[:,:,2]>150)&(region[:,:,0]<100)&(region[:,:,1]<140)).any()
+    assert frame(3.5).tobytes()!=frame(2.85).tobytes()
