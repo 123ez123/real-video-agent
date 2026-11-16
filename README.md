@@ -1,3 +1,9 @@
+## 已确认 MG 标杆
+
+后续适用节目默认参照 [亮绿活泼 MG v4](docs/approved-mg-standard.md)，
+精确版本见 [参考清单](docs/approved-mg-reference.json)。样片入口现在默认 electric_lime + lively；
+完整节目由宿主按同一设计语言适配，不是自动套用固定 18 秒。新成片仍独立审核。
+
 # 真实素材视频 Agent
 
 ## 当前独立分支交接（2026-11-16）
@@ -36,7 +42,7 @@ python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
 
 **从已认可配音进入视频：**使用 `audio_workflow promote SOURCE_AUDIO DEST_VIDEO --user-acceptance "用户当前认可原话"`，原样保留声音并进入素材研究，不重新写稿或合成。单题与多条均须保留实际授权范围；认可配音不等于批准最终成片或发布。可选 [结构样片入口](docs/briefing-storyboard-preview.md) `python -m real_video_agent.briefing_preview DEST_VIDEO` 需要另行编写逐段 `research/preview-plan.json`，只输出标明性质的原创示意与字幕，不能冒充真实产品截图、实测录像或正式素材电影完成。
 
-**动态样式评估（未设默认）：**见 [样式入口与持续运动规范](docs/motion-style-audition.md)。新增 `briefing_type_style` 原创字形MG采用Pillow/FFmpeg 2×超采样，实际渲染18秒静音短样：信息汇入、筛选、重点揭示，再展开为完整官方手机演示。独立连续抽帧窄复核通过文字交接和证据窗提前显出；新风格仍待用户确认，不等于整期重制或正式默认。另有同动画的A冷白钴蓝、B深石墨冰蓝、C奶油橄榄三个18秒配色短样，已做独立配色抽帧复核；原手机UI未调色，默认参数仍为legacy，用户随后纠正为 Higgsfield 亮绿色；现新增 electric_lime（#D1FE17 / #131517）并保持动作及原UI不变，用户已认可亮绿配色，随后要求动画更活泼；现新增 opt-in lively 错峰弹性字形短样，手机段保持不变，新动画仍待确认，不再等待A/B/C选择。旧16秒科技线框片头已被用户否定，手机演示段保留。Remotion独立组件仅TypeScript通过，实际渲染受 `uv_interface_addresses` 环境错误阻碍，升级重试也未成功，不能声称Remotion输出已验证。保守低运动报警保留，稳定文字阅读和源UI停留由独立审查解释，不为过指标晃字晃窗，也不把像素变化当审美认证。新制作须实际看参考、记录原创动作意图、构图关键帧并审核连续帧；新建多话题视频仍要求明确持续运动计划及独立输出审核，旧项目兼容。
+**动态样式正式基线：**用户已确认 `electric_lime + lively` 的 18 秒静音 v4；后续采用 [标杆规范](docs/approved-mg-standard.md) 并对新节目独立审核。样片入口默认已接入，显式旧配色与 classic 保留。Pillow/FFmpeg 原创字形 MG，不使用第三方动画模板；旧线框片头和 A/B/C 配色不是标杆。Remotion 仅 TypeScript 检查通过，真实渲染仍未验证。历史实验见 [记录](docs/motion-style-audition.md)。保留运动诊断，不为过指标晃字晃窗；每次新输出仍需要真实来源、连续画面审查及当前 hash 绑定的验收。
 
 **字幕修复：**口播字幕先按实测词对应的句号、分号等句界分组，再控制长度；同句短残尾合并或重平衡，不跨句借词、不延长测量时间。
 
@@ -175,3 +181,4 @@ MeloTTS 接口仍在，未恢复 Kokoro 修改或黄仁勋专用剪辑脚本。
 .venv/Scripts/python.exe -m real_video_agent episode begin runs/new-model --keywords "近期模型与社区真实测试" --model-review --as-of-date 2026-11-12
 .venv/Scripts/python.exe -m real_video_agent episode next runs/new-model
 ```
+
