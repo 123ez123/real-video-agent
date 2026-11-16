@@ -141,7 +141,7 @@ def test_alignment_failure_preserves_consumed_timestamps_without_secrets_or_audi
     monkeypatch.setattr(minute_voice,'command',lambda *args:pytest.fail('Failed alignment must not assemble audio'))
     write_json(tmp_path/'script.json',fish_script(clauses=['第一个人。'],prosody=['evidence']))
     with pytest.raises(fish_voice.FishVoiceError,match='Clause 1: Zero-duration') as captured:
-        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True))
+        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True,retry_complete_alignment=False))
     files=list((tmp_path/'voice').glob('000-fish-alignment-failure-*.json'))
     assert len(files)==1
     original=files[0].read_bytes();doc=json.loads(original)
@@ -154,7 +154,7 @@ def test_alignment_failure_preserves_consumed_timestamps_without_secrets_or_audi
     assert captured.value.diagnostic['chunks']  # external edits cannot change the exception snapshot
     with pytest.raises(AttributeError):captured.value.diagnostic={}
     with pytest.raises(fish_voice.FishVoiceError,match='alignment'):
-        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True))
+        asyncio.run(minute_voice.prepare(tmp_path,allow_free_online=True,retry_complete_alignment=False))
     assert len(list((tmp_path/'voice').glob('000-fish-alignment-failure-*.json')))==2
     assert files[0].read_bytes()==original
     assert not (tmp_path/'voice/000-fish.wav').exists() and not (tmp_path/'voice/000.json').exists()
@@ -178,7 +178,7 @@ def test_split_chunk_without_timestamps_fails_even_with_full_script_in_first_chu
 
 @pytest.mark.parametrize(('status', 'category', 'attempts'), [
     (401, 'credentials', 1), (402, 'free_unavailable', 1), (403, 'access', 1),
-    (404, 'not_found', 1), (422, 'request', 1), (429, 'rate_limit', 3), (503, 'service', 3)])
+    (404, 'not_found', 1), (422, 'request', 1), (429, 'rate_limit', 3), (503, 'service', 1), (500, 'service', 1), (408, 'service', 1), (425, 'service', 1)])
 def test_retry_is_bounded_and_never_changes_model(monkeypatch, status, category, attempts):
     config = fish_voice.synthesis_config(fish_script(), '文字', {'intent': 'turn'})
     calls, waits = [], []
@@ -272,3 +272,91 @@ def test_compile_brief_passes_fish_config_and_delivery_without_edge_keys(tmp_pat
     assert script['fish_model'] == fish_voice.FREE_MODEL
     assert script['prosody'][0] == 'hook' and script['prosody'][-1] == beats[-1]['delivery']
     assert not {'voice', 'rate', 'pitch'} & set(script)
+
+
+def complete_rejected_alignment():
+    try:
+        fish_voice._read_stream(io.BytesIO(sse(wav_bytes(1),0,0,1,
+            [('第',.08,.32),('一',.4,.4),('个',.4,.6),('人',.65,.9)])), '第一个人。')
+    except fish_voice.FishVoiceError as exc:
+        return exc
+    pytest.fail('Fixture must be rejected')
+
+
+def test_bounded_alignment_retry_succeeds_and_preserves_evidence(tmp_path,monkeypatch):
+    config={'text':'第一个人。'}
+    calls=[]
+    def synthesize(c):
+        calls.append(c)
+        if len(calls)==1:raise complete_rejected_alignment()
+        return b'valid-result', ['validated-boundary']
+    monkeypatch.setattr(fish_voice,'synthesize',synthesize)
+    result=asyncio.run(minute_voice._fish_clause(config,tmp_path,0))
+    assert result==(b'valid-result',['validated-boundary']) and len(calls)==2
+    assert len(list(tmp_path.glob('*failure*.json')))==1
+    assert len(list(tmp_path.glob('*retry*.json')))==1
+    assert not (tmp_path/'000.json').exists()  # marker is not a successful cache
+
+
+def test_bounded_alignment_retry_exhaustion_survives_restart(tmp_path,monkeypatch):
+    calls=[]
+    def synthesize(c):
+        calls.append(c);raise complete_rejected_alignment()
+    monkeypatch.setattr(fish_voice,'synthesize',synthesize)
+    for _ in range(2):
+        with pytest.raises(fish_voice.FishVoiceError):
+            asyncio.run(minute_voice._fish_clause({'text':'第一个人。'},tmp_path,0))
+    assert len(calls)==2
+    assert len(list(tmp_path.glob('*failure*.json')))==2
+
+
+def test_alignment_retry_crash_reservation_is_not_replayed(tmp_path,monkeypatch):
+    calls=[]
+    def synthesize(c):
+        calls.append(c)
+        if len(calls)==1:raise complete_rejected_alignment()
+        raise RuntimeError('simulated crash with unknown outcome')
+    monkeypatch.setattr(fish_voice,'synthesize',synthesize)
+    with pytest.raises(RuntimeError):
+        asyncio.run(minute_voice._fish_clause({'text':'第一个人。'},tmp_path,0))
+    with pytest.raises(fish_voice.FishVoiceError,match='budget already reserved'):
+        asyncio.run(minute_voice._fish_clause({'text':'第一个人。'},tmp_path,0))
+    assert len(calls)==2
+
+
+@pytest.mark.parametrize('kind',['credentials','network','missing','incomplete','mismatch'])
+def test_alignment_retry_rejects_unsafe_or_incomplete_failures(tmp_path,monkeypatch,kind):
+    error=complete_rejected_alignment();doc=error.diagnostic
+    if kind in ('credentials','network'):error=fish_voice.FishVoiceError(kind,'Synthetic failure')
+    elif kind=='missing':error=fish_voice.FishVoiceError('alignment','No diagnostic')
+    else:
+        if kind=='incomplete':doc['received_chunk_sequences'].append(1)
+        if kind=='mismatch':doc['narration_text']='不同文本'
+        error=fish_voice.FishVoiceError('alignment','Rejected',diagnostic=doc)
+    calls=[]
+    def synthesize(c):calls.append(c);raise error
+    monkeypatch.setattr(fish_voice,'synthesize',synthesize)
+    with pytest.raises(fish_voice.FishVoiceError):
+        asyncio.run(minute_voice._fish_clause({'text':'第一个人。'},tmp_path,0))
+    assert len(calls)==1 and not list(tmp_path.glob('*retry*.json'))
+
+
+@pytest.mark.parametrize('category',['network','timeout','service'])
+def test_unknown_outcome_never_retries_even_with_legacy_retryable_flag(monkeypatch, category):
+    config=fish_voice.synthesis_config(fish_script(), '文字', {'intent':'turn'})
+    calls=[]
+    def uncertain(*args):
+        calls.append(1)
+        raise fish_voice.FishVoiceError(category,'Unknown outcome',retryable=True)
+    monkeypatch.setattr(fish_voice,'api_key',lambda:'offline-key')
+    monkeypatch.setattr(fish_voice,'_request',uncertain)
+    monkeypatch.setattr(fish_voice.time,'sleep',lambda _:pytest.fail('Unknown outcome must not sleep/retry'))
+    with pytest.raises(fish_voice.FishVoiceError):fish_voice.synthesize(config)
+    assert calls==[1]
+
+
+def test_streamed_rate_limit_is_not_a_safe_rejection():
+    stream=[b'data: {"error":"limited","status_code":429}\n',b'\n']
+    with pytest.raises(fish_voice.FishVoiceError) as error:
+        fish_voice._read_stream(stream,'文字')
+    assert not error.value.retryable

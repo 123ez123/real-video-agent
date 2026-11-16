@@ -103,7 +103,7 @@ def _http_failure(code, retry_after=None):
         return FishVoiceError('rate_limit', 'Request was rate limited (HTTP 429)',
                               retryable=not retry_after or delay is not None, retry_after=delay)
     if code in (408, 425) or 500 <= code < 600:
-        return FishVoiceError('service', f'Temporary synthesis failure (HTTP {code})', retryable=True)
+        return FishVoiceError('service', f'Synthesis outcome uncertain (HTTP {code}); inspect before retry')
     return FishVoiceError('request', f'Timestamped synthesis request was rejected (HTTP {code})')
 
 
@@ -243,7 +243,11 @@ def _read_stream(response, text):
             if event_type == b'error' or 'error' in event:
                 status = event.get('status_code')
                 if type(status) is int and 400 <= status < 600:
-                    raise _http_failure(status)
+                    failure = _http_failure(status)
+                    # An error inside an accepted stream is not a pre-processing
+                    # rejection: synthesis may already have consumed resources.
+                    failure.retryable = False
+                    raise failure
                 raise FishVoiceError('service', 'Synthesis returned an error event')
             seq = event.get('chunk_seq')
             alignment = event.get('alignment')
@@ -331,7 +335,7 @@ def _request(config, key):
         if isinstance(reason, ssl.SSLError):
             raise FishVoiceError('tls', 'TLS verification or negotiation failed') from None
         category = 'timeout' if isinstance(reason, TimeoutError) else 'network'
-        raise FishVoiceError(category, 'Could not complete the timestamp stream', retryable=True) from None
+        raise FishVoiceError(category, 'Timestamp stream outcome uncertain; inspect before retry') from None
 
 
 def synthesize(config):
@@ -342,6 +346,6 @@ def synthesize(config):
         try:
             return _request(config, key)
         except FishVoiceError as exc:
-            if not exc.retryable or attempt == 3 or (exc.retry_after is not None and exc.retry_after > 15):
+            if exc.category != 'rate_limit' or not exc.retryable or attempt == 3 or (exc.retry_after is not None and exc.retry_after > 15):
                 raise
             time.sleep(exc.retry_after if exc.retry_after is not None else 2 ** (attempt - 1))

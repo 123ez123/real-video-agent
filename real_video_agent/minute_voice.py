@@ -216,7 +216,91 @@ def write_audio(path, audio):
         Path(temporary).unlink(missing_ok=True)
 
 
-async def prepare(project, *, allow_free_online=False):
+
+def _complete_alignment_failure(exc, config):
+    """Conservative eligibility, not a repair of rejected timestamps."""
+    d = exc.diagnostic
+    if exc.category != 'alignment' or not isinstance(d, dict):
+        return False
+    if (d.get('schema') != 'fish-alignment-failure/v1' or
+            d.get('category') != 'alignment' or d.get('narration_text') != config['text'] or
+            d.get('latest_snapshot_per_chunk') is not True):
+        return False
+    def finite(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    duration = d.get('audio_duration_seconds')
+    if not finite(duration) or duration <= 0 or not isinstance(d.get('audio_bytes'), int) or d['audio_bytes'] <= 44:
+        return False
+    if not re.fullmatch(r'[0-9a-f]{64}', str(d.get('audio_sha256', ''))):
+        return False
+    chunks = d.get('chunks')
+    sequences = d.get('received_chunk_sequences')
+    if not isinstance(chunks, list) or not chunks or sequences != list(range(len(chunks))):
+        return False
+    end = 0.0
+    for index, chunk in enumerate(chunks):
+        if not isinstance(chunk, dict) or chunk.get('chunk_seq') != index:
+            return False
+        offset, length = chunk.get('chunk_audio_offset_sec'), chunk.get('audio_duration')
+        segments = chunk.get('segments')
+        if not finite(offset) or not finite(length) or length <= 0 or abs(offset-end) > .05:
+            return False
+        if not isinstance(segments, list) or not segments:
+            return False
+        for segment in segments:
+            if not isinstance(segment, dict) or not isinstance(segment.get('text'), str):
+                return False
+            if not finite(segment.get('start')) or not finite(segment.get('end')):
+                return False
+        end = offset + length
+    return abs(end-duration) <= .05
+
+
+async def _fish_clause(config, out, index, *, retry_alignment=True):
+    """One extra known-invalid free response, durably bounded per clause/config.
+
+    This does not certify service stability or zero provider resource consumption.
+    An interrupted retry is not automatically resumed. Caller must inspect it.
+    Existing valid caches bypass this function. No changes to timing validation.
+    """
+    identity = synthesis_identity(config)
+    marker = out / f'{index:03}-fish-alignment-retry-{identity}.json'
+    if retry_alignment and marker.exists():
+        raise fish_voice.FishVoiceError('alignment', f'Clause {index+1}: alignment retry budget already reserved; inspect prior outcome')
+    for attempt in range(2 if retry_alignment else 1):
+        try:
+            return await asyncio.to_thread(fish_voice.synthesize, config)
+        except fish_voice.FishVoiceError as exc:
+            diagnostic = exc.diagnostic
+            persisted = False
+            if diagnostic is not None:
+                diagnostic.update(clause_index=index, clause_number=index+1, synthesis_identity=identity)
+                try:
+                    fd, name = tempfile.mkstemp(prefix=f'{index:03}-fish-alignment-failure-', suffix='.json', dir=out)
+                    with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+                        json.dump(diagnostic, stream, ensure_ascii=False, indent=2, allow_nan=False)
+                        stream.flush(); os.fsync(stream.fileno())
+                    persisted = True
+                except (OSError, ValueError):
+                    pass
+            if attempt == 0 and retry_alignment and persisted and _complete_alignment_failure(exc, config):
+                try:
+                    # Reserve before any second request; crash/unknown outcome cannot reset it.
+                    with marker.open('x', encoding='utf-8') as stream:
+                        json.dump({'schema':'fish-alignment-retry/v1', 'synthesis_identity':identity,
+                                   'clause_index':index, 'max_extra_attempts':1,
+                                   'failure_evidence':Path(name).name}, stream)
+                        stream.flush(); os.fsync(stream.fileno())
+                except OSError:
+                    raise fish_voice.FishVoiceError('alignment', f'Clause {index+1}: cannot reserve alignment retry; inspect prior outcome') from None
+                continue
+            suffix = ' (could not persist alignment evidence)' if diagnostic is not None and not persisted else ''
+            raise fish_voice.FishVoiceError(exc.category, f'Clause {index+1}: {exc.detail}'+suffix,
+                                           retryable=exc.retryable, retry_after=exc.retry_after,
+                                           diagnostic=diagnostic) from None
+
+
+async def prepare(project, *, allow_free_online=False, retry_complete_alignment=True):
     if not allow_free_online: raise ValueError('This voice route requires explicit free-online selection')
     project=Path(project).resolve(); script=json.loads((project/'script.json').read_text(encoding='utf-8'))
     delivery=resolve_prosody(script);assembly=resolve_timing(script)
@@ -244,25 +328,8 @@ async def prepare(project, *, allow_free_online=False):
         prior=cached_synthesis(project,index,config)
         if prior is None:
             if fish:
-                try:
-                    audio,boundaries=await asyncio.to_thread(fish_voice.synthesize,config)
-                except fish_voice.FishVoiceError as exc:
-                    diagnostic=exc.diagnostic
-                    save_error=None
-                    if diagnostic is not None:
-                        diagnostic.update(clause_index=index,clause_number=index+1,synthesis_identity=identity)
-                        try:
-                            # Exclusive random filename preserves all failed attempts;
-                            # do not create a successful audio cache or overwrite one.
-                            fd,name=tempfile.mkstemp(prefix=f'{index:03}-fish-alignment-failure-',suffix='.json',dir=out)
-                            with os.fdopen(fd,'w',encoding='utf-8') as stream:
-                                json.dump(diagnostic,stream,ensure_ascii=False,indent=2,allow_nan=False)
-                                stream.flush();os.fsync(stream.fileno())
-                        except OSError:
-                            save_error=' (could not persist alignment evidence; original validation still failed)'
-                    raise fish_voice.FishVoiceError(exc.category,f'Clause {index+1}: {exc.detail}'+(save_error or ''),
-                                                    retryable=exc.retryable,retry_after=exc.retry_after,
-                                                    diagnostic=diagnostic) from None
+                audio,boundaries=await _fish_clause(config,out,index,
+                                                    retry_alignment=retry_complete_alignment)
                 write_audio(encoded,audio)
             else:
                 stream=edge_tts.Communicate(text,voice=config['voice'],rate=config['rate'],pitch=config['pitch'],boundary='WordBoundary')
