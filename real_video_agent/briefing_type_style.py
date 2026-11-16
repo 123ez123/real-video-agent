@@ -4,6 +4,19 @@ from PIL import Image,ImageDraw,ImageFont,ImageOps
 from .font_resolver import resolve_font
 W,H,S=1280,720,2
 BG=(247,246,242);INK=(23,25,29);BLUE=(42,81,220)
+# Legacy remains byte-compatible by default; alternatives are explicit auditions.
+PALETTES = {
+    "legacy": {"background":BG,"ink":INK,"accent":BLUE,"meta":(119,120,124),"note":(116,118,124),"subtitle":(108,110,116),"footer":(137,138,142)},
+    "cobalt": {"background":(247,249,252),"ink":(29,34,43),"accent":(42,76,164),"meta":(99,109,124),"note":(99,109,124),"subtitle":(87,98,113),"footer":(104,114,128)},
+    "ice": {"background":(23,27,33),"ink":(242,245,248),"accent":(164,198,220),"meta":(162,174,186),"note":(162,174,186),"subtitle":(184,195,205),"footer":(162,174,186)},
+    "olive": {"background":(247,244,235),"ink":(49,44,37),"accent":(103,112,76),"meta":(112,105,94),"note":(112,105,94),"subtitle":(102,96,84),"footer":(118,111,100)},
+}
+
+
+def palette_colors(name):
+    if name not in PALETTES:
+        raise ValueError("Unknown palette")
+    return dict(PALETTES[name])
 
 
 def ease(x):
@@ -18,7 +31,9 @@ def smooth(x):
 def font(size,bold=False):return ImageFont.truetype(resolve_font(bold),round(size*S))
 
 
-def frame(t,source=None):
+def frame(t,source=None,palette="legacy"):
+    colors=palette_colors(palette)
+    BG,INK,BLUE=(colors[k] for k in ("background","ink","accent"))
     im=Image.new('RGBA',(W*S,H*S),(*BG,255))
     def text(value,x,y,size=24,color=INK,alpha=1,bold=False,center=False):
         if alpha<=0:return
@@ -31,7 +46,7 @@ def frame(t,source=None):
         layer=Image.new('RGBA',im.size);d=ImageDraw.Draw(layer)
         d.rounded_rectangle(tuple(round(x*S) for x in box),radius=round(radius*S),fill=(*fill,round(255*alpha)));im.alpha_composite(layer)
     text('EZ / 科技与 AI',52,34,22,bold=True)
-    text('动效样式预览 · 待确认',992,37,15,(119,120,124))
+    text('动效样式预览 · 待确认',992,37,15,colors["meta"])
     if t<3:
         # Three distinct information classes become one intentional editorial focus.
         labels=['新模型','新工具','新变化']
@@ -42,7 +57,7 @@ def frame(t,source=None):
             alpha=enter*(1-select if i!=1 else 1)*(1-smooth((t-2.2)/.65))
             x=640-95*(1-enter)
             text(label,x,y,88 if i!=1 else 96,BLUE if i==1 else INK,alpha,True,True)
-            if i==1 and t>1.35:text('这一条，值得展开。',640,433,22,(116,118,124),smooth((t-1.7)/.35)*(1-smooth((t-2.15)/.6)),center=True)
+            if i==1 and t>1.35:text('这一条，值得展开。',640,433,22,colors["note"],smooth((t-1.7)/.35)*(1-smooth((t-2.15)/.6)),center=True)
     title_in=ease((t-2.85)/.65);title_out=smooth((t-4.65)/.75)
     if 2.85<=t<5.4:
         # Glyph layer moves through a fixed reading mask, not a flashing selection box.
@@ -53,7 +68,7 @@ def frame(t,source=None):
         mask=Image.new('L',im.size);ImageDraw.Draw(mask).rectangle((100*S,264*S,1180*S,397*S),fill=255)
         import PIL.ImageChops
         layer.putalpha(PIL.ImageChops.multiply(layer.getchannel('A'),mask));im.alpha_composite(layer)
-        text('少一点干扰。多一点看懂。',640,419,25,(108,110,116),title_in*(1-title_out),center=True)
+        text('少一点干扰。多一点看懂。',640,419,25,colors["subtitle"],title_in*(1-title_out),center=True)
     # The same compact blue editorial marker becomes the evidence window.
     marker=smooth((t-2.9)/.4)
     grow=ease((t-4.8)/1.2)
@@ -67,11 +82,12 @@ def frame(t,source=None):
             pic=ImageOps.contain(source,(round(w*S),round(h*S)),Image.Resampling.LANCZOS).convert('RGBA');pic.putalpha(round(255*source_alpha))
             im.alpha_composite(pic,(round(x*S+(w*S-pic.width)/2),round(y*S+(h*S-pic.height)/2)))
             text('ChatGPT Wallet · OpenAI 官方演示',346,36,20,INK,source_alpha)
-    text('原创字形动效 / 官方资料片段 · 静音预览，不是独立产品实测',52,690,15,(137,138,142))
+    text('原创字形动效 / 官方资料片段 · 静音预览，不是独立产品实测',52,690,15,colors["footer"])
     return im.convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
 
 
-def render(source, expected, out_parent):
+def render(source, expected, out_parent, palette="legacy"):
+    colors = palette_colors(palette)
     import json, subprocess, uuid
     from pathlib import Path
     from .briefing_preview import sha
@@ -79,7 +95,7 @@ def render(source, expected, out_parent):
     source = Path(source).resolve()
     if sha(source) != expected:
         raise ValueError("Source changed")
-    out = Path(out_parent).resolve() / ("type-" + uuid.uuid4().hex)
+    out = Path(out_parent).resolve() / ("type-" + palette + "-" + uuid.uuid4().hex)
     out.mkdir(parents=True)
     target = out / "type-style-preview.mp4"
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", "30", "-i", str(source), "-t", "11", "-vf", "fps=25,scale=1040:585", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -94,7 +110,7 @@ def render(source, expected, out_parent):
         for n in range(450):
             if 150 < n < 425:
                 source_frame = read_frame()
-            enc.stdin.write(frame(n/25, source_frame if n >= 122 else None).tobytes())
+            enc.stdin.write(frame(n/25, source_frame if n >= 122 else None, palette).tobytes())
         enc.stdin.close()
         error = enc.stderr.read()
         if enc.wait(): raise RuntimeError(error.decode(errors="replace"))
@@ -105,7 +121,7 @@ def render(source, expected, out_parent):
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(target), "-f", "null", "-"], check=True, capture_output=True)
     if sha(source) != expected: raise ValueError("Source changed during render")
     report = audit_video(target)
-    report.update(renderer="Pillow/FFmpeg 2x supersampled original typography", seconds=18, output_sha256=sha(target), source_sha256=expected,
+    report.update(palette=palette, palette_rgb=colors, animation_timing="type-v2-unchanged", source_color_grading=False, renderer="Pillow/FFmpeg 2x supersampled original typography", seconds=18, output_sha256=sha(target), source_sha256=expected,
         source_start=30, source_seconds=11, source_playback_start=6, first_source_frame_transition_hold_seconds=1.15, closing_result_hold_seconds=1,
         reference_source="https://center.design/project/apple-2/", reference_assets_in_output=False,
         original_motion_intent="Information classes arrive, non-selected classes leave, focus is revealed through a glyph mask, editorial marker becomes an intact evidence window.",
