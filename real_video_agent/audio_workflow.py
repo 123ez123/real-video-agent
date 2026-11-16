@@ -211,7 +211,8 @@ def promote(source, project, *, user_acceptance, as_of_date=None, max_duration_s
     write_json(root/'episode.json',video_config)
     write_json(root/'research/promotion.json',dict(schema='approved-audio-video-promotion/v1',
         source_project=str(source),audio_packet_sha256=packet['sha256'],audio_input_sha256=packet['inputs'],
-        measured_duration_seconds=duration,source_ids=ids,speech_immutable=True,tts_skipped=True))
+        measured_duration_seconds=duration,source_ids=ids,speech_immutable=True,tts_skipped=True,
+        requires_continuous_motion_policy=config.get('program_format')=='multi_item_briefing'))
     write_json(root/'research/audio-review.json',dict(sha256=packet['sha256'],reviewer='user',verdict='pass',
         issues=[],listening_method='user_acceptance',user_acceptance=True,
         approval_note=user_acceptance.strip(),approval_scope='Use the bound narration for video promotion'))
@@ -282,11 +283,13 @@ def prepare_video_draft(source, project, *, production_authorization):
         production_authorization=production_authorization.strip(),inputs=hashes,
         audio_packet_sha256=packet['sha256'],audio_input_sha256=packet['inputs'],
         actual_listening_verified=False,user_audio_acceptance=False,
+        requires_continuous_motion_policy=read(source/'episode.json').get('program_format')=='multi_item_briefing',
         formal_film_complete=False,published=False,scheduled=False)
     write_json(root/'research/production-authorization.json',auth)
     validate_production_authorization(root)
     return dict(status='private_draft_ready_for_visual_planning',project=str(root),
         scope=auth['scope'],actual_listening_verified=False,user_audio_acceptance=False,
+        requires_continuous_motion_policy=read(source/'episode.json').get('program_format')=='multi_item_briefing',
         formal_film_complete=False,published=False,scheduled=False)
 
 
