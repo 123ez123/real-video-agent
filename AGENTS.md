@@ -137,3 +137,11 @@ independent visual review. Old projects remain compatible. Particle movement,
 subtitle motion or a video container do not establish narrative motion or taste.
 A newly proposed style remains sample-only until the user confirms it; never
 silently replace the default, remake the whole program, publish or schedule.
+
+For reference-informed motion design, actually inspect the reference first, then
+record an original action intent, composed keyframes and continuous-frame review.
+Never reuse reference brand assets or infer animation quality from stills alone.
+A deliberate typographic reading landing or stable source UI can be justified by
+independent review; do not jitter text or move evidence to defeat motion alarms.
+Record reference_source, original_motion_intent and storyboard_times in sample QA.
+Pixel variation alone is not sophisticated MG or automatic aesthetic approval.
