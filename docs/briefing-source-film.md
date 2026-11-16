@@ -64,3 +64,9 @@ python -m real_video_agent.briefing_film runs/VIDEO_PROJECT
 每次在 `source-film/run-UUID/` 新建目录，生成 `briefing-source-film.mp4` 与 `film-qa.json`，旧产物不被覆盖。校验绑定当前批准音频、plan、素材哈希、项目内路径及渲染前后输入一致性；执行完整解码和时长检查。
 
 成功状态仅为 `awaiting_independent_visual_review`。`formal_film_complete`、`actual_listening_verified`、`published`、`scheduled` 均为 false。独立审核者须实际查看当前 MP4，结论绑定当前输出哈希，检查字幕、素材对应、标注、可读性、覆盖完整性及填充问题。原旁白获用户认可不代表最终视频或最终混音已听审。渲染或机器检查不能替代这些结论。
+
+### 跨新闻编辑归纳的署名
+
+开场或结尾综合多条消息时，可为 `editorial` shot 添加 `source_ids: ["story-a", "story-b"]`，至少两个不重复来源 ID 和两个不同原始 URL，必须包含该 shot 的 `source_id`，全部存在于 `plan.sources` 且绑定当前 beat。其他画面类型禁止此字段。每个来源仍须具有完整 metadata；ID/URL 不同并不能自动证明新闻事实具有独立佐证，语义审核仍由宿主负责。
+
+此时画面署名改为“中文摘要 · EZ编辑归纳 · 多来源”，底部为“多来源 / 各条来源见对应画面 · 期次”，不将整期编辑结论错误署给第一家机构。单一来源 shot 保留该原作者署名。
