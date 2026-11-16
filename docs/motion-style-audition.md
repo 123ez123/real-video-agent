@@ -81,3 +81,14 @@ QA记录 `reference_source`、`original_motion_intent`、`storyboard_times` 和�
 主次字色、来源角标、底注全部适配背景，动画、位置、字号、时间和素材不变。
 仅包装色可改变，官方UI没有调色滤镜或重绘；入退透明度仍沿用v2，不等于修改源UI。
 每种18秒实际输出独立哈希/完整解码/QA，选择仍待用户确认，不能以内部审查代替用户选色。
+
+
+### 用户纠正：Higgsfield 亮绿（2026-11-16）
+
+用户明确指定参考 Higgsfield 网站的亮绿色，不再继续 A/B/C 选色。
+新增 opt-in `electric_lime`：亮绿 `#D1FE17`、深底 `#131517`、浅字 `#F1F2ED`。
+实查 https://higgsfield.ai/zh ：注册按钮 computed background 为 rgb(209,254,23)；
+该官网所链接样式表也声明 `--color-lime:#d1fe17`、`--color-page-primary:#131517`。
+这是配色参考，不使用 Higgsfield 标志、页面素材，不暗示合作。
+保留同一 MG v2 动画、时序、手机内容和官方 UI 原色；新亮绿实际样片仍需用户确认。
+历史 legacy 默认保留，不能将配色方向指定误记为新输出验收或整期批准。
