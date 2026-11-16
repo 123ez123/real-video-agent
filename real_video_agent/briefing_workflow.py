@@ -1,0 +1,233 @@
+"""Script-only morning/evening technology briefings, separate from deep dives.
+
+The host researches and writes. Contracts verify order/date/review bindings,
+not truth, popularity or storytelling quality. No TTS, video or scheduling.
+"""
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+from .download_support import digest, write_json
+from .editorial_workflow import _date, _new_destination, _path
+from .narrative_quality import validate_narrative_quality
+from . import script_development
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def start(project, as_of_date, *, edition='morning', window_start=None):
+    day = _date(as_of_date)
+    first = _date(window_start or day)
+    if edition not in ('morning', 'evening') or first > day:
+        raise ValueError('Choose morning/evening and a nonfuture research window')
+    root = _path(project, 'Project')
+    _new_destination(root, allow_empty=True)
+    (root/'research').mkdir(parents=True, exist_ok=True)
+    write_json(root/'episode.json', dict(schema='reviewed-briefing/v1',
+        program_format='multi_item_briefing', production_scope='script_only',
+        edition=edition, as_of_date=day, window_start=first,
+        minimum_items=5, preferred_items=10, require_script_development=True,
+        scheduled=False, published=False))
+    return dict(status='awaiting_host_research_and_draft', project=str(root),
+        contract='Preview all selected stories, explain them in the same order, then close. '
+                 'At least five reliable independent events; ten or more preferred, no maximum. '
+                 'AIHOT/X are discovery sources, not factual verification. Record dates and gaps. '
+                 'Model releases separate official claims, community tests/limits and audience. '
+                 'No reliable community test means say so. No audio, video or timer is created.')
+
+
+def _text(value, label):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(label+' needs text')
+
+
+def validate(config, brief, evidence):
+    if config.get('schema') != 'reviewed-briefing/v1' or config.get('production_scope') != 'script_only':
+        raise ValueError('Use the separate script-only briefing entry')
+    if config.get('require_script_development') is not True:
+        raise ValueError('Briefings require independent writing reviews')
+    day, first = _date(config.get('as_of_date')), _date(config.get('window_start'))
+    if first > day:
+        raise ValueError('Invalid research window')
+    plan, beats = brief.get('briefing_plan'), brief.get('beats')
+    if not isinstance(plan, dict) or plan.get('schema') != 'briefing-plan/v1' or not isinstance(beats, list):
+        raise ValueError('Briefing plan and beats are required')
+    stories = plan.get('stories')
+    if not isinstance(stories, list) or len(stories) < 5:
+        raise ValueError('Fewer than five verified stories: preserve research, do not pad a program')
+    if len(stories) < 10:
+        _text(plan.get('shortfall_note'), 'Under-ten selection explanation')
+    # Complete introduction, every preview, every detail, and closing, once.
+    if plan.get('opening_beat_indices') != [0] or plan.get('closing_beat_indices') != [len(beats)-1]:
+        raise ValueError('Declare a separate opening and final closing')
+    cursor = 1+len(stories)
+    ids = set()
+    for n, story in enumerate(stories):
+        if not isinstance(story, dict):
+            raise ValueError('Story must be an object')
+        for k in ('id', 'headline', 'date_basis', 'event_date_note', 'selection_reason'):
+            _text(story.get(k), 'Story '+k)
+        if story['id'] in ids:
+            raise ValueError('Duplicate event identity; do not count reposts as new stories')
+        ids.add(story['id'])
+        publication = _date(story.get('publication_date'))
+        if not first <= publication <= day:
+            raise ValueError('Story publication date must be inside the disclosed window')
+        event = story.get('event_date')
+        if event is not None and _date(event) > day:
+            raise ValueError('Do not present a future event as already happened')
+        sources = story.get('source_ids')
+        if not isinstance(sources, list) or not sources or any(s not in evidence for s in sources):
+            raise ValueError('Story needs known sources')
+        if type(story.get('overview_beat_index')) is not int or story['overview_beat_index'] != n+1:
+            raise ValueError('Overview must cover every story in selected order')
+        indices = story.get('detail_beat_indices')
+        if (not isinstance(indices, list) or not indices or any(type(i) is not int for i in indices)
+                or indices != list(range(cursor, cursor+len(indices))) or indices[-1] >= len(beats)-1):
+            raise ValueError('Detailed stories must follow overview order without gaps')
+        for index in [n+1, *indices]:
+            if not set(beats[index].get('source_ids', [])).intersection(sources):
+                raise ValueError('Overview/detail must cite its own story evidence')
+        cursor += len(indices)
+        if type(story.get('is_model_release')) is not bool:
+            raise ValueError('Declare model-release applicability honestly')
+        if story['is_model_release']:
+            context = story.get('model_context')
+            if not isinstance(context, dict):
+                raise ValueError('Model release needs official/community/audience context')
+            for k in ('released_what', 'official_claims', 'suitable_audience', 'community_limits'):
+                _text(context.get(k), 'Model '+k)
+            if context.get('community_test_status') not in ('available', 'not_found'):
+                raise ValueError('State whether reliable community tests were found')
+            refs = context.get('community_source_ids')
+            if not isinstance(refs, list) or any(s not in evidence for s in refs):
+                raise ValueError('Invalid community evidence references')
+            if context['community_test_status'] == 'available' and not refs:
+                raise ValueError('Community test claims need actual sources')
+            if context['community_test_status'] == 'available':
+                _text(context.get('community_findings'), 'Actual community test findings')
+                detail_sources = {sid for i in indices for sid in beats[i].get('source_ids', [])}
+                if not set(refs) <= set(sources) or not set(refs) <= detail_sources:
+                    raise ValueError('Community tests must belong to this story and its detailed narration')
+            if context['community_test_status'] == 'not_found' and refs:
+                raise ValueError('Do not mark unavailable tests as sourced')
+    if cursor != len(beats)-1:
+        raise ValueError('Every beat must belong to opening, overview, details or closing')
+    return dict(stories=len(stories), preferred_minimum_met=len(stories)>=10,
+                semantic_quality_verified_by_program=False, dates_verified_by_program=False)
+
+
+def check(project, *, require_pass=False):
+    root = Path(project).resolve()
+    config, brief, evidence = (read(root/n) for n in ('episode.json','brief.json','research/evidence.json'))
+    report = validate(config, brief, evidence)
+    report['writing'] = script_development.check(root, require_pass=require_pass)
+    report['narrative'] = validate_narrative_quality(brief, evidence, required=True,
+        continuity_required=True, require_review=require_pass)
+    report.update(production_scope='script_only', audio_generated=False, video_generated=False, scheduled=False)
+    return report
+
+
+INPUTS = ('episode.json','brief.json','research/evidence.json','research/writing-plan.json',
+          'research/writing-review-fact.json','research/writing-review-cold.json')
+
+
+def input_hashes(root):
+    return {name:digest(root/name) for name in INPUTS}
+
+
+def assert_inputs(root, hashes):
+    if any(not (root/name).is_file() or digest(root/name) != value for name,value in hashes.items()):
+        write_json(root/'research/script-delivery.json', {'status':'inputs_changed_during_compile'})
+        raise ValueError('Reviewed briefing inputs changed; review the current revision again')
+
+
+def compile_script(project):
+    root = Path(project).resolve()
+    hashes = input_hashes(root)
+    report = check(root, require_pass=True)
+    assert_inputs(root, hashes)
+    brief, config, evidence = (read(root/n) for n in ('brief.json','episode.json','research/evidence.json'))
+    spoken = '\n\n'.join(b['text'] for b in brief['beats'])+'\n'
+    assert_inputs(root, hashes)
+    (root/'recording-script.txt').write_text(spoken, encoding='utf-8')
+    dates = '\n'.join(f"- {s['headline']}：发布 {s['publication_date']}；事件 {s.get('event_date') or '未单列'}。{s['event_date_note']}" for s in brief['briefing_plan']['stories'])
+    sources = '\n'.join(f"- [{s.get('author', sid)}]({s['url']})" for sid,s in evidence.items())
+    stories = brief['briefing_plan']['stories']
+    reading = brief['beats'][0]['text']+'\n\n## 要点总览\n\n'
+    reading += '\n'.join(f"{i+1}. {brief['beats'][s['overview_beat_index']]['text']}" for i,s in enumerate(stories))
+    reading += '\n\n## 逐条解读\n'
+    for i, story in enumerate(stories):
+        reading += f"\n### {i+1}. {story['headline']}（发布记录：{story['publication_date']}）\n\n"
+        reading += '\n\n'.join(brief['beats'][j]['text'] for j in story['detail_beat_indices'])+'\n'
+    reading += '\n## 结尾\n\n'+brief['beats'][-1]['text']+'\n'
+    (root/'script.md').write_text('# '+brief['title']+'\n\n核验日期：'+config['as_of_date']+
+        '；消息窗口：'+config['window_start']+' 至 '+config['as_of_date']+'\n\n'+reading+
+        '\n## 日期与来源（不朗读）\n\n'+dates+'\n\n'+sources+'\n', encoding='utf-8')
+    assert_inputs(root, hashes)
+    report.update(status='reviewed_script_ready', script_sha256=digest(root/'script.md'),
+                  inputs=hashes, actual_listening_verified=False, user_approved=False)
+    write_json(root/'research/script-delivery.json', report)
+    return report
+
+
+def prepare_audio(project, destination):
+    """Copy an approved script into the normal audio workflow, without TTS.
+
+    Credential and synthesis authorization belong to the caller. The immutable
+    input copies keep the actual independent review fingerprints valid.
+    """
+    from . import audio_workflow
+    source = Path(project).resolve()
+    target = _path(destination, 'Audio destination')
+    if source == target or source.is_relative_to(target) or target.is_relative_to(source):
+        raise ValueError('Use a separate nonnested audio project')
+    hashes = input_hashes(source)
+    check(source, require_pass=True)
+    assert_inputs(source, hashes)
+    config = read(source/'episode.json')
+    names = ('brief.json', 'research/evidence.json', 'research/writing-plan.json',
+                 'research/writing-review-fact.json', 'research/writing-review-cold.json',
+                 *audio_workflow.REVIEW_FILES)
+    for name in names:
+        if not (source/name).is_file():
+            raise ValueError('Missing reviewed audio input: '+name)
+    copied_hashes = {name:digest(source/name) for name in names}
+    audio_workflow.start(target, read(source/'brief.json')['title'], config['as_of_date'])
+    for name in names:
+        shutil.copyfile(source/name, target/name)
+    assert_inputs(source, hashes)
+    if any(digest(target/name) != value for name,value in copied_hashes.items()):
+        raise ValueError('Audio handoff inputs changed while copying; do not synthesize')
+    audio_config = audio_workflow.read(target/'episode.json')
+    audio_config.update(program_format='multi_item_briefing', briefing_source_config=config)
+    write_json(target/'episode.json', audio_config)
+    audio_workflow.record_text_review(target)
+    audio_workflow.compile_brief(target)
+    write_json(target/'research/briefing-origin.json', dict(source_project=str(source),
+        source_brief_sha256=digest(source/'brief.json'), copied_brief_sha256=digest(target/'brief.json'),
+        audio_generated=False, actual_listening_verified=False))
+    return dict(status='approved_text_prepared_for_authorized_audio', project=str(target),
+                audio_generated=False, video_generated=False, scheduled=False)
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action', choices=['start','check','compile','prepare-audio']); p.add_argument('project')
+    p.add_argument('destination', nargs='?')
+    p.add_argument('--as-of-date'); p.add_argument('--window-start')
+    p.add_argument('--edition', choices=['morning','evening'], default='morning')
+    a=p.parse_args(argv)
+    if a.action=='start': result=start(a.project,a.as_of_date,edition=a.edition,window_start=a.window_start)
+    elif a.action=='compile': result=compile_script(a.project)
+    elif a.action=='prepare-audio':
+        if not a.destination:p.error('prepare-audio requires a destination')
+        result=prepare_audio(a.project,a.destination)
+    else: result=check(a.project)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__=='__main__': main()
