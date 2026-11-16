@@ -12,6 +12,12 @@
 
 新选题的 research 阶段先执行 `docs/topic-research.md`。候选主题提交前完成广搜、原帖与评论深读、热度记录、营销和同源筛选，交付研究综合再写稿；主讲社区案例的讨论依据与事实真实性分别审核，事实核查用的官方原始材料不要求热度。纯文字和纯音频也执行此规则，不以短时长跳过调研。
 
+## 已确认视觉基线
+
+后续节目制作与独立视觉审核先读 [亮绿活泼 MG 标杆](docs/approved-mg-standard.md)。
+默认继承已确认 v4 的设计语言并在本期计划记录参考版本和适配动作；保留用户覆盖与已有功能。
+标杆认可不等于当前成片、配音、来源或发布通过。不得复制外部演示原片入仓。
+
 ## 执行入口
 
 当前推荐入口按实测解说和原声段落决定时长，使用同一 `autopilot` 调度与返工回路：
@@ -217,3 +223,4 @@ Before resuming a local project, use `python -m real_video_agent.preview_status 
 ### Three-angle script development
 
 For new or substantially rewritten scripts, follow [docs/script-development.md](docs/script-development.md): develop three genuinely different evidence-led angles, select and explain one, map the question chain and every beat's visuals, distinguish facts/inferences/commentary, then obtain actual separate fact and cold-read reviews. Use `script_development checkpoint/check` to preserve revisions and bind reviews. A current plan activates this contract at video/audio compile; no self-authored fake independent approval, imitated creator wording, invented listening or automatic publishing is allowed. Return actionable reviews to the writer and re-review changed drafts rather than relabeling stale reports.
+
