@@ -34,7 +34,7 @@ python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
 
 **从已认可配音进入视频：**使用 `audio_workflow promote SOURCE_AUDIO DEST_VIDEO --user-acceptance "用户当前认可原话"`，原样保留声音并进入素材研究，不重新写稿或合成。单题与多条均须保留实际授权范围；认可配音不等于批准最终成片或发布。可选 [结构样片入口](docs/briefing-storyboard-preview.md) `python -m real_video_agent.briefing_preview DEST_VIDEO` 需要另行编写逐段 `research/preview-plan.json`，只输出标明性质的原创示意与字幕，不能冒充真实产品截图、实测录像或正式素材电影完成。
 
-**本轮验证与剩余范围：**2026-11-16 Linux 全回归 1379 passed、10 skipped、83 subtests passed；十条稿件和配音已交付，约 5 分 56 秒结构样片完成技术检查及抽帧修正。技术通过不代表宿主实际听过或完成整片观看。正式片仍需真实来源素材、使用权审查、逐句画面匹配与当前输出的最终视觉验收；控制器仍保留素材研究待办。计划中的早 7 点 / 晚 17 点不代表已启用定时，当前未设置定时、未自动发布，也不是脱离宿主的无人值守服务。
+**本轮验证与剩余范围：**2026-11-16 新增真实资料解读入口及多来源归纳署名校验后，Linux 全回归 1402 passed、10 skipped、83 subtests passed；十条稿件和配音已交付，约 5 分 56 秒结构样片完成技术检查及抽帧修正。技术通过不代表宿主实际听过或完成整片观看。正式片仍需真实来源素材、使用权审查、逐句画面匹配与当前输出的最终视觉验收；控制器仍保留素材研究待办。计划中的早 7 点 / 晚 17 点不代表已启用定时，当前未设置定时、未自动发布，也不是脱离宿主的无人值守服务。
 
 ## 历史部署与验证记录
 
