@@ -22,7 +22,7 @@ def test_source_is_immutable_and_reading_plane_stable():
 def test_entry_source_fades_during_expansion_not_white_jump():
     source = Image.new('RGB',(1040,585),'white')
     # Source alpha begins at zero, before full-size blue panel can hold.
-    assert frame(4.85,source).tobytes() == frame(4.85).tobytes()
+    assert frame(4.85,source,'legacy','classic').tobytes() == frame(4.85,palette='legacy',motion='classic').tobytes()
     frames = [np.asarray(frame(t,source),dtype=float) for t in (4.84,4.88,4.92,4.96,5.0,5.04,5.08,5.12,5.16,5.2)]
     assert max(abs(b.mean()-a.mean()) for a,b in zip(frames,frames[1:])) < 25
     assert frame(6,source).getpixel((640,360)) == (255,255,255)
@@ -52,8 +52,8 @@ def test_palette_only_changes_packaging_not_stable_source(palette):
     assert a.getpixel((20,400))!=b.getpixel((20,400))
 
 
-def test_palette_default_preserves_legacy_and_unknown_rejected(tmp_path):
-    assert frame(3.9).tobytes()==frame(3.9,palette='legacy').tobytes()
+def test_palette_default_uses_confirmed_lime_and_unknown_rejected(tmp_path):
+    assert frame(3.9).tobytes()==frame(3.9,palette='electric_lime').tobytes()
     with pytest.raises(ValueError,match='Unknown palette'):
         render(tmp_path/'missing','bad',tmp_path/'out','unknown')
     assert not (tmp_path/'out').exists()
@@ -86,9 +86,9 @@ def test_lime_translucent_source_has_neutral_matte_not_green_bleed():
         assert max(pixel)-min(pixel)<=5, (t,pixel)
 
 
-def test_lively_variant_preserves_classic_default():
-    assert frame(1.6,palette='electric_lime').tobytes()==frame(1.6,palette='electric_lime',motion='classic').tobytes()
-    assert frame(1.6,palette='electric_lime').tobytes()!=frame(1.6,palette='electric_lime',motion='lively').tobytes()
+def test_lively_variant_is_confirmed_default_and_classic_remains_available():
+    assert frame(1.6,palette='electric_lime').tobytes()==frame(1.6,palette='electric_lime',motion='lively').tobytes()
+    assert frame(1.6,palette='electric_lime').tobytes()!=frame(1.6,palette='electric_lime',motion='classic').tobytes()
 
 
 def test_lively_phone_section_unchanged():
@@ -104,3 +104,24 @@ def test_lively_title_has_reading_hold():
 def test_lively_rejects_unknown_motion(tmp_path):
     with pytest.raises(ValueError,match='Unknown motion'):
         render(tmp_path/'missing','bad',tmp_path/'out','electric_lime','random')
+
+
+
+def test_confirmed_defaults_are_exact_accepted_parameters():
+    import inspect
+    from real_video_agent.briefing_type_style import DEFAULT_PALETTE, DEFAULT_MOTION
+    assert (DEFAULT_PALETTE, DEFAULT_MOTION) == ('electric_lime', 'lively')
+    for fn in (frame, render):
+        assert inspect.signature(fn).parameters['palette'].default == DEFAULT_PALETTE
+        assert inspect.signature(fn).parameters['motion'].default == DEFAULT_MOTION
+    for t in (0.4, 1.6, 2.85, 3.9, 5.1, 8, 17.5):
+        assert frame(t).tobytes() == frame(t,palette='electric_lime',motion='lively').tobytes()
+
+def test_reference_manifest_is_pinned_not_a_new_film_approval():
+    import json
+    from pathlib import Path
+    m=json.loads((Path(__file__).parents[1]/'docs/approved-mg-reference.json').read_text())
+    assert m['output_sha256']=='85bfc37a6caca6e92f6be3e33eb80cb4a9e807c8b094f9dc9b04bf8ef325289b'
+    assert m['library']['version']==4
+    assert m['approval_scope']=='visual_style_baseline_only'
+    assert m['new_output_review_required'] is True
