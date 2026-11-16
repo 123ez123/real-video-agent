@@ -95,3 +95,16 @@ QA记录 `reference_source`、`original_motion_intent`、`storyboard_times` 和�
 
 亮绿版额外保护：半透明手机UI的入退场使用中性深色背板，防止底层品牌绿透过而把原界面染黄绿。
 只有新 electric_lime 分支使用此保护，其他旧配色默认与动画时序保持兼容。
+
+### 亮绿方向认可后的活泼动效短样
+
+用户反馈“配色可以，动画再活泼一点”，认可范围是亮绿/深底，不是新动画成片验收。
+新增第五参数 `lively`，例如：
+
+```sh
+python -m real_video_agent.briefing_type_style LOCAL_WALLET_MP4 VERIFIED_SHA256 OUTPUT_PARENT electric_lime lively
+```
+
+采用错向错峰进入、单次小幅弹性收束、选题括号捕捉、四字错峰落地；强调动画必须在阅读前收敛，不无限弹跳。
+标题使用固定阅读遮罩，避免飞入文字与副标题叠加。6秒后的手机段、源视频时序、UI颜色和结尾完全保持原版。
+省略第五参数仍为 classic，旧样式和生产默认不变。新动画仅交短样片确认，不能把配色认可当作整期批准。
