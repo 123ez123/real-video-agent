@@ -92,3 +92,6 @@ QA记录 `reference_source`、`original_motion_intent`、`storyboard_times` 和�
 这是配色参考，不使用 Higgsfield 标志、页面素材，不暗示合作。
 保留同一 MG v2 动画、时序、手机内容和官方 UI 原色；新亮绿实际样片仍需用户确认。
 历史 legacy 默认保留，不能将配色方向指定误记为新输出验收或整期批准。
+
+亮绿版额外保护：半透明手机UI的入退场使用中性深色背板，防止底层品牌绿透过而把原界面染黄绿。
+只有新 electric_lime 分支使用此保护，其他旧配色默认与动画时序保持兼容。
