@@ -84,3 +84,23 @@ def test_lime_translucent_source_has_neutral_matte_not_green_bleed():
     for t in (4.95,17.2,17.5,17.7):
         pixel=frame(t,source,'electric_lime').getpixel((640,500 if t<6 else 360))
         assert max(pixel)-min(pixel)<=5, (t,pixel)
+
+
+def test_lively_variant_preserves_classic_default():
+    assert frame(1.6,palette='electric_lime').tobytes()==frame(1.6,palette='electric_lime',motion='classic').tobytes()
+    assert frame(1.6,palette='electric_lime').tobytes()!=frame(1.6,palette='electric_lime',motion='lively').tobytes()
+
+
+def test_lively_phone_section_unchanged():
+    source=Image.new('RGB',(1040,585),(211,88,47))
+    for t in (6,8,12,17.5):
+        assert frame(t,source,'electric_lime','lively').tobytes()==frame(t,source,'electric_lime','classic').tobytes()
+
+
+def test_lively_title_has_reading_hold():
+    assert frame(3.9,palette='electric_lime',motion='lively').tobytes()==frame(4.3,palette='electric_lime',motion='lively').tobytes()
+
+
+def test_lively_rejects_unknown_motion(tmp_path):
+    with pytest.raises(ValueError,match='Unknown motion'):
+        render(tmp_path/'missing','bad',tmp_path/'out','electric_lime','random')
