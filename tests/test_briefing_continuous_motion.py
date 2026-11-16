@@ -74,3 +74,22 @@ def test_long_program_visible_motion_stays_outside_evidence():
     # Travel is in visible presentation rails, not subtitles, moving source UI,
     # or a progress dot whose speed tends to zero for long programmes.
     assert np.abs(frames[0][80:600,:35].astype(float)-frames[1][80:600,:35]).mean() > .5
+
+
+def test_inspection_node_is_neutral_question_not_success_tick():
+    from real_video_agent.briefing_motion import frame
+    from PIL import ImageFont
+    from real_video_agent.font_resolver import resolve_font
+    for mechanism in ('sequence','flow_check'):
+        actual=frame({'mechanism':mechanism},0)
+        # Assert the authored neutral question-mark pixels are present in the
+        # final node. Checking the raster prevents a comment-only regression fix.
+        expected=Image.new('RGB',actual.size,'black');draw=ImageDraw.Draw(expected)
+        font=ImageFont.truetype(resolve_font(bold=True),54)
+        box=draw.textbbox((0,0),'?',font=font);x,y=1050,210
+        draw.text((x-draw.textlength('?',font=font)/2,y-(box[3]-box[1])/2-box[1]),'?',font=font,fill='#e8ede7')
+        target=np.asarray(expected);mask=np.all(target==(232,237,231),axis=2)
+        assert mask.sum()>100
+        assert np.array_equal(np.asarray(actual)[mask],target[mask])
+        # Old tick's lower-left stroke is outside the question marker.
+        assert tuple(np.asarray(actual)[223,1040]) != (232,237,231)

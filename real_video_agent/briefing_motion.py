@@ -72,7 +72,12 @@ def frame(spec,seconds,*,absolute_start=0,program_duration=60):
             for dy in [-12,0,12]:d.line((x-10,y+dy,x+11,y+dy),fill='#e8ede7',width=2)
         elif i==1:
             for dx,dy in [(-17,-17),(5,-17),(-17,5),(5,5)]:d.rectangle((x+dx,y+dy,x+dx+13,y+dy+13),outline='#e8ede7',width=2)
-        else:d.line((x-23,y,x-7,y+17,x+25,y-20),fill='#e8ede7',width=5)
+        else:
+            # Neutral inspection/question marker, never a completed-success tick.
+            # This diagram proposes checks; it does not certify the real product.
+            question_font=ImageFont.truetype(resolve_font(bold=True),54)
+            box=d.textbbox((0,0),'?',font=question_font)
+            d.text((x-d.textlength('?',font=question_font)/2,y-(box[3]-box[1])/2-box[1]),'?',font=question_font,fill='#e8ede7')
     a,b,kind=s['path'];u=s['progress'];x,y=centers[a];xx,yy=centers[b]
     if kind in ('process','check'):
         d.arc((x-64,y-64,x+64,y+64),-90,-90+360*u,fill='#d1fe17',width=8)
