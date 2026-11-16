@@ -69,7 +69,7 @@ def start(project, keywords, as_of_date, *, max_duration_seconds=480):
                        + AUDIENCE_EDITORIAL_CONTRACT}
 
 
-def compile_brief(project):
+def compile_brief(project, *, validate_only=False):
     root = Path(project).resolve()
     config = read(root/'episode.json')
     if config.get('schema') != 'reviewed-audio/v1' or config.get('scope') != 'audio_only':
@@ -103,6 +103,7 @@ def compile_brief(project):
                   end_hold_seconds=0, pauses_after=[0]*len(beats))
     resolve_prosody(script)
     resolve_timing(script)
+    if validate_only:return script
     write_json(root/'script.json', script)
     write_json(root/'research/narrative-check.json', report)
     text = '\n\n'.join(script['clauses'])+'\n'
@@ -222,10 +223,78 @@ def promote(source, project, *, user_acceptance, as_of_date=None, max_duration_s
     return autopilot.advance(root)
 
 
+DRAFT_INPUTS=tuple(dict.fromkeys((*INPUT_FILES,*AUDIO_INPUTS,'research/text-review-binding.json',
+    'research/writing-plan.json','research/writing-review-fact.json','research/writing-review-cold.json')))
+
+
+def _draft_paths(root):
+    for name in DRAFT_INPUTS:
+        path=root/name
+        if not path.resolve().is_relative_to(root) or any(p.is_symlink() for p in (path,*path.parents)):
+            raise ValueError('Unsafe draft input path')
+    return {name:digest(root/name) for name in DRAFT_INPUTS}
+
+
+def _draft_audio(root):
+    if read(root/'episode.json').get('require_script_development') is not True:
+        raise ValueError('Private draft requires current independent script reviews')
+    expected=compile_brief(root,validate_only=True)
+    if expected!=read(root/'script.json'):raise ValueError('Compiled audio script differs from reviewed text')
+    packet=audio_packet(root); timing=read(root/'voice/timing.json')
+    if timing.get('tempo_ratio')!=1 or [c.get('text') for c in timing.get('clauses',[])]!=expected['clauses']:
+        raise ValueError('Private draft timing differs from reviewed script')
+    return packet
+
+
+def validate_production_authorization(project):
+    root=Path(project).resolve();path=root/'research/production-authorization.json'
+    if path.is_symlink() or not path.resolve().is_relative_to(root):raise ValueError('Unsafe production authorization path')
+    authorization_hash=digest(path)
+    auth=read(path)
+    if (auth.get('schema')!='private-video-production-authorization/v1' or auth.get('scope')!='private-draft-render'
+            or auth.get('actual_listening_verified') is not False or auth.get('user_audio_acceptance') is not False
+            or not isinstance(auth.get('production_authorization'),str) or not auth['production_authorization'].strip()):
+        raise ValueError('Invalid private production authorization scope')
+    hashes=_draft_paths(root)
+    if auth.get('inputs')!=hashes:raise ValueError('Private production authorization stale')
+    packet=_draft_audio(root)
+    if auth.get('audio_packet_sha256')!=packet['sha256'] or auth.get('audio_input_sha256')!=packet['inputs']:
+        raise ValueError('Private production audio binding stale')
+    if _draft_paths(root)!=hashes:raise ValueError('Private inputs changed during validation')
+    if digest(path)!=authorization_hash:raise ValueError('Private authorization changed during validation')
+    return packet,dict(hashes,**{'research/production-authorization.json':authorization_hash})
+
+
+def prepare_video_draft(source, project, *, production_authorization):
+    if not isinstance(production_authorization,str) or not production_authorization.strip():
+        raise ValueError('Actual private production authorization required')
+    source=Path(source).resolve();root=Path(project).resolve()
+    if source==root or source.is_relative_to(root) or root.is_relative_to(source):
+        raise ValueError('Audio and draft projects must not be nested')
+    _new_destination(root,allow_empty=True)
+    hashes=_draft_paths(source);packet=_draft_audio(source)
+    if _draft_paths(source)!=hashes:raise ValueError('Draft source changed during validation')
+    root.mkdir(parents=True,exist_ok=True)
+    for name in DRAFT_INPUTS:
+        dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source/name,dest)
+    if _draft_paths(source)!=hashes or _draft_paths(root)!=hashes:raise ValueError('Draft source changed during copy')
+    auth=dict(schema='private-video-production-authorization/v1',scope='private-draft-render',
+        production_authorization=production_authorization.strip(),inputs=hashes,
+        audio_packet_sha256=packet['sha256'],audio_input_sha256=packet['inputs'],
+        actual_listening_verified=False,user_audio_acceptance=False,
+        formal_film_complete=False,published=False,scheduled=False)
+    write_json(root/'research/production-authorization.json',auth)
+    validate_production_authorization(root)
+    return dict(status='private_draft_ready_for_visual_planning',project=str(root),
+        scope=auth['scope'],actual_listening_verified=False,user_audio_acceptance=False,
+        formal_film_complete=False,published=False,scheduled=False)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['start','reviewed','check','generate','promote'])
+    p.add_argument('action',choices=['start','reviewed','check','generate','promote','prepare-video-draft'])
     p.add_argument('project'); p.add_argument('destination',nargs='?'); p.add_argument('--keywords'); p.add_argument('--as-of-date')
+    p.add_argument('--production-authorization',help='Actual delegation for private draft production, not listening approval')
     p.add_argument('--user-acceptance',help='Exact user text authorizing promotion of the currently bound audio')
     p.add_argument('--max-duration',type=float,default=480)
     p.add_argument('--free-online',action='store_true')
@@ -233,6 +302,9 @@ def main(argv=None):
     if a.action == 'start': result=start(a.project,a.keywords,a.as_of_date,max_duration_seconds=a.max_duration)
     elif a.action == 'reviewed': result=record_text_review(a.project)
     elif a.action == 'check': result=compile_brief(a.project)
+    elif a.action=='prepare-video-draft':
+        if not a.destination:p.error('prepare-video-draft requires SOURCE DESTINATION')
+        result=prepare_video_draft(a.project,a.destination,production_authorization=a.production_authorization)
     elif a.action=='promote':
         if not a.destination:p.error('promote requires SOURCE DESTINATION')
         result=promote(a.project,a.destination,user_acceptance=a.user_acceptance,as_of_date=a.as_of_date)
