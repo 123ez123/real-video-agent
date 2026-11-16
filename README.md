@@ -13,6 +13,8 @@ git switch dot/linux-cloud-validation-20261115
 
 ### 两种节目模式并存，先按交付范围选入口
 
+已认可多话题配音需要真实截图与官方演示混剪时，使用 [资料解读版视频入口](docs/briefing-source-film.md)。它区别于原创卡片结构样片，仍需独立画面审核和公开使用前的权利核查，不自动发布或定时。
+
 - **单题深度解说**：保留原功能。只要稿件和配音，用 `audio_workflow start/reviewed/check/generate`，见 [纯音频工作流](docs/audio-first-editorial.md)；需要完整真实素材视频时用 `editorial_workflow start`，见 [通用视频工作流](AGENT_WORKFLOW.md)。不要把单题入口当成多条新闻简报。
 - **多话题科技 / AI 简报**：用 `briefing_workflow start/check/compile`，见 [多话题简报工作流](docs/multi-item-briefing.md)。全部入选消息先总览，再同序逐条详解，最后结尾；至少五条可靠独立事件，通常十条以上，不设十条硬上限。宿主负责研究和写作，当前稿须真实独立事实审核、冷读审核与返修；程序检查结构及绑定，不自行证明新闻真实。
 
