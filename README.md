@@ -1,8 +1,43 @@
 # 真实素材视频 Agent
 
-**另一台电脑部署：**请从 `codex/autoloop-feishu-dashboard` 分支开始，按 [Mac 部署与继续测试](docs/mac-deployment.md) 操作；当前任务、素材位置、未完成事项见 [2026-11-15 交接记录](docs/mac-handoff-20261115.md)。Git 不包含素材、声音文件、模型、账号或密钥。Mac 全链路尚未实机验证。
+## 当前独立分支交接（2026-11-16）
 
-**最新验证：**2026-11-15 Windows 全回归 1289 passed、15 skipped、83 subtests passed；随后章节路径与字体兼容相关回归 86 passed，Remotion 类型检查通过。三条功能影片目前一条本人验收完成、一条等待最终验收、一条审核提交受阻；详见 [后台验证状态](docs/background-three-video-validation.md)，不能宣称三条无人值守通过。
+**接续本轮工作请使用 `dot/linux-cloud-validation-20261115` 分支。** 本轮的多话题简报、审核后配音移交和结构样片入口在此分支；`codex/autoloop-feishu-dashboard` 是此前 Windows / Mac 交接基线，不是本轮新增功能的接续入口。本说明不表示其他分支已合并或更新。
+
+```sh
+git fetch origin
+git switch dot/linux-cloud-validation-20261115
+```
+
+若本地已有未提交修改，先保留自己的工作，不强制切换或重置。环境搭建可参考 [Mac 部署与继续测试](docs/mac-deployment.md)，但其中旧分支和旧运行记录以本节的分支与范围说明为准。历史素材位置见 [2026-11-15 交接记录](docs/mac-handoff-20261115.md)。Git 不包含 `runs/`、`deliverables/`、素材、音频、虚拟环境、账号或密钥；仅切换分支不会恢复已交付媒体。跨电脑接续须另行取得授权的本期输入和媒体，重新核验文件及哈希。Mac 完整链路仍未实机验证。
+
+### 两种节目模式并存，先按交付范围选入口
+
+- **单题深度解说**：保留原功能。只要稿件和配音，用 `audio_workflow start/reviewed/check/generate`，见 [纯音频工作流](docs/audio-first-editorial.md)；需要完整真实素材视频时用 `editorial_workflow start`，见 [通用视频工作流](AGENT_WORKFLOW.md)。不要把单题入口当成多条新闻简报。
+- **多话题科技 / AI 简报**：用 `briefing_workflow start/check/compile`，见 [多话题简报工作流](docs/multi-item-briefing.md)。全部入选消息先总览，再同序逐条详解，最后结尾；至少五条可靠独立事件，通常十条以上，不设十条硬上限。宿主负责研究和写作，当前稿须真实独立事实审核、冷读审核与返修；程序检查结构及绑定，不自行证明新闻真实。
+
+```sh
+# 新建文字期次：日期占位符须换为真实核验日期和新闻窗口
+python -m real_video_agent.briefing_workflow start runs/NEW_BRIEFING --as-of-date YYYY-MM-DD --window-start YYYY-MM-DD --edition morning
+# 宿主研究、撰稿和独立审核完成后
+python -m real_video_agent.briefing_workflow check runs/NEW_BRIEFING
+python -m real_video_agent.briefing_workflow compile runs/NEW_BRIEFING
+
+# 只有另获配音授权时：移交原文，不在 prepare-audio 阶段调用 TTS
+python -m real_video_agent.briefing_workflow prepare-audio runs/NEW_BRIEFING runs/NEW_AUDIO
+python -m real_video_agent.audio_workflow generate runs/NEW_AUDIO --free-online
+```
+
+`--edition evening` 只选择晚报标签，不创建闹钟。配音凭据按获准用途另行提供，不写入仓库；沿用当前已选声音，不自动切换收费模型。新音频需要真实听审。
+
+**从已认可配音进入视频：**使用 `audio_workflow promote SOURCE_AUDIO DEST_VIDEO --user-acceptance "用户当前认可原话"`，原样保留声音并进入素材研究，不重新写稿或合成。单题与多条均须保留实际授权范围；认可配音不等于批准最终成片或发布。可选 [结构样片入口](docs/briefing-storyboard-preview.md) `python -m real_video_agent.briefing_preview DEST_VIDEO` 需要另行编写逐段 `research/preview-plan.json`，只输出标明性质的原创示意与字幕，不能冒充真实产品截图、实测录像或正式素材电影完成。
+
+**本轮验证与剩余范围：**2026-11-16 Linux 全回归 1379 passed、10 skipped、83 subtests passed；十条稿件和配音已交付，约 5 分 56 秒结构样片完成技术检查及抽帧修正。技术通过不代表宿主实际听过或完成整片观看。正式片仍需真实来源素材、使用权审查、逐句画面匹配与当前输出的最终视觉验收；控制器仍保留素材研究待办。计划中的早 7 点 / 晚 17 点不代表已启用定时，当前未设置定时、未自动发布，也不是脱离宿主的无人值守服务。
+
+## 历史部署与验证记录
+
+
+**历史 Windows 验证：**2026-11-15 Windows 全回归 1289 passed、15 skipped、83 subtests passed；随后章节路径与字体兼容相关回归 86 passed，Remotion 类型检查通过。三条功能影片目前一条本人验收完成、一条等待最终验收、一条审核提交受阻；详见 [后台验证状态](docs/background-three-video-validation.md)，不能宣称三条无人值守通过。
 
 新增可选 [Autoloop + 飞书确认 + 本地任务看板](docs/autoloop-deployment.md)：保留原生产入口，只接手动触发，未开启定时生产。三次真实中台技术短流程和真实飞书确认续办已验证；它们不等于完整无人值守成片通过。计划见 [接入计划](docs/autoloop-integration-plan.md)，实测和剩余限制见 [验收记录](docs/automation-evidence/README.md)。2026-11-15 接入阶段完整回归 1025 passed、14 skipped、83 subtests passed；后续相关模块回归 88 passed。
 
