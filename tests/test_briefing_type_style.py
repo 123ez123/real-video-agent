@@ -77,3 +77,10 @@ def test_higgsfield_reference_lime_exact_accent():
     from real_video_agent.briefing_type_style import palette_colors
     assert palette_colors("electric_lime")["accent"] == (209,254,23)
     assert palette_colors("electric_lime")["background"] == (19,21,23)
+
+
+def test_lime_translucent_source_has_neutral_matte_not_green_bleed():
+    source=Image.new('RGB',(1040,585),(220,220,220))
+    for t in (4.95,17.2,17.5,17.7):
+        pixel=frame(t,source,'electric_lime').getpixel((640,500 if t<6 else 360))
+        assert max(pixel)-min(pixel)<=5, (t,pixel)
