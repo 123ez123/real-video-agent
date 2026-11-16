@@ -1,0 +1,90 @@
+import copy
+import json
+import pytest
+from PIL import Image
+from real_video_agent import briefing_film as f
+from test_briefing_preview_review import project,save
+
+@pytest.fixture
+def film(project):
+    brief=json.loads((project/'brief.json').read_text());brief['beats'][0]['source_ids']=['s'];save(project/'brief.json',brief)
+    Image.new('RGB',(100,100),'blue').save(project/'original.png')
+    plan={'scope':'private-source-news-film','edition':'2026-11-16','sources':{'s':{'url':'https://example.org/source','author':'Example','title':'Release','published_at':'2026-11-15','rights_note':'Official source; private review only, no legal clearance inferred'}},'shots':[{'beat_index':0,'start':0,'end':1,'kind':'screenshot','source_id':'s','path':'original.png','sha256':f.sha(project/'original.png'),'label':'原文截图','headline':'新闻'}]}
+    save(project/'research/film-plan.json',plan)
+    return project,plan
+
+
+def test_approved_complete_plan(film):
+    root,plan=film
+    assert f.validate(root)[3]==1
+
+@pytest.mark.parametrize('change,match',[
+    ({'start':.08},'exact order'),({'end':.8},'Incomplete'),({'source_id':'unknown'},'metadata'),
+    ({'sha256':'bad'},'hash mismatch'),({'label':'已亲测'},'visual label'),
+    ({'crop':[0,0,101,50]},'outside'),({'path':'../outside'},'Unsafe'),
+    ({'beat_index':1},'interval')])
+def test_bad_shot_rejected(film,change,match):
+    root,plan=film;plan['shots'][0].update(change);save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match=match):f.validate(root)
+
+
+def test_source_must_belong_to_beat(film):
+    root,plan=film;plan['sources']['other']=plan['sources']['s'];plan['shots'][0]['source_id']='other';save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='bound to beat'):f.validate(root)
+
+
+def test_official_image_and_summary_preserve_original(film,tmp_path):
+    root,plan=film;shot=plan['shots'][0];shot.update(kind='image',label='官方配图（非实测）',summary=['官方发布信息','尚无独立实测'])
+    save(root/'research/film-plan.json',plan);before=f.sha(root/'original.png')
+    f.validate(root);f.board(shot,plan['sources']['s'],tmp_path/'board.png',plan['edition'],root)
+    assert f.sha(root/'original.png')==before
+    assert Image.open(tmp_path/'board.png').size==(1280,720)
+
+
+def test_source_video_bounds_and_reuse(film,monkeypatch):
+    root,plan=film;monkeypatch.setattr(f,'probe',lambda _:2)
+    shot=plan['shots'][0];shot.update(kind='video',label='官方演示',source_start=1.5)
+    save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='outside original'):f.validate(root)
+    shot.update(end=.5,source_start=0)
+    plan['shots'].append(dict(shot,start=.5,end=1))
+    save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='reuse/loop'):f.validate(root)
+
+
+def test_output_escape_no_render(film,monkeypatch,tmp_path):
+    root,_=film;other=tmp_path/'outside';other.mkdir()
+    (root/'source-film').symlink_to(other,target_is_directory=True)
+    monkeypatch.setattr(f,'command',lambda _:pytest.fail('No rendering permitted'))
+    with pytest.raises(ValueError,match='Symlink'):f.render(root)
+
+
+def test_approval_tamper_rejected(film):
+    root,_=film;save(root/'script.json',{'clauses':['changed']})
+    with pytest.raises(ValueError,match='stale'):f.validate(root)
+
+
+def test_real_short_mixed_render_stays_unreviewed(film):
+    root,plan=film
+    clip=root/'demo.mp4'
+    f.command(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=blue:s=320x240:r=25','-t','1','-c:v','libx264','-threads','1',clip])
+    plan['shots'][0]['end']=.4
+    plan['shots'].append(dict(plan['shots'][0],start=.4,end=1,kind='video',label='官方演示',path='demo.mp4',sha256=f.sha(clip),source_start=0,summary=['官方演示非独立实测']))
+    save(root/'research/film-plan.json',plan)
+    report=f.render(root)
+    assert report['status']=='awaiting_independent_visual_review'
+    assert report['full_decode'] is True
+    assert report['formal_film_complete'] is False
+    assert report['actual_listening_verified'] is False
+    assert report['rights_clearance_verified'] is False
+    assert report['published'] is False
+    assert f.sha(root/report['output_file'])==report['output_sha256']
+    assert not (root/'flow').exists()
+
+
+def test_machine_translation_explicit_label_and_actual_url(film):
+    root,plan=film;shot=plan['shots'][0]
+    shot.update(label='官网机器译文',source_url='https://example.org/zh-hans-cn/article')
+    save(root/'research/film-plan.json',plan);f.validate(root)
+    shot['source_url']='file:///private';save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='HTTPS'):f.validate(root)
