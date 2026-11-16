@@ -23,3 +23,8 @@ Branch: `dot/briefing-readiness-20261116`. Production scheduling remains disable
 5. Re-fetch and hash authorized source media; do not assume local run directories are included in Git.
 6. Complete independent text review, real TTS, complete source-backed render, full decode and independent visual review before claiming an edition passed.
 7. Validate multiple real morning/evening windows and failure recovery before requesting schedule activation. Scheduler persistence, delivery and alerting still need separate end-to-end proof.
+
+## Independent editorial gate result
+The independent fact reviewer rejected the new script: Qwen's archived official page date conflicts with the proposed November 16 release date. The writer removed the unsupported date and added HomeView's paired-device presence/recent-unlock privacy conditions. Qwen remains date-unverified; the existing requirement for a verified publication date intentionally blocks this edition. No schema relaxation, synthesis, full film, or publication followed. The prior cold-read approval is stale after this edit. A replacement fifth eligible story or resolved primary-source date is required, followed by fresh independent reviews.
+
+Targeted integration result: 88 tests passed, covering intake, run ledger, continuous motion, film and motion renderer. This test count does not certify unattended production.
