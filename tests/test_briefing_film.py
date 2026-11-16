@@ -163,3 +163,19 @@ def test_real_video_cannot_claim_multi_source_editorial(film):
     plan['shots'][0].update(kind='video',label='官方演示',source_start=0)
     save(root/'research/film-plan.json',plan)
     with pytest.raises(ValueError,match='Multi-source'):f.validate(root)
+
+def test_continuous_policy_uses_real_moving_background(film,monkeypatch):
+    from real_video_agent import briefing_continuous_motion as cm
+    root,plan=film
+    plan['dynamic_policy']={'max_static_ratio':0}
+    plan['continuous_motion_policy']={'scope':'continuous-narrative-motion','independent_visual_review':'required',
+        'style_status':'user_confirmed','style_confirmation_note':'Owner confirmed lime lively MG; future whole frame must keep moving.'}
+    plan['shots'][0].update(kind='motion_graphic',label='原创机制示意',motion={'mechanism':'sequence'},
+        motion_observation='Independent explanatory nodes progress, background light continues after text settles.')
+    save(root/'research/film-plan.json',plan)
+    seen=[];original=cm.render_board
+    def observe(*args,**kwargs):seen.append(kwargs);return original(*args,**kwargs)
+    monkeypatch.setattr(cm,'render_board',observe)
+    report=f.render(root)
+    assert seen[0]['absolute_start']==0 and seen[0]['program_duration']==1
+    assert report['independent_visual_review_required'] and not report['actual_listening_verified']

@@ -223,12 +223,18 @@ def render(project):
         target=out/f'shot-{i:03}.mp4'
         end=math.ceil(dur*FPS) if abs(shot['end']-dur)<.00001 else round(shot['end']*FPS)
         count=end-round(shot['start']*FPS)
-        args=['ffmpeg','-v','error','-y','-loop','1','-framerate',FPS,'-i',image]
+        if plan.get('continuous_motion_policy') is not None:
+            from .briefing_continuous_motion import render_board
+            moving_board=out/f'background-{i:03}.mp4'
+            render_board(image,moving_board,count/FPS,absolute_start=shot['start'],program_duration=dur,fps=FPS)
+            args=['ffmpeg','-v','error','-y','-i',moving_board]
+        else:
+            args=['ffmpeg','-v','error','-y','-loop','1','-framerate',FPS,'-i',image]
         if shot['kind'] in ('video','motion_graphic'):
             if shot['kind']=='motion_graphic':
                 from .briefing_motion import render as render_motion
                 media=out/f'mechanism-{i:03}.mp4'
-                render_motion(shot['motion'],media,count/FPS,FPS)
+                render_motion(shot['motion'],media,count/FPS,FPS,absolute_start=shot['start'],program_duration=dur)
                 offset=0
             else:media=local(root,shot['path']);offset=shot['source_start']
             notes=shot.get('summary',[])
