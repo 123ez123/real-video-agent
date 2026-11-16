@@ -88,3 +88,31 @@ def test_machine_translation_explicit_label_and_actual_url(film):
     save(root/'research/film-plan.json',plan);f.validate(root)
     shot['source_url']='file:///private';save(root/'research/film-plan.json',plan)
     with pytest.raises(ValueError,match='HTTPS'):f.validate(root)
+
+
+def multisource_plan(root,plan):
+    plan['sources']['second']=dict(plan['sources']['s'],url='https://second.example/news',author='Second')
+    brief=json.loads((root/'brief.json').read_text());brief['beats'][0]['source_ids']=['s','second'];save(root/'brief.json',brief)
+    plan['shots'][0].update(kind='editorial',label='中文摘要',summary='编辑归纳',source_ids=['s','second'])
+    return plan
+
+
+def test_multi_source_editorial_accepted_and_drawn(film,tmp_path):
+    root,plan=film;multisource_plan(root,plan);save(root/'research/film-plan.json',plan)
+    f.validate(root)
+    f.board(plan['shots'][0],plan['sources']['s'],tmp_path/'multi.png',plan['edition'],root)
+    assert (tmp_path/'multi.png').is_file()
+
+
+@pytest.mark.parametrize('case',['unbound','noneditorial','missing_primary','duplicate','unknown','same_url'])
+def test_invalid_multi_source_rejected(film,case):
+    root,plan=film;multisource_plan(root,plan);shot=plan['shots'][0]
+    if case=='unbound':
+        brief=json.loads((root/'brief.json').read_text());brief['beats'][0]['source_ids']=['s'];save(root/'brief.json',brief)
+    elif case=='noneditorial':shot.update(kind='screenshot',label='原文截图')
+    elif case=='missing_primary':shot['source_ids']=['second','third']
+    elif case=='duplicate':shot['source_ids']=['s','s']
+    elif case=='unknown':shot['source_ids']=['s','unknown']
+    elif case=='same_url':plan['sources']['second']['url']=plan['sources']['s']['url']
+    save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='Multi-source'):f.validate(root)
