@@ -78,6 +78,20 @@ def validate(project):
         if not isinstance(shot.get('headline'),str) or not shot['headline'].strip(): raise ValueError('Headline required')
         allowed=brief['beats'][i].get('source_ids',[])
         if shot['source_id'] not in allowed: raise ValueError('Shot source not bound to beat')
+        if 'source_ids' in shot:
+            ids=shot['source_ids']
+            if (kind!='editorial' or not isinstance(ids,list) or any(not isinstance(v,str) for v in ids)
+                    or len(set(ids))<2 or len(set(ids))!=len(ids) or shot['source_id'] not in ids
+                    or any(v not in allowed or v not in sources for v in ids)):
+                raise ValueError('Multi-source editorial needs distinct bound sources')
+            for sid in ids:
+                item=sources[sid]
+                if any(not isinstance(item.get(k),str) or not item[k].strip() for k in ('url','author','title','published_at','rights_note')):
+                    raise ValueError('Multi-source metadata missing')
+                if urlparse(item['url']).scheme!='https' or not urlparse(item['url']).netloc:
+                    raise ValueError('Multi-source original HTTPS source required')
+            if len({sources[sid]['url'] for sid in ids})<2:
+                raise ValueError('Multi-source editorial needs distinct original sources')
         if kind!='video' and end-start>8.001: raise ValueError('Still/editorial shot exceeds 8 seconds')
         if kind=='editorial':
             if not isinstance(shot.get('summary'),str) or not shot['summary'].strip(): raise ValueError('Editorial summary required')
@@ -112,7 +126,8 @@ def board(shot,source,path,edition,root):
         if '\n' in value or d.textbbox((0,0),value,font=font)[2]>limit: raise ValueError('Text overflow: '+value)
         d.text((x,y),value,font=font,fill=color)
     text(40,17,'EZ / '+shot['headline'],30,'#d1fe17')
-    text(40,65,shot['label']+' · '+source['author']+' · '+source['published_at'],21)
+    multi=shot['kind']=='editorial' and 'source_ids' in shot
+    text(40,65,'中文摘要 · EZ编辑归纳 · 多来源' if multi else shot['label']+' · '+source['author']+' · '+source['published_at'],21)
     notes=shot.get('summary',[]) if shot['kind']!='editorial' else []
     if isinstance(notes,str): notes=[notes]
     if not isinstance(notes,list) or len(notes)>2: raise ValueError('At most two summary lines')
@@ -126,7 +141,7 @@ def board(shot,source,path,edition,root):
     elif shot['kind']=='editorial':
         text(70,225,shot['summary'],32,limit=1100)
         text(70,300,'编辑说明，不是产品界面或实测结果',23,'#a2acb6')
-    text(40,574,urlparse(shot.get('source_url',source['url'])).netloc+' · '+edition,19,'#a2acb6')
+    text(40,574,('多来源 / 各条来源见对应画面' if multi else urlparse(shot.get('source_url',source['url'])).netloc)+' · '+edition,19,'#a2acb6')
     text(40,604,'资料解读版 / 官方资料引用 · 官方演示不等于独立实测',18,'#a2acb6')
     im.save(path)
 
