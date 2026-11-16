@@ -81,7 +81,12 @@ def frame(t,source=None,palette="legacy"):
         if source is not None and t>=4.85:
             source_alpha=smooth((t-4.85)/.3)*closing
             pic=ImageOps.contain(source,(round(w*S),round(h*S)),Image.Resampling.LANCZOS).convert('RGBA');pic.putalpha(round(255*source_alpha))
-            im.alpha_composite(pic,(round(x*S+(w*S-pic.width)/2),round(y*S+(h*S-pic.height)/2)))
+            px,py=round(x*S+(w*S-pic.width)/2),round(y*S+(h*S-pic.height)/2)
+            if palette == "electric_lime":
+                # A neutral source matte prevents brand green bleeding through
+                # semi-transparent UI at entry/exit; original UI stays untinted.
+                ImageDraw.Draw(im).rectangle((px,py,px+pic.width-1,py+pic.height-1),fill=(*BG,255))
+            im.alpha_composite(pic,(px,py))
             text('ChatGPT Wallet · OpenAI 官方演示',346,36,20,INK,source_alpha)
     text('原创字形动效 / 官方资料片段 · 静音预览，不是独立产品实测',52,690,15,colors["footer"])
     return im.convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
