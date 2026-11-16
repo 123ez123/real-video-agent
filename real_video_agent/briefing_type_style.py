@@ -4,7 +4,9 @@ from PIL import Image,ImageDraw,ImageFont,ImageOps
 from .font_resolver import resolve_font
 W,H,S=1280,720,2
 BG=(247,246,242);INK=(23,25,29);BLUE=(42,81,220)
-# Legacy remains byte-compatible by default; alternatives are explicit auditions.
+# Confirmed owner baseline; explicit legacy/classic remain available for replay.
+DEFAULT_PALETTE = "electric_lime"
+DEFAULT_MOTION = "lively"
 PALETTES = {
     "electric_lime": {"background":(19,21,23),"ink":(241,242,237),"accent":(209,254,23),"meta":(163,167,166),"note":(163,167,166),"subtitle":(185,190,185),"footer":(163,167,166)},
     "legacy": {"background":BG,"ink":INK,"accent":BLUE,"meta":(119,120,124),"note":(116,118,124),"subtitle":(108,110,116),"footer":(137,138,142)},
@@ -39,7 +41,7 @@ def spring_settle(x):
     return 1+(c+1)*(x-1)**3+c*(x-1)**2
 
 
-def frame(t,source=None,palette="legacy",motion="classic"):
+def frame(t,source=None,palette=DEFAULT_PALETTE,motion=DEFAULT_MOTION):
     if motion not in ("classic", "lively"):
         raise ValueError("Unknown motion")
     colors=palette_colors(palette)
@@ -141,7 +143,7 @@ def frame(t,source=None,palette="legacy",motion="classic"):
     return im.convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
 
 
-def render(source, expected, out_parent, palette="legacy", motion="classic"):
+def render(source, expected, out_parent, palette=DEFAULT_PALETTE, motion=DEFAULT_MOTION):
     if motion not in ("classic", "lively"):
         raise ValueError("Unknown motion")
     colors = palette_colors(palette)
@@ -182,8 +184,8 @@ def render(source, expected, out_parent, palette="legacy", motion="classic"):
         source_start=30, source_seconds=11, source_playback_start=6, first_source_frame_transition_hold_seconds=1.15, closing_result_hold_seconds=1,
         reference_source="https://center.design/project/apple-2/", reference_assets_in_output=False,
         original_motion_intent="Restrained stagger and single emphasis spring when lively is selected; information classes arrive, non-selected classes leave, focus is revealed through a glyph mask, editorial marker becomes an intact evidence window.",
-        storyboard_times=[.9,2.1,2.85,3.9,4.85,5.15,6.3,17,17.9], independent_visual_review="pending", review_scope="Keyframes inspected; continuous-frame rhythm and final encoded clip await independent review.",
-        style_approved=False, default_style_changed=False, no_audio=True, tts_called=False, full_decode=True, formal_film_complete=False, published=False, scheduled=False,
+        storyboard_times=[.9,2.1,2.85,3.9,4.85,5.15,6.3,17,17.9], independent_visual_review="pending", review_scope="Renderer does not perform visual inspection; current encoded clip awaits independent review.",
+        style_approved=False, baseline_reference="lime-lively-v4" if (palette,motion)==("electric_lime","lively") else None, baseline_user_confirmed=(palette,motion)==("electric_lime","lively"), default_style_changed=True, no_audio=True, tts_called=False, full_decode=True, formal_film_complete=False, published=False, scheduled=False,
         source_url="https://openai.com/index/introducing-chatgpt-wallet/", rights_note="Private source commentary/style evaluation; not public redistribution clearance", remotion_verified=False)
     (out/"style-qa.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     return {"output":str(target), **report}
@@ -192,4 +194,5 @@ def render(source, expected, out_parent, palette="legacy", motion="classic"):
 if __name__ == "__main__":
     import json, sys
     print(json.dumps(render(*sys.argv[1:]), ensure_ascii=False))
+
 
