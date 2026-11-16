@@ -41,3 +41,32 @@ def test_old_label_clears_before_new_glyph_reveal():
     region=a[270:398,300:980]
     assert not ((region[:,:,2]>150)&(region[:,:,0]<100)&(region[:,:,1]<140)).any()
     assert frame(3.5).tobytes()!=frame(2.85).tobytes()
+
+
+@pytest.mark.parametrize('palette',['cobalt','ice','olive'])
+def test_palette_only_changes_packaging_not_stable_source(palette):
+    source=Image.new('RGB',(1040,585),(211,88,47))
+    a=frame(8,source,palette)
+    b=frame(8,source,'legacy')
+    assert a.crop((128,96,1152,664)).tobytes()==b.crop((128,96,1152,664)).tobytes()
+    assert a.getpixel((20,400))!=b.getpixel((20,400))
+
+
+def test_palette_default_preserves_legacy_and_unknown_rejected(tmp_path):
+    assert frame(3.9).tobytes()==frame(3.9,palette='legacy').tobytes()
+    with pytest.raises(ValueError,match='Unknown palette'):
+        render(tmp_path/'missing','bad',tmp_path/'out','unknown')
+    assert not (tmp_path/'out').exists()
+
+
+def test_palette_secondary_text_contrast():
+    from real_video_agent.briefing_type_style import palette_colors
+    def luminance(rgb):
+        rgb=[v/255 for v in rgb]
+        v=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in rgb]
+        return .2126*v[0]+.7152*v[1]+.0722*v[2]
+    for palette in ['cobalt','ice','olive']:
+        p=palette_colors(palette);bg=luminance(p['background'])
+        for key in ['ink','accent','meta','note','subtitle','footer']:
+            fg=luminance(p[key]);ratio=(max(bg,fg)+.05)/(min(bg,fg)+.05)
+            assert ratio>=4.5, (palette,key,ratio)
