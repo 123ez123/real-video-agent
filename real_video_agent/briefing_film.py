@@ -47,10 +47,12 @@ def validate(project):
     root=Path(project).resolve()
     plan_hash=sha(local(root,'research/film-plan.json'));plan=read(root/'research/film-plan.json')
     if plan.get('scope')!='private-source-news-film': raise ValueError('Private film scope required')
+    continuous_required=False
     mode=plan.get('authorization_mode','approved-audio')
     if mode=='private-draft-render':
         from .audio_workflow import validate_production_authorization
         packet,bound=validate_production_authorization(root)
+        continuous_required=read(root/'research/production-authorization.json').get('requires_continuous_motion_policy') is True
         names=tuple(bound)+('research/production-authorization.json','research/film-plan.json')
         inputs={n:sha(local(root,n)) for n in names}
         if any(inputs[n]!=v for n,v in bound.items()):raise ValueError('Private inputs changed')
@@ -58,6 +60,7 @@ def validate(project):
         inputs={n:sha(local(root,n)) for n in INPUTS}
         packet=require_audio_approval(root)
         promotion=read(root/'research/promotion.json')
+        continuous_required=promotion.get('requires_continuous_motion_policy') is True
         if promotion.get('audio_packet_sha256')!=packet['sha256'] or promotion.get('audio_input_sha256')!=packet['inputs']:
             raise ValueError('Promoted audio changed')
     else:raise ValueError('Unsupported film authorization mode')
@@ -133,8 +136,25 @@ def validate(project):
         seen.add(i);cursor=z
     if cursor!=frames or seen!=set(range(len(clauses))): raise ValueError('Incomplete audio coverage')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed during validation')
+    require_continuous_motion(plan,required=continuous_required)
     coverage(plan,duration)
     return root,plan,timing,duration,caps,inputs
+
+
+def require_continuous_motion(plan,*,required=False):
+    policy=plan.get('continuous_motion_policy')
+    if not required and policy is None:return
+    if (not isinstance(policy,dict) or policy.get('scope')!='continuous-narrative-motion'
+            or policy.get('independent_visual_review')!='required'
+            or policy.get('style_status') not in ('existing_confirmed','user_confirmed')
+            or not isinstance(policy.get('style_confirmation_note'),str) or not policy['style_confirmation_note'].strip()):
+        raise ValueError('Explicit continuous motion plan and confirmed style required; pending style is sample-only')
+    if plan.get('dynamic_policy') is None:raise ValueError('Continuous motion requires dynamic coverage policy')
+    for shot in plan['shots']:
+        if shot['kind'] not in ('video','motion_graphic'):
+            raise ValueError('New continuous-motion briefs cannot use static cards or screenshots as moving footage')
+        note=shot.get('motion_observation')
+        if not isinstance(note,str) or not note.strip():raise ValueError('Each shot needs a non-subtitle narrative motion observation')
 
 
 def coverage(plan,duration):
@@ -230,6 +250,11 @@ def render(project):
     if abs(actual-dur)>.12: raise ValueError('Rendered coverage duration mismatch')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed while rendering')
     report={'status':'awaiting_independent_visual_review','scope':plan['scope'],'output_file':str(target.relative_to(root)), 'output_sha256':sha(target),'inputs':inputs,'duration':dur,'full_decode':True,'formal_film_complete':False,'actual_listening_verified':False,'published':False,'scheduled':False,'rights_clearance_verified':False,'limits':['Sources and rights notes are provenance, not automatic legal clearance','Official demonstrations are not independent tests','Needs current-output visual review; original audio acceptance does not approve final mix'],'shots':plan['shots'],'motion_coverage':coverage(plan,dur),'authorization_mode':plan.get('authorization_mode','approved-audio'),'user_audio_acceptance':False if plan.get('authorization_mode')=='private-draft-render' else None}
+    if plan.get('continuous_motion_policy') is not None:
+        from .briefing_motion_style import audit_video
+        report['continuous_motion_audit']=audit_video(target)
+        if report['continuous_motion_audit']['errors']:report['status']='blocked_motion_quality_review'
+        report['independent_visual_review_required']=True
     write(out/'film-qa.json',report);return report
 
 
