@@ -14,7 +14,7 @@ from .font_resolver import resolve_font
 
 INPUTS=('voice/narration.wav','voice/timing.json','script.json','brief.json',
         'research/promotion.json','research/audio-review.json','research/film-plan.json')
-LABELS={'screenshot':'原文截图','video':'官方演示','editorial':'中文摘要','image':'官方配图（非实测）'}
+LABELS={'screenshot':'原文截图','video':'官方演示','editorial':'中文摘要','image':'官方配图（非实测）','motion_graphic':'原创机制示意'}
 FPS=25
 
 
@@ -45,13 +45,23 @@ def number(x):
 
 def validate(project):
     root=Path(project).resolve()
-    inputs={n:sha(local(root,n)) for n in INPUTS}
-    plan=read(root/'research/film-plan.json')
+    plan_hash=sha(local(root,'research/film-plan.json'));plan=read(root/'research/film-plan.json')
     if plan.get('scope')!='private-source-news-film': raise ValueError('Private film scope required')
-    packet=require_audio_approval(root)
-    promotion=read(root/'research/promotion.json')
-    if promotion.get('audio_packet_sha256')!=packet['sha256'] or promotion.get('audio_input_sha256')!=packet['inputs']:
-        raise ValueError('Promoted audio changed')
+    mode=plan.get('authorization_mode','approved-audio')
+    if mode=='private-draft-render':
+        from .audio_workflow import validate_production_authorization
+        packet,bound=validate_production_authorization(root)
+        names=tuple(bound)+('research/production-authorization.json','research/film-plan.json')
+        inputs={n:sha(local(root,n)) for n in names}
+        if any(inputs[n]!=v for n,v in bound.items()):raise ValueError('Private inputs changed')
+    elif mode=='approved-audio':
+        inputs={n:sha(local(root,n)) for n in INPUTS}
+        packet=require_audio_approval(root)
+        promotion=read(root/'research/promotion.json')
+        if promotion.get('audio_packet_sha256')!=packet['sha256'] or promotion.get('audio_input_sha256')!=packet['inputs']:
+            raise ValueError('Promoted audio changed')
+    else:raise ValueError('Unsupported film authorization mode')
+    inputs['research/film-plan.json']=plan_hash
     timing=read(root/'voice/timing.json'); brief=read(root/'brief.json')
     if timing.get('tempo_ratio')!=1: raise ValueError('Retiming not permitted')
     clauses=timing['clauses']; duration=packet['audio_seconds']
@@ -64,7 +74,10 @@ def validate(project):
     if not plan.get('edition') or not plan.get('shots'): raise ValueError('Edition and shots required')
     for shot in plan['shots']:
         kind=shot.get('kind'); source=sources.get(shot.get('source_id'),{})
-        if kind not in LABELS or shot.get('label') not in ([LABELS[kind],'官网机器译文'] if kind=='screenshot' else [LABELS[kind]]): raise ValueError('Explicit accurate visual label required')
+        labels=([LABELS[kind],'官网机器译文'] if kind=='screenshot' else [LABELS.get(kind)])
+        if kind=='video':
+            labels=[{'official_animation':'官方动态图解','screen_recording':'来源操作实录（非本方实测）'}.get(shot.get('motion_class'),'官方演示')]
+        if kind not in LABELS or shot.get('label') not in labels: raise ValueError('Explicit accurate visual label required')
         for key in ('url','author','title','published_at','rights_note'):
             if not isinstance(source.get(key),str) or not source[key].strip(): raise ValueError('Source metadata missing: '+key)
         if urlparse(source['url']).scheme!='https' or not urlparse(source['url']).netloc: raise ValueError('Original HTTPS source required')
@@ -80,7 +93,7 @@ def validate(project):
         if shot['source_id'] not in allowed: raise ValueError('Shot source not bound to beat')
         if 'source_ids' in shot:
             ids=shot['source_ids']
-            if (kind!='editorial' or not isinstance(ids,list) or any(not isinstance(v,str) for v in ids)
+            if (kind not in ('editorial','motion_graphic') or not isinstance(ids,list) or any(not isinstance(v,str) for v in ids)
                     or len(set(ids))<2 or len(set(ids))!=len(ids) or shot['source_id'] not in ids
                     or any(v not in allowed or v not in sources for v in ids)):
                 raise ValueError('Multi-source editorial needs distinct bound sources')
@@ -92,8 +105,12 @@ def validate(project):
                     raise ValueError('Multi-source original HTTPS source required')
             if len({sources[sid]['url'] for sid in ids})<2:
                 raise ValueError('Multi-source editorial needs distinct original sources')
-        if kind!='video' and end-start>8.001: raise ValueError('Still/editorial shot exceeds 8 seconds')
-        if kind=='editorial':
+        if kind not in ('video','motion_graphic') and end-start>8.001: raise ValueError('Still/editorial shot exceeds 8 seconds')
+        if kind=='motion_graphic':
+            from .briefing_motion import validate as validate_motion
+            validate_motion(shot.get('motion'))
+            if end-start>30:raise ValueError('Mechanism animation must remain a short explanation')
+        elif kind=='editorial':
             if not isinstance(shot.get('summary'),str) or not shot['summary'].strip(): raise ValueError('Editorial summary required')
         else:
             name=shot['path']; asset=local(root,name)
@@ -116,23 +133,52 @@ def validate(project):
         seen.add(i);cursor=z
     if cursor!=frames or seen!=set(range(len(clauses))): raise ValueError('Incomplete audio coverage')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed during validation')
+    coverage(plan,duration)
     return root,plan,timing,duration,caps,inputs
 
 
-def board(shot,source,path,edition,root):
+def coverage(plan,duration):
+    """Accounting is not optical-motion or editorial-quality certification."""
+    totals={'official_demo':0.,'screen_recording':0.,'official_animation':0.,'unreviewed_video':0.,'mechanism_animation':0.,'static':0.}
+    policy=plan.get('dynamic_policy')
+    if policy is not None:
+        if not isinstance(policy,dict) or set(policy)!={'max_static_ratio'} or not number(policy['max_static_ratio']) or not 0<=policy['max_static_ratio']<=.2:
+            raise ValueError('Dynamic policy requires max_static_ratio between 0 and 0.2')
+    for shot in plan['shots']:
+        seconds=shot['end']-shot['start'];kind=shot['kind']
+        if kind=='video':
+            category=shot.get('motion_class','unreviewed_video')
+            if category not in ('official_demo','screen_recording','official_animation','unreviewed_video'):raise ValueError('Unknown video motion class')
+            note=shot.get('motion_observation')
+            if policy is not None and (category=='unreviewed_video' or not isinstance(note,str) or not note.strip()):
+                raise ValueError('Dynamic video requires host motion observation and category')
+            if not isinstance(note,str) or not note.strip():category='unreviewed_video'
+        elif kind=='motion_graphic':category='mechanism_animation'
+        else:category='static'
+        totals[category]+=seconds
+    ratio=totals['static']/duration
+    if policy is not None and ratio>policy['max_static_ratio']+.00001:raise ValueError('Static coverage exceeds dynamic plan limit')
+    return {'seconds_by_type':totals,'static_ratio':ratio,'dynamic_policy':policy,'motion_verified_by_renderer':False,'requires_actual_motion_and_pacing_review':True}
+
+
+def board(shot,source,path,edition,root,dynamic=False):
     im=Image.new('RGB',(1280,720),'#11161c');d=ImageDraw.Draw(im)
     def text(x,y,value,size=23,color='#e8ede7',limit=1160):
         font=ImageFont.truetype(resolve_font(),size)
         if '\n' in value or d.textbbox((0,0),value,font=font)[2]>limit: raise ValueError('Text overflow: '+value)
         d.text((x,y),value,font=font,fill=color)
-    text(40,17,'EZ / '+shot['headline'],30,'#d1fe17')
-    multi=shot['kind']=='editorial' and 'source_ids' in shot
-    text(40,65,'中文摘要 · EZ编辑归纳 · 多来源' if multi else shot['label']+' · '+source['author']+' · '+source['published_at'],21)
+    text(40,10 if dynamic else 17,'EZ / '+shot['headline'],28 if dynamic else 30,'#d1fe17')
+    multi=shot['kind'] in ('editorial','motion_graphic') and 'source_ids' in shot
+    text(40,47 if dynamic else 65,shot['label']+' · EZ编辑归纳 · 多来源' if multi else shot['label']+' · '+source['author']+' · '+source['published_at'],21)
     notes=shot.get('summary',[]) if shot['kind']!='editorial' else []
     if isinstance(notes,str): notes=[notes]
     if not isinstance(notes,list) or len(notes)>2: raise ValueError('At most two summary lines')
-    for j,note in enumerate(notes):text(40,102+j*29,'中文摘要：'+note,23,'#d1fe17')
-    top=105+len(notes)*30; height=454-len(notes)*30
+    if dynamic:
+        if notes:text(40,610,'中文摘要：'+' · '.join(notes),20,'#d1fe17')
+        top,height=80,520
+    else:
+        for j,note in enumerate(notes):text(40,102+j*29,'中文摘要：'+note,23,'#d1fe17')
+        top=105+len(notes)*30; height=454-len(notes)*30
     if shot['kind'] in ('screenshot','image'):
         with Image.open(local(root,shot['path'])) as original:
             original=original.convert('RGB');x,y,w,h=shot.get('crop',[0,0,*original.size])
@@ -141,8 +187,8 @@ def board(shot,source,path,edition,root):
     elif shot['kind']=='editorial':
         text(70,225,shot['summary'],32,limit=1100)
         text(70,300,'编辑说明，不是产品界面或实测结果',23,'#a2acb6')
-    text(40,574,('多来源 / 各条来源见对应画面' if multi else urlparse(shot.get('source_url',source['url'])).netloc)+' · '+edition,19,'#a2acb6')
-    text(40,604,'资料解读版 / 官方资料引用 · 官方演示不等于独立实测',18,'#a2acb6')
+    if not dynamic:text(40,574,('多来源 / 各条来源见对应画面' if multi else urlparse(shot.get('source_url',source['url'])).netloc)+' · '+edition,19,'#a2acb6')
+    if not dynamic:text(40,604,'资料解读版 / 官方资料引用 · 官方演示不等于独立实测',18,'#a2acb6')
     im.save(path)
 
 
@@ -153,16 +199,23 @@ def render(project):
     write(out/'film-qa.json',{'status':'rendering','inputs':inputs,'formal_film_complete':False})
     segments=[]
     for i,shot in enumerate(plan['shots']):
-        image=out/f'board-{i:03}.png';board(shot,plan['sources'][shot['source_id']],image,plan['edition'],root)
+        image=out/f'board-{i:03}.png';board(shot,plan['sources'][shot['source_id']],image,plan['edition'],root,dynamic=plan.get('dynamic_policy') is not None)
         target=out/f'shot-{i:03}.mp4'
         end=math.ceil(dur*FPS) if abs(shot['end']-dur)<.00001 else round(shot['end']*FPS)
         count=end-round(shot['start']*FPS)
         args=['ffmpeg','-v','error','-y','-loop','1','-framerate',FPS,'-i',image]
-        if shot['kind']=='video':
+        if shot['kind'] in ('video','motion_graphic'):
+            if shot['kind']=='motion_graphic':
+                from .briefing_motion import render as render_motion
+                media=out/f'mechanism-{i:03}.mp4'
+                render_motion(shot['motion'],media,count/FPS,FPS)
+                offset=0
+            else:media=local(root,shot['path']);offset=shot['source_start']
             notes=shot.get('summary',[])
             if isinstance(notes,str):notes=[notes]
             height=454-len(notes)*30;top=105+len(notes)*30
-            args+=['-ss',shot['source_start'],'-i',local(root,shot['path']),'-filter_complex',
+            if plan.get('dynamic_policy') is not None:top,height=80,520
+            args+=['-ss',offset,'-i',media,'-filter_complex',
                    f'[1:v]setpts=PTS-STARTPTS,scale=1200:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1200:{height}:(ow-iw)/2:(oh-ih)/2:color=0x11161c[v];[0:v][v]overlay=40:{top}:shortest=1[out]','-map','[out]']
         args+=['-frames:v',count,'-r',FPS,'-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','23','-pix_fmt','yuv420p',target]
         command(args);segments.append(target)
@@ -176,7 +229,7 @@ def render(project):
     actual=probe(target)
     if abs(actual-dur)>.12: raise ValueError('Rendered coverage duration mismatch')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed while rendering')
-    report={'status':'awaiting_independent_visual_review','scope':plan['scope'],'output_file':str(target.relative_to(root)), 'output_sha256':sha(target),'inputs':inputs,'duration':dur,'full_decode':True,'formal_film_complete':False,'actual_listening_verified':False,'published':False,'scheduled':False,'rights_clearance_verified':False,'limits':['Sources and rights notes are provenance, not automatic legal clearance','Official demonstrations are not independent tests','Needs current-output visual review; original audio acceptance does not approve final mix'],'shots':plan['shots']}
+    report={'status':'awaiting_independent_visual_review','scope':plan['scope'],'output_file':str(target.relative_to(root)), 'output_sha256':sha(target),'inputs':inputs,'duration':dur,'full_decode':True,'formal_film_complete':False,'actual_listening_verified':False,'published':False,'scheduled':False,'rights_clearance_verified':False,'limits':['Sources and rights notes are provenance, not automatic legal clearance','Official demonstrations are not independent tests','Needs current-output visual review; original audio acceptance does not approve final mix'],'shots':plan['shots'],'motion_coverage':coverage(plan,dur),'authorization_mode':plan.get('authorization_mode','approved-audio'),'user_audio_acceptance':False if plan.get('authorization_mode')=='private-draft-render' else None}
     write(out/'film-qa.json',report);return report
 
 
