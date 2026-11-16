@@ -43,7 +43,7 @@ def test_old_label_clears_before_new_glyph_reveal():
     assert frame(3.5).tobytes()!=frame(2.85).tobytes()
 
 
-@pytest.mark.parametrize('palette',['cobalt','ice','olive'])
+@pytest.mark.parametrize('palette',['cobalt','ice','olive','electric_lime'])
 def test_palette_only_changes_packaging_not_stable_source(palette):
     source=Image.new('RGB',(1040,585),(211,88,47))
     a=frame(8,source,palette)
@@ -65,8 +65,15 @@ def test_palette_secondary_text_contrast():
         rgb=[v/255 for v in rgb]
         v=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in rgb]
         return .2126*v[0]+.7152*v[1]+.0722*v[2]
-    for palette in ['cobalt','ice','olive']:
+    for palette in ['cobalt','ice','olive','electric_lime']:
         p=palette_colors(palette);bg=luminance(p['background'])
         for key in ['ink','accent','meta','note','subtitle','footer']:
             fg=luminance(p[key]);ratio=(max(bg,fg)+.05)/(min(bg,fg)+.05)
             assert ratio>=4.5, (palette,key,ratio)
+
+
+
+def test_higgsfield_reference_lime_exact_accent():
+    from real_video_agent.briefing_type_style import palette_colors
+    assert palette_colors("electric_lime")["accent"] == (209,254,23)
+    assert palette_colors("electric_lime")["background"] == (19,21,23)
