@@ -1,3 +1,4 @@
+import {NewsMotionStyle} from './NewsMotionStyle';
 import React from 'react';
 import {StepFlow, flowExample, validateFlow} from './StepFlow';
 import {EzIntroOverlay, EzIntroPreview, ezIntroDefaults, ezIntroMetadata} from './EzIntro';
@@ -32,5 +33,6 @@ const Root = () => <><Composition id="ChapterTitle" component={ChapterTitle} wid
     defaultProps={ezIntroDefaults} calculateMetadata={({props})=>ezIntroMetadata(props)} />
   <Composition id="EzIntroOverlay" component={EzIntroOverlay} width={1920} height={1080} fps={30} durationInFrames={102}
     defaultProps={ezIntroDefaults} calculateMetadata={({props})=>ezIntroMetadata(props)} />
+  <Composition id="NewsMotionStylePreview" component={NewsMotionStyle} width={1280} height={720} fps={30} durationInFrames={390} defaultProps={{sourceFile:"source.mp4",sourceStart:30}} />
   </>;
 registerRoot(Root);
