@@ -11,6 +11,19 @@ Record unavailable services and fallbacks; never present a failed lookup as
 an empty news cycle. Scheduling must be configured separately at the user's
 specified time; these instructions do not create or activate a timer.
 
+Daily morning/evening technology and AI briefings are a separate program format,
+not a replacement for single-topic deep dives or any existing production feature.
+For a multi-story briefing, read docs/multi-item-briefing.md and use
+`python -m real_video_agent.briefing_workflow start/check/compile` for the text stage.
+Preview ALL selected stories first, explain them in the same order, then close.
+At least five independently verified events are required; normally aim for ten
+or more without imposing ten as a maximum. Never pad with duplicate announcements,
+rumors or fictional examples. Model-release coverage distinguishes the release,
+official claims, actual community tests and limits, and the appropriate audience;
+if trustworthy tests are missing, say so. Other news types use relevant criteria.
+The planned 07:00/17:00 editions are not authorization to enable schedules. Only
+produce audio/video or activate a timer when the current user request covers it.
+
 Route by requested output before creating a project. For a script plus pure audio,
 use `python -m real_video_agent.audio_workflow start/check/reviewed/generate` and
 `docs/audio-first-editorial.md`. Do not use a `.cache` episode-specific helper or
