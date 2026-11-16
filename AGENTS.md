@@ -145,3 +145,16 @@ A deliberate typographic reading landing or stable source UI can be justified by
 independent review; do not jitter text or move evidence to defeat motion alarms.
 Record reference_source, original_motion_intent and storyboard_times in sample QA.
 Pixel variation alone is not sophisticated MG or automatic aesthetic approval.
+
+
+## Confirmed MG production baseline
+
+For all future applicable video programs, read docs/approved-mg-standard.md and
+its pinned docs/approved-mg-reference.json before motion planning/review. The owner
+has confirmed lime-lively-v4: bright lime on deep gray, lively but smooth stagger
+and restrained spring landings, readable hierarchy and intact source-phone UI.
+Use this as the default design language, not a fixed 18-second template. Explicit
+user style overrides and other program modes remain supported. This supersedes
+prior pending-approval statements only for this exact v4 baseline. New outputs
+still require current-hash independent visual review and applicable listening.
+Do not copy third-party branding/assets or claim a new film passed from baseline approval.
