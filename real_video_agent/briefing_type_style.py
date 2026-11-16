@@ -6,6 +6,7 @@ W,H,S=1280,720,2
 BG=(247,246,242);INK=(23,25,29);BLUE=(42,81,220)
 # Legacy remains byte-compatible by default; alternatives are explicit auditions.
 PALETTES = {
+    "electric_lime": {"background":(19,21,23),"ink":(241,242,237),"accent":(209,254,23),"meta":(163,167,166),"note":(163,167,166),"subtitle":(185,190,185),"footer":(163,167,166)},
     "legacy": {"background":BG,"ink":INK,"accent":BLUE,"meta":(119,120,124),"note":(116,118,124),"subtitle":(108,110,116),"footer":(137,138,142)},
     "cobalt": {"background":(247,249,252),"ink":(29,34,43),"accent":(42,76,164),"meta":(99,109,124),"note":(99,109,124),"subtitle":(87,98,113),"footer":(104,114,128)},
     "ice": {"background":(23,27,33),"ink":(242,245,248),"accent":(164,198,220),"meta":(162,174,186),"note":(162,174,186),"subtitle":(184,195,205),"footer":(162,174,186)},
@@ -135,3 +136,4 @@ def render(source, expected, out_parent, palette="legacy"):
 if __name__ == "__main__":
     import json, sys
     print(json.dumps(render(*sys.argv[1:]), ensure_ascii=False))
+
