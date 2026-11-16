@@ -116,3 +116,50 @@ def test_invalid_multi_source_rejected(film,case):
     elif case=='same_url':plan['sources']['second']['url']=plan['sources']['s']['url']
     save(root/'research/film-plan.json',plan)
     with pytest.raises(ValueError,match='Multi-source'):f.validate(root)
+
+
+def test_dynamic_plan_rejects_static_filler(film):
+    root,plan=film;plan['dynamic_policy']={'max_static_ratio':.2};save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='Static coverage'):f.validate(root)
+
+
+def test_video_container_does_not_prove_motion():
+    shot={'kind':'video','start':0,'end':10}
+    plan={'shots':[shot],'dynamic_policy':{'max_static_ratio':.2}}
+    with pytest.raises(ValueError,match='motion observation'):f.coverage(plan,10)
+    shot.update(motion_class='official_animation',motion_observation='Inspected graph: server nodes and request paths change over the clip.')
+    report=f.coverage(plan,10)
+    assert report['seconds_by_type']['official_animation']==10
+    assert report['seconds_by_type']['official_demo']==0
+    assert report['motion_verified_by_renderer'] is False
+
+
+def test_motion_graphic_validation_and_classification(film):
+    root,plan=film;plan['dynamic_policy']={'max_static_ratio':.2}
+    plan['shots'][0].update(kind='motion_graphic',label='原创机制示意',motion={'mechanism':'flow_check'})
+    save(root/'research/film-plan.json',plan);f.validate(root)
+    assert f.coverage(plan,1)['seconds_by_type']['mechanism_animation']==1
+
+
+def test_short_motion_graphic_real_render(film):
+    root,plan=film;plan['dynamic_policy']={'max_static_ratio':.2}
+    plan['shots'][0].update(kind='motion_graphic',label='原创机制示意',motion={'mechanism':'flow_check'})
+    save(root/'research/film-plan.json',plan)
+    report=f.render(root)
+    assert report['motion_coverage']['seconds_by_type']['mechanism_animation']==1
+    assert report['status']=='awaiting_independent_visual_review'
+
+
+def test_multi_source_motion_graphic_is_editorial_attribution(film,tmp_path):
+    root,plan=film;multisource_plan(root,plan)
+    shot=plan['shots'][0];shot.update(kind='motion_graphic',label='原创机制示意',motion={'mechanism':'sequence'})
+    save(root/'research/film-plan.json',plan);f.validate(root)
+    f.board(shot,plan['sources']['s'],tmp_path/'multi-motion.png',plan['edition'],root,dynamic=True)
+    assert (tmp_path/'multi-motion.png').is_file()
+
+
+def test_real_video_cannot_claim_multi_source_editorial(film):
+    root,plan=film;multisource_plan(root,plan)
+    plan['shots'][0].update(kind='video',label='官方演示',source_start=0)
+    save(root/'research/film-plan.json',plan)
+    with pytest.raises(ValueError,match='Multi-source'):f.validate(root)
