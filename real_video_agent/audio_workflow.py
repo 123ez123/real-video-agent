@@ -81,6 +81,9 @@ def compile_brief(project):
         if not (root/name).is_file() or not (root/name).read_text(encoding='utf-8-sig').strip():
             raise ValueError(f'Missing host review artifact: {name}')
     brief, evidence = read(root/'brief.json'), read(root/'research/evidence.json')
+    if config.get('program_format') == 'multi_item_briefing' or 'briefing_plan' in brief:
+        from .briefing_workflow import validate as validate_briefing
+        validate_briefing(config.get('briefing_source_config', {}), brief, evidence)
     from .script_development import require_current_reviews
     require_current_reviews(root,config)
     report = validate_narrative_quality(brief, evidence, required=True, continuity_required=True)
