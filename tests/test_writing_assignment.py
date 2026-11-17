@@ -40,3 +40,4 @@ def test_assignment_requires_labelled_constructed_opening(tmp_path):
     instructions=json.loads((tmp_path/'flow/writing-assignment.json').read_text())['instructions']
     assert any('Opening scenarios' in x and 'hypothetical explicitly' in x for x in instructions)
     assert any('not proof of first launch' in x for x in instructions)
+    assert any('plain task language' in x and 'factual review' in x for x in instructions)

@@ -1,0 +1,423 @@
+{
+  "scope": "three new topical manuscripts; host coordinated, not autonomous or statistically representative",
+  "rounds": [
+    {
+      "round": 1,
+      "title": "字幕转写升级：别把相对错误率当准确率",
+      "source_dates": {
+        "scribe": "2026-11-09"
+      },
+      "source_urls": {
+        "scribe": "https://elevenlabs.io/docs/changelog/2026/11/9"
+      },
+      "generation": "new host-authored manuscript, not reuse of previous three topics",
+      "initial_revision_count": 0,
+      "initial_issue": null,
+      "final_reviews": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "final_edit": {
+        "enabled": true,
+        "ready": true,
+        "changed_beats": [
+          1,
+          2,
+          5
+        ],
+        "semantic_verified_by_program": false
+      },
+      "review_sha256": "6b6220a78782bf5b86133ffe2e670cc198e47e6b6604e42fdaec20c2b8fb5f7c",
+      "text_sha256": "d43d91e766699aa3f5fb78434795a1d95efeac7942dce0307cc43810ab6082ad",
+      "before_final_characters": 702,
+      "after_final_characters": 668,
+      "audio_generated": false,
+      "timing_windows": {
+        "fact-review-timing.json": {
+          "started_at": "2026-11-17T13:33:08Z",
+          "ended_at": "2026-11-17T13:34:02.107457+00:00",
+          "scope": "Shared actual review interval of all three scripts; all source text and current briefs inspected. Not three separate timed executions.",
+          "sha256": "b8ec7d7ddaf45695cb793de2e079f3e9bb20b04031a5f37c0e96fcca253bfb2e",
+          "note": "独立事实文本初审，未听音、未安装产品或本地复现。"
+        },
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:36:45Z",
+          "ended_at": "2026-11-17T13:37:08.401695+00:00",
+          "sha256": "6b6220a78782bf5b86133ffe2e670cc198e47e6b6604e42fdaec20c2b8fb5f7c",
+          "scope": "Actual shared review interval for rounds1+2 final prose, not separate runs"
+        },
+        "writing-review-cold.json": {
+          "review_started_at": "2026-11-17T13:36:53Z",
+          "review_completed_at": "2026-11-17T13:37:11.707074+00:00",
+          "review_time_note": "两篇终稿全文及逐段before/after真实冷读窗口，非音频收听"
+        },
+        "writing-review-cold.before-final-edit.json": {
+          "review_started_at": "2026-11-17T13:33:16Z",
+          "review_completed_at": "2026-11-17T13:34:08.961064+00:00",
+          "review_time_note": "三篇同一轮实际全文与计划阅读窗口，不是音频收听时长"
+        },
+        "final_editor": {
+          "started_at": "2026-11-17T13:35:00Z",
+          "finished_at": "2026-11-17T13:36:03.913015Z",
+          "scope": "Shared editorial window for rounds 1 and 2: read both inputs and source excerpts, then authored edits. Not allocated per article; not audio time."
+        }
+      },
+      "negative_probes": [
+        {
+          "case": "missing_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "stale_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "final_revise",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_fact",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_cold",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "changed_text",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unreported_edit",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unresolved_issues",
+          "blocked": true,
+          "export_count": 0
+        }
+      ],
+      "repeated_export_identical": true
+    },
+    {
+      "round": 2,
+      "title": "给自己的创作工具接视频生成，而不是装完插件就成片",
+      "source_dates": {
+        "runway_plugin": "2026-11-02",
+        "plugin_docs": null
+      },
+      "source_urls": {
+        "runway_plugin": "https://runway.com/news/developers%2Frunway-dev-plugins-for-coding-agents",
+        "plugin_docs": "https://docs.dev.runwayml.com/guides/plugin/"
+      },
+      "generation": "new host-authored manuscript, not reuse of previous three topics",
+      "initial_revision_count": 0,
+      "initial_issue": null,
+      "final_reviews": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "final_edit": {
+        "enabled": true,
+        "ready": true,
+        "changed_beats": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "semantic_verified_by_program": false
+      },
+      "review_sha256": "9dc9d16e0c0ed268aa8ab53297d062f8e3aae1df0d1b12d7c43d4f1958a7179c",
+      "text_sha256": "7012342276d9b4eb4b284569128f2b4797a0a0e01de69587cef4c624525f45e8",
+      "before_final_characters": 709,
+      "after_final_characters": 677,
+      "audio_generated": false,
+      "timing_windows": {
+        "fact-review-timing.json": {
+          "started_at": "2026-11-17T13:33:08Z",
+          "ended_at": "2026-11-17T13:34:02.108548+00:00",
+          "scope": "Shared actual review interval of all three scripts; all source text and current briefs inspected. Not three separate timed executions.",
+          "sha256": "8b1da0f8d22431694389b176cd4c29fc341609057309da794bb608a53c5e7f5f",
+          "note": "独立事实文本初审，未听音、未安装产品或本地复现。"
+        },
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:36:45Z",
+          "ended_at": "2026-11-17T13:37:08.402968+00:00",
+          "sha256": "9dc9d16e0c0ed268aa8ab53297d062f8e3aae1df0d1b12d7c43d4f1958a7179c",
+          "scope": "Actual shared review interval for rounds1+2 final prose, not separate runs"
+        },
+        "writing-review-cold.json": {
+          "review_started_at": "2026-11-17T13:36:53Z",
+          "review_completed_at": "2026-11-17T13:37:11.708325+00:00",
+          "review_time_note": "两篇终稿全文及逐段before/after真实冷读窗口，非音频收听"
+        },
+        "writing-review-cold.before-final-edit.json": {
+          "review_started_at": "2026-11-17T13:33:16Z",
+          "review_completed_at": "2026-11-17T13:34:08.961064+00:00",
+          "review_time_note": "三篇同一轮实际全文与计划阅读窗口，不是音频收听时长"
+        },
+        "final_editor": {
+          "started_at": "2026-11-17T13:35:00Z",
+          "finished_at": "2026-11-17T13:36:03.913015Z",
+          "scope": "Shared editorial window for rounds 1 and 2: read both inputs and source excerpts, then authored edits. Not allocated per article; not audio time."
+        }
+      },
+      "negative_probes": [
+        {
+          "case": "missing_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "stale_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "final_revise",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_fact",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_cold",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "changed_text",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unreported_edit",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unresolved_issues",
+          "blocked": true,
+          "export_count": 0
+        }
+      ],
+      "repeated_export_identical": true
+    },
+    {
+      "round": 3,
+      "title": "实时数字角色为什么会在生产翻车：固定提示测不出的稳定性",
+      "source_dates": {
+        "characters": "2026-11-05",
+        "characters_paper": "2026-11-03"
+      },
+      "source_urls": {
+        "characters": "https://runway.com/news/research/real-time-video-at-batch-size-one",
+        "characters_paper": "https://arxiv.org/html/2611.05642v1"
+      },
+      "generation": "new host-authored manuscript, not reuse of previous three topics",
+      "initial_revision_count": 1,
+      "initial_issue": "unexplained compute terminology",
+      "final_reviews": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "final_edit": {
+        "enabled": true,
+        "ready": true,
+        "changed_beats": [
+          0,
+          3,
+          5
+        ],
+        "semantic_verified_by_program": false
+      },
+      "review_sha256": "f28edcaf8fa23ec2cdc971977bf5173be0dc9e6b5caf9be37c70897ffd8abf15",
+      "text_sha256": "92593b12fbc385fa40c99dae729f4879632dde1b917fab0fed73fc77037b2eb0",
+      "before_final_characters": 737,
+      "after_final_characters": 688,
+      "audio_generated": false,
+      "timing_windows": {
+        "fact-review-timing.json": {
+          "started_at": "2026-11-17T13:33:08Z",
+          "ended_at": "2026-11-17T13:34:02.109490+00:00",
+          "scope": "Shared actual review interval of all three scripts; all source text and current briefs inspected. Not three separate timed executions.",
+          "sha256": "18d5382c7f3847a09e6e545a3a8c9294dd89c98c2989a81c2e8b959993ce7b66",
+          "note": "独立事实文本初审，未听音、未安装产品或本地复现。"
+        },
+        "fact-review-oral-timing.json": {
+          "started_at": "2026-11-17T13:35:06Z",
+          "ended_at": "2026-11-17T13:35:19.223786+00:00",
+          "sha256": "5921fd4ca128e86ce63263a3f66c9edd362a003e8c1c07d8e79351602792f097"
+        },
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:37:36Z",
+          "ended_at": "2026-11-17T13:37:50.214969+00:00",
+          "sha256": "f28edcaf8fa23ec2cdc971977bf5173be0dc9e6b5caf9be37c70897ffd8abf15"
+        },
+        "writing-review-cold.json": {
+          "review_started_at": "2026-11-17T13:37:44Z",
+          "review_completed_at": "2026-11-17T13:38:06.493248+00:00",
+          "review_time_note": "终稿6段全文与before/after实际冷读，非听音"
+        },
+        "writing-review-cold.before-final-edit.json": {
+          "review_started_at": "2026-11-17T13:35:13Z",
+          "review_completed_at": "2026-11-17T13:35:28.385183+00:00",
+          "review_time_note": "本篇修订全文冷读复审窗口，未听音"
+        },
+        "final_editor": {
+          "started_at": "2026-11-17T13:36:17Z",
+          "finished_at": "2026-11-17T13:37:02.318413Z",
+          "scope": "Round 3 input/source reading and independent editorial work only; no audio."
+        }
+      },
+      "negative_probes": [
+        {
+          "case": "missing_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "stale_final",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "final_revise",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_fact",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "missing_cold",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "changed_text",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unreported_edit",
+          "blocked": true,
+          "export_count": 0
+        },
+        {
+          "case": "unresolved_issues",
+          "blocked": true,
+          "export_count": 0
+        }
+      ],
+      "repeated_export_identical": true
+    }
+  ],
+  "observed_wall_seconds": 572.673822,
+  "timing_caveat": "Observed wall interval includes research, host writing, review, wait and coordination; serialization timing is not writing latency. Shared reviewer windows are not per-script compute timings.",
+  "events": [
+    {
+      "observed_at": "2026-11-17T13:28:56.729504+00:00",
+      "round": "all",
+      "stage": "research_dispatched",
+      "detail": "New themes excluding all previous test subjects; source worker is a host-coordinated agent."
+    },
+    {
+      "observed_at": "2026-11-17T13:32:41.149817+00:00",
+      "round": "all",
+      "stage": "serialization_started",
+      "detail": "Host-authored prose was composed before this checkpoint; this timestamp measures serialization, not writing/model latency."
+    },
+    {
+      "observed_at": "2026-11-17T13:32:41.467969+00:00",
+      "round": "all",
+      "stage": "initial_drafts_ready",
+      "detail": "Three original six-beat topical scripts; final edit required, all reviews missing."
+    },
+    {
+      "observed_at": "2026-11-17T13:33:19.262770+00:00",
+      "round": "all",
+      "stage": "initial_reviews_dispatched",
+      "detail": "Separate fact and cold agents now reviewing the new manuscripts and original sources."
+    },
+    {
+      "observed_at": "2026-11-17T13:34:45.134457+00:00",
+      "round": "all",
+      "stage": "initial_reviews_observed",
+      "detail": "R1/R2 double pass; R3 cold revise for unexplained compute terminology, fact pass."
+    },
+    {
+      "observed_at": "2026-11-17T13:34:45.263336+00:00",
+      "round": "3",
+      "stage": "initial_repair_ready",
+      "detail": "Plain-language explanations added; old signatures invalidated."
+    },
+    {
+      "observed_at": "2026-11-17T13:35:39.820809+00:00",
+      "round": "all",
+      "stage": "final_edit_started_partial",
+      "detail": "Independent editor started R1/R2 after initial double pass; R3 repaired and awaiting renewed initial reviews."
+    },
+    {
+      "observed_at": "2026-11-17T13:35:46.286560+00:00",
+      "round": "3",
+      "stage": "final_request_ready",
+      "detail": "Initial fact/cold renewed pass after terminology repair; final editing request created."
+    },
+    {
+      "observed_at": "2026-11-17T13:36:54.329934+00:00",
+      "round": "1",
+      "stage": "final_editor_observed",
+      "detail": "R1 edited beats1,2,5; old fact/cold stale; final independent reviews dispatched."
+    },
+    {
+      "observed_at": "2026-11-17T13:36:54.354584+00:00",
+      "round": "2",
+      "stage": "final_editor_observed",
+      "detail": "R2 edited beats0,2,3,5; explicit plugin-versus-API boundary; final independent reviews dispatched."
+    },
+    {
+      "observed_at": "2026-11-17T13:37:56.711182+00:00",
+      "round": "3",
+      "stage": "final_editor_observed",
+      "detail": "R3 corrected cause-versus-missed-test distinction and polished recovery sequence; final reviews dispatched."
+    },
+    {
+      "observed_at": "2026-11-17T13:37:57.175905+00:00",
+      "round": "1",
+      "stage": "exported",
+      "detail": "Current final edit/fact/cold passed; export repeated identically; eight isolated failure probes blocked."
+    },
+    {
+      "observed_at": "2026-11-17T13:37:57.207549+00:00",
+      "round": "2",
+      "stage": "exported",
+      "detail": "Current final edit/fact/cold passed; export repeated identically; eight isolated failure probes blocked."
+    },
+    {
+      "observed_at": "2026-11-17T13:38:29.375847+00:00",
+      "round": "3",
+      "stage": "exported",
+      "detail": "Repaired initial draft, independently polished, then current final fact/cold/editor passed; repeated export identical; eight negative probes blocked."
+    },
+    {
+      "observed_at": "2026-11-17T13:38:29.403326+00:00",
+      "round": "all",
+      "stage": "completed",
+      "detail": "Three genuinely new manuscripts finished. No voice, rendering, scheduling or publishing."
+    }
+  ]
+}

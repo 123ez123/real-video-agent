@@ -34,6 +34,7 @@ def prepare(project):
              'Opening scenarios are claims too: if a team/user incident is constructed rather than sourced, say hypothetical explicitly before it; do not imply we or a customer experienced it.',
              'Use category-appropriate reasoning: releases, comparisons, research and company news are not identical templates. Do not force fake benchmark data.',
              'Keep official names distinct from phonetic TTS aliases; no speech generation in this task.',
+             'Before a technical cause-and-effect chain, explain unfamiliar mechanism terms in plain task language. Preserve the mechanism and ask factual review to check any simplification; do not replace it with a misleading metaphor.',
              'Prioritize result-bearing numbers; keep methods in notes, avoid repetitive disclaimers and generic ending.',
              'Write brief.json and research/writing-plan.json for existing script_development contract. Preserve earlier revisions.',
              'Obtain separate real fact and cold reviewers on current fingerprint. Repair every scoped issue; never manufacture reviewer receipts.',
