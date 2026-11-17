@@ -35,7 +35,7 @@ For a requested breakdown of a specific video, apply the video-breakdown section
 of that document before choosing the angle, including for script-only work.
 For tutorial breakdowns, default to the creator's goal, concrete observed problems
 and their consequences before introducing how the creator solved them. Follow
-the problem-led hook with the EZ greeting, then explain attempts, changes and
+the problem-led hook with a neutral greeting, then explain attempts, changes and
 demonstrated results. Reveal techniques when they address the corresponding
 problem; end with reusable takeaways and limits. This is a narrative structure,
 not fixed wording; never invent failures to fit it.
@@ -47,8 +47,12 @@ Before outlining, follow the familiar-scene entry guidance in
 scene, then an evidence-backed question, before introducing unfamiliar mechanisms.
 Review the opening and each section for this connection; research categories are
 not a narration outline. Familiar brand names alone do not satisfy this duty.
-For new EZ-hosted scripts follow its sourced hook, natural identity and specific
-closing invitation guidance; review the actual connected passages, not a slogan checklist.
+For new scripts default to no presenter name. Use a named identity only with explicit
+episode narrator_identity (name, user_source_ref, user_instruction_quote) and actual
+verification of the original user instruction and scope. Repository/account names,
+visual branding and old samples are not authorization. Follow the sourced hook and
+specific closing guidance; review actual connected passages and identity provenance.
+Preserve historical approved scripts/audio and existing visual branding.
 
 For a user request to make a video from a topic or keywords, read
 `.dao/skills/real-footage-editorial/SKILL.md` for the chapter/evidence/recovery contract and

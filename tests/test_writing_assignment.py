@@ -41,3 +41,60 @@ def test_assignment_requires_labelled_constructed_opening(tmp_path):
     assert any('Opening scenarios' in x and 'hypothetical explicitly' in x for x in instructions)
     assert any('not proof of first launch' in x for x in instructions)
     assert any('plain task language' in x and 'factual review' in x for x in instructions)
+
+
+@pytest.mark.parametrize('config', [{}, {'brand':'EZ'}, {'host_name':'EZ'},
+    {'narrator_identity':{'name':'EZ'}},
+    {'narrator_identity':{'name':'EZ','user_source_ref':'message:example','user_instruction_quote':' '}}])
+def test_identity_defaults_neutral_without_complete_provenance(config):
+    from real_video_agent.writing_assignment import narrator_context
+    assert narrator_context(config)['mode']=='neutral'
+
+
+def test_identity_configuration_requires_actual_source_verification():
+    from real_video_agent.writing_assignment import narrator_context
+    configured={'name':'Example Host','user_source_ref':'message:synthetic',
+                'user_instruction_quote':'Synthetic test instruction; not real authorization'}
+    result=narrator_context({'narrator_identity':configured})
+    assert result['mode']=='requires_host_source_verification'
+    assert result['name']=='Example Host'
+    assert result['authorization_verified_by_program'] is False
+
+
+def test_assignment_neutral_default_preserves_historical_text_and_brand(tmp_path):
+    (tmp_path/'research').mkdir()
+    (tmp_path/'episode.json').write_text('{"brand":"EZ"}')
+    (tmp_path/'research/evidence.json').write_text(json.dumps({'x':{'url':'https://example.org','notes':'synthetic'}}))
+    old='{"beats":[{"text":"我是 EZ。历史文本"}]}'
+    (tmp_path/'brief.json').write_text(old)
+    prepare(tmp_path)
+    job=json.loads((tmp_path/'flow/writing-assignment.json').read_text())
+    assert job['narrator_identity']['mode']=='neutral'
+    assert 'Default to a neutral greeting' in ' '.join(job['instructions'])
+    assert (tmp_path/'brief.json').read_text()==old
+    assert json.loads((tmp_path/'episode.json').read_text())['brand']=='EZ'
+
+
+def test_autopilot_new_writing_does_not_default_to_named_host():
+    from real_video_agent.autopilot import AUDIENCE_EDITORIAL_CONTRACT
+    c=AUDIENCE_EDITORIAL_CONTRACT
+    assert 'default to a neutral greeting without a presenter name' in c
+    assert 'user_source_ref' in c and 'actual host verification' in c
+    assert 'greet the audience as EZ' not in c
+    assert '我是 EZ' not in c
+    assert 'historical approved scripts/audio' in c
+
+
+def test_active_writing_guidance_does_not_restore_unverified_name():
+    from pathlib import Path
+    repo=Path(__file__).resolve().parents[1]
+    agents=(repo/'AGENTS.md').read_text()
+    skill=(repo/'.dao/skills/real-footage-editorial/SKILL.md').read_text()
+    doc=(repo/'docs/spoken-editorial-workflow.md').read_text()
+    assert 'hook with a neutral greeting' in agents
+    assert 'user_source_ref' in agents
+    assert 'the EZ greeting' not in agents
+    assert '不带姓名的问候' in skill and '宿主核实授权' in skill
+    assert '再自然接“我是 EZ”' not in skill
+    assert '新稿默认不带主持人姓名' in doc
+    assert '目前未找到可追溯原始用户指令' in doc
