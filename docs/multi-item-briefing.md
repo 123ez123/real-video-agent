@@ -24,3 +24,16 @@ python -m real_video_agent.briefing_workflow compile runs/NEW
 事实审核逐条核事件/发布日期、源内容、事实与声明/推论；冷读检查总览是否完整且与详解同序、详解是否提供新信息、术语解释、栏目节奏、结尾兑现。不得只审第一条或用整体自评分顶替。标题或结构字段合法不代表真有十个独立事件；相同公告拆条、假设充新闻仍由人/独立Agent判断。
 
 若用户另外要求配音，使用 `briefing_workflow prepare-audio SOURCE DESTINATION` 将本轮通过审核的原文和证据复制到正式audio_workflow，不走单期临时合成脚本。该步骤不会合成；之后显式调用 `audio_workflow generate DESTINATION --free-online` 才会请求配音。音频编译仍验证多条总览/详解合同，不能在移交时退回单题结构。保留原音色，凭据授权范围单独核查；新文字/音频不继承旧听审结论。制作视频需另有相应请求；不自动发片或开启定时。
+
+
+## New projects require the final editorial pass by default
+
+`briefing_workflow start` now sets `require_final_edit=true`, even if the host
+prepares the manuscript without `writing_assignment.prepare`. Actual fact and
+cold-read passes come first; then `python -m real_video_agent.final_edit PROJECT`
+creates the final-editor request. The independent final editor records an actual
+review of clarity, rhythm, decision value, source fidelity and no new claims.
+Any changed prose requires refreshed independent fact/cold reviews. Both text
+export and audio handoff remain blocked without the current final pass.
+Historical configurations and previously approved audio remain unchanged; tests
+use explicitly labeled synthetic records, not real editorial approvals.

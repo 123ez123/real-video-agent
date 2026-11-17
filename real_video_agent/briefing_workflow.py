@@ -30,14 +30,16 @@ def start(project, as_of_date, *, edition='morning', window_start=None):
         program_format='multi_item_briefing', production_scope='script_only',
         edition=edition, as_of_date=day, window_start=first,
         minimum_items=5, preferred_items=10, require_script_development=True,
-        require_director_contract=True,
+        require_director_contract=True, require_final_edit=True,
         scheduled=False, published=False))
     return dict(status='awaiting_host_research_and_draft', project=str(root),
         contract='Preview all selected stories, explain them in the same order, then close. '
                  'At least five reliable independent events; ten or more preferred, no maximum. '
                  'AIHOT/X are discovery sources, not factual verification. Record dates and gaps. '
                  'Model releases separate official claims, community tests/limits and audience. '
-                 'No reliable community test means say so. No audio, video or timer is created.')
+                 'No reliable community test means say so. After fact/cold passes, run an independent '
+                 'final edit and re-review changed prose before export or audio handoff. '
+                 'No audio, video or timer is created.')
 
 
 def _text(value, label):

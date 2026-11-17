@@ -61,6 +61,7 @@ def test_new_briefing_is_separate_and_does_not_schedule_or_create_audio(tmp_path
     config=b.read(root/'episode.json')
     assert config['production_scope']=='script_only' and not config['scheduled']
     assert config['edition']=='evening' and config['require_script_development']
+    assert config['require_final_edit'] is True
     assert not (root/'voice').exists()
     original=tmp_path/'deep';audio_workflow.start(original,'单题','2026-11-16')
     assert audio_workflow.read(original/'episode.json')['schema']=='reviewed-audio/v1'
@@ -205,3 +206,32 @@ def test_new_final_requirement_after_gate_blocks_compile(tmp_path,monkeypatch):
     monkeypatch.setattr(b,'check',mutate)
     with pytest.raises(ValueError,match='inputs changed'):b.compile_script(source)
     assert not (source/'script.md').exists()
+
+
+def test_new_entry_cannot_export_or_handoff_by_skipping_assignment(tmp_path):
+    """Use the actual start policy with synthetic passing fact/cold fixtures.
+
+    This explicitly does not invoke writing_assignment.prepare, which was the
+    only previous way new briefings opted into the owner's final editor gate.
+    """
+    from real_video_agent import script_development as w, final_edit as f
+    fresh=tmp_path/'new';b.start(fresh,'2026-11-16',window_start='2026-11-13')
+    source=approved_fixture(tmp_path/'synthetic')
+    config=b.read(fresh/'episode.json')
+    # Synthetic fixture lacks a director plan; disable only that unrelated gate.
+    config['require_director_contract']=False
+    (source/'episode.json').write_text(json.dumps(config))
+    assert w.check(source)['reviews']=={'fact':'pass','cold':'pass'}
+    assert w.check(source)['final_edit']['ready'] is False
+    with pytest.raises((ValueError,FileNotFoundError)):b.compile_script(source)
+    with pytest.raises((ValueError,FileNotFoundError)):b.prepare_audio(source,tmp_path/'audio')
+    assert not (source/'script.md').exists() and not (tmp_path/'audio').exists()
+    request=f.begin(source)
+    (source/'research/final-edit-review.json').write_text(json.dumps(dict(
+        sha256=request['base_sha256'],base_sha256=request['base_sha256'],editor='test-final',
+        method='independent_agent_final_edit',verdict='pass',issues=[],edits=[],
+        observations=[dict(aspect=a,observation='synthetic test, not real review') for a in f.ASPECTS])))
+    assert b.compile_script(source)['status']=='reviewed_script_ready'
+    b.prepare_audio(source,tmp_path/'audio')
+    assert b.read(tmp_path/'audio/episode.json')['require_final_edit'] is True
+    assert not (tmp_path/'audio/voice').exists()

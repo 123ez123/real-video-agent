@@ -4,6 +4,22 @@ This workflow does not enable scheduling or publish. It stores private run
 artifacts under `runs/`, which must not be committed. Use the approved MG branch
 and keep the host's current environment/credentials separate from source.
 
+## Read-only runtime preflight before a fresh edition
+
+Run `python -m real_video_agent.briefing_preflight` in the SAME interpreter and
+machine that will produce the program. Use the project virtual environment when
+configured. Exit 2 means a local prerequisite is blocked; exit 0 means only the
+local prerequisites passed, never that TTS access or output quality passed.
+The command checks dependencies, the selected free Fish narrator, locally
+available credentials, CJK fonts and actual ffmpeg encoder/subtitle capabilities.
+It makes no network request, never prints the credential or raw exception body,
+creates no run, and does not synthesize, render, publish or schedule.
+
+A key present locally is not proof of authentication, quota or free-model
+availability. Fresh source checks, real independent writing/final-edit review,
+actual TTS and material retrieval, listening and continuous visual review remain
+separate. Do not replace missing credentials with a different voice/model.
+
 ## Installed AIHOT and new-session discovery
 
 The cloud installation is `/home/agent/.agents/skills/aihot/SKILL.md` (v2.0.0).
