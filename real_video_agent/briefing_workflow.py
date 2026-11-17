@@ -128,6 +128,8 @@ def check(project, *, require_pass=False):
     root = Path(project).resolve()
     config, brief, evidence = (read(root/n) for n in ('episode.json','brief.json','research/evidence.json'))
     report = validate(config, brief, evidence)
+    from .briefing_text_review import review as review_text
+    report['text_diagnostics'] = review_text(brief)
     report['writing'] = script_development.check(root, require_pass=require_pass)
     report['narrative'] = validate_narrative_quality(brief, evidence, required=True,
         continuity_required=True, require_review=require_pass)
