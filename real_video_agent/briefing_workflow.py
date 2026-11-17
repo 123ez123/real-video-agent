@@ -141,12 +141,22 @@ INPUTS = ('episode.json','brief.json','research/evidence.json','research/writing
           'research/writing-review-fact.json','research/writing-review-cold.json')
 
 
+FINAL_INPUTS = ('research/final-edit-request.json', 'research/final-edit-review.json')
+
+def final_inputs(root):
+    config = read(root/'episode.json')
+    return FINAL_INPUTS if config.get('require_final_edit') or any((root/n).exists() for n in FINAL_INPUTS) else ()
+
 def input_hashes(root):
-    return {name:digest(root/name) for name in INPUTS}
+    return {name:digest(root/name) for name in (*INPUTS, *final_inputs(root))}
 
 
 def assert_inputs(root, hashes):
-    if any(not (root/name).is_file() or digest(root/name) != value for name,value in hashes.items()):
+    try:
+        unchanged = input_hashes(root) == hashes
+    except (OSError, ValueError, TypeError):
+        unchanged = False
+    if not unchanged:
         write_json(root/'research/script-delivery.json', {'status':'inputs_changed_during_compile'})
         raise ValueError('Reviewed briefing inputs changed; review the current revision again')
 
@@ -197,7 +207,7 @@ def prepare_audio(project, destination):
     config = read(source/'episode.json')
     names = ('brief.json', 'research/evidence.json', 'research/writing-plan.json',
                  'research/writing-review-fact.json', 'research/writing-review-cold.json',
-                 *audio_workflow.REVIEW_FILES)
+                 *audio_workflow.REVIEW_FILES, *final_inputs(source))
     for name in names:
         if not (source/name).is_file():
             raise ValueError('Missing reviewed audio input: '+name)
@@ -210,6 +220,8 @@ def prepare_audio(project, destination):
         raise ValueError('Audio handoff inputs changed while copying; do not synthesize')
     audio_config = audio_workflow.read(target/'episode.json')
     audio_config.update(program_format='multi_item_briefing', briefing_source_config=config)
+    if final_inputs(source):
+        audio_config['require_final_edit'] = True
     write_json(target/'episode.json', audio_config)
     audio_workflow.record_text_review(target)
     audio_workflow.compile_brief(target)

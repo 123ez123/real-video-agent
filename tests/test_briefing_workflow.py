@@ -160,3 +160,48 @@ def test_changed_input_after_check_cannot_be_exported_as_reviewed(tmp_path,monke
     with pytest.raises(ValueError,match='inputs changed'):b.compile_script(source)
     assert b.read(source/'research/script-delivery.json')['status']=='inputs_changed_during_compile'
     assert not (source/'script.md').exists()
+
+
+def final_approved_fixture(root):
+    from real_video_agent import final_edit as f, script_development as w
+    root=approved_fixture(root)
+    request=f.begin(root)
+    (root/'research/final-edit-review.json').write_text(json.dumps(dict(
+        sha256=request['base_sha256'],base_sha256=request['base_sha256'],editor='test-final',
+        method='independent_agent_final_edit',verdict='pass',issues=[],edits=[],
+        observations=[dict(aspect=a,observation='synthetic binding fixture') for a in f.ASPECTS])))
+    return root
+
+
+def test_final_review_mutation_after_gate_blocks_compile(tmp_path,monkeypatch):
+    source=final_approved_fixture(tmp_path/'source');original=b.check
+    def mutate(*a,**kw):
+        result=original(*a,**kw)
+        path=source/'research/final-edit-review.json';obj=b.read(path);obj['verdict']='revise'
+        path.write_text(json.dumps(obj));return result
+    monkeypatch.setattr(b,'check',mutate)
+    with pytest.raises(ValueError,match='inputs changed'):b.compile_script(source)
+    assert not (source/'script.md').exists()
+
+
+def test_audio_handoff_preserves_final_editor_gate(tmp_path):
+    from real_video_agent import script_development as w
+    source=final_approved_fixture(tmp_path/'source');target=tmp_path/'audio'
+    b.prepare_audio(source,target)
+    assert b.read(target/'episode.json')['require_final_edit'] is True
+    for name in b.FINAL_INPUTS:assert (source/name).read_bytes()==(target/name).read_bytes()
+    assert w.check(target,require_pass=True)['final_edit']['ready']
+    (target/'research/final-edit-review.json').unlink()
+    with pytest.raises(ValueError):w.check(target,require_pass=True)
+
+
+def test_new_final_requirement_after_gate_blocks_compile(tmp_path,monkeypatch):
+    source=approved_fixture(tmp_path/'source');original=b.check
+    def mutate(*a,**kw):
+        result=original(*a,**kw)
+        (source/'research/final-edit-request.json').write_text('{}')
+        (source/'research/final-edit-review.json').write_text('{"verdict":"revise"}')
+        return result
+    monkeypatch.setattr(b,'check',mutate)
+    with pytest.raises(ValueError,match='inputs changed'):b.compile_script(source)
+    assert not (source/'script.md').exists()

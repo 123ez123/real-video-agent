@@ -1,0 +1,706 @@
+{
+  "observed_completed_at": "2026-11-17T13:59:17.220705+00:00",
+  "run_kind": "same-session retrospective three-full-episode test",
+  "same_day": true,
+  "multi_day_run": false,
+  "autonomous_generation": false,
+  "generation_method": "Host agent wrote new complete five-story episodes from research packets; Python serialized contracts only. Independent agents performed initial fact/cold review, final editing, then actual new final reviews.",
+  "scheduled": false,
+  "published": false,
+  "audio_generated": false,
+  "video_generated": false,
+  "unique_event_count": 15,
+  "cross_episode_repeated_event_ids": [],
+  "rounds": [
+    {
+      "round": 1,
+      "two_compiles_seconds": 0.025279512999986764,
+      "title": "视觉生产五条回顾：从能生成，到能交付",
+      "story_count": 5,
+      "beat_count": 17,
+      "publication_dates": [
+        "2026-11-09",
+        "2026-11-15",
+        "2026-11-11",
+        "2026-11-10",
+        "2026-11-09"
+      ],
+      "event_ids": [
+        "seedream",
+        "flash",
+        "4k",
+        "adobe",
+        "scribe"
+      ],
+      "source_urls": [
+        "https://console.byteplus.com/ark/region:ap-southeast-1/docs/model-release-announcement",
+        "https://docs.dev.runwayml.com/api-details/api_changelog/",
+        "https://elevenlabs.io/docs/changelog/2026/11/9",
+        "https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools",
+        "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/",
+        "https://www.jxp.com/seedream/blog/seedream-5-5-review"
+      ],
+      "writing_sha256": "a841746e7cde1195dc9ca3219041ffa035075dd17af6a214550d2717c1e100c9",
+      "script_sha256": "380b0e2cc417f9917ba0a833816dfbf61af2563cc2d2631bc8757725875bd006",
+      "text_export": {
+        "status": "independently_reviewed_text_exported",
+        "review_sha256": "a841746e7cde1195dc9ca3219041ffa035075dd17af6a214550d2717c1e100c9",
+        "text_sha256": "d3efba0b1aa0af4d8f43047afde2c07d578426358872149635f6bfd3d9f2f12e",
+        "audio_generated": false,
+        "actual_listening_verified": false
+      },
+      "final_edit_changed_beats": [
+        0,
+        6,
+        7,
+        13,
+        16
+      ],
+      "final_review_verdicts": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "narrative_review": "pass",
+      "identical_repeated_export": true,
+      "characters_before_final_edit": 1534,
+      "characters_after_final_edit": 1512,
+      "editor_observations": [
+        {
+          "aspect": "clarity",
+          "observation": "17段逐段阅读，保留5条预告及同序两段详解；开场明确专题回顾和时间窗。"
+        },
+        {
+          "aspect": "rhythm",
+          "observation": "改图测试条件紧接具体失败，Adobe当前助手与未来MCP分层，结尾动作化；未试听。"
+        },
+        {
+          "aspect": "decision_value",
+          "observation": "逐条结论和适用人群仍出现在原口播位置，重点是用户先试哪一步与交付检查。"
+        },
+        {
+          "aspect": "source_fidelity",
+          "observation": "已对照全部来源notes；100轮/商业平台两张样本/Flash与4K区分/Adobe未来私测/Scribe相对词错全部保留。"
+        },
+        {
+          "aspect": "no_new_claims",
+          "observation": "未加新性能或价格比较，没有把素材候选当已验收画面；对标只是组织方法。 事实终审发现首轮润色丢失假设标记，本轮已恢复如果，不再暗示真实客户案例。"
+        }
+      ],
+      "editor_timing": {
+        "started_at": "2026-11-17T13:53:33Z",
+        "finished_at": "2026-11-17T13:54:56.157198Z",
+        "scope": "Shared real reading/editing window for full briefings 1 and 2; not allocated per article; no audio."
+      },
+      "editor_revision": {
+        "at": "2026-11-17T13:58:24.481297+00:00",
+        "reason": "事实终审revise指出开场假设标记丢失；只恢复如果二字，原请求与失败审核保留。",
+        "previous_sha256": "bb4dcb686040b8d4c798182b35a5ea27fcdc6f5773c8d1f6f991ed1e147286dd"
+      },
+      "fact_timings": {
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:55:47Z",
+          "ended_at": "2026-11-17T13:56:11.130045+00:00",
+          "sha256": "bb4dcb686040b8d4c798182b35a5ea27fcdc6f5773c8d1f6f991ed1e147286dd",
+          "scope": "Shared actual final-read window for rounds1+2"
+        },
+        "fact-review-initial-timing.json": {
+          "started_at": "2026-11-17T13:51:03Z",
+          "ended_at": "2026-11-17T13:52:17.624428+00:00",
+          "sha256": "d84168825481618f2f201fad65ffb04c19d23555c44ad0df586fcec71a0635fd",
+          "scope": "Shared actual initial fact audit of 3 full briefings, 51 beats; not final audit or independent product runs"
+        },
+        "fact-review-final-recheck-timing.json": {
+          "started_at": "2026-11-17T13:58:47Z",
+          "ended_at": "2026-11-17T13:59:02.002641+00:00",
+          "sha256": "a841746e7cde1195dc9ca3219041ffa035075dd17af6a214550d2717c1e100c9"
+        }
+      },
+      "cold_final": {
+        "review_started_at": "2026-11-17T13:58:53Z",
+        "review_completed_at": "2026-11-17T13:59:02.969315+00:00",
+        "stage": "final_text_review_not_audio"
+      }
+    },
+    {
+      "round": 2,
+      "two_compiles_seconds": 0.009780659999705676,
+      "title": "创作工具五条回顾：接得上，也要管得住",
+      "story_count": 5,
+      "beat_count": 17,
+      "publication_dates": [
+        "2026-11-02",
+        "2026-11-09",
+        "2026-11-16",
+        "2026-11-16",
+        "2026-11-16"
+      ],
+      "event_ids": [
+        "plugin",
+        "unity",
+        "hf",
+        "lovable",
+        "hy"
+      ],
+      "source_urls": [
+        "https://docs.dev.runwayml.com/guides/plugin/",
+        "https://docs.lovable.dev/features/drafts",
+        "https://elevenlabs.io/docs/changelog/2026/11/9",
+        "https://huggingface.co/blog/openrouter",
+        "https://lovable.dev/blog/introducing-drafts",
+        "https://runway.com/news/developers%2Frunway-dev-plugins-for-coding-agents",
+        "https://www.tencent.com/zh-cn/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/"
+      ],
+      "writing_sha256": "acff6aacdcebce0301ae4c2ba746cd34470c7e00a871fb982c81d4c93295ab42",
+      "script_sha256": "ac9b747c015fecce8ced12da53056d4b883324543700caa30b8949f52ad5713c",
+      "text_export": {
+        "status": "independently_reviewed_text_exported",
+        "review_sha256": "acff6aacdcebce0301ae4c2ba746cd34470c7e00a871fb982c81d4c93295ab42",
+        "text_sha256": "be418d5348d5b70a533881a38c7e8d12dc6b18d0f24b0d4130be69ab6400b0c1",
+        "audio_generated": false,
+        "actual_listening_verified": false
+      },
+      "final_edit_changed_beats": [
+        0,
+        9,
+        10,
+        13
+      ],
+      "final_review_verdicts": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "narrative_review": "pass",
+      "identical_repeated_export": true,
+      "characters_before_final_edit": 1553,
+      "characters_after_final_edit": 1568,
+      "editor_observations": [
+        {
+          "aspect": "clarity",
+          "observation": "17段逐段阅读，5条总览与详解同序；LTS/XR及统一调用服务补口语解释。"
+        },
+        {
+          "aspect": "rhythm",
+          "observation": "缩写就地解释，邮件检查短句收束，未删5条预告；未听音。"
+        },
+        {
+          "aspect": "decision_value",
+          "observation": "接接口不等于交片，beta不等于现场可用，语言路由不推到视频，草稿不等于隔离，按复杂度分模型均清楚。"
+        },
+        {
+          "aspect": "source_fidelity",
+          "observation": "版本、平台beta和未覆盖SDK测试集边界保留，原证据字节不变，未把缩写解释扩成额外支持承诺。"
+        },
+        {
+          "aspect": "no_new_claims",
+          "observation": "只改表达和自然术语解释，未声称安装、延迟测试、模型实测或客户端能力相同。"
+        }
+      ],
+      "editor_timing": {
+        "started_at": "2026-11-17T13:53:33Z",
+        "finished_at": "2026-11-17T13:54:56.157198Z",
+        "scope": "Shared real reading/editing window for full briefings 1 and 2; not allocated per article; no audio."
+      },
+      "editor_revision": null,
+      "fact_timings": {
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:55:47Z",
+          "ended_at": "2026-11-17T13:56:11.131810+00:00",
+          "sha256": "acff6aacdcebce0301ae4c2ba746cd34470c7e00a871fb982c81d4c93295ab42",
+          "scope": "Shared actual final-read window for rounds1+2"
+        },
+        "fact-review-initial-timing.json": {
+          "started_at": "2026-11-17T13:51:03Z",
+          "ended_at": "2026-11-17T13:52:17.625917+00:00",
+          "sha256": "8093fd45295b93c44b871ae411f8c577daa489b7e71d6415b5198bbe62667107",
+          "scope": "Shared actual initial fact audit of 3 full briefings, 51 beats; not final audit or independent product runs"
+        }
+      },
+      "cold_final": {
+        "review_started_at": "2026-11-17T13:55:58Z",
+        "review_completed_at": "2026-11-17T13:56:38.882797+00:00",
+        "stage": "final_text_review_not_audio"
+      }
+    },
+    {
+      "round": 3,
+      "two_compiles_seconds": 0.009380909000356041,
+      "title": "Agent质量五条回顾：省钱之后，如何证明可靠",
+      "story_count": 5,
+      "beat_count": 17,
+      "publication_dates": [
+        "2026-11-16",
+        "2026-11-16",
+        "2026-11-16",
+        "2026-11-05",
+        "2026-11-11"
+      ],
+      "event_ids": [
+        "data",
+        "token",
+        "metr",
+        "characters",
+        "nvidia"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2611.05642v1",
+        "https://elevenlabs.io/blog/nvidia",
+        "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+        "https://runway.com/news/research/real-time-video-at-batch-size-one",
+        "https://www.databricks.com/blog/introducing-databricks-ai-index-state-enterprise-ai-tokenomics",
+        "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/"
+      ],
+      "writing_sha256": "0ec0465a9843ab4594937ab6d630526aaa93a877c2a159bc279ca35cac0df690",
+      "script_sha256": "f467e99e1b6efa3561eb345ea2d69cb7300da7e61be4e50bb63b752edbec9ee7",
+      "text_export": {
+        "status": "independently_reviewed_text_exported",
+        "review_sha256": "0ec0465a9843ab4594937ab6d630526aaa93a877c2a159bc279ca35cac0df690",
+        "text_sha256": "ce7f4b9a58f1f1e53e8d6b042685f5dc91f1a0be44fd61c890221a5289e2092f",
+        "audio_generated": false,
+        "actual_listening_verified": false
+      },
+      "final_edit_changed_beats": [
+        0,
+        6,
+        10,
+        13,
+        16
+      ],
+      "final_review_verdicts": {
+        "fact": "pass",
+        "cold": "pass"
+      },
+      "narrative_review": "pass",
+      "identical_repeated_export": true,
+      "characters_before_final_edit": 1655,
+      "characters_after_final_edit": 1663,
+      "editor_observations": [
+        {
+          "aspect": "clarity",
+          "observation": "逐段读完17段；首尾与预告保持成本→经验→评测→工程→部署链，METR术语和观察归属更自然。"
+        },
+        {
+          "aspect": "rhythm",
+          "observation": "小数美元换等值美分表达，回退修复过程拆成顺序句，保留完整5条预告；未试听。"
+        },
+        {
+          "aspect": "decision_value",
+          "observation": "结尾不再暗示必然省钱，而要求成本、真实输入、可用与计划三项查清后再决策。"
+        },
+        {
+          "aspect": "source_fidelity",
+          "observation": "各来源notes均读，费用数值/研究日期/主动调查/15小时作者观察/NVIDIA已用与计划边界均未改变。"
+        },
+        {
+          "aspect": "no_new_claims",
+          "observation": "不增加模型比较、产品可用性或稳定收益；来源字节不变，不把作者报告称我方验证。"
+        }
+      ],
+      "editor_timing": {
+        "started_at": "2026-11-17T13:55:14Z",
+        "finished_at": "2026-11-17T13:55:58.356455Z",
+        "scope": "Actual input reading and editorial work for full briefing 3 only; no audio."
+      },
+      "editor_revision": null,
+      "fact_timings": {
+        "fact-review-final-timing.json": {
+          "started_at": "2026-11-17T13:56:23Z",
+          "ended_at": "2026-11-17T13:56:38.541309+00:00",
+          "sha256": "0ec0465a9843ab4594937ab6d630526aaa93a877c2a159bc279ca35cac0df690"
+        },
+        "fact-review-initial-timing.json": {
+          "started_at": "2026-11-17T13:51:03Z",
+          "ended_at": "2026-11-17T13:52:17.626935+00:00",
+          "sha256": "bba7b1fb2e36e26cda77934ba971aabc2be814e06d331cd713a64282b69cbc77",
+          "scope": "Shared actual initial fact audit of 3 full briefings, 51 beats; not final audit or independent product runs"
+        },
+        "fact-review-gloss-timing.json": {
+          "started_at": "2026-11-17T13:53:34Z",
+          "ended_at": "2026-11-17T13:53:45.000477+00:00",
+          "sha256": "43ab5471874947f85cdb8c6afde0eaf5b1c3ce625dd63ac1d417768d28fad15a"
+        }
+      },
+      "cold_final": {
+        "review_started_at": "2026-11-17T13:56:55Z",
+        "review_completed_at": "2026-11-17T13:57:04.964999+00:00",
+        "stage": "final_text_review_not_audio"
+      }
+    }
+  ],
+  "limits": [
+    "Three topical retrospective episodes; no measured current trending rank or multi-day unattended operation.",
+    "Research reused some previously verified topics with new complete episode narration; not fifteen never-before-discussed stories.",
+    "No product benchmark, audio listening, visual-source rights or video QA conducted.",
+    "Timers and provider uptime not tested; passing structural contracts is not semantic approval."
+  ],
+  "initial_export_blocks": [
+    {
+      "round": 1,
+      "blocked": true,
+      "exception": "FileNotFoundError",
+      "detail": "Missing required independent review files; no export"
+    },
+    {
+      "round": 2,
+      "blocked": true,
+      "exception": "FileNotFoundError",
+      "detail": "Missing required independent review files; no export"
+    },
+    {
+      "round": 3,
+      "blocked": true,
+      "exception": "FileNotFoundError",
+      "detail": "Missing required independent review files; no export"
+    }
+  ],
+  "post_polish_stale_blocks": [
+    {
+      "round": 1,
+      "blocked": true,
+      "detail": "Current independent writing reviews are required before compile"
+    },
+    {
+      "round": 2,
+      "blocked": true,
+      "detail": "Current independent writing reviews are required before compile"
+    },
+    {
+      "round": 3,
+      "blocked": true,
+      "detail": "Current independent writing reviews are required before compile"
+    }
+  ],
+  "fault_probes": [
+    {
+      "round": 1,
+      "fault": "missing_fact",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-fact.json'",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "missing_cold",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-cold.json'",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "missing_final",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/final-edit-review.json'",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "final_revise",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "changed_text",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "future_date",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Story publication date must be inside the disclosed window",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "duplicate_event",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Duplicate event identity; do not count reposts as new stories",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "overview_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Overview must cover every story in selected order",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "detail_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Detailed stories must follow overview order without gaps",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "removed_conclusion",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Conclusion and audience must actually appear in narration",
+      "output_created": false
+    },
+    {
+      "round": 1,
+      "fault": "stale_narrative",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Narrative review is stale: current script, plan, or evidence changed",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "missing_fact",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-fact.json'",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "missing_cold",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-cold.json'",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "missing_final",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/final-edit-review.json'",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "final_revise",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "changed_text",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "future_date",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Story publication date must be inside the disclosed window",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "duplicate_event",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Duplicate event identity; do not count reposts as new stories",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "overview_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Overview must cover every story in selected order",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "detail_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Detailed stories must follow overview order without gaps",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "removed_conclusion",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Conclusion and audience must actually appear in narration",
+      "output_created": false
+    },
+    {
+      "round": 2,
+      "fault": "stale_narrative",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Narrative review is stale: current script, plan, or evidence changed",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "missing_fact",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-fact.json'",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "missing_cold",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/writing-review-cold.json'",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "missing_final",
+      "blocked": true,
+      "error_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'PROJECT/research/final-edit-review.json'",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "final_revise",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "changed_text",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Current independent writing reviews are required before compile",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "future_date",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Story publication date must be inside the disclosed window",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "duplicate_event",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Duplicate event identity; do not count reposts as new stories",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "overview_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Overview must cover every story in selected order",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "detail_order",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Detailed stories must follow overview order without gaps",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "removed_conclusion",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Conclusion and audience must actually appear in narration",
+      "output_created": false
+    },
+    {
+      "round": 3,
+      "fault": "stale_narrative",
+      "blocked": true,
+      "error_type": "ValueError",
+      "message": "Narrative review is stale: current script, plan, or evidence changed",
+      "output_created": false
+    }
+  ],
+  "event_log": [
+    {
+      "observed_at": "2026-11-17T13:51:14.618727+00:00",
+      "round": "all",
+      "stage": "initial_review_dispatched",
+      "detail": "research and host-authored drafts complete; actual initial-review requests dispatched"
+    },
+    {
+      "observed_at": "2026-11-17T13:52:41.718654+00:00",
+      "round": "all",
+      "stage": "fact_initial_complete",
+      "detail": "51 beats actual source review, all pass; per-round shared-window timing files retained"
+    },
+    {
+      "observed_at": "2026-11-17T13:53:14.371748+00:00",
+      "round": "all",
+      "stage": "initial_reviews_complete",
+      "detail": "R1/R2 pass; R3 cold revise unexplained alignment eval; actual text repaired, re-review pending"
+    },
+    {
+      "observed_at": "2026-11-17T13:54:18.730774+00:00",
+      "round": "3",
+      "stage": "initial_revision_pass",
+      "detail": "Fact and cold actually reread glossary repair; final editing begins"
+    },
+    {
+      "observed_at": "2026-11-17T13:56:02.378504+00:00",
+      "round": "1,2",
+      "stage": "final_review_dispatched",
+      "detail": "Independent editor changed prose; actual compile rejected stale fact/cold; final rereads requested"
+    },
+    {
+      "observed_at": "2026-11-17T13:56:31.210029+00:00",
+      "round": "1",
+      "stage": "final_fact_revision_required",
+      "detail": "Final editor removed hypothetical if from hook; fact reviewer requested restoration and signed revise"
+    },
+    {
+      "observed_at": "2026-11-17T13:58:55.580840+00:00",
+      "round": "1",
+      "stage": "hypothetical_repair_completed",
+      "detail": "Only restored if; final editor rebound review, independent final rereads requested"
+    },
+    {
+      "observed_at": "2026-11-17T13:59:17.592197+00:00",
+      "round": "all",
+      "stage": "completed",
+      "detail": "3 complete 5-story episodes exported twice with identical receipts; 33 isolated faults blocked"
+    }
+  ],
+  "regression_tests": {
+    "passed": 97,
+    "scope": "six focused modules, not full repository CI"
+  },
+  "revision_history": [
+    {
+      "round": 3,
+      "stage": "initial_cold",
+      "issue": "unexplained alignment-evaluation term",
+      "resolution": "plain-language explanation, actual renewed fact/cold review"
+    },
+    {
+      "round": 1,
+      "stage": "final_fact",
+      "issue": "final editor removed hypothetical marker",
+      "resolution": "restore if, retain revise receipt, actual renewed fact/cold review"
+    }
+  ]
+}
