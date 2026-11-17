@@ -1,0 +1,138 @@
+[
+  {
+    "round": 1,
+    "title": "AI工具的两笔账：调用路径与任务成本",
+    "generation": "host_agent_original_writing_from_read_sources",
+    "source_urls": [
+      "https://huggingface.co/blog/openrouter",
+      "https://www.databricks.com/blog/introducing-databricks-ai-index-state-enterprise-ai-tokenomics"
+    ],
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "revision_count": 1,
+    "review_sha256": "e42bd6b9cd05f3268969797c4a62c3cda48e8fec3c2ba15757c787a14c6ebfd9",
+    "text_sha256": "e5760a489e11b25fb3c1ec9cc09f5bb139514d270f184b5215e639a7c82e463c",
+    "negative_probes": [
+      {
+        "probe": "changed_text",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "changed_evidence",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "missing_cold",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "writer_signs",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "revise_verdict",
+        "blocked": true,
+        "export_files": 0
+      }
+    ],
+    "audio_generated": false
+  },
+  {
+    "round": 2,
+    "title": "客户要三版方案：快出原型，别误动线上",
+    "generation": "host_agent_original_writing_from_read_sources",
+    "source_urls": [
+      "https://www.tencent.com/zh-cn/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/",
+      "https://lovable.dev/blog/introducing-drafts",
+      "https://docs.lovable.dev/features/drafts"
+    ],
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "revision_count": 1,
+    "review_sha256": "3264e61db3a14cc84b2a79950b60097ff32e5c8aa52fb60cd094bbc824e387a5",
+    "text_sha256": "7a460676052386ac0dde363c311aa9130298da03809f2fcb89fceda84a39403c",
+    "negative_probes": [
+      {
+        "probe": "changed_text",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "changed_evidence",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "missing_cold",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "writer_signs",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "revise_verdict",
+        "blocked": true,
+        "export_files": 0
+      }
+    ],
+    "audio_generated": false
+  },
+  {
+    "round": 3,
+    "title": "Agent省钱与验收：两份研究，两种检查",
+    "generation": "host_agent_original_writing_from_read_sources",
+    "source_urls": [
+      "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/"
+    ],
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "revision_count": 0,
+    "review_sha256": "8f04611405ba71b85bcb4ef68105582e2ca12def81f9bf6441b307d0b556d187",
+    "text_sha256": "8c121311265466f33e0062bf182da7f529c271ac1a8dc9332922bd6cd633920d",
+    "negative_probes": [
+      {
+        "probe": "changed_text",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "changed_evidence",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "missing_cold",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "writer_signs",
+        "blocked": true,
+        "export_files": 0
+      },
+      {
+        "probe": "revise_verdict",
+        "blocked": true,
+        "export_files": 0
+      }
+    ],
+    "audio_generated": false
+  }
+]

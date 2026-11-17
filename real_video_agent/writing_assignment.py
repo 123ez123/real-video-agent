@@ -28,6 +28,8 @@ def prepare(project):
              'Start from a viewer decision; compare three angles, choose a throughline and motivated order before drafting.',
              'Briefings preserve all-story overview then same-order details then actionable ending; retain >=5 independent verified events. Never pad.',
              'Each story needs source-bound concrete operation/result, conclusion, who benefits, essential limits. Attribute tests with conditions; hypothetical checks must be labelled.',
+             'A dated announcement, documentation update or research explainer is not proof of first launch. Say announced/described/updated unless the original source establishes first availability.',
+             'Opening scenarios are claims too: if a team/user incident is constructed rather than sourced, say hypothetical explicitly before it; do not imply we or a customer experienced it.',
              'Use category-appropriate reasoning: releases, comparisons, research and company news are not identical templates. Do not force fake benchmark data.',
              'Keep official names distinct from phonetic TTS aliases; no speech generation in this task.',
              'Prioritize result-bearing numbers; keep methods in notes, avoid repetitive disclaimers and generic ending.',
