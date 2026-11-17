@@ -1,0 +1,119 @@
+{
+  "schema": "three-briefing-text-validation/v1",
+  "rounds": [
+    {
+      "round": 1,
+      "title": "十一月十八日早间选读：五条AI消息，哪些值得现在试",
+      "stories": 5,
+      "source_window": [
+        "2026-11-16",
+        "2026-11-18"
+      ],
+      "initial": {
+        "fact": 37,
+        "cold": 47,
+        "total": 84
+      },
+      "final": {
+        "fact": 40,
+        "cold": 51,
+        "total": 91
+      },
+      "fingerprint": "89cc995f4dc11fd950c056481b65d0873a2ff331631301260009570a87d8c852",
+      "status": "reviewed_script_ready",
+      "script_sha256": "38bc12d461a5a661faaac0e6715e4161124c86d2585b42b940f6d43c1692172f",
+      "source_ids": [
+        "mai",
+        "astra",
+        "ajiang",
+        "qwen",
+        "qwen_test",
+        "code",
+        "code_release",
+        "code_test",
+        "amd",
+        "amd_sec"
+      ],
+      "audio": false,
+      "video": false
+    },
+    {
+      "round": 2,
+      "title": "创作工具五条回顾：从演示能跑，到同事敢用",
+      "stories": 5,
+      "source_window": [
+        "2026-11-09",
+        "2026-11-18"
+      ],
+      "initial": {
+        "fact": 38,
+        "cold": 53,
+        "total": 91
+      },
+      "final": {
+        "fact": 40,
+        "cold": 55,
+        "total": 95
+      },
+      "fingerprint": "7c410e33a94b40692bd1b25010618a63fa3c2d0f580e86758764a8ccbf19ddca",
+      "status": "reviewed_script_ready",
+      "script_sha256": "fb2cbba570dfea9943fbbd235a109ff48c9fd20ec970f33354f55242b5566a91",
+      "source_ids": [
+        "hf",
+        "lovable",
+        "drafts",
+        "tencent",
+        "unity",
+        "google",
+        "hy_test"
+      ],
+      "audio": false,
+      "video": false
+    },
+    {
+      "round": 3,
+      "title": "AI接更多活以前：五条成本与可靠性消息",
+      "stories": 5,
+      "source_window": [
+        "2026-11-16",
+        "2026-11-18"
+      ],
+      "initial": {
+        "fact": 38,
+        "cold": 52,
+        "total": 90
+      },
+      "final": {
+        "fact": 40,
+        "cold": 54,
+        "total": 94
+      },
+      "fingerprint": "b68d22df055eab9d83f98e6c70b76549877976d0226be01f054fb9c97ef74407",
+      "status": "reviewed_script_ready",
+      "script_sha256": "d790e1631e84a0eefc182ffe10a10d2c82ebfffd0a48c4aa24dd653065c477ab",
+      "source_ids": [
+        "databricks",
+        "token",
+        "metr",
+        "agent365",
+        "nvidia_results"
+      ],
+      "audio": false,
+      "video": false
+    }
+  ],
+  "first_pass_clean": 0,
+  "final_pass": 3,
+  "scoring_note": "Independent reviewers assigned rubric scores: sources/facts40, conclusions/usefulness25, structure20, spoken readability15. These are subjective text judgments, not automated factual truth or actual listening ratings. Every blocking issue was repaired even where the initial total exceeded80.",
+  "execution": "Same-session host-agent research/drafting, independent fact and cold reviewers, active coordinator repairs, independent final editorial read, production compiler gates. Not a standalone unattended model pipeline or three-day reliability proof.",
+  "actual_audio_generated": false,
+  "actual_video_generated": false,
+  "scheduled": false,
+  "published": false,
+  "tests": {
+    "passed": 1587,
+    "skipped": 10,
+    "subtests_passed": 83,
+    "scope": "Full locally collected suite; skip reasons preserved in report"
+  }
+}
