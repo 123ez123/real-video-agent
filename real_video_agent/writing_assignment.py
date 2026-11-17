@@ -15,6 +15,8 @@ def prepare(project):
         if not source.get('url') or not source.get('notes'):
             raise ValueError('Evidence needs URL and inspected source notes: '+sid)
     config=json.loads((root/'episode.json').read_text())
+    config['require_final_edit']=True
+    (root/'episode.json').write_text(json.dumps(config,ensure_ascii=False,indent=2))
     current=None
     if (root/'brief.json').exists() and (root/script_development.PLAN).exists():
         current=script_development.check(root)
@@ -35,6 +37,7 @@ def prepare(project):
              'Prioritize result-bearing numbers; keep methods in notes, avoid repetitive disclaimers and generic ending.',
              'Write brief.json and research/writing-plan.json for existing script_development contract. Preserve earlier revisions.',
              'Obtain separate real fact and cold reviewers on current fingerprint. Repair every scoped issue; never manufacture reviewer receipts.',
+             'After fact/cold passes, run final_edit to request an independent final polish. Changed prose needs renewed fact/cold signatures and a current final-editor signature before export.',
              'Only existing compile gates can deliver approved text. This job cannot approve itself, synthesize, render, publish or schedule.'
          ]}
     out=root/'flow/writing-assignment.json';out.parent.mkdir(exist_ok=True)

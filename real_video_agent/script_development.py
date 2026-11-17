@@ -155,6 +155,10 @@ def check(project, *, require_pass=False):
     if len(reviewers)==2 and len(set(reviewers))!=2:raise ValueError('Fact and cold read need separate reviewers')
     if all(v=='pass' for v in result['reviews'].values()):result['status']='text_ready_for_host_compile'
     elif 'revise' in result['reviews'].values():result['status']='revision_requested'
+    from .final_edit import check as check_final_edit
+    result['final_edit']=check_final_edit(root,plan,brief,evidence,sha)
+    if result['status']=='text_ready_for_host_compile' and not result['final_edit']['ready']:
+        result['status']='awaiting_final_editor'
     if require_pass and result['status']!='text_ready_for_host_compile':raise ValueError('Current independent writing reviews are required before compile')
     return result
 

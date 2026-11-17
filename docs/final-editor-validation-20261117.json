@@ -1,0 +1,260 @@
+[
+  {
+    "round": 1,
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "final_edit": {
+      "enabled": true,
+      "ready": true,
+      "changed_beats": [
+        0,
+        4,
+        5
+      ],
+      "semantic_verified_by_program": false
+    },
+    "review_sha256": "e701f1c6ee714fe695c40eedc94c73aebfc8c20bcd14f2b56b34347ba98e30df",
+    "text_sha256": "885a212cfeab57080c27d33bc1db66b135e41e6cadb6b2d1146f753e1f93714c",
+    "before_characters": 888,
+    "after_characters": 857,
+    "changes": [
+      {
+        "beat_index": 0,
+        "before": "假设剪辑团队通过Hugging Face接了一个AI写稿的语言模型接口，昨天还能用自己的供应商密钥，今天账单却换了地方。你会先怀疑模型，还是先查调用路径？大家好，我是EZ。这期看十一月十六日的两项更新：Hugging Face的语言模型路由调整，以及Databricks的新成本观察。它们不是视频模型测评，而是给接AI工具的人看两笔容易算错的账。",
+        "after": "假设剪辑团队通过Hugging Face接入AI写稿，原来用自己的供应商密钥，现在计费方式变了。你会先怀疑模型，还是先查钱记到了哪里？大家好，我是EZ。这期看十一月十六日的两项更新：Hugging Face调整语言模型路由，Databricks公布新的成本观察。不是视频模型测评，我们要弄清接AI工具时的两笔账。",
+        "reason": "缩短假设开场的嵌套名词，保留明确假设、日期、两条总览及非视频评测边界。"
+      },
+      {
+        "beat_index": 4,
+        "before": "一个值得看、也容易被误读的结果是：它报告的GPT-6 Luna和Claude Opus五点五，任务成功率都是百分之八十九点一，但平均每个任务的成本分别约五美分和一美元六十二美分。这里比较的是模型和运行工具的组合，费用按公开价格估算；这是平均每任务，不是每次成功的成本。",
+        "after": "它报告了一个值得比较的结果：GPT-6 Luna和Claude Opus五点五的任务成功率，都是百分之八十九点一；平均每个任务的成本，却分别约五美分和一美元六十二美分。先别急着选便宜的：这是模型加运行工具的组合测试，费用按公开价格估算，而且是平均每任务，不是每次成功的成本。",
+        "reason": "将关键对比拆成结果与解释两层，数字、费用估算和per-task边界不变，衔接下一段选型。"
+      },
+      {
+        "beat_index": 5,
+        "before": "我的结论是：如果团队在选编程助手，可以把低成本候选放进自己的同题测试，而不是看到相同分数就立刻全员换模型。对于写解说、做分镜或生成视频，这组编码结果没有直接给答案。你还得用自己的任务检查内容和画面，不能把代码测试的便宜，算成做片子的便宜。",
+        "after": "如果团队在选编程助手，我会把低成本候选放进自己的同题测试，而不是看到相同分数就全员换模型。写解说、做分镜、生成视频，还得分别检查内容和画面。这组编码结果不能直接回答它们：代码测试便宜，不等于做片子也便宜。",
+        "reason": "删同义句，结论更直接但仍限定编码结果不能外推视觉任务。"
+      }
+    ],
+    "negative_probes": [
+      {
+        "case": "missing_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "stale_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "final_revise",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_fact",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_cold",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "changed_text",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unreported_edit",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unresolved_issues",
+        "blocked": true,
+        "export_count": 0
+      }
+    ],
+    "repeat_export_receipts_identical": true,
+    "audio_generated": false
+  },
+  {
+    "round": 2,
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "final_edit": {
+      "enabled": true,
+      "ready": true,
+      "changed_beats": [
+        0,
+        4,
+        6
+      ],
+      "semantic_verified_by_program": false
+    },
+    "review_sha256": "038a4175802b0e39b0b13582c655981f6308d0974b82054829398be3876516da",
+    "text_sha256": "a6e7c91f3c01ec775a04eba77a8d1eaca193feb392445bf38c6f53451370336c",
+    "before_characters": 928,
+    "after_characters": 858,
+    "changes": [
+      {
+        "beat_index": 0,
+        "before": "假设客户要你先给三版活动页面，别急着精修，先看方向。你想快点出方案，又怕为了展示一版草稿，动到了正在使用的业务。大家好，我是EZ，这期看十一月十六日的两项更新：腾讯Hy四Flash的任务定位，以及Lovable的并行草稿。我们聊设计原型，不把它们说成新的影片生成工具，也不假定这两个产品已经连在一起。",
+        "after": "假设客户要你先给三版活动页面，先看方向，不急着精修。你想快点出方案，又怕试一版草稿就动到了真实业务。大家好，我是EZ，这期看十一月十六日的两项更新：腾讯Hy四Flash的任务定位，以及Lovable的并行草稿。我们聊的是设计原型，不是影片生成。",
+        "reason": "保留假设和总览，未集成限制留在第3段就近说明，避免开头和正文重复。"
+      },
+      {
+        "beat_index": 4,
+        "before": "草稿最重要的限制，在技术文档里。独立后端正在逐步开放，有些草稿仍共享生产数据库。即使有独立后端，密钥和连接的外部服务仍是真实配置，发邮件可能真的发出去。接受草稿还可能立即改变生产数据库结构或后端功能，不能笼统理解成“没点发布就不会影响线上”。",
+        "after": "草稿的使用边界，要看技术文档。独立后端正在逐步开放，有些草稿仍共享线上数据库。即使后端独立，密钥和连接的外部服务也还是真实配置，邮件可能真的发出去。还有，接受草稿就可能立即改变线上数据库结构或后端功能，不能等到点发布时才检查风险。",
+        "reason": "用线上替换生产以降低术语负担，保留两类后端、真实配置和接受草稿即可能生效的限制。"
+      },
+      {
+        "beat_index": 6,
+        "before": "这期的选择很具体：快速改一页、试一个方向，可以先小范围测试；碰到真实数据和通知，就先确认边界。把出方案和上线分成两次决定，比一边试设计、一边让真实业务承担风险更稳。你最想先加速的是第一版，还是客户确认后的修改？我是EZ，我们下期见。",
+        "after": "把出方案和上线分成两次决定：比较颜色、字号和文案，先小范围试；涉及真实数据和通知，先确认边界。你最想加速的是第一版，还是客户确认后的修改？我是EZ，我们下期见。",
+        "reason": "删去重复的风险概述，用两个明确操作收束，保持设计与上线分开的结论。"
+      }
+    ],
+    "negative_probes": [
+      {
+        "case": "missing_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "stale_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "final_revise",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_fact",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_cold",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "changed_text",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unreported_edit",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unresolved_issues",
+        "blocked": true,
+        "export_count": 0
+      }
+    ],
+    "repeat_export_receipts_identical": true,
+    "audio_generated": false
+  },
+  {
+    "round": 3,
+    "status": "text_ready_for_host_compile",
+    "reviews": {
+      "fact": "pass",
+      "cold": "pass"
+    },
+    "final_edit": {
+      "enabled": true,
+      "ready": true,
+      "changed_beats": [
+        0,
+        1,
+        6
+      ],
+      "semantic_verified_by_program": false
+    },
+    "review_sha256": "a36062d4676cbb8bdffb8499e489dbaa56c33a75d6e29256ca10f7e1db751022",
+    "text_sha256": "9319b2530b621173dabcf8805d09e7477a833248517ea8f2720d081fed44b602",
+    "before_characters": 899,
+    "after_characters": 859,
+    "changes": [
+      {
+        "beat_index": 0,
+        "before": "设想你让AI维护制作工具：它昨天才摸清测试命令，今天又从头找一遍。你想让它记住经验，又担心它只是更擅长通过你安排的检查。这是两个不同问题。大家好，我是EZ，这期看十一月十六日的两份研究解读：一份研究怎样少花冤枉钱，另一份研究怎样检查测试本身。不是两篇论文互相证明，也不把研究结果当成你装上就有的功能。",
+        "after": "设想你让AI维护制作工具：昨天才摸清测试命令，今天又从头找一遍。怎样少花这笔重复摸索的钱？另一边，你安排的检查又是否可靠？大家好，我是EZ，这期看十一月十六日的两份研究解读，分别回答效率和评测问题。它们不是互相验证，也不等于装上工具就有同样效果。",
+        "reason": "用两个短问句替代心理描述，提前明确不同问题，保留研究不可直接等于产品收益。"
+      },
+      {
+        "beat_index": 1,
+        "before": "先看TokenEconomizer。微软研究院介绍的这套方法，会从过去的工作日志中提炼短小经验，减少用不上的工具说明，并在Agent反复失败时尝试调整方向。对长期维护同一套工具的人，关键不是多给它一点记忆，而是不用每次都为摸索同一个项目重新付钱。",
+        "after": "先看TokenEconomizer。微软研究院介绍，这套方法会从过去的工作日志中提炼短小经验，减少用不上的工具说明，还会在Agent反复失败时尝试调整方向。对长期维护同一套工具的人，值得检验的是：记下这些经验，能不能少为重复摸索付钱？",
+        "reason": "将原先“而是不用每次重新付钱”的潜在确定性收益改为待检验问题，更贴合下一段实验条件。"
+      },
+      {
+        "beat_index": 6,
+        "before": "两份资料给的是两张不同的检查单：想省钱，记录长期任务里的总调用成本；想让验收更可信，检查环境和题目有没有明显提示。省钱不是安全证明，通过测试也不是万事大吉。先把自己的问题分清，再决定下一步试什么。我是EZ，我们下期见。",
+        "after": "最后留两张检查单：想省钱，记录长期任务里的总调用成本；想检查验收设计，就看环境和题目有没有明显提示。前者不是安全证明，后者也不能保证部署时的行为。先分清要解决哪个问题，再决定试什么。我是EZ，我们下期见。",
+        "reason": "减少重复总结，按两研究能支持的动作收尾，保留不构成安全与部署行为保证的边界。"
+      }
+    ],
+    "negative_probes": [
+      {
+        "case": "missing_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "stale_final",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "final_revise",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_fact",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "missing_cold",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "changed_text",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unreported_edit",
+        "blocked": true,
+        "export_count": 0
+      },
+      {
+        "case": "unresolved_issues",
+        "blocked": true,
+        "export_count": 0
+      }
+    ],
+    "repeat_export_receipts_identical": true,
+    "audio_generated": false
+  }
+]
