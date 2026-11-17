@@ -30,6 +30,7 @@ def start(project, as_of_date, *, edition='morning', window_start=None):
         program_format='multi_item_briefing', production_scope='script_only',
         edition=edition, as_of_date=day, window_start=first,
         minimum_items=5, preferred_items=10, require_script_development=True,
+        require_director_contract=True,
         scheduled=False, published=False))
     return dict(status='awaiting_host_research_and_draft', project=str(root),
         contract='Preview all selected stories, explain them in the same order, then close. '
@@ -116,6 +117,9 @@ def validate(config, brief, evidence):
                 raise ValueError('Do not mark unavailable tests as sourced')
     if cursor != len(beats)-1:
         raise ValueError('Every beat must belong to opening, overview, details or closing')
+    if config.get('require_director_contract') or 'director' in plan:
+        from .briefing_director import validate as validate_director
+        validate_director(brief, evidence)
     return dict(stories=len(stories), preferred_minimum_met=len(stories)>=10,
                 semantic_quality_verified_by_program=False, dates_verified_by_program=False)
 
