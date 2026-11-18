@@ -1,0 +1,23 @@
+{
+  "video_sha256": "0dfcbe7e3bd398c2da13dc339dccf561cfb784bf2b7b30b9c242e1c46d58f6c0",
+  "duration": 201.736009,
+  "resolution": "1280x720",
+  "fps": 30,
+  "decode_errors": "",
+  "identical_adjacent_frames": 4,
+  "decoded_frames": 6052,
+  "volume": {
+    "mean_db": -16.4,
+    "peak_db": -0.7
+  },
+  "silence_over_2s": 0,
+  "near_freeze_warnings": 47,
+  "near_freeze_explanation": "Detector threshold -50dB duration 1s flags low-motion mostly-dark charts/title holds. Actual exact-frame duplicates measured separately; warnings retained, not waived as proof of aesthetics.",
+  "visual_review": "All 30 scene stills; independent six dense sequences and repaired critical sequences. Encoded frames 1260,1936,1974,3972,5850 reviewed. Not continuous video watching.",
+  "actual_listening_verified": false,
+  "baseline_reference_viewed": false,
+  "style_user_approved": false,
+  "status": "review_preview_not_publish_ready",
+  "rights": "All graphics original; no third-party footage or licensed claims. Source labels present.",
+  "script_changed": false
+}
