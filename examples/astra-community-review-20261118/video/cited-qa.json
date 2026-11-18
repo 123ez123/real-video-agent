@@ -1,0 +1,29 @@
+{
+  "video_sha256": "9827cd81a591701e86c3687615448ca4849e6ecf522529f88a995d9b2dc50627",
+  "duration": 201.736009,
+  "size": 9853949,
+  "resolution": "1280x720",
+  "fps": 30,
+  "full_decode_errors": "",
+  "volume_db": {
+    "mean": -16.4,
+    "peak": -0.7
+  },
+  "silence_over_2s": 0,
+  "source_excerpt_seconds": 8,
+  "source_time": [
+    0,
+    8
+  ],
+  "destination_time": [
+    129.51569160997732,
+    137.51569160997732
+  ],
+  "source_layout": "top/bottom rearranged left/right; each source half full; 1x speed; source model labels and map credits retained",
+  "actual_listening_verified": false,
+  "continuous_viewing_verified": false,
+  "qa_method": "3 source-insertion screenshots plus final encoded frame 3945; prior original-diagram dense frame review retained, not whole-film current-hash audit",
+  "wearenocode": "two conventional downloader methods returned 195-byte HTML Site Unavailable, not media; alternate source research found no original mirrored media; diagrams remain explicitly labelled",
+  "rights": "Attribution requested by user; not a copyright license claim. Short excerpt for commentary, not published.",
+  "status": "user_review_preview"
+}
