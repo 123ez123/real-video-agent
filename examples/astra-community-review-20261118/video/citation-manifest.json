@@ -1,0 +1,19 @@
+{
+  "output": "Astra社区测评_原片引用修订版.mp4",
+  "source_page": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
+  "author": "Simon Willison",
+  "source_sha256": "9d7a2e38f3c5e029aa9ef71cf2310a0229b93d8e90fb5114fc1a8366280f9cf6",
+  "source_range": [
+    0,
+    8
+  ],
+  "destination_range": [
+    129.51569160997732,
+    137.51569160997732
+  ],
+  "speed": 1,
+  "layout_change": "top/bottom to left/right, each original half preserved in full",
+  "original_audio": "source has no audio; existing narration retained",
+  "rights": "User requested credited excerpts for commentary. Attribution is not a license; no license claimed; not published.",
+  "wearenocode_status": "Original media retrieval failed (HTML Site Unavailable instead of video), remains explicitly original diagrams."
+}
