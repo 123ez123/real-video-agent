@@ -49,6 +49,11 @@ AUDIENCE_EDITORIAL_CONTRACT = (
     'person/product, task or observed scene, the sourced change, the question it raises and the cases '
     'that will explain it. State the evidence or assumption for audience familiarity. A familiar public '
     'event can be the entry; do not force every explainer into a subscription purchase or tutorial. '
+    'Open with a recognizable consequence for this audience and close on a concrete decision or '
+    'experience they can discuss. Let the middle play as evidence and action; use a personal aside '
+    'only when it clarifies a change. Identify illustrative situations as hypothetical. Vivid '
+    'verbs must match the observed result. Before TTS cut repeated setup and read transitions aloud '
+    'for pace; leave a beat where the viewer needs to inspect a result. '
     'For task stories, show what the person supplied or did, the observable result, remaining human work '
     'and access limits. Introduce unfamiliar mechanisms only when needed to explain the case, then '
     'return to that case and what the viewer now understands. Research categories are not the narration '
@@ -750,6 +755,8 @@ def advance(project):
             contract+=' Read docs/spoken-editorial-workflow.md. Within the host draft task, research real audience questions before choosing the promise; keep audience-questions, fact-check and editorial-review notes in research/. Separate factual verification, substantive editing and spoken-language polishing; recheck factual strength after polishing. Label self-review honestly. Do not replace the audience question with an easier topic suggested by available footage. These are host duties, not automatic semantic verification.'
             contract+=' Read docs/visual-copy.md: one reading focus at a time; short flow nodes and current highlight, no duplicate title/explanation/caption stacks. Narration carries explanations; preserve necessary subtitles, attribution and evidence context. Draft spoken prose first, then choose minimal screen text; do not write slide bullets to read aloud.'
             contract+=' For actor, pronoun, translation or causal claims, read the original context; mark attribution_required=true and provide fingerprint-bound attribution_checks/source attribution_statements. Do not infer human labor from an It clause or upgrade creator reports into independently verified facts.'
+            if config.get('require_story_review'):
+                contract+=' Follow docs/story-review.md before TTS. Bind each section to an observed comparison and the one viewer question. Repair failed or stale editorial checks before synthesis.'
             if config.get('require_narrative_review'):
                 contract+=' Read docs/narrative-methodology.md and the supplied personal expression sources. Include narrative_plan with an explicit audience basis, concrete situation, main method, honest promise and evidence-bound payoff map. Use persona source URLs for first-person identity and experience; current-film observation and proposed editorial judgment are distinct from autobiographical facts. Write conversational Chinese with concrete examples and meaningful progression, not keyword-counted warmth or invented anecdotes. Edit content and spoken phrasing separately: enter the concrete case early, cut repeated promises and equivalent advice, and use first-person for specific judgments rather than repeated observation phrases. Before TTS, obtain a substantive narrative_review bound with narrative_review_sha256 to this exact brief and evidence; missing, stale or revise reviews stop compilation. A machine-valid report is not a quality score.'
             if config.get('require_chapter_pacing'):

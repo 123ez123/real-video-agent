@@ -237,6 +237,8 @@ def compile_brief(project):
     if config.get('review_type')=='model':
         from .model_review import validate_review
         write_json(root/'research/model-review-check.json',validate_review(brief,selected,evidence,config))
+    from .story_review import check_brief
+    check_brief(config,brief,evidence)
     beats=brief['beats']
     from .narrative_quality import validate_narrative_quality
     write_json(root/'research/narrative-check.json',validate_narrative_quality(

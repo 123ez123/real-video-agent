@@ -36,7 +36,32 @@ def probe(path):
     data=json.loads(command(['ffprobe','-v','error','-show_streams','-show_format','-of','json',path]).stdout)
     stream=next((x for x in data['streams'] if x.get('codec_type')=='video'),None)
     if not stream: raise ValueError('Video stream missing')
-    return float(data['format']['duration'])
+    if stream.get('duration') not in (None, 'N/A'):
+        return float(stream['duration'])
+    packets=json.loads(command(['ffprobe','-v','error','-select_streams','v:0','-show_packets',
+                                '-show_entries','packet=pts_time,duration_time','-of','json',path]).stdout)['packets']
+    bounds=[(float(p['pts_time']),float(p['duration_time'])) for p in packets
+            if p.get('pts_time') not in (None,'N/A') and p.get('duration_time') not in (None,'N/A')]
+    if not bounds:raise ValueError('Cannot determine video stream duration')
+    return max(t+d for t,d in bounds)-min(t for t,d in bounds)
+
+
+def audit_streams(path, seconds):
+    data=json.loads(command(['ffprobe','-v','error','-show_streams','-of','json',path]).stdout)
+    video=next((s for s in data['streams'] if s['codec_type']=='video'),{})
+    audio=next((s for s in data['streams'] if s['codec_type']=='audio'),{})
+    # The planned picture is rounded up to the next full frame. The final mux
+    # trims to the WAV time, so half-frame rounding may remove one trailing frame.
+    expected=seconds*FPS
+    frames=int(video.get('nb_frames',0))
+    if frames not in (math.floor(expected),math.ceil(expected)) or video.get('codec_name')!='h264':
+        raise ValueError('Encoded video frame count or codec differs from plan')
+    if (audio.get('codec_name'),audio.get('profile'),audio.get('channels'),audio.get('sample_rate'))!=('aac','LC',2,'48000'):
+        raise ValueError('Expected 48 kHz stereo AAC-LC delivery audio')
+    if abs(float(audio['duration'])-seconds)>.025 or abs(float(video['duration'])-seconds)>1/FPS+.001:
+        raise ValueError('Encoded media streams do not cover the narration')
+    return {'video_frames':frames,'video_seconds':float(video['duration']),
+            'audio_seconds':float(audio['duration']),'audio_sample_rate':48000,'audio_channels':2}
 
 
 def number(x):
@@ -73,7 +98,7 @@ def validate(project):
     frames=math.ceil(duration*FPS)
     boundaries=[0]+[round(x['raw_start']*FPS) for x in clauses[1:]]+[frames]
     if any(a>=b for a,b in zip(boundaries,boundaries[1:])): raise ValueError('Invalid beat windows')
-    sources=plan['sources']; seen=set(); cursor=0; video_ranges={}
+    video_lengths={}; sources=plan['sources']; seen=set(); cursor=0; video_ranges={}
     if not plan.get('edition') or not plan.get('shots'): raise ValueError('Edition and shots required')
     for shot in plan['shots']:
         kind=shot.get('kind'); source=sources.get(shot.get('source_id'),{})
@@ -117,7 +142,7 @@ def validate(project):
             if not isinstance(shot.get('summary'),str) or not shot['summary'].strip(): raise ValueError('Editorial summary required')
         else:
             name=shot['path']; asset=local(root,name)
-            digest=sha(asset)
+            digest=inputs[name] if name in inputs else sha(asset)
             if digest!=shot.get('sha256'): raise ValueError('Asset hash mismatch')
             inputs[name]=digest
             if kind in ('screenshot','image'):
@@ -129,10 +154,16 @@ def validate(project):
                 if min(x,y)<0 or min(cw,ch)<=0 or x+cw>w or y+ch>h: raise ValueError('Crop outside source')
             else:
                 s=shot.get('source_start')
-                if not number(s) or s<0 or s+(z-a)/FPS>probe(asset)+.001: raise ValueError('Video interval outside original')
+                if digest not in video_lengths:video_lengths[digest]=probe(asset)
+                if not number(s) or s<0 or s+(z-a)/FPS>video_lengths[digest]+.001: raise ValueError('Video interval outside original')
                 ranges=video_ranges.setdefault(digest,[]); e=s+(z-a)/FPS
                 if any(s<b-.001 and e>aa+.001 for aa,b in ranges): raise ValueError('Video reuse/loop not permitted')
                 ranges.append((s,e))
+        if 'callouts' in shot:
+            from .source_callouts import events
+            if kind != 'video':
+                raise ValueError('Source callouts require a source video')
+            events(shot['callouts'], end-start)
         seen.add(i);cursor=z
     if cursor!=frames or seen!=set(range(len(clauses))): raise ValueError('Incomplete audio coverage')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed during validation')
@@ -255,18 +286,25 @@ def render(project):
             args+=['-ss',offset,'-i',media,'-filter_complex',
                    f'[1:v]setpts=PTS-STARTPTS,scale=1200:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1200:{height}:(ow-iw)/2:(oh-ih)/2:color=0x11161c[v];[0:v][v]overlay=40:{top}:shortest=1[out]','-map','[out]']
         args+=['-frames:v',count,'-r',FPS,'-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','23','-pix_fmt','yuv420p',target]
-        command(args);segments.append(target)
+        command(args)
+        if abs(probe(target)-count/FPS)>.005:
+            raise ValueError(f'Shot {i} video duration differs from planned frame count')
+        segments.append(target)
     (out/'concat.txt').write_text(''.join(f"file '{p.name}'\n" for p in segments))
     command(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',out/'concat.txt','-c','copy',out/'joined.mp4'])
     header='[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Noto Sans CJK SC,30,&H00FFFFFF,&H000000FF,&H0011161C,&H0011161C,0,0,0,0,100,100,0,0,1,2,0,2,45,45,28,1\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
     (out/'captions.ass').write_text(header+''.join(f'Dialogue: 0,{ass_time(c["start"])},{ass_time(c["end"])},Default,,0,0,0,,{escape(c["text"])}\n' for c in caps))
+    from .source_callouts import events as callout_events
+    with (out/'captions.ass').open('a') as track:
+        for shot in plan['shots']:
+            for event in callout_events(shot.get('callouts', []), shot['end']-shot['start'], shot['start']):
+                track.write(event+'\n')
     target=out/'briefing-source-film.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y','-i','joined.mp4','-i',str(root/'voice/narration.wav'),'-vf','ass=captions.ass','-map','0:v:0','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','23','-c:a','aac','-b:a','192k','-movflags','+faststart',target.name],cwd=out,check=True,capture_output=True)
-    command(['ffmpeg','-v','error','-i',target,'-f','null','-'])
-    actual=probe(target)
-    if abs(actual-dur)>.12: raise ValueError('Rendered coverage duration mismatch')
+    subprocess.run(['ffmpeg','-v','error','-y','-i','joined.mp4','-i',str(root/'voice/narration.wav'),'-vf','ass=captions.ass','-map','0:v:0','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-profile:a','aac_low','-ac','2','-ar','48000','-b:a','192k','-movflags','+faststart',target.name],cwd=out,check=True,capture_output=True)
+    command(['ffmpeg','-v','error','-xerror','-i',target,'-map','0:v:0','-map','0:a:0','-f','null','-'])
+    stream_audit=audit_streams(target,dur)
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed while rendering')
-    report={'status':'awaiting_independent_visual_review','scope':plan['scope'],'output_file':str(target.relative_to(root)), 'output_sha256':sha(target),'inputs':inputs,'duration':dur,'full_decode':True,'formal_film_complete':False,'actual_listening_verified':False,'published':False,'scheduled':False,'rights_clearance_verified':False,'limits':['Sources and rights notes are provenance, not automatic legal clearance','Official demonstrations are not independent tests','Needs current-output visual review; original audio acceptance does not approve final mix'],'shots':plan['shots'],'motion_coverage':coverage(plan,dur),'authorization_mode':plan.get('authorization_mode','approved-audio'),'user_audio_acceptance':False if plan.get('authorization_mode')=='private-draft-render' else None}
+    report={'status':'awaiting_independent_visual_review','scope':plan['scope'],'output_file':str(target.relative_to(root)), 'output_sha256':sha(target),'inputs':inputs,'duration':dur,'streams':stream_audit,'full_decode':True,'formal_film_complete':False,'actual_listening_verified':False,'published':False,'scheduled':False,'rights_clearance_verified':False,'limits':['Sources and rights notes are provenance, not automatic legal clearance','Official demonstrations are not independent tests','Needs current-output visual review; original audio acceptance does not approve final mix'],'shots':plan['shots'],'motion_coverage':coverage(plan,dur),'authorization_mode':plan.get('authorization_mode','approved-audio'),'user_audio_acceptance':False if plan.get('authorization_mode')=='private-draft-render' else None}
     if plan.get('continuous_motion_policy') is not None:
         from .briefing_motion_style import audit_video
         report['continuous_motion_audit']=audit_video(target)

@@ -59,7 +59,7 @@ def start(project, keywords, as_of_date, *, max_duration_seconds=480):
     config = dict(schema='reviewed-audio/v1', scope='audio_only', keywords=keywords.strip(),
                   as_of_date=date, timing_mode='natural', max_duration_seconds=max_duration_seconds,
                   require_narrative_review=True, require_continuity_review=True,
-                  require_audio_review=True, require_script_development=True, published=False, **voice)
+                  require_audio_review=True, require_story_review=True, require_script_development=True, published=False, **voice)
     write_json(root/'episode.json', config)
     return {'status':'awaiting_host_research_and_draft', 'project':str(root),
             'required':['brief.json','research/evidence.json',*REVIEW_FILES],
@@ -86,6 +86,8 @@ def compile_brief(project, *, validate_only=False):
         validate_briefing(config.get('briefing_source_config', {}), brief, evidence)
     from .script_development import require_current_reviews
     require_current_reviews(root,config)
+    from .story_review import check_brief
+    check_brief(config, brief, evidence)
     report = validate_narrative_quality(brief, evidence, required=True, continuity_required=True)
     binding=root/'research/text-review-binding.json'
     if not binding.is_file() or read(binding).get('inputs') != {name:digest(root/name) for name in INPUT_FILES}:

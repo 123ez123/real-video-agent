@@ -21,6 +21,7 @@ def project(tmp_path):
     # Existing fixtures represent legacy projects predating independent writing gates.
     config=flow.read(root/'episode.json')
     config.pop('require_script_development')
+    config.pop('require_story_review')  # Archived pre-gate fixture.
     write_json(root/'episode.json',config)
     for name in ('brief.json','research/evidence.json',*flow.REVIEW_FILES):
         shutil.copyfile(BASE/name, root/name)

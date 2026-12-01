@@ -96,7 +96,7 @@ def start(project, keywords, as_of_date, *, free_online=False, model_review=True
     config=autopilot.read(root/'episode.json')
     config.update(timing_mode='natural',max_duration_seconds=max_duration_seconds,
                   continuity_edit=True,evidence_design='clear',brand='真实素材 · 看懂 AI',
-                  require_narrative_review=True, require_continuity_review=True,
+                  require_story_review=True, require_narrative_review=True, require_continuity_review=True,
                   require_audio_review=True)
     _apply_selected_voice(config,voice_config)
     if target_duration_seconds is not None:
@@ -125,7 +125,7 @@ def revise(parent, project, *, round_number, objectives, as_of_date, free_online
     except (KeyError,TypeError,AttributeError,FileNotFoundError) as exc:raise ValueError(f'Invalid parent revision inputs: {exc}') from exc
     root=Path(result['root']);config=autopilot.read(root/'episode.json')
     _apply_selected_voice(config,voice_config)
-    config.update(enforce_iteration_gate=True,require_narrative_review=True,
+    config.update(enforce_iteration_gate=True,require_story_review=True, require_narrative_review=True,
                   require_continuity_review=True,require_audio_review=True)
     write_json(root/'episode.json',config)
     (root/'flow/jobs').mkdir(parents=True)

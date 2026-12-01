@@ -28,6 +28,8 @@ def prepare(project):
             raise ValueError('Evidence needs URL and inspected source notes: '+sid)
     config=json.loads((root/'episode.json').read_text())
     config['require_final_edit']=True
+    if config.get('program_format') != 'multi_item_briefing':
+        config['require_story_review'] = True
     (root/'episode.json').write_text(json.dumps(config,ensure_ascii=False,indent=2))
     current=None
     if (root/'brief.json').exists() and (root/script_development.PLAN).exists():
@@ -54,6 +56,8 @@ def prepare(project):
              'After fact/cold passes, run final_edit to request an independent final polish. Changed prose needs renewed fact/cold signatures and a current final-editor signature before export.',
              'Only existing compile gates can deliver approved text. This job cannot approve itself, synthesize, render, publish or schedule.'
          ]}
+    if config.get('require_story_review') and config.get('program_format') != 'multi_item_briefing':
+        job['instructions'].insert(0, 'Read docs/story-review.md. Before writing, state one audience question and inventory what each actual source measured. Draft only sections that advance the answer. Cold-read the opening and ending; label the actual relation of every transition and resolve missing evidence or a scope change before TTS.')
     out=root/'flow/writing-assignment.json';out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(job,ensure_ascii=False,indent=2))
     return {'status':'host_revision_requested' if current and current['repair_requests'] else 'host_writing_requested','assignment':str(out),'autonomous_model_called':False,'audio_generated':False}
@@ -65,6 +69,9 @@ def export_text(project):
     _,plan,brief,evidence=script_development.inputs(root)
     if script_development.fingerprint(plan,brief,evidence)!=report['sha256']:
         raise ValueError('Inputs changed before text export')
+    from .story_review import check_brief
+    config_path = root/'episode.json'
+    check_brief(json.loads(config_path.read_text()) if config_path.exists() else {}, brief, evidence)
     spoken='\n\n'.join(b['text'] for b in brief['beats'])+'\n'
     if script_development.check(root,require_pass=True)['sha256']!=report['sha256']:
         raise ValueError('Inputs changed during text export')

@@ -104,3 +104,13 @@ python -m real_video_agent.audio_workflow prepare-video-draft runs/NEW_AUDIO run
 私人目标的 `film-plan.json` 须显式添加 `"authorization_mode": "private-draft-render"`。未指定时仍要求默认已认可音频门禁；错误 scope、缺授权、旧哈希、修改稿件/配音/审核文件均拒绝。目标的 brief、evidence、episode 和审核记录保持原字节不变，新增视觉编排放在 film-plan 与素材目录中。
 
 该通道仅允许私人草片渲染，结果仍待独立画面审核，明确未听审、非正式电影控制器完成，不授予公开发布、定时或免除最终声音质量检查的权限。真实听审不可由机器解码、文字审稿或制作委托替代。
+
+### 超过五分钟的导出回归
+
+在装有 FFmpeg、DejaVu Sans 和项目测试依赖的 Linux 环境中运行：
+
+```sh
+RUN_LONG_FILM_QA=1 python -m pytest -qs tests/test_long_source_film.py
+```
+
+三组工程片使用带时间码的合成画面和每秒一次的音频标记。分别覆盖 305 秒单镜、318 秒 29.97 fps 素材的 18 次镜头编排，以及 325 秒 23.976 fps 素材的 65 镜编排。原始音频较画面更长的独立反例用于检查素材边界。长片用例验证成片帧数、两条媒体流的时长、音频规格和标记出现的时间。实际选题的素材可得性、稿件节奏和手机听感需要另外试片。

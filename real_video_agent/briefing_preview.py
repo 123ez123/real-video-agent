@@ -4,13 +4,13 @@ Uses measured raw Fish timestamps with unchanged narration, not frame-shifted
 production timestamps. Graphics are explicitly editorial diagrams, not evidence.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, subprocess, wave, uuid
+import argparse, json, math, subprocess, wave, uuid
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from .font_resolver import resolve_font
+from .download_support import digest as sha
 
 
-def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p): return json.loads(Path(p).read_text())
 def write(p,x): Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2))
 def run(args): subprocess.run([str(a) for a in args],check=True,capture_output=True)

@@ -42,6 +42,9 @@ the problem-led hook with a neutral greeting, then explain attempts, changes and
 demonstrated results. Reveal techniques when they address the corresponding
 problem; end with reusable takeaways and limits. This is a narrative structure,
 not fixed wording; never invent failures to fit it.
+For single-topic AI news, apply docs/story-review.md before drafting and before any
+voice-provider call, including private source features. On rejection repair the
+script, check the cited experiment, and repeat the review before synthesis.
 Before drafting any new topic, follow `docs/topic-research.md`: broad discovery,
 original-source and discussion inspection, marketing screening and an audience-led
 synthesis in existing research notes. Popularity is not factual verification.
@@ -64,6 +67,17 @@ or the legacy `autopilot start` for explicitly fixed-minute work. Both use the
 same `autopilot` job controller. Continue the authorized work until the
 controller reports `complete`, or a concrete user/external dependency blocks it.
 Do not stop at creating a research job or rerun a previous episode's script.
+
+For a private review cut combining downloaded originals, isolated source sound and
+narrated comparisons, assemble the verified episode materials into `feature.json`
+and run `python -m real_video_agent.source_feature PROJECT`. Use this edit path
+when a scene needs the original audio or a synchronous before/after comparison.
+It reuses the frame, caption and delivery checks of the source-film workflow.
+Record the original page, media URL and file hash, bind narration to word timings,
+and inspect the exported file including its mono downmix. The review cut carries
+no approval or publication state. See `docs/private-source-feature.md`.
+In an existing briefing film, put optional timed `callouts` on the video shot
+itself when a comparison or conclusion belongs over that footage.
 
 The current host Agent performs the pending research, supplement, inspection,
 draft, repair and final visual review jobs with its available tools. The Python
