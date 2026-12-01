@@ -21,6 +21,19 @@ python -m real_video_agent.briefing_workflow compile runs/NEW
 ```
 `briefing_plan`绑定总览顺序、逐条详解、日期、来源和模型新闻的实际测评可得性。`check`只做结构和审核状态检查，不自动验证新闻；`compile`要求当前稿件独立双审通过及叙事自审绑定，输出script.md与recording-script.txt，不调用TTS/渲染/调度。
 
+## 视频简报的画面先行入口
+
+```sh
+python -m real_video_agent.briefing_workflow start runs/NEW --as-of-date YYYY-MM-DD --window-start YYYY-MM-DD --visual-first
+python -m real_video_agent.briefing_workflow plan-visuals runs/NEW /path/to/visual-plan.json
+```
+
+选题时并行搜原始公告、玩家测试和可播放画面。先检查原视频、原帖或原数据，再决定主新闻和快讯的顺序。主新闻以一段能看懂的原始结果开场，接测试条件、不同模型结果和适用范围。其他新闻各讲一次，各自给出一句有依据的结论。节目范围涵盖综合 AI 动态。
+
+`visual-plan.json` 的 `schema` 为 `briefing-visual-plan/v1`，`stories` 按播出顺序排列。各条填写 `id`、`selection_reason` 和按顺序排列的 `shots`。每个镜头填写 `kind`（`source_footage`、`source_document` 或 `editorial_explainer`）、`source_id`、`locator`、`visible_result` 和 `claim_supported`。首条第一镜使用原始素材或原始资料。分别记录官方演示、玩家实测及其条件、编辑示意；用同题同条件的数据做横评，条件不同就在画面和口播里说清。
+
+把命令返回的 `visual_plan_sha256` 写入 `briefing_plan`，按镜头顺序写口播，各故事只填 `detail_beat_indices`。镜头计划调整后的稿件需要对应当前哈希。文字审核、配音、渲染继续用既有入口。粗剪检查每条结论在画面上有无依据，成片再核对声音、字幕、节奏和出处。遇到缺证据的句子，先补原素材或收窄口播，再重新输出审核。
+
 事实审核逐条核事件/发布日期、源内容、事实与声明/推论；冷读检查总览是否完整且与详解同序、详解是否提供新信息、术语解释、栏目节奏、结尾兑现。不得只审第一条或用整体自评分顶替。标题或结构字段合法不代表真有十个独立事件；相同公告拆条、假设充新闻仍由人/独立Agent判断。
 
 若用户另外要求配音，使用 `briefing_workflow prepare-audio SOURCE DESTINATION` 将本轮通过审核的原文和证据复制到正式audio_workflow，不走单期临时合成脚本。该步骤不会合成；之后显式调用 `audio_workflow generate DESTINATION --free-online` 才会请求配音。音频编译仍验证多条总览/详解合同，不能在移交时退回单题结构。保留原音色，凭据授权范围单独核查；新文字/音频不继承旧听审结论。制作视频需另有相应请求；不自动发片或开启定时。

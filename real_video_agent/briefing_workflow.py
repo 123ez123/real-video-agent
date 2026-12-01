@@ -4,6 +4,7 @@ The host researches and writes. Contracts verify order/date/review bindings,
 not truth, popularity or storytelling quality. No TTS, video or scheduling.
 """
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -18,7 +19,7 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def start(project, as_of_date, *, edition='morning', window_start=None):
+def start(project, as_of_date, *, edition='morning', window_start=None, visual_first=False):
     day = _date(as_of_date)
     first = _date(window_start or day)
     if edition not in ('morning', 'evening') or first > day:
@@ -26,14 +27,19 @@ def start(project, as_of_date, *, edition='morning', window_start=None):
     root = _path(project, 'Project')
     _new_destination(root, allow_empty=True)
     (root/'research').mkdir(parents=True, exist_ok=True)
-    write_json(root/'episode.json', dict(schema='reviewed-briefing/v1',
+    config = dict(schema='reviewed-briefing/v1',
         program_format='multi_item_briefing', production_scope='script_only',
         edition=edition, as_of_date=day, window_start=first,
         minimum_items=5, preferred_items=10, require_script_development=True,
         require_director_contract=True, require_final_edit=True,
-        scheduled=False, published=False))
+        scheduled=False, published=False)
+    if visual_first:
+        config['editorial_order'] = 'visual-first'
+    write_json(root/'episode.json', config)
     return dict(status='awaiting_host_research_and_draft', project=str(root),
-        contract='Preview all selected stories, explain them in the same order, then close. '
+        contract=('Inspect sources and lock a shot order before writing. Lead with visible '
+                  'evidence, then cover the other stories once and close. ' if visual_first else
+                  'Preview all selected stories, explain them in the same order, then close. ') +
                  'At least five reliable independent events; ten or more preferred, no maximum. '
                  'AIHOT/X are discovery sources, not factual verification. Record dates and gaps. '
                  'Model releases separate official claims, community tests/limits and audience. '
@@ -47,6 +53,46 @@ def _text(value, label):
         raise ValueError(label+' needs text')
 
 
+def visual_plan_digest(plan):
+    return hashlib.sha256(json.dumps(plan, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def validate_visual_plan(plan):
+    if not isinstance(plan, dict) or plan.get('schema') != 'briefing-visual-plan/v1':
+        raise ValueError('Record a visual plan before writing')
+    stories = plan.get('stories')
+    if not isinstance(stories, list) or len(stories) < 5 or any(not isinstance(s, dict) for s in stories):
+        raise ValueError('Visual plan needs at least five selected stories in screen order')
+    for index, story in enumerate(stories):
+        _text(story.get('id'), 'Visual story ID')
+        _text(story.get('selection_reason'), 'Visual selection reason')
+        shots = story.get('shots')
+        if not isinstance(shots, list) or not shots or any(not isinstance(s, dict) for s in shots):
+            raise ValueError('Visual story needs ordered shots')
+        for shot in shots:
+            for field in ('source_id', 'locator', 'visible_result', 'claim_supported'):
+                _text(shot.get(field), 'Shot '+field)
+            if shot.get('kind') not in ('source_footage', 'source_document', 'editorial_explainer'):
+                raise ValueError('Separate source visuals from editorial explanation')
+        if index == 0 and shots[0]['kind'] == 'editorial_explainer':
+            raise ValueError('Lead with a source visual before editorial explanation')
+    if len({story['id'] for story in stories}) != len(stories):
+        raise ValueError('Visual plan needs unique stories')
+
+
+def plan_visuals(project, proposed_plan):
+    root = Path(project).resolve()
+    config = read(root/'episode.json')
+    if config.get('editorial_order') != 'visual-first':
+        raise ValueError('Start a visual-first briefing before planning shots')
+    if 'visual_plan' not in config and (root/'brief.json').exists():
+        raise ValueError('Record the initial visual plan before writing the narration brief')
+    validate_visual_plan(proposed_plan)
+    config['visual_plan'] = proposed_plan
+    write_json(root/'episode.json', config)
+    return dict(status='visual_plan_recorded', visual_plan_sha256=visual_plan_digest(proposed_plan))
+
+
 def validate(config, brief, evidence):
     if config.get('schema') != 'reviewed-briefing/v1' or config.get('production_scope') != 'script_only':
         raise ValueError('Use the separate script-only briefing entry')
@@ -56,17 +102,28 @@ def validate(config, brief, evidence):
     if first > day:
         raise ValueError('Invalid research window')
     plan, beats = brief.get('briefing_plan'), brief.get('beats')
-    if not isinstance(plan, dict) or plan.get('schema') != 'briefing-plan/v1' or not isinstance(beats, list):
+    if (not isinstance(plan, dict) or plan.get('schema') != 'briefing-plan/v1'
+            or not isinstance(beats, list) or not beats):
         raise ValueError('Briefing plan and beats are required')
     stories = plan.get('stories')
     if not isinstance(stories, list) or len(stories) < 5:
         raise ValueError('Fewer than five verified stories: preserve research, do not pad a program')
     if len(stories) < 10:
         _text(plan.get('shortfall_note'), 'Under-ten selection explanation')
-    # Complete introduction, every preview, every detail, and closing, once.
+    visual_first = config.get('editorial_order') == 'visual-first'
+    if visual_first:
+        shot_plan = config.get('visual_plan')
+        validate_visual_plan(shot_plan)
+        if plan.get('visual_plan_sha256') != visual_plan_digest(shot_plan):
+            raise ValueError('Narration must bind the current visual plan')
+        if [item['id'] for item in shot_plan['stories']] != [story.get('id') for story in stories if isinstance(story, dict)]:
+            raise ValueError('Narration must follow the selected visual story order')
+        lead_source = shot_plan['stories'][0]['shots'][0]['source_id']
+        if lead_source not in beats[0].get('source_ids', []):
+            raise ValueError('Opening must cite the leading source visual')
     if plan.get('opening_beat_indices') != [0] or plan.get('closing_beat_indices') != [len(beats)-1]:
         raise ValueError('Declare a separate opening and final closing')
-    cursor = 1+len(stories)
+    cursor = 1 if visual_first else 1+len(stories)
     ids = set()
     for n, story in enumerate(stories):
         if not isinstance(story, dict):
@@ -85,13 +142,18 @@ def validate(config, brief, evidence):
         sources = story.get('source_ids')
         if not isinstance(sources, list) or not sources or any(s not in evidence for s in sources):
             raise ValueError('Story needs known sources')
-        if type(story.get('overview_beat_index')) is not int or story['overview_beat_index'] != n+1:
+        if visual_first:
+            if 'overview_beat_index' in story:
+                raise ValueError('Visual-first stories appear once, in the shot order')
+            if any(shot['source_id'] not in sources for shot in shot_plan['stories'][n]['shots']):
+                raise ValueError('Visual shots must cite their selected story sources')
+        elif type(story.get('overview_beat_index')) is not int or story['overview_beat_index'] != n+1:
             raise ValueError('Overview must cover every story in selected order')
         indices = story.get('detail_beat_indices')
         if (not isinstance(indices, list) or not indices or any(type(i) is not int for i in indices)
                 or indices != list(range(cursor, cursor+len(indices))) or indices[-1] >= len(beats)-1):
-            raise ValueError('Detailed stories must follow overview order without gaps')
-        for index in [n+1, *indices]:
+            raise ValueError('Detailed stories must follow the selected order without gaps')
+        for index in indices if visual_first else [n+1, *indices]:
             if not set(beats[index].get('source_ids', [])).intersection(sources):
                 raise ValueError('Overview/detail must cite its own story evidence')
         cursor += len(indices)
@@ -175,8 +237,10 @@ def compile_script(project):
     dates = '\n'.join(f"- {s['headline']}：发布 {s['publication_date']}；事件 {s.get('event_date') or '未单列'}。{s['event_date_note']}" for s in brief['briefing_plan']['stories'])
     sources = '\n'.join(f"- [{s.get('author', sid)}]({s['url']})" for sid,s in evidence.items())
     stories = brief['briefing_plan']['stories']
-    reading = brief['beats'][0]['text']+'\n\n## 要点总览\n\n'
-    reading += '\n'.join(f"{i+1}. {brief['beats'][s['overview_beat_index']]['text']}" for i,s in enumerate(stories))
+    reading = brief['beats'][0]['text']
+    if config.get('editorial_order') != 'visual-first':
+        reading += '\n\n## 要点总览\n\n'
+        reading += '\n'.join(f"{i+1}. {brief['beats'][s['overview_beat_index']]['text']}" for i,s in enumerate(stories))
     reading += '\n\n## 逐条解读\n'
     for i, story in enumerate(stories):
         reading += f"\n### {i+1}. {story['headline']}（发布记录：{story['publication_date']}）\n\n"
@@ -236,12 +300,16 @@ def prepare_audio(project, destination):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['start','check','compile','prepare-audio']); p.add_argument('project')
+    p.add_argument('action', choices=['start','plan-visuals','check','compile','prepare-audio']); p.add_argument('project')
     p.add_argument('destination', nargs='?')
     p.add_argument('--as-of-date'); p.add_argument('--window-start')
     p.add_argument('--edition', choices=['morning','evening'], default='morning')
+    p.add_argument('--visual-first', action='store_true')
     a=p.parse_args(argv)
-    if a.action=='start': result=start(a.project,a.as_of_date,edition=a.edition,window_start=a.window_start)
+    if a.action=='start': result=start(a.project,a.as_of_date,edition=a.edition,window_start=a.window_start,visual_first=a.visual_first)
+    elif a.action=='plan-visuals':
+        if not a.destination:p.error('plan-visuals requires the visual plan JSON path')
+        result=plan_visuals(a.project,read(a.destination))
     elif a.action=='compile': result=compile_script(a.project)
     elif a.action=='prepare-audio':
         if not a.destination:p.error('prepare-audio requires a destination')

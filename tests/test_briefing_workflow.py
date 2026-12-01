@@ -68,6 +68,39 @@ def test_new_briefing_is_separate_and_does_not_schedule_or_create_audio(tmp_path
     assert 'briefing_plan' not in audio_workflow.read(original/'episode.json')
 
 
+def test_visual_first_binds_source_opening_and_story_order(tmp_path):
+    root = tmp_path/'visual-briefing'
+    b.start(root, '2026-11-16', window_start='2026-11-13', visual_first=True)
+    cfg, brief, evidence = fixture()
+    stories = brief['briefing_plan']['stories']
+    shots = dict(schema='briefing-visual-plan/v1', stories=[
+        dict(id=s['id'], selection_reason='source is visible', shots=[
+            dict(source_id=s['source_ids'][0], kind='source_footage', locator='0:11–0:13',
+                 visible_result='the task completes', claim_supported='completion')]) for s in stories])
+    (root/'brief.json').write_text('{}')
+    with pytest.raises(ValueError, match='before writing'):
+        b.plan_visuals(root, shots)
+    (root/'brief.json').unlink()
+    recorded = b.plan_visuals(root, shots)
+    cfg.update(editorial_order='visual-first', visual_plan=b.read(root/'episode.json')['visual_plan'])
+    brief['beats'] = brief['beats'][:1] + brief['beats'][6:]
+    brief['briefing_plan'].update(visual_plan_sha256=recorded['visual_plan_sha256'], closing_beat_indices=[6])
+    for i, story in enumerate(stories, 1):
+        story.pop('overview_beat_index')
+        story['detail_beat_indices'] = [i]
+    assert b.validate(cfg, brief, evidence)['stories'] == 5
+    brief['beats'][0]['source_ids'] = ['s1']
+    with pytest.raises(ValueError, match='leading source'):
+        b.validate(cfg, brief, evidence)
+    brief['beats'][0]['source_ids'] = ['s0']
+    stories.reverse()
+    with pytest.raises(ValueError, match='story order'):
+        b.validate(cfg, brief, evidence)
+    cfg['visual_plan']['stories'][0]['shots'][0]['visible_result'] = 'the task fails'
+    with pytest.raises(ValueError, match='current visual plan'):
+        b.validate(cfg, brief, evidence)
+
+
 def test_compile_never_skips_independent_review(tmp_path,monkeypatch):
     def reject(*args,**kwargs):
         assert kwargs['require_pass'] is True

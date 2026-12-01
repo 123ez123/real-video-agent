@@ -14,7 +14,7 @@ def review(brief):
         warnings.append('Disclose specialist scope in the spoken opening.')
     counts = [len(re.sub(r'\s+', '', b['text'])) for b in beats]
     overhead = set(plan['opening_beat_indices']+plan['closing_beat_indices']+
-                   [s['overview_beat_index'] for s in plan['stories']])
+                   [s['overview_beat_index'] for s in plan['stories'] if 'overview_beat_index' in s])
     for story in plan['stories']:
         detail = '\n'.join(beats[i]['text'] for i in story['detail_beat_indices'])
         example = story.get('concrete_example', {})
@@ -33,4 +33,4 @@ def review(brief):
             'closing_characters':sum(counts[i] for i in plan['closing_beat_indices']),
             'overhead_fraction':round(sum(counts[i] for i in overhead)/max(1,sum(counts)),3),
             'semantic_quality_verified':False,'listening_verified':False,
-            'note':'Character ratios are diagnostics, not speaking duration or pass thresholds. Preserve all-story overview.'}
+            'note':'Character ratios are diagnostics, not speaking duration or pass thresholds.'}

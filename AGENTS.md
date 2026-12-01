@@ -15,7 +15,10 @@ Daily morning/evening technology and AI briefings are a separate program format,
 not a replacement for single-topic deep dives or any existing production feature.
 For a multi-story briefing, read docs/multi-item-briefing.md and use
 `python -m real_video_agent.briefing_workflow start/check/compile` for the text stage.
-Preview ALL selected stories first, explain them in the same order, then close.
+For video briefings, use `start --visual-first` and `plan-visuals` before drafting:
+select the lead from inspected original material, then plan the screen order.
+Open on the lead evidence, cover each story once, and finish with a conclusion.
+For the standard text briefing, preview all stories and explain them in that order.
 At least five independently verified events are required; normally aim for ten
 or more without imposing ten as a maximum. Never pad with duplicate announcements,
 rumors or fictional examples. Model-release coverage distinguishes the release,
