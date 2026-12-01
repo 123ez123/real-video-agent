@@ -161,9 +161,15 @@ def coverage(plan,duration):
     """Accounting is not optical-motion or editorial-quality certification."""
     totals={'official_demo':0.,'screen_recording':0.,'official_animation':0.,'unreviewed_video':0.,'mechanism_animation':0.,'static':0.}
     policy=plan.get('dynamic_policy')
+    minimum_source_video=None
     if policy is not None:
-        if not isinstance(policy,dict) or set(policy)!={'max_static_ratio'} or not number(policy['max_static_ratio']) or not 0<=policy['max_static_ratio']<=.2:
+        if (not isinstance(policy,dict) or set(policy)-{'max_static_ratio','min_source_video_ratio'}
+                or not number(policy.get('max_static_ratio')) or not 0<=policy['max_static_ratio']<=.2):
             raise ValueError('Dynamic policy requires max_static_ratio between 0 and 0.2')
+        if 'min_source_video_ratio' in policy:
+            minimum_source_video=policy['min_source_video_ratio']
+            if not number(minimum_source_video) or not 0<=minimum_source_video<=1:
+                raise ValueError('min_source_video_ratio must be between 0 and 1')
     for shot in plan['shots']:
         seconds=shot['end']-shot['start'];kind=shot['kind']
         if kind=='video':
@@ -178,7 +184,12 @@ def coverage(plan,duration):
         totals[category]+=seconds
     ratio=totals['static']/duration
     if policy is not None and ratio>policy['max_static_ratio']+.00001:raise ValueError('Static coverage exceeds dynamic plan limit')
-    return {'seconds_by_type':totals,'static_ratio':ratio,'dynamic_policy':policy,'motion_verified_by_renderer':False,'requires_actual_motion_and_pacing_review':True}
+    source_ratio=(totals['official_demo']+totals['screen_recording'])/duration
+    if minimum_source_video is not None and source_ratio+.00001<minimum_source_video:
+        raise ValueError('Source video coverage below the requested minimum')
+    return {'seconds_by_type':totals,'static_ratio':ratio,'source_video_ratio':source_ratio,
+            'dynamic_policy':policy,'motion_verified_by_renderer':False,
+            'requires_actual_motion_and_pacing_review':True}
 
 
 def board(shot,source,path,edition,root,dynamic=False):

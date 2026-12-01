@@ -123,6 +123,18 @@ def test_dynamic_plan_rejects_static_filler(film):
     with pytest.raises(ValueError,match='Static coverage'):f.validate(root)
 
 
+def test_source_video_ratio_excludes_animated_fill():
+    policy={'max_static_ratio':.2,'min_source_video_ratio':.8}
+    demo=dict(start=0,end=5,kind='video',motion_class='official_demo',motion_observation='robot completes the task')
+    capture=dict(start=5,end=8,kind='video',motion_class='screen_recording',motion_observation='user submits the prompt')
+    animation=dict(start=8,end=10,kind='video',motion_class='official_animation',motion_observation='arrows move')
+    plan=dict(shots=[demo,capture,animation],dynamic_policy=policy)
+    assert f.coverage(plan,10)['source_video_ratio']==.8
+    capture['kind']='motion_graphic'
+    with pytest.raises(ValueError,match='Source video coverage'):
+        f.coverage(plan,10)
+
+
 def test_video_container_does_not_prove_motion():
     shot={'kind':'video','start':0,'end':10}
     plan={'shots':[shot],'dynamic_policy':{'max_static_ratio':.2}}
