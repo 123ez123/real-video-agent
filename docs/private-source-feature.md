@@ -38,10 +38,10 @@ For an explicitly requested ElevenLabs clone, set `ELEVENLABS_API_KEY` and
 `ELEVENLABS_VOICE_ID` in the runner environment and add `--elevenlabs` to
 the render command. It checks the signed plan, uses the returned character
 timestamps, and reuses verified recordings on later edits. Generated narration
-uses Multilingual v2 at 1.12 speed. API keys belong in the environment.
+uses Multilingual v2 at normal speed, stability 0.54, similarity 0.82, style 0.12 and speaker boost. API keys belong in the environment.
 
 For an original test animation, use `local_demo` with its project-relative
 `source`, source `sha256` and `description` plus the existing media hash and
 an on-screen credit naming the production test. To add a continuous music
 bed, set `music_bed` with project-relative `media`, `sha256` and `credit`.
-The fixed-level bed has a broad 2.2 kHz cut and fades away for source sound.
+Normalize source ambience to −31 dBFS RMS and keep its gain steady through narration gaps. The fixed-level bed has a broad 2.2 kHz cut and fades away for source sound.

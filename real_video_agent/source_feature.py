@@ -222,11 +222,8 @@ def render(project):
                         if kind == "native" and (len(original) < samples-RATE*.04 or
                                                  not len(original) or np.max(np.abs(original)) < .001):
                             raise ValueError("Source sound window is empty or truncated")
-                        gain = np.ones((len(original), 1))
-                        if audio is not None:
-                            gain[:,0] = np.interp(np.arange(len(original)),
-                                                  [len(audio), len(audio)+RATE*.18], [.11, 1])
-                        pcm[:len(original)] += level(original, -19) * gain
+                        # Keep native ambience at a consistent second-plane level.
+                        pcm[:len(original)] += np.clip(level(original, -31), -.14, .14)
                     elif kind == "native" or row.get("native_tail"):
                         raise ValueError("Original-sound window has no audio stream")
                 graph = (f"fps={FPS},scale=1280:604:force_original_aspect_ratio=decrease:"
@@ -292,7 +289,7 @@ def render(project):
                 start = item["start_frame"]/FPS if shot["kind"] == "native" else end-shot["native_tail"]-.08
                 envelope += f"*min(1,max(0,max(({start}-t)/0.18,(t-{end})/0.18)))"
         mix = (f"[2:a]aresample=48000,equalizer=f=2200:t=o:w=2:g=-5,"
-               f"volume='0.13*({envelope})':eval=frame,afade=t=out:st={max(0,seconds-.7)}:d=0.7[bed];"
+               f"volume='0.085*({envelope})':eval=frame,afade=t=out:st={max(0,seconds-.7)}:d=0.7[bed];"
                "[1:a][bed]amix=inputs=2:duration=first:normalize=0,volume=-2.5dB,alimiter=limit=0.88:level=0:latency=1[mix]")
         mix_args = ["-stream_loop","-1","-i",track,"-filter_complex",mix,"-map","0:v","-map","[mix]"]
     command(["ffmpeg","-v","error","-f","concat","-safe","1","-i",concat,"-i",master,*mix_args,"-c:v","copy","-c:a","aac","-b:a","160k",

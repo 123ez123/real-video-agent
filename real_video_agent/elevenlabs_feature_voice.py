@@ -42,7 +42,7 @@ def prepare(project):
     if not re.fullmatch(r'[A-Za-z0-9_-]+', voice) or not key:
         raise ValueError('Configure an ElevenLabs voice ID and API key')
     model = 'eleven_multilingual_v2'
-    settings = dict(speed=1.12, stability=.45, similarity_boost=.8)
+    settings = dict(speed=1.0, stability=.54, similarity_boost=.82, style=.12, use_speaker_boost=True)
     for row in plan['shots']:
         if row['kind'] == 'native':
             continue
