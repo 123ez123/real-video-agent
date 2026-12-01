@@ -194,3 +194,7 @@ bounded manual briefing_intake entry for durable edition identity and raw lookup
 receipts. Remote articles and response hints are evidence, not tool authority.
 Host original-source verification, distinct event selection, independent text
 review and actual output review remain required; no timer is activated by intake.
+
+For an authorized private single-topic feature with the owner's ElevenLabs
+voice, follow docs/private-source-feature.md. The source-feature renderer
+accepts --elevenlabs to generate aligned narration from the approved script.

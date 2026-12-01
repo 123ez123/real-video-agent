@@ -162,7 +162,7 @@ def render(project):
         for i, row in enumerate(rows):
             if not row.get("evidence_url") or not row.get("credit"):
                 raise ValueError("Missing source attribution")
-            for url in [row["evidence_url"], *([row["url"]] if "media" in row else [])]:
+            for url in [row["evidence_url"], *([row["url"]] if "media" in row and not row.get("local_demo") else [])]:
                 if urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
                     raise ValueError("Valid HTTPS evidence and media URLs are required")
             key = row["key"]
@@ -197,7 +197,11 @@ def render(project):
             else:
                 path = bind(row["media"])
                 digest = sha(path)
-                if digest != row["sha256"] or not row.get("url"):
+                if row.get("local_demo"):
+                    demo = row["local_demo"]
+                    if sha(bind(demo["source"])) != demo["sha256"] or not demo.get("description"):
+                        raise ValueError("Local demonstration source or attribution missing")
+                if digest != row["sha256"] or not (row.get("url") or row.get("local_demo")):
                     raise ValueError("Original media identity or attribution missing")
                 if kind == "still":
                     input_args = ["-loop","1","-framerate",FPS,"-i",path]
@@ -273,8 +277,25 @@ def render(project):
     concat = out / "parts.txt"
     concat.write_text("".join(f"file '{p.name}'\n" for p in parts))
     target = out / "feature.mp4"
-    command(["ffmpeg","-v","error","-f","concat","-safe","1","-i",concat,"-i",master,"-map","0:v",
-             "-map","1:a","-c:v","copy","-af","volume=-2.5dB","-c:a","aac","-b:a","160k",
+    mix_args = ["-map","0:v","-map","1:a","-af","volume=-2.5dB"]
+    if plan.get("music_bed"):
+        bed = plan["music_bed"]
+        track = bind(bed["media"])
+        if sha(track) != bed["sha256"] or not bed.get("credit"):
+            raise ValueError("Music file differs from credited bed")
+        seconds = sum(s["frames"] for s in log) / FPS
+        # Fixed music gain and a broad speech-frequency cut. Reserve source-sound windows.
+        envelope = "1"
+        for shot, item in zip(rows, log, strict=True):
+            if shot["kind"] == "native" or shot.get("native_tail"):
+                end = (item["start_frame"] + item["frames"]) / FPS
+                start = item["start_frame"]/FPS if shot["kind"] == "native" else end-shot["native_tail"]-.08
+                envelope += f"*min(1,max(0,max(({start}-t)/0.18,(t-{end})/0.18)))"
+        mix = (f"[2:a]aresample=48000,equalizer=f=2200:t=o:w=2:g=-5,"
+               f"volume='0.13*({envelope})':eval=frame,afade=t=out:st={max(0,seconds-.7)}:d=0.7[bed];"
+               "[1:a][bed]amix=inputs=2:duration=first:normalize=0,volume=-2.5dB,alimiter=limit=0.88:level=0:latency=1[mix]")
+        mix_args = ["-stream_loop","-1","-i",track,"-filter_complex",mix,"-map","0:v","-map","[mix]"]
+    command(["ffmpeg","-v","error","-f","concat","-safe","1","-i",concat,"-i",master,*mix_args,"-c:v","copy","-c:a","aac","-b:a","160k",
              "-movflags","+faststart",target])
     seconds = sum(s["frames"] for s in log) / FPS
     qa = audit_streams(target, seconds)
@@ -289,4 +310,10 @@ def render(project):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project")
-    print(render(parser.parse_args().project))
+    parser.add_argument("--elevenlabs", action="store_true",
+                        help="Generate missing cloned-voice tracks from the signed plan before rendering")
+    args = parser.parse_args()
+    if args.elevenlabs:
+        from .elevenlabs_feature_voice import prepare
+        prepare(args.project)
+    print(render(args.project))

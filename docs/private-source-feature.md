@@ -33,3 +33,15 @@ original `evidence_url`. The available shot kinds are:
 ranges. Inspect the current output at each comparison and listen through the
 final audio or report the available verification. A successful decode does not
 establish subjective listening quality or repeatable generation across topics.
+
+For an explicitly requested ElevenLabs clone, set `ELEVENLABS_API_KEY` and
+`ELEVENLABS_VOICE_ID` in the runner environment and add `--elevenlabs` to
+the render command. It checks the signed plan, uses the returned character
+timestamps, and reuses verified recordings on later edits. Generated narration
+uses Multilingual v2 at 1.12 speed. API keys belong in the environment.
+
+For an original test animation, use `local_demo` with its project-relative
+`source`, source `sha256` and `description` plus the existing media hash and
+an on-screen credit naming the production test. To add a continuous music
+bed, set `music_bed` with project-relative `media`, `sha256` and `credit`.
+The fixed-level bed has a broad 2.2 kHz cut and fades away for source sound.
