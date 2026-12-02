@@ -73,6 +73,7 @@ narrated comparisons, assemble the verified episode materials into `feature.json
 and run `python -m real_video_agent.source_feature PROJECT`. Use this edit path
 when a scene needs the original audio or a synchronous before/after comparison.
 It reuses the frame, caption and delivery checks of the source-film workflow.
+For full-screen editorial packaging cards use the approved dark-green moving light and sparse headline/detail layout in docs/private-source-feature.md. Scope these graphics to chart shots.
 Record the original page, media URL and file hash, bind narration to word timings,
 and inspect the exported file including its mono downmix. The review cut carries
 no approval or publication state. See `docs/private-source-feature.md`.

@@ -45,3 +45,16 @@ For an original test animation, use `local_demo` with its project-relative
 an on-screen credit naming the production test. To add a continuous music
 bed, set `music_bed` with project-relative `media`, `sha256` and `credit`.
 Normalize source ambience to −31 dBFS RMS and keep its gain steady through narration gaps. The fixed-level bed has a broad 2.2 kHz cut and fades away for source sound.
+
+## 已确认的单题节目包装标准
+
+纯包装页（标题、数据、结论、试听引导）使用原生 1280×720 暗绿柔光，细微抖动、缓慢移动。一个画面集中讲一个重点。新项目在 chart 镜头填写 packaging.headline，可选 packaging.detail。主句用大字，小字只补充听点、比较条件或单位。来源与口播字幕保留各自位置。文案过长时先改写，必要限定和数据要保留。历史 items 按条轮显。
+
+示例：大字「听重音、停顿和语气」，小字「Eleven v4 · 中文试听」。用实际导出截图检查文字留白与渐变色带。此版式只用于整屏包装页。官方视频、社区实测、剪辑画面走原有镜头模板。
+
+按本期审片节奏组织模型对比：简短交代官方定位，尽快进入有署名的实测或官方样片，给原声独立试听窗口，再按使用场景给结论。旁白先删重复和空等，参考本期略快的语流，按中文听感把握速度。原声试听按原速，示例片长不作为固定时长。
+纯文字主标题横跨中部居中放大，小字居中跟随；根据标题长度适配字号，避免单侧出现大块闲置空间。
+居中大字与左文右图都可使用。纯包装背景叠少量极细白色发光粒子，沿外围缓慢漂移，避开主标题和小字。用于固定环节的配图可复用；展示实际效果时优先截取本期已核实的原素材。
+纯文字包装优先使用居中大标题版。微粒保持细小柔光，缓慢漂移，在手机尺寸下应能辨认位置变化。
+
+2026-12-02 用户确认默认包装：以《居中大标题_微光轻漂.mp4》12 秒审片为准，暗绿柔光、居中大标题和一行辅助小字，细白粒子柔光轻漂。审片文件 SHA-256 为 203eaff8188186291acb58d4d6166e0a564a876d4ade47ac3c8f284e8040dfe0。

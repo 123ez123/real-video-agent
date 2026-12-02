@@ -5,12 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import unicodedata
 import wave
 from urllib.parse import urlsplit
 
 import numpy as np
 
 from .briefing_film import FPS, audit_streams, command, local, probe
+from .packaging_plate import make_plate
 from .source_callouts import events as callout_events
 from .briefing_preview import ass_time, captions, escape, read, sha, write
 
@@ -80,7 +82,25 @@ def graphics(row, seconds, subs, brand):
     g.rect(26, 13, 5, 25, LIME)
     g.text(44, 7, brand, 24, LIME, bold=True)
     g.text(1250, 10, row["credit"], 19, GREY, align=9)
-    if row.get("items"):
+    if row.get("kind") == "chart":
+        card = row.get("packaging")
+        if card:
+            headline = card["headline"]
+            ems = sum(1 if unicodedata.east_asian_width(c) in ("W", "F") else .6
+                      for c in headline)
+            size = min(148, int(1510 / max(ems, 1)))
+            g.text(640, 313, headline, size, bold=True, align=5)
+            if card.get("detail"):
+                g.text(640, 426, card["detail"], 36, GREY, align=5)
+        else:
+            # Older plans keep their data and reveal one comparison at a time.
+            items = row.get("items", [])
+            g.text(68, 125, row["title"], 46, bold=True)
+            for i, (value, label) in enumerate(items):
+                start, end = seconds*i/len(items), seconds*(i+1)/len(items)
+                g.text(68, 265, value, 72, LIME, bold=True, start=start, end=end)
+                g.text(72, 382, label, 30, GREY, start=start, end=end)
+    elif row.get("items"):
         g.text(65, 100, row["kicker"], 25, LIME)
         g.text(62, 145, row["title"], 50, bold=True)
         items = row["items"]
@@ -156,6 +176,9 @@ def render(project):
     rows = plan["shots"]
     out = Path(tempfile.mkdtemp(prefix="source-feature-", dir=root))
     log, regions, parts = [], {}, []
+    plate = out / "packaging.mp4"
+    if any(row["kind"] == "chart" for row in rows):
+        make_plate(plate, FPS)
     master = out / "audio.wav"
     with wave.open(str(master), "wb") as writer:
         writer.setparams((2, 2, RATE, 0, "NONE", "not compressed"))
@@ -193,7 +216,7 @@ def render(project):
             input_args = []
             graph = None
             if kind == "chart":
-                input_args = ["-f","lavfi","-i",f"color=c=0x17211e:s=1280x720:r={FPS}"]
+                input_args = ["-stream_loop","-1","-ss",str(i*1.37 % 12),"-i",plate]
             else:
                 path = bind(row["media"])
                 digest = sha(path)
@@ -270,7 +293,7 @@ def render(project):
                 vf_args = ["-filter_complex_threads","2","-filter_complex",pair,"-map","[cut]"]
             args = ["ffmpeg","-nostdin","-v","error","-threads","2",*input_args,"-an","-filter_threads","2",
                     *vf_args,"-frames:v",frames,"-c:v","libx264","-threads","3","-preset","veryfast",
-                    "-crf","20","-pix_fmt","yuv420p",part]
+                    "-crf",("12" if kind == "chart" else "20"),"-pix_fmt","yuv420p",part]
             subprocess.run(list(map(str,args)),cwd=out,check=True)
             if abs(probe(part)-seconds) > .001:
                 raise ValueError("Encoded shot length differs: "+key)
