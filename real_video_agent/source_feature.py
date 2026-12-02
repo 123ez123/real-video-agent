@@ -222,8 +222,15 @@ def render(project):
                         if kind == "native" and (len(original) < samples-RATE*.04 or
                                                  not len(original) or np.max(np.abs(original)) < .001):
                             raise ValueError("Source sound window is empty or truncated")
-                        # Keep native ambience at a consistent second-plane level.
-                        pcm[:len(original)] += np.clip(level(original, -31), -.14, .14)
+                        if len(original):
+                            position = np.arange(len(original))
+                            fade = np.minimum(position, len(original)-1-position) / (RATE * .20)
+                            gain = np.clip(fade, 0, 1)
+                            if audio is not None:
+                                # Keep ambience behind the bed. Lift only an explicit solo tail.
+                                solo = np.clip((position-len(audio))/(RATE*.25), 0, 1) if row.get("native_tail") else 0
+                                gain *= 10 ** ((-22 + 22*solo)/20)
+                            pcm[:len(original)] += np.clip(level(original, -18)*gain[:, None], -.85, .85)
                     elif kind == "native" or row.get("native_tail"):
                         raise ValueError("Original-sound window has no audio stream")
                 graph = (f"fps={FPS},scale=1280:604:force_original_aspect_ratio=decrease:"
@@ -282,6 +289,11 @@ def render(project):
             raise ValueError("Music file differs from credited bed")
         seconds = sum(s["frames"] for s in log) / FPS
         # Fixed music gain and a broad speech-frequency cut. Reserve source-sound windows.
+        measured = subprocess.run(["ffmpeg", "-nostdin", "-i", str(track), "-af",
+                                   "equalizer=f=2200:t=o:w=2:g=-5,volumedetect",
+                                   "-f", "null", "-"], capture_output=True, check=True, text=True)
+        rms = float(re.search(r"mean_volume: ([-.0-9]+) dB", measured.stderr).group(1))
+        bed_gain = min(4., 10 ** ((-30-rms)/20))
         envelope = "1"
         for shot, item in zip(rows, log, strict=True):
             if shot["kind"] == "native" or shot.get("native_tail"):
@@ -289,7 +301,7 @@ def render(project):
                 start = item["start_frame"]/FPS if shot["kind"] == "native" else end-shot["native_tail"]-.08
                 envelope += f"*min(1,max(0,max(({start}-t)/0.18,(t-{end})/0.18)))"
         mix = (f"[2:a]aresample=48000,equalizer=f=2200:t=o:w=2:g=-5,"
-               f"volume='0.085*({envelope})':eval=frame,afade=t=out:st={max(0,seconds-.7)}:d=0.7[bed];"
+               f"volume='{bed_gain}*({envelope})':eval=frame,afade=t=out:st={max(0,seconds-.7)}:d=0.7[bed];"
                "[1:a][bed]amix=inputs=2:duration=first:normalize=0,volume=-2.5dB,alimiter=limit=0.88:level=0:latency=1[mix]")
         mix_args = ["-stream_loop","-1","-i",track,"-filter_complex",mix,"-map","0:v","-map","[mix]"]
     command(["ffmpeg","-v","error","-f","concat","-safe","1","-i",concat,"-i",master,*mix_args,"-c:v","copy","-c:a","aac","-b:a","160k",
