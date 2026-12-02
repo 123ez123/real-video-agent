@@ -49,3 +49,12 @@ def test_source_cut_comparison_and_mono_downmix(tmp_path):
     assert report["output_sha256"]==sha(target)
     audio=subprocess.check_output(["ffmpeg","-v","error","-i",target,"-vn","-ac","1","-f","f32le","-"])
     assert np.mean(np.frombuffer(audio,dtype="<f4")**2) > .001
+
+
+def test_packaging_warning_counts_adjacent_cards_and_resets_at_footage():
+    from real_video_agent.source_feature import FPS, long_packaging_runs
+    def shot(key, kind, seconds):
+        return dict(key=key, kind=kind, frames=seconds * FPS)
+    shots = [shot("a", "chart", 5), shot("demo", "footage", 2),
+             shot("b", "chart", 3), shot("c", "chart", 3)]
+    assert long_packaging_runs(shots) == [{"shots": ["b", "c"], "seconds": 6}]

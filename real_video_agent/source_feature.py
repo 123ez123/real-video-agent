@@ -157,6 +157,23 @@ def audit_levels(target):
     return {"loudness_lufs": float(loudness[-1]), "true_peak_dbtp": float(peaks[-1])}
 
 
+def long_packaging_runs(shots):
+    """Flag uninterrupted title-card time, including adjacent cards."""
+    warnings = []
+    keys = []
+    frames = 0
+    for shot in [*shots, {"kind": "end"}]:
+        if shot["kind"] == "chart":
+            keys.append(shot["key"])
+            frames += shot["frames"]
+        else:
+            if frames > 5 * FPS:
+                warnings.append({"shots": keys, "seconds": frames / FPS})
+            keys = []
+            frames = 0
+    return warnings
+
+
 def render(project):
     root = Path(project).resolve()
     plan_hash = sha(root / "feature.json")
@@ -330,11 +347,14 @@ def render(project):
     command(["ffmpeg","-v","error","-f","concat","-safe","1","-i",concat,"-i",master,*mix_args,"-c:v","copy","-c:a","aac","-b:a","160k",
              "-movflags","+faststart",target])
     seconds = sum(s["frames"] for s in log) / FPS
+    holds = long_packaging_runs(log)
+    if holds:
+        print("Review prolonged packaging; cut to relevant action:", holds, flush=True)
     qa = audit_streams(target, seconds)
     command(["ffmpeg","-v","error","-xerror","-i",target,"-map","0:v","-map","0:a","-f","null","-"])
     if sha(root/"feature.json") != plan_hash or any(sha(local(root,n)) != h for n,h in inputs.items()):
         raise ValueError("Project inputs changed during render")
-    write(out/"review.json",dict(shots=log, output_sha256=sha(target), plan_sha256=plan_hash, inputs=inputs,
+    write(out/"review.json",dict(shots=log, long_packaging_runs=holds, output_sha256=sha(target), plan_sha256=plan_hash, inputs=inputs,
                                  streams=qa, levels=audit_levels(target), full_decode=True, phone_listening_verified=False))
     return target
 
