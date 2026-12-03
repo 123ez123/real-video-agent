@@ -161,6 +161,20 @@ Do not run direct and bridged writers on the same episode concurrently. Preserve
 budget exhaustion and failed research as visible states; a model's success text
 or a hub done status is not evidence that a film or research checkpoint passed.
 
+For the owner's AI news channel, the confirmed on-screen and spoken name is EZ.
+Check the script, self-introduction, subtitle track, graphics, credit, filename
+and the final mux. Sample older runs only for their technical behavior.
+For EZ source-led news, the channel's confirmed centered dark-green plate in
+docs/private-source-feature.md applies to brief packaging inserts. Keep evidence
+footage full screen. Cut to an observable action when the narration develops;
+a moving list, pan on a photo or particle loop still counts as a static hold.
+For existing-mix picture repairs use briefing_workflow recut-picture and inspect
+its current-output receipt plus the actual rendered cuts. Record the independent verdict
+in cut-review.json and run briefing_workflow verify-recut before delivery. For new programs use
+the source-film production route and its motion checks. An episode-local
+composer may prepare assets but cannot stand in for the production export.
+Do not deliver a film based on a text-stage run or a voice-generation receipt.
+
 For new multi-story video production, read docs/motion-style-audition.md.
 New promote/prepare-video-draft records require an explicit continuous-motion
 plan, concrete non-subtitle shot observations, output motion diagnostics and

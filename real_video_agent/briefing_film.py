@@ -73,11 +73,14 @@ def validate(project):
     plan_hash=sha(local(root,'research/film-plan.json'));plan=read(root/'research/film-plan.json')
     if plan.get('scope')!='private-source-news-film': raise ValueError('Private film scope required')
     continuous_required=False
+    channel=None
     mode=plan.get('authorization_mode','approved-audio')
     if mode=='private-draft-render':
         from .audio_workflow import validate_production_authorization
         packet,bound=validate_production_authorization(root)
-        continuous_required=read(root/'research/production-authorization.json').get('requires_continuous_motion_policy') is True
+        authorization=read(root/'research/production-authorization.json')
+        channel=authorization.get('channel')
+        continuous_required=authorization.get('requires_continuous_motion_policy') is True
         names=tuple(bound)+('research/production-authorization.json','research/film-plan.json')
         inputs={n:sha(local(root,n)) for n in names}
         if any(inputs[n]!=v for n,v in bound.items()):raise ValueError('Private inputs changed')
@@ -85,6 +88,7 @@ def validate(project):
         inputs={n:sha(local(root,n)) for n in INPUTS}
         packet=require_audio_approval(root)
         promotion=read(root/'research/promotion.json')
+        channel=promotion.get('channel')
         continuous_required=promotion.get('requires_continuous_motion_policy') is True
         if promotion.get('audio_packet_sha256')!=packet['sha256'] or promotion.get('audio_input_sha256')!=packet['inputs']:
             raise ValueError('Promoted audio changed')
@@ -167,6 +171,12 @@ def validate(project):
         seen.add(i);cursor=z
     if cursor!=frames or seen!=set(range(len(clauses))): raise ValueError('Incomplete audio coverage')
     if any(sha(local(root,n))!=s for n,s in inputs.items()): raise ValueError('Inputs changed during validation')
+    if channel == 'EZ':
+        from .briefing_recut import check_brand, check_editorial_holds
+        copy = '\n'.join(c['text'] for c in clauses)
+        check_brand(copy)
+        check_brand(json.dumps(plan['shots'], ensure_ascii=False), graphics=True)
+        check_editorial_holds([(s['end']-s['start'], s['kind']=='video') for s in plan['shots']])
     require_continuous_motion(plan,required=continuous_required)
     coverage(plan,duration)
     return root,plan,timing,duration,caps,inputs

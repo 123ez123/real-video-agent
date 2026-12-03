@@ -35,6 +35,7 @@ def start(project, as_of_date, *, edition='morning', window_start=None, visual_f
         scheduled=False, published=False)
     if visual_first:
         config['editorial_order'] = 'visual-first'
+        config['channel'] = 'EZ'
     write_json(root/'episode.json', config)
     return dict(status='awaiting_host_research_and_draft', project=str(root),
         contract=('Inspect sources and lock a shot order before writing. Lead with visible '
@@ -192,6 +193,9 @@ def check(project, *, require_pass=False):
     root = Path(project).resolve()
     config, brief, evidence = (read(root/n) for n in ('episode.json','brief.json','research/evidence.json'))
     report = validate(config, brief, evidence)
+    if config.get('channel') == 'EZ':
+        from .briefing_recut import check_brand
+        check_brand('\n'.join(beat['text'] for beat in brief['beats']))
     from .briefing_text_review import review as review_text
     report['text_diagnostics'] = review_text(brief)
     report['writing'] = script_development.check(root, require_pass=require_pass)
@@ -300,7 +304,7 @@ def prepare_audio(project, destination):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['start','plan-visuals','check','compile','prepare-audio']); p.add_argument('project')
+    p.add_argument('action', choices=['start','plan-visuals','check','compile','prepare-audio','recut-picture','verify-recut']); p.add_argument('project')
     p.add_argument('destination', nargs='?')
     p.add_argument('--as-of-date'); p.add_argument('--window-start')
     p.add_argument('--edition', choices=['morning','evening'], default='morning')
@@ -310,6 +314,14 @@ def main(argv=None):
     elif a.action=='plan-visuals':
         if not a.destination:p.error('plan-visuals requires the visual plan JSON path')
         result=plan_visuals(a.project,read(a.destination))
+    elif a.action=='verify-recut':
+        if not a.destination:p.error('verify-recut requires the rendered MP4 path')
+        from .briefing_recut import verify
+        result=verify(a.project,a.destination)
+    elif a.action=='recut-picture':
+        if not a.destination:p.error('recut-picture requires a new output MP4 path')
+        from .briefing_recut import render
+        result=render(a.project,a.destination)
     elif a.action=='compile': result=compile_script(a.project)
     elif a.action=='prepare-audio':
         if not a.destination:p.error('prepare-audio requires a destination')
