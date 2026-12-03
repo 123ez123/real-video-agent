@@ -14,21 +14,23 @@ import shutil
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from . import episode
+from .script_development import OPENING_BRIEF, PRACTITIONER_OPENING
 from .download_support import digest, write_json, media_identity_matches
 from .minute_pipeline import render, run
 from .minute_voice import prepare
 from .fish_voice import FishVoiceError
 
 
-AUDIENCE_EDITORIAL_CONTRACT = (
+RESEARCH_EDITORIAL_CONTRACT = (
+    "Record the viewer's first_question and evidence-backed pitch for each candidate. "
     'Manual and scheduled requests use the same deep-research and review standards in docs/topic-research.md. '
     'Record trigger type, original task, execution date/timezone, research window and delivery scope in '
     'research/audience-questions.md. Scheduled runs discover and select timely candidates within the configured '
     'scope and check recent completed topics for repetition; manual runs preserve the requested topic and '
     'compare angles or cases within it, not unrelated topics. Correct false premises with evidence. '
-    'For AI-hotspot topics, query the installed AIHOT skill as a default discovery step: latest/hot for '
+    'For AI-hotspot topics, use real_video_agent.aihot_source even if the skill is missing from the catalog: latest/hot for '
     'scheduled discovery and keyword search for a supplied topic. Record queries, times, results or failures '
-    'and fallbacks; then read original sources and substantive discussion. Aggregated summaries are not '
+    'and fallbacks in research/. Follow relevant AIHOT story timelines to original reports, then read original sources and substantive discussion. Aggregated summaries are not '
     'verified evidence. If no suitable topic or sufficient evidence is found, supplement or report the gap; '
     'never manufacture heat or lower standards to meet a schedule. Trigger mode cannot bypass listening '
     'or visual review, authorize publishing or paid services, or imply a timer has been activated. '
@@ -45,11 +47,19 @@ AUDIENCE_EDITORIAL_CONTRACT = (
     'the creator persona, repository and earlier technical topics do not define the viewers. '
     'For public-facing AI news without an explicit specialist audience, provisionally use general viewers; '
     'preserve explicitly requested professional or developer audiences. '
+)
+
+AUDIENCE_EDITORIAL_CONTRACT = OPENING_BRIEF + ' ' + PRACTITIONER_OPENING + ' ' + RESEARCH_EDITORIAL_CONTRACT + (
+    'For a new topic decide who would stop for it, what matters to them and the specific judgment '
+    'the evidence buys them. In a new draft try two distinct openings against the same evidence; '
+    'keep the one whose next sentence delivers a specific discovery. Cold-read the narration alone, '
+    'edit the first passage that merely lists facts, and end when the opening question is answered. '
+    'Follow docs/story-review.md for the listening edit. '
     'Record that choice in research/audience-questions.md. Before outlining, record a recognizable '
     'person/product, task or observed scene, the sourced change, the question it raises and the cases '
     'that will explain it. State the evidence or assumption for audience familiarity. A familiar public '
     'event can be the entry; do not force every explainer into a subscription purchase or tutorial. '
-    'Open with a recognizable consequence for this audience and close on a concrete decision or '
+    'Open with a recognizable consequence for this audience and close on the supported answer, or a concrete decision or '
     'experience they can discuss. Let the middle play as evidence and action; use a personal aside '
     'only when it clarifies a change. Identify illustrative situations as hypothetical. Vivid '
     'verbs must match the observed result. Before TTS cut repeated setup and read transitions aloud '
@@ -70,15 +80,15 @@ AUDIENCE_EDITORIAL_CONTRACT = (
     'and explain each story contribution; inspect every adjacent spoken boundary, allowing honest parallel '
     'news sections rather than invented causation. Required continuity plans and checks bind actual beat indices '
     'and spoken excerpts. Do not turn unresolved continuity issues into passing reviews.'
-    ' For all new scripts, default to a neutral greeting without a presenter name. '
+    ' For all new scripts, default to no presenter name; a greeting is optional. '
     'A named host requires explicit episode narrator_identity configuration (name, user_source_ref, '
     'user_instruction_quote) and actual host verification of the original user instruction and scope. '
     'Configuration or copied quotes alone do not prove authorization. Never infer identity from a '
     'repository/account name, visual brand, reference creator or historical approved sample. '
     'If the source cannot be verified, omit the name and record the uncertainty. '
     'Follow the opening/identity/closing section in docs/spoken-editorial-workflow.md: '
-    'a sourced concrete hook, a neutral greeting (or verified authorized identity), then '
-    'topic-specific evidence. Pay off the promise before one easy-to-answer comment invitation. '
+    'a sourced concrete hook leading directly to '
+    'topic-specific evidence. Pay off the promise; invite comments when listeners have a concrete experience to share. '
     'Do not rewrite historical approved scripts/audio or alter visual branding to implement this default. '
     'In research/editorial-review.md review actual opening-to-evidence and conclusion-to-invitation '
     'excerpts; compare recent approved scripts for formulaic repetition when available. '
@@ -137,8 +147,13 @@ def request(root,state,kind,payload):
         save(root,state,'retry_budget_exhausted',kind=kind,payload=payload)
         return state
     jid=f'{len(list((root/"flow/jobs").glob("*-request.json"))):03d}'
-    if kind in ('research','supplement','draft','repair'):
-        payload={**payload,'contract':payload.get('contract','')+' '+AUDIENCE_EDITORIAL_CONTRACT}
+    if kind in ('research', 'supplement'):
+        payload = {**payload, 'contract': payload.get('contract', '') + ' ' + RESEARCH_EDITORIAL_CONTRACT}
+    elif kind == 'draft':
+        payload = {**payload, 'contract': payload.get('contract', '') + ' ' + AUDIENCE_EDITORIAL_CONTRACT}
+    elif kind == 'repair':
+        payload = {**payload, 'contract': payload.get('contract', '') +
+                   ' For changes to narration, reapply docs/spoken-editorial-workflow.md and docs/story-review.md.'}
     if (kind=='inspect' and (root/'episode.json').is_file()
             and read(root/'episode.json').get('audio_promoted') is True
             and (root/'shot-bank.json').is_file()):
@@ -690,7 +705,7 @@ def advance(project):
                 return request(root,state,'research',dict(as_of_date=state['as_of_date'],
                     contract='Preserve the approved brief and all spoken text. Normalize research/audio-source-map.json into research/evidence.json sources[] records with required source fields, verify original pages, add real video_url candidates and any supplemental sources needed for visual coverage. Add per-beat visual metadata (specific semantic tags, headline, phase) and a 3-8 chapter map with target_seconds summing to the measured narration duration; keep beat order, text and source_ids unchanged. Chapters organize the existing voice only; do not retime it. Do not create topic-candidates.json or redraft narration.'))
             return request(root,state,'research',dict(as_of_date=state['as_of_date'],
-                contract='Research >=2 candidates from keywords. Read official release and community originals. Write research/evidence.json and topic-candidates.json. Find linked real test videos, success and limitations; capture original posts.'))
+                contract='Research >=2 candidates from keywords. Read official release and community originals. Write research/evidence.json and topic-candidates.json. Rank candidates by value to the listener and fill viewer_pitch for each per docs/topic-research.md. Find linked real test videos, success and limitations; capture original posts.'))
         if stage=='promoted_select':
             try:
                 evidence=episode.evidence_map(root);brief=read(root/'brief.json')

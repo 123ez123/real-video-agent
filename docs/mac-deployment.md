@@ -1,6 +1,6 @@
 # Mac 部署与继续测试
 
-更新：2026-11-15。当前代码在 `codex/autoloop-feishu-dashboard` 分支，**不要只拉默认分支**。Windows 实测不能当作 Mac 已通过；本指南提供可执行的安装与验收顺序，Mac 全链路仍待实机验证。当前任务状态见 [交接记录](mac-handoff-20261115.md)，后台原理与恢复见 [部署详解](autoloop-deployment.md)。
+更新：2026-12-03。跨设备从仓库默认分支取得已同步的制作流程。Windows 实测不能当作 Mac 已通过；本指南提供可执行的安装与验收顺序，Mac 全链路仍待实机验证。当前任务状态见 [交接记录](mac-handoff-20261115.md)，后台原理与恢复见 [部署详解](autoloop-deployment.md)。
 
 建议先在 Mac 建独立测试环境、跑新短片；现有 Windows 任务保留。Mac 通过后再切换飞书生产接收端。整个过程保留本人听审与最终验收，不开定时生产、自动发布，也不新增付费服务。
 
@@ -18,7 +18,7 @@ ffprobe -version
 
 mkdir -p "$HOME/Projects"
 cd "$HOME/Projects"
-git clone --branch codex/autoloop-feishu-dashboard https://github.com/123ez123/real-video-agent.git
+git clone https://github.com/123ez123/real-video-agent.git
 cd real-video-agent
 git rev-parse HEAD
 python3.14 -m venv .venv
@@ -90,7 +90,7 @@ lark-cli --version
 
 在 Mac 重新登录；不复制 Windows 登录数据库/DPAPI 凭据。桌面 Codex 的工具和模型列表不代表 `codex exec` 的能力。首轮采用下文 `--worker-mode host`，可由当前 Mac Agent 执行调研、检查、补搜与提交；要测试后台模型时，先核对 CLI 当前账号实际可用模型，再设置预算，不复制历史模型名称作为保证。
 
-当前默认音色配置在 `examples/voices/selected-narrator.json`，不是早期 B 克隆音色。Fish 凭据从 `FISH_API_KEY` 读取。Mac 不读取 Windows 注册表，代码也不会自动加载 `.env`。需要实际生成声音时，在启动 supervisor 的同一终端隐式输入：
+本系列本人克隆声音按 [原片剪辑指南](private-source-feature.md) 配置 ElevenLabs。以下 Fish 纯音频路径的音色配置在 `examples/voices/selected-narrator.json`，不是早期 B 克隆音色。Fish 凭据从 `FISH_API_KEY` 读取。Mac 不读取 Windows 注册表，代码也不会自动加载 `.env`。需要实际生成声音时，在启动 supervisor 的同一终端隐式输入：
 
 ```sh
 read -r -s "FISH_API_KEY?Fish API Key（输入不显示）: "
@@ -103,8 +103,8 @@ export FISH_API_KEY
 AIHOT、Notion、宿主截图/图像生成能力须在 Mac 的宿主环境另行安装或连接，不随 Git 或 Windows 会话自动迁移。AIHOT 公共 API 可单独测试：
 
 ```sh
-curl --fail --show-error --max-time 30 https://aihot.news/api/v1/agent/latest \
-  --output .cache/mac-smoke/aihot-latest.json
+curl --compressed --fail --show-error --max-time 30 https://aihot.news/api/v1/agent/latest \
+  --output .cache/mac-smoke/aihot-latest.md
 ```
 
 这只验证 HTTP 访问，不等于安装了 AIHOT Skill 或完成了原始信源核验。GPT 封面仍依赖实时宿主图像工具；未验证后台 CLI 原生 image generation，不能把普通 PNG 当成其成功回执。本轮功能短片不生成新封面，既有四平台包装模块继续保留。

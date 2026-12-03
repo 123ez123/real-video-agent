@@ -10,6 +10,24 @@ import unicodedata
 from pathlib import Path
 from .download_support import write_json
 
+PRACTITIONER_OPENING = (
+    "Start with what a first-time listener can see someone do and why the result matters. "
+    "Identify the product and the task before giving advice. For a practitioner story, "
+    "use a specific difficulty only when the source shows who actually encountered it. "
+    "Never assume the listener already uses the tool, feels rushed or is making a mistake. "
+    "Cold-read without the title or pictures: can the listener name the action, its benefit "
+    "and the question that makes the next example worth hearing?"
+)
+
+OPENING_BRIEF = (
+    "On hearing each new topic, capture the viewer's spontaneous first_question in their own words "
+    "before reading further. Treat it as an editorial hypothesis. Then investigate what can answer it. "
+    "Follow docs/spoken-editorial-workflow.md: try two different reveal orders with the same facts, "
+    "cold-read the actual opening, and connect its first concrete payoff to the next natural question. "
+    "Plan the closing answer before polishing. For several stories, choose a lead and connect only "
+    "those with a genuine shared question. Use existing research and review notes."
+)
+
 PLAN='research/writing-plan.json'
 REVIEW_ASPECTS={
     'fact':{'source_support','claim_scope','fact_inference'},
@@ -43,9 +61,9 @@ def indices(values,count,label):
         raise ValueError(label+' needs valid beat indices')
 
 
-def inputs(project):
-    root=Path(project).resolve();plan=read(root,PLAN);brief=read(root,'brief.json');raw=read(root,'research/evidence.json')
-    if not isinstance(plan,dict) or not isinstance(brief,dict) or not isinstance(raw,dict):raise ValueError('Writing inputs must be objects')
+def evidence_by_id(raw):
+    if not isinstance(raw, dict):
+        raise ValueError('Writing evidence must be an object')
     if 'sources' in raw:
         rows=raw['sources']
         if not isinstance(rows,list) or any(not isinstance(x,dict) or not isinstance(x.get('id'),str) for x in rows):raise ValueError('Invalid evidence rows')
@@ -53,6 +71,13 @@ def inputs(project):
         if len(evidence)!=len(rows):raise ValueError('Duplicate evidence ID')
     else:evidence=raw
     if not evidence or any(not isinstance(v,dict) for v in evidence.values()):raise ValueError('Invalid evidence map')
+    return evidence
+
+
+def inputs(project):
+    root=Path(project).resolve();plan=read(root,PLAN);brief=read(root,'brief.json')
+    if not isinstance(plan,dict) or not isinstance(brief,dict):raise ValueError('Writing inputs must be objects')
+    evidence=evidence_by_id(read(root,'research/evidence.json'))
     return root,plan,brief,evidence
 
 

@@ -248,7 +248,11 @@ def research_closure_fixture(runtime, *, scoped=True):
                   title='Fixture primary page', kind='primary', summary='No video provided in fixture',
                   retrieved_at='2026-11-15', tool_reference='test fixture only', original_page_read=True)
     a.write(project/'research/evidence.json', {'sources': [source]})
-    a.write(project/'research/topic-candidates.json', {'candidates': [{'id':'topic','source_ids':['primary']}]})
+    pitch = dict(verdict='produce', audience='test viewers', stakes='missing demonstration',
+                 payoff='learn which evidence is missing', first_question='Is there a demonstration?',
+                 source_id='primary')
+    a.write(project/'research/topic-candidates.json', {'candidates': [
+        {'id':'topic', 'source_ids':['primary'], 'viewer_pitch':pitch}]})
     report = project/'research/research-conclusion.json'
     a.write(report, dict(schema='research-conclusion/v1', video_ready=False,
         conclusion='The research fixture cannot substantiate a video demonstration.',

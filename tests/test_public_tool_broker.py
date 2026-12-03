@@ -1,3 +1,6 @@
+import gzip
+import socket
+from email.message import Message
 from pathlib import Path
 
 import pytest
@@ -116,20 +119,38 @@ def test_aihot_fetch_cannot_expand_allowlist(monkeypatch, url):
     with pytest.raises(ValueError, match='AIHOT fetch'): broker._aihot_url(url)
 
 
+@pytest.mark.parametrize('proxied', [True, False])
+def test_aihot_proxy_resolves_only_the_official_host(monkeypatch, proxied):
+    def offline(*args, **kwargs):
+        raise socket.gaierror('proxy-only network')
+    monkeypatch.setattr(socket, 'getaddrinfo', offline)
+    monkeypatch.setattr(broker.urllib.request, 'getproxies', lambda: {'https':'http://proxy:3128'})
+    monkeypatch.setattr(broker.urllib.request, 'proxy_bypass', lambda host: not proxied)
+    url = 'https://aihot.news/api/v1/agent/hot'
+    if proxied:
+        assert broker._aihot_url(url) == url
+        with pytest.raises(ValueError):
+            broker._aihot_url(url.replace('aihot.news', 'elsewhere.example'))
+    else:
+        with pytest.raises(socket.gaierror):
+            broker._aihot_url(url)
+
+
 def test_aihot_public_get_is_bound_and_requires_review(context, monkeypatch):
     root, project, calls = context
     monkeypatch.setattr(broker.public_capture, 'public_url', lambda value: value)
     class Response:
         url='https://aihot.news/api/v1/agent/latest?limit=1'; status=200
-        class headers:
-            @staticmethod
-            def get_content_type(): return 'application/json'
-        def read(self, limit): assert limit == 2097153; return b'{"items":[]}'
+        headers = Message()
+        headers['Content-Type'] = 'application/json'
+        headers['Content-Encoding'] = 'gzip'
+        def read(self, limit): assert limit == 2097153; return gzip.compress(b'{"items":[]}')
         def __enter__(self): return self
         def __exit__(self, *args): pass
     class Opener:
         def open(self, req, timeout):
             assert req.method == 'GET' and not req.has_header('Authorization')
+            assert req.get_header('Accept-encoding') == 'gzip'
             return Response()
     monkeypatch.setattr(broker.urllib.request, 'build_opener', lambda *args: Opener())
     request(project, action='fetch_aihot', url=Response.url)

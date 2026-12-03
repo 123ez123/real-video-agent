@@ -22,13 +22,13 @@ separate. Do not replace missing credentials with a different voice/model.
 
 ## Installed AIHOT and new-session discovery
 
-The cloud installation is `/home/agent/.agents/skills/aihot/SKILL.md` (v2.0.0).
+A previously verified cloud installation was `/home/agent/.agents/skills/aihot/SKILL.md` (v2.0.0).
 A host should read that exact installed skill when available. The current long-
 lived platform catalog did not enumerate it; successful file lookup and actual
 API retrieval are not proof of automatic catalog injection on a future session.
 `aihot_source.locate_skill` explicitly checks `.agents/skills` then `.codex/skills`
 under the host home, so the workflow does not rely solely on catalog freshness.
-No embedded credential or actor identifier is placed in the repository.
+The repository client can query the official API even without a local skill installation. Both collection paths request gzip and retain decoded evidence. No embedded credential or actor identifier is placed in the repository.
 
 ```sh
 python -m real_video_agent.briefing_intake runs/private-news --edition evening

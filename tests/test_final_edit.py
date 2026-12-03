@@ -22,6 +22,7 @@ def prepared(root):
 
 def test_missing_final_editor_blocks_export_and_begin_is_idempotent(tmp_path):
     packet=prepared(tmp_path);assert f.begin(tmp_path)==packet
+    assert w.PRACTITIONER_OPENING in packet["instructions"]
     with pytest.raises(ValueError):export_text(tmp_path)
     signed(tmp_path);assert export_text(tmp_path)['audio_generated'] is False
 

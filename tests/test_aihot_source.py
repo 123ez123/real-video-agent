@@ -2,7 +2,31 @@ from io import BytesIO
 import urllib.error
 import pytest
 from real_video_agent import aihot_source as a
-class Response(BytesIO):status=200
+class Response(BytesIO):
+    status = 200
+    def __init__(self, body, headers=None):
+        super().__init__(body)
+        self.headers = headers or {}
+
+
+def test_compressed_lookup_receipt(tmp_path):
+    import gzip
+    import hashlib
+    body = '当前热点\r\n'.encode()
+    def open_url(request, timeout):
+        assert request.get_header('Accept-encoding') == 'gzip'
+        return Response(gzip.compress(body), {'Content-Encoding':'gzip'})
+    report = a.collect(tmp_path, 'hot', open_url=open_url)
+    assert report['status'] == 'retrieved'
+    assert (tmp_path/report['artifact']).read_bytes() == body
+    assert report['sha256'] == hashlib.sha256(body).hexdigest()
+
+
+def test_compressed_expansion_limit():
+    import gzip
+    response = Response(gzip.compress(b'x' * 2000), {'Content-Encoding':'gzip'})
+    with pytest.raises(ValueError, match='Decoded AIHOT'):
+        a.response_bytes(response, 256)
 
 def test_skill_discovery(tmp_path):
     p=tmp_path/'.agents/skills/aihot/SKILL.md';p.parent.mkdir(parents=True);p.write_text('name: aihot')

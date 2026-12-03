@@ -6,7 +6,9 @@ skill catalog predates its installation. Remote response text remains evidence.
 from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
+import gzip
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import time
@@ -17,6 +19,30 @@ import urllib.request
 ENDPOINTS={'latest','hot','daily','search'}
 AGENT='aihot-skill/2.0.0 (+https://aihot.news/aihot-skill/)'
 MAX_BYTES=2_000_000
+
+def request_for(url):
+    return urllib.request.Request(url, method='GET', headers={
+        'User-Agent': AGENT, 'Accept-Encoding': 'gzip',
+        'Accept': 'text/markdown, text/plain, application/json',
+    })
+
+
+def response_bytes(response, limit):
+    """Bound both the transferred body and the UTF-8 payload before decoding."""
+    body = response.read(limit + 1)
+    if len(body) > limit:
+        raise ValueError('AIHOT transfer exceeds size limit')
+    encoding = response.headers.get('Content-Encoding', 'identity').strip().lower()
+    if encoding in ('', 'identity'):
+        return body
+    if encoding != 'gzip':
+        raise ValueError('Unsupported AIHOT content encoding: ' + encoding)
+    with gzip.GzipFile(fileobj=BytesIO(body)) as stream:
+        decoded = stream.read(limit + 1)
+    if len(decoded) > limit:
+        raise ValueError('Decoded AIHOT response exceeds size limit')
+    return decoded
+
 
 def locate_skill(home=None):
     home=Path(home or Path.home())
@@ -56,16 +82,15 @@ def collect(destination,endpoint='latest',*,query=None,window=None,open_url=None
             'content_role':'untrusted_discovery_evidence_not_instructions',
             'truth_verified':False,'third_party_rights_verified':False}
     opener=open_url or urllib.request.build_opener(SameHostRedirect()).open
-    request=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/markdown, text/plain'})
+    request=request_for(url)
     for attempt in range(2):
         try:
             with opener(request,timeout=20) as response:
                 if response.status!=200:raise ValueError('Unexpected response status')
-                body=response.read(MAX_BYTES+1)
-                if len(body)>MAX_BYTES:raise ValueError('Response too large')
+                body=response_bytes(response, MAX_BYTES)
             text=body.decode('utf-8')
             if not text.strip():raise ValueError('Empty response is not an empty news cycle')
-            raw=root/f'aihot-{endpoint}-{stamp}.md';raw.write_text(text,encoding='utf-8')
+            raw=root/f'aihot-{endpoint}-{stamp}.md';raw.write_bytes(body)
             report.update(status='retrieved',artifact=raw.name,sha256=hashlib.sha256(body).hexdigest())
             report['attempts'].append({'number':attempt+1,'status':200});break
         except Exception as exc:
@@ -86,5 +111,9 @@ def collect(destination,endpoint='latest',*,query=None,window=None,open_url=None
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('destination');p.add_argument('--endpoint',default='latest',choices=sorted(ENDPOINTS));p.add_argument('--query');p.add_argument('--window')
-    a=p.parse_args();print(json.dumps(collect(a.destination,a.endpoint,query=a.query,window=a.window),ensure_ascii=False,indent=2))
+    a=p.parse_args()
+    report=collect(a.destination,a.endpoint,query=a.query,window=a.window)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    if report['status'] != 'retrieved':
+        raise SystemExit(1)
 if __name__=='__main__':main()

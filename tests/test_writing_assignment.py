@@ -8,6 +8,8 @@ def test_actual_assignment_binds_sources_and_is_text_only(tmp_path):
     (tmp_path/'research/evidence.json').write_text(json.dumps({'x':{'url':'https://example.org','notes':'synthetic test, no real news'}}))
     result=prepare(tmp_path);job=json.loads((tmp_path/'flow/writing-assignment.json').read_text())
     assert result['autonomous_model_called'] is False and job['production_scope']=='script_only'
+    from real_video_agent.script_development import PRACTITIONER_OPENING
+    assert PRACTITIONER_OPENING in job['instructions']
     h=job['source_sha256']
     (tmp_path/'research/evidence.json').write_text(json.dumps({'x':{'url':'https://example.org','notes':'changed'}}));prepare(tmp_path)
     assert json.loads((tmp_path/'flow/writing-assignment.json').read_text())['source_sha256']!=h
@@ -70,7 +72,7 @@ def test_assignment_neutral_default_preserves_historical_text_and_brand(tmp_path
     prepare(tmp_path)
     job=json.loads((tmp_path/'flow/writing-assignment.json').read_text())
     assert job['narrator_identity']['mode']=='neutral'
-    assert 'Default to a neutral greeting' in ' '.join(job['instructions'])
+    assert 'Default to no presenter name' in ' '.join(job['instructions'])
     assert (tmp_path/'brief.json').read_text()==old
     assert json.loads((tmp_path/'episode.json').read_text())['brand']=='EZ'
 
@@ -78,7 +80,7 @@ def test_assignment_neutral_default_preserves_historical_text_and_brand(tmp_path
 def test_autopilot_new_writing_does_not_default_to_named_host():
     from real_video_agent.autopilot import AUDIENCE_EDITORIAL_CONTRACT
     c=AUDIENCE_EDITORIAL_CONTRACT
-    assert 'default to a neutral greeting without a presenter name' in c
+    assert 'default to no presenter name; a greeting is optional' in c
     assert 'user_source_ref' in c and 'actual host verification' in c
     assert 'greet the audience as EZ' not in c
     assert '我是 EZ' not in c
@@ -98,3 +100,25 @@ def test_active_writing_guidance_does_not_restore_unverified_name():
     assert '再自然接“我是 EZ”' not in skill
     assert '新稿默认不带主持人姓名' in doc
     assert '目前未找到可追溯原始用户指令' in doc
+
+
+@pytest.mark.parametrize('fmt,order,expected', [
+    ('single_topic', '', 'practitioner'),
+    ('multi_item_briefing', '', 'Preview all stories'),
+    ('multi_item_briefing', 'visual-first', 'locked visual lead'),
+])
+def test_research_handoff_and_format_routing(tmp_path, fmt, order, expected):
+    (tmp_path/'research').mkdir()
+    (tmp_path/'episode.json').write_text(json.dumps(dict(program_format=fmt, editorial_order=order)))
+    path = tmp_path/'research/evidence.json'
+    row = dict(id='a', url='https://example.org', summary='source observation', original_page_read=True)
+    path.write_text(json.dumps({'sources': [row]}))
+    job = json.loads(open(prepare(tmp_path)['assignment']).read())
+    instructions = ' '.join(job['instructions'])
+    assert job['evidence'] == {'a': row} and expected in instructions
+    assert ('at least five' in instructions) == (fmt == 'multi_item_briefing')
+    assert ('practitioner' in instructions) == (fmt == 'single_topic')
+    row['original_page_read'] = False
+    path.write_text(json.dumps({'sources': [row]}))
+    with pytest.raises(ValueError):
+        prepare(tmp_path)

@@ -6,23 +6,22 @@
 
 # 真实素材视频 Agent
 
-## 当前独立分支交接（2026-11-16）
+## 当前制作流程与跨设备接续（2026-12-03）
 
-**接续本轮工作请使用 `dot/linux-cloud-validation-20261115` 分支。** 本轮的多话题简报、审核后配音移交和结构样片入口在此分支；`codex/autoloop-feishu-dashboard` 是此前 Windows / Mac 交接基线，不是本轮新增功能的接续入口。本说明不表示其他分支已合并或更新。
+新设备直接克隆本仓库默认分支。已有制作设备可继续跟踪 `dot/visual-first-briefing-20261201`。本次同步将这两个入口更新到同一提交。切换前检查本地修改，用 `git pull --ff-only` 获取更新。历史交接记录按原日期保留。依赖和系统工具见 [Mac 部署指南](docs/mac-deployment.md)。
 
-```sh
-git fetch origin
-git switch dot/linux-cloud-validation-20261115
-```
-
-若本地已有未提交修改，先保留自己的工作，不强制切换或重置。环境搭建可参考 [Mac 部署与继续测试](docs/mac-deployment.md)，但其中旧分支和旧运行记录以本节的分支与范围说明为准。历史素材位置见 [2026-11-15 交接记录](docs/mac-handoff-20261115.md)。Git 不包含 `runs/`、`deliverables/`、素材、音频、虚拟环境、账号或密钥；仅切换分支不会恢复已交付媒体。跨电脑接续须另行取得授权的本期输入和媒体，重新核验文件及哈希。Mac 完整链路仍未实机验证。
+1. **发现选题**。早晚选题运行 `python -m real_video_agent.briefing_intake runs/intake --edition morning`（晚版用 evening）。手动指定题目运行 `python -m real_video_agent.aihot_source runs/discovery --endpoint search --query "主题"`。两者都保存回执；重复进入同一版次会复用已有研究。以接口返回的时区、日期和窗口判断时效。选题日报推荐三条供用户挑选。
+2. **核实与备料**。跟到官方公告、项目发布记录和作者原帖，查看独立实测、评论、失败案例和演示原片。以动作时间码、来源和下载哈希绑定可用画面，标明转载及尚待核实之处。证据有缺口时回到研究或补素材。见[调研流程](docs/topic-research.md)。
+3. **编稿与审稿**。写清动作、收益和观众会自然追问的问题。单条视频从一个可核实的细节展开；多条视频先检查领条原片。事实、冷读、最终润色分别审当前稿，返修改稿后重审，再进入批准的配音或制作步骤。
+4. **配音、剪辑与混音**。本系列使用本人授权克隆声音的单题审片走 [ElevenLabs 原片剪辑入口](docs/private-source-feature.md)，新中文计划指定 V4。Fish 纯音频入口服务于明确选择该声音的任务。换声音需按本期授权执行。按真实旁白时间切画面，留原声试听窗口，检查手机单声道和包装页的连续停留。
+5. **验收和发布后复盘**。先做导出、音轨和画面技术检查，再实际听审、审片，意见绑定具体版本。验收成片后可准备各平台封面和标题；发布及数据回收按授权和实际发布链接执行。仓库目前提供数据交接记录，尚未自动采集平台留存和评论。见[发布后交接](docs/post-delivery-agents.md)。
 
 ### 两种节目模式并存，先按交付范围选入口
 
 已认可多话题配音需要真实截图与官方演示混剪时，使用 [资料解读版视频入口](docs/briefing-source-film.md)。它区别于原创卡片结构样片，仍需独立画面审核和公开使用前的权利核查，不自动发布或定时。
 
 - **单题深度解说**：保留原功能。只要稿件和配音，用 `audio_workflow start/reviewed/check/generate`，见 [纯音频工作流](docs/audio-first-editorial.md)；需要完整真实素材视频时用 `editorial_workflow start`，见 [通用视频工作流](AGENT_WORKFLOW.md)。不要把单题入口当成多条新闻简报。
-- **多话题科技 / AI 简报**：用 `briefing_workflow start/check/compile`，见 [多话题简报工作流](docs/multi-item-briefing.md)。全部入选消息先总览，再同序逐条详解，最后结尾；至少五条可靠独立事件，通常十条以上，不设十条硬上限。宿主负责研究和写作，当前稿须真实独立事实审核、冷读审核与返修；程序检查结构及绑定，不自行证明新闻真实。
+- **多话题科技 / AI 简报**：用 `briefing_workflow start/check/compile`，见 [多话题简报工作流](docs/multi-item-briefing.md)。文字简报先总览，再同序详解；视频简报用 `start --visual-first`，先锁定领条画面；至少五条可靠独立事件，通常十条以上，不设十条硬上限。宿主负责研究和写作，当前稿须真实独立事实审核、冷读审核与返修；程序检查结构及绑定，不自行证明新闻真实。
 
 ```sh
 # 新建文字期次：日期占位符须换为真实核验日期和新闻窗口

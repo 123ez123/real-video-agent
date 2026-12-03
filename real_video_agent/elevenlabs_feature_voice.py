@@ -33,6 +33,16 @@ def boundaries(text, alignment):
     return words
 
 
+def request_payload(text, model):
+    if model == 'eleven_v4':
+        return dict(text=text, model_id=model, language_code='zh',
+                    voice_settings=dict(speed=1.08, stability=0.5))
+    if model == 'eleven_multilingual_v2':
+        return dict(text=text, model_id=model, voice_settings=dict(
+            speed=1.0, stability=.54, similarity_boost=.82, style=.12, use_speaker_boost=True))
+    raise ValueError('Unsupported ElevenLabs narration model: ' + str(model))
+
+
 def prepare(project):
     root = Path(project).resolve()
     plan = read(root/'feature.json')
@@ -41,15 +51,14 @@ def prepare(project):
     key = os.environ['ELEVENLABS_API_KEY'].strip()
     if not re.fullmatch(r'[A-Za-z0-9_-]+', voice) or not key:
         raise ValueError('Configure an ElevenLabs voice ID and API key')
-    model = 'eleven_multilingual_v2'
-    settings = dict(speed=1.0, stability=.54, similarity_boost=.82, style=.12, use_speaker_boost=True)
+    model = plan.get('elevenlabs_model', 'eleven_multilingual_v2')
     for row in plan['shots']:
         if row['kind'] == 'native':
             continue
         text = row['text']
         wav = local(root, row['voice'])
         align = local(root, row['alignment'])
-        payload = json.dumps(dict(text=text, model_id=model, voice_settings=settings)).encode()
+        payload = json.dumps(request_payload(text, model)).encode()
         identity = hashlib.sha256(voice.encode()+payload).hexdigest()
         if wav.is_file() and align.is_file():
             saved = read(align)

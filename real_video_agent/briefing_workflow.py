@@ -41,11 +41,11 @@ def start(project, as_of_date, *, edition='morning', window_start=None, visual_f
                   'evidence, then cover the other stories once and close. ' if visual_first else
                   'Preview all selected stories, explain them in the same order, then close. ') +
                  'At least five reliable independent events; ten or more preferred, no maximum. '
-                 'AIHOT/X are discovery sources, not factual verification. Record dates and gaps. '
+                 'Run briefing_intake for AIHOT latest/hot or use existing receipts. Follow story timelines and search X for original posts, demonstrations and independent discussion. Record dates and gaps. '
                  'Model releases separate official claims, community tests/limits and audience. '
                  'No reliable community test means say so. After fact/cold passes, run an independent '
                  'final edit and re-review changed prose before export or audio handoff. '
-                 'No audio, video or timer is created.')
+                 'No audio, video or timer is created. ' + script_development.OPENING_BRIEF)
 
 
 def _text(value, label):

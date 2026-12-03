@@ -15,3 +15,13 @@ def test_character_timestamps_bind_to_source_text():
     raw["character_start_times_seconds"][-1] = 0
     with pytest.raises(ValueError):
         boundaries("慢 走", raw)
+
+
+def test_clone_profiles_preserve_legacy_payload_and_channel_mandarin_settings():
+    from real_video_agent.elevenlabs_feature_voice import request_payload
+    assert request_payload('测试', 'eleven_v4') == dict(text='测试', model_id='eleven_v4',
+        language_code='zh', voice_settings=dict(speed=1.08, stability=.5))
+    legacy = request_payload('测试', 'eleven_multilingual_v2')
+    assert 'language_code' not in legacy and legacy['voice_settings']['speed'] == 1.0
+    with pytest.raises(ValueError):
+        request_payload('测试', 'unknown')

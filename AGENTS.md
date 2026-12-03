@@ -5,7 +5,7 @@ Follow docs/topic-research.md for trigger intake: scheduled runs discover and
 select timely topics within the configured scope; manual runs preserve the
 user's topic and compare angles within it. Neither trigger may bypass deep
 research, source verification, editorial review, listening or visual gates.
-For AI-hotspot topics, query the installed AIHOT skill as a default discovery
+For AI-hotspot topics, use the repository AIHOT client even when the skill is absent from the host catalog as the default discovery
 step, then inspect original sources and substantive community discussion.
 Record unavailable services and fallbacks; never present a failed lookup as
 an empty news cycle. Scheduling must be configured separately at the user's
@@ -42,7 +42,13 @@ the problem-led hook with a neutral greeting, then explain attempts, changes and
 demonstrated results. Reveal techniques when they address the corresponding
 problem; end with reusable takeaways and limits. This is a narrative structure,
 not fixed wording; never invent failures to fit it.
-For single-topic AI news, apply docs/story-review.md before drafting and before any
+For new editorial work start with the audience's spontaneous question and use the director's
+opening comparison in docs/spoken-editorial-workflow.md. For briefings respect the format's
+overview or locked visual lead. Carry this into the existing writing and cold-read notes.
+For tool coverage, show a first-time listener the actual task and what changes.
+Use a practitioner's difficulty when a source documents it. Avoid second-person instructions that assume the listener has that difficulty.
+Use the opening cold read in docs/story-review.md.
+For new single-topic AI news, let the host judge candidate audience, stakes and payoff before selection. Order eligible pitches by that judgment. Cold-read two possible openings and repair the first passage that loses the thread. Apply docs/story-review.md before drafting and before any
 voice-provider call, including private source features. On rejection repair the
 script, check the cited experiment, and repeat the review before synthesis.
 Before drafting any new topic, follow `docs/topic-research.md`: broad discovery,
@@ -123,6 +129,9 @@ Do not publish, enable a timer, or claim an in-progress handoff is a completed
 film. Human listening and final current-hash video/package acceptance remain
 required.
 
+For a new private Chinese source-feature using the approved cloned narrator, set
+`elevenlabs_model` to `eleven_v4` in the reviewed feature plan and follow
+`docs/private-source-feature.md`. The standalone Fish audio path has its own scope.
 For new narration tasks, the audio and natural-film entry points load
 `examples/voices/selected-narrator.json` and apply the selected Fish narrator unless
 the user requests another voice. This supersedes the earlier B-clone preference;

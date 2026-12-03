@@ -15,12 +15,13 @@ import re
 import subprocess
 import sys
 import shutil
+import socket
 import time
 import urllib.request
 from urllib.parse import urlsplit, unquote
 
 from . import automation as a
-from . import public_capture
+from . import aihot_source, public_capture
 
 MEDIA_FORMATS = 'mov,matroska,webm,avi'
 
@@ -201,7 +202,6 @@ def inspect_media(project, request, output, config):
 
 
 def _aihot_url(url):
-    public_capture.public_url(url)
     parsed = urlsplit(url)
     decoded = parsed.path
     for _ in range(3):
@@ -209,6 +209,14 @@ def _aihot_url(url):
     if (parsed.hostname != 'aihot.news' or not decoded.startswith('/api/v1/agent/') or parsed.fragment
             or '\\' in decoded or any(part in ('.', '..') for part in decoded.split('/'))):
         raise ValueError('AIHOT fetch permits only https://aihot.news/api/v1/agent/*')
+    try:
+        public_capture.public_url(url)
+    except socket.gaierror:
+        # In a proxy-only runtime the HTTPS proxy resolves the pinned service host.
+        # Never apply this exception to generic webpage capture or bypassed hosts.
+        if not urllib.request.getproxies().get('https') or urllib.request.proxy_bypass('aihot.news'):
+            raise
+        public_capture.public_url(url, resolve=False)
     return url
 
 
@@ -221,12 +229,10 @@ class _AIHOTRedirect(urllib.request.HTTPRedirectHandler):
 def fetch_aihot(url, output):
     _aihot_url(url)
     output.mkdir(parents=True, exist_ok=False)
-    request = urllib.request.Request(url, method='GET')
+    request = aihot_source.request_for(url)
     with urllib.request.build_opener(_AIHOTRedirect()).open(request, timeout=30) as response:
         _aihot_url(response.url)
-        body = response.read(2*1024*1024 + 1)
-        if len(body) > 2*1024*1024:
-            raise ValueError('AIHOT response exceeds 2 MiB')
+        body = aihot_source.response_bytes(response, 2*1024*1024)
         content_type = response.headers.get_content_type()
         if content_type not in ('application/json', 'text/plain', 'text/markdown'):
             raise ValueError('AIHOT returned a non-data response')

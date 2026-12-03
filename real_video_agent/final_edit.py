@@ -23,8 +23,10 @@ def begin(project):
     target.parent.mkdir(exist_ok=True)
     packet={'schema':'final-edit-request/v1','base_sha256':report['sha256'],
             'snapshot':snapshot,'instructions':'An independent final editor must read and polish, preserve claims and source limits, identify changed beats and reasons. After any change, get fresh independent fact/cold reviews. Do not generate audio.'}
-    target.write_text(json.dumps(packet,ensure_ascii=False,indent=2))
     config_path=root/'episode.json';config=json.loads(config_path.read_text()) if config_path.exists() else {}
+    if config.get('program_format') != 'multi_item_briefing':
+        packet['instructions'] += ' ' + w.PRACTITIONER_OPENING
+    target.write_text(json.dumps(packet,ensure_ascii=False,indent=2))
     config['require_final_edit']=True;config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2))
     return packet
 

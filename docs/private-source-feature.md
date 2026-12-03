@@ -37,14 +37,13 @@ establish subjective listening quality or repeatable generation across topics.
 For an explicitly requested ElevenLabs clone, set `ELEVENLABS_API_KEY` and
 `ELEVENLABS_VOICE_ID` in the runner environment and add `--elevenlabs` to
 the render command. It checks the signed plan, uses the returned character
-timestamps, and reuses verified recordings on later edits. Generated narration
-uses Multilingual v2 at normal speed, stability 0.54, similarity 0.82, style 0.12 and speaker boost. API keys belong in the environment.
+timestamps, and reuses verified recordings on later edits. New Chinese clone plans for this series specify `"elevenlabs_model": "eleven_v4"` before signing the plan. This uses Mandarin (zh), speed 1.08 and stability 0.5. Existing plans that omit the field retain their Multilingual v2 settings and cache identity. API keys belong in the environment.
 
 For an original test animation, use `local_demo` with its project-relative
 `source`, source `sha256` and `description` plus the existing media hash and
 an on-screen credit naming the production test. To add a continuous music
 bed, set `music_bed` with project-relative `media`, `sha256` and `credit`.
-Normalize source ambience to −31 dBFS RMS and keep its gain steady through narration gaps. The fixed-level bed has a broad 2.2 kHz cut and fades away for source sound.
+During narration, normalize the source to −18 dBFS RMS and attenuate it by 22 dB (about −40 dBFS before the master mix). Fade clip edges over 0.20 s. A designated source-only tail ramps up over 0.25 s. The music bed targets −30 dBFS before the master mix, with a broad 2.2 kHz cut and short fades for source-only passages.
 
 ## 已确认的单题节目包装标准
 

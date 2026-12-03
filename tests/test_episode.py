@@ -72,3 +72,45 @@ def test_image_motion_continues_across_background_cuts():
     assert 'zoompan=' in still_motion_filter(60)
     with pytest.raises(ValueError):still_motion_filter(150,alpha=True,offset_frames=30)
     with pytest.raises(ValueError):still_motion_filter(0)
+
+
+def test_editorial_choice_and_hold_before_evidence_ranking(tmp_path):
+    from real_video_agent.episode import begin
+    begin(tmp_path, 'AI video')
+    research = tmp_path / 'research'
+    sources = [evidence('official', video_url='https://example.org/v1'),
+               evidence('good', 'community', video_url='https://example.org/v2'),
+               evidence('bad', 'community'), evidence('more', 'community')]
+    write_json(research / 'evidence.json', {'sources': sources})
+    ids = [s['id'] for s in sources]
+    pitch = dict(verdict='produce', audience='短剧编导', first_question='这十二集拍出来了吗？', stakes='开拍前要整理哪些材料',
+                 payoff='分清剧集设置和实际产出', source_id='official')
+    candidates = [
+        dict(id='announcement', source_ids=ids, viewer_pitch=dict(verdict='hold', reason='只有通告')),
+        dict(id='missing', source_ids=ids),
+        dict(id='unbound', source_ids=ids, viewer_pitch={**pitch, 'source_id': 'outside'}),
+        dict(id='unverified', source_ids=ids[:1], viewer_pitch=pitch),
+        dict(id='decision', source_ids=ids[:3], viewer_pitch=pitch),
+        dict(id='extra-footage', source_ids=ids, viewer_pitch=pitch),
+    ]
+    write_json(research / 'topic-candidates.json', {'candidates': candidates})
+    assert select(tmp_path)['selected']['id'] == 'decision'
+    write_json(research / 'topic-candidates.json', {'candidates': candidates[:4]})
+    with pytest.raises(ValueError, match='No qualifying viewer pitch'):
+        select(tmp_path)
+    assert json.loads((research / 'selection.json').read_text())['selected'] is None
+
+
+def test_first_question_required_for_new_pitches_only(tmp_path):
+    from real_video_agent.episode import begin, pitch_issue
+
+    begin(tmp_path, '游戏')
+    config = json.loads((tmp_path/'episode.json').read_text())
+    pitch = dict(verdict='produce', audience='玩家', stakes='是否值得玩',
+                 payoff='看到真实操作', source_id='play')
+    topic = dict(viewer_pitch=pitch, source_ids=['play'])
+    assert pitch_issue(topic) is None
+    assert pitch_issue(topic, require_first_question=config['require_first_question']) == (
+        'Missing viewer pitch field: first_question')
+    pitch['first_question'] = '这游戏好玩吗？'
+    assert pitch_issue(topic, require_first_question=True) is None
