@@ -38,5 +38,15 @@ def test_delivery_rejects_unreviewed_or_changed_export(tmp_path):
     review['verdict']='pass'
     write(tmp_path/'cut-review.json',review)
     assert verify(tmp_path,cut)['status']=='reviewed_private_cut'
+    receipt['viewer_review_required'] = True
+    write(tmp_path/'cut-receipt.json',receipt)
+    with pytest.raises(ValueError,match='full playback with sound'):verify(tmp_path,cut)
+    review['viewer_review'] = dict(watched_with_sound=True,
+        opening_observation='00:01 identifies the launch',
+        audiovisual_observation='00:02 shows the feature described in the narration',
+        logic_observation='00:04 distinguishes the demo from availability',
+        ending_observation='00:07 states the impact on editing')
+    write(tmp_path/'cut-review.json',review)
+    assert verify(tmp_path,cut)['status']=='reviewed_private_cut'
     cut.write_bytes(b'changed file')
     with pytest.raises(ValueError,match='must match'):verify(tmp_path,cut)

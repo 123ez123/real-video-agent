@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .briefing_film import coverage, local
 from .briefing_preview import read, sha, write
+from .viewer_review import validate_viewer_pass
 
 FPS = 24
 CHANNEL = 'EZ'
@@ -127,7 +128,7 @@ def render(project, destination):
         raise ValueError('Cut decisions changed during rendering')
     report=dict(plan_sha256=plan_hash,renderer='real_video_agent.briefing_recut',channel=CHANNEL,
                 original_sha256=sha(locked),output_sha256=sha(target),coverage=motion,
-                status='awaiting_visual_review',audio_stream_copied=True)
+                status='awaiting_visual_review',audio_stream_copied=True,viewer_review_required=True)
     write(root/'cut-receipt.json',report)
     return report
 
@@ -145,4 +146,6 @@ def verify(project, destination):
     if not all(isinstance(review.get(key),str) and review[key].strip()
                for key in ('branding_observation','footage_observation','audio_observation')):
         raise ValueError('Record checks of rendered identity, narrative motion and sound')
+    if receipt.get('viewer_review_required'):
+        validate_viewer_pass(review)
     return dict(status='reviewed_private_cut', output_sha256=actual)

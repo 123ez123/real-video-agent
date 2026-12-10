@@ -126,6 +126,7 @@ def revise(parent, project, *, round_number, objectives, as_of_date, free_online
     root=Path(result['root']);config=autopilot.read(root/'episode.json')
     _apply_selected_voice(config,voice_config)
     config.update(enforce_iteration_gate=True,require_story_review=True, require_narrative_review=True,
+                  require_viewer_review=True,
                   require_continuity_review=True,require_audio_review=True)
     write_json(root/'episode.json',config)
     (root/'flow/jobs').mkdir(parents=True)

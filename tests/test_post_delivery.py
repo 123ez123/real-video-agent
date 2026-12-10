@@ -21,7 +21,10 @@ def awaiting_review(root):
 def approve(root):
     job, sha = awaiting_review(root)
     review = dict(sha256=sha, verdict='pass', claim_visual_match=True, source_labels=True,
-                  screenshots_readable=True, narrative_complete=True, no_padding=True)
+                  screenshots_readable=True, narrative_complete=True, no_padding=True,
+                  viewer_review=dict(watched_with_sound=True, opening_observation='00:01 opening fixture',
+                      audiovisual_observation='00:02 audiovisual fixture',
+                      logic_observation='00:03 logic fixture', ending_observation='00:04 ending fixture'))
     autopilot.submit(root, dict(job_id=job['id'], worker='active_agent', status='done',
                      summary='Protocol fixture approval, not actual viewing',
                      artifacts=['rendered/qa.json'], review=review))

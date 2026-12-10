@@ -296,6 +296,13 @@ def review_job(root):
     return flow.request(root,s,'review',{'sha256':sha})['pending'],sha
 
 
+def viewer_pass():
+    return dict(watched_with_sound=True, opening_observation='00:02 names the poster edit',
+                audiovisual_observation='00:12 shows the original and edited poster',
+                logic_observation='00:18 limits the claim to the text replacement shown',
+                ending_observation='00:22 explains the effect on finishing work')
+
+
 def test_review_rejection_archives_and_routes_to_repair(tmp_path):
     job,sha=review_job(tmp_path)
     flow.submit(tmp_path,result(tmp_path,job,review=dict(sha256=sha,verdict='revise',issues=[{'stage':'layout','message':'source label clipped'}])))
@@ -322,6 +329,7 @@ def test_review_cannot_pass_stale_qa(tmp_path):
     job,sha=review_job(tmp_path)
     write_json(tmp_path/'rendered/qa.json',dict(passed=True,sha256='old film'))
     review=dict(sha256=sha,verdict='pass',claim_visual_match=True,source_labels=True,screenshots_readable=True,narrative_complete=True,no_padding=True)
+    review['viewer_review'] = viewer_pass()
     with pytest.raises(ValueError,match='current output'):flow.submit(tmp_path,result(tmp_path,job,review=review))
     assert flow.read(tmp_path/'flow/state.json')['pending']['id']==job['id']
 
@@ -329,8 +337,22 @@ def test_review_cannot_pass_stale_qa(tmp_path):
 def test_approved_completion_is_idempotent(tmp_path):
     job,sha=review_job(tmp_path)
     review=dict(sha256=sha,verdict='pass',claim_visual_match=True,source_labels=True,screenshots_readable=True,narrative_complete=True,no_padding=True)
+    review['viewer_review'] = viewer_pass()
     flow.submit(tmp_path,result(tmp_path,job,review=review));s=flow.advance(tmp_path)
     assert s['status']=='complete' and flow.advance(tmp_path)==s
+
+
+def test_new_episode_requires_full_viewer_review(tmp_path):
+    job, sha = review_job(tmp_path)
+    review = dict(sha256=sha, verdict='pass', claim_visual_match=True, source_labels=True,
+                  screenshots_readable=True, narrative_complete=True, no_padding=True)
+    with pytest.raises(ValueError, match='full playback with sound'):
+        flow.submit(tmp_path, result(tmp_path, job, review=review))
+    assert flow.read(tmp_path/'flow/state.json')['pending']['id'] == job['id']
+
+    review['viewer_review'] = viewer_pass()
+    flow.submit(tmp_path, result(tmp_path, job, review=review))
+    assert flow.advance(tmp_path)['status'] == 'complete'
 
 
 def test_compile_rejection_returns_actual_reason(tmp_path,monkeypatch):
@@ -528,7 +550,7 @@ def test_chapter_boundary_review_accepts_current_clips_and_rejects_stale_hash(tm
                        dict(sha256=sha, chapter_boundaries=requested_name))['pending']
     review = dict(sha256=sha, verdict='pass', claim_visual_match=True, source_labels=True,
                   screenshots_readable=True, narrative_complete=True, no_padding=True,
-                  chapter_motion_review=True)
+                  chapter_motion_review=True, viewer_review=viewer_pass())
     submission = result(tmp_path, job, review=review)
     submission['artifacts'].append(boundary_name)
     if stale:

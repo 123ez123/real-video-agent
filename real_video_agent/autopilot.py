@@ -19,6 +19,7 @@ from .download_support import digest, write_json, media_identity_matches
 from .minute_pipeline import render, run
 from .minute_voice import prepare
 from .fish_voice import FishVoiceError
+from .viewer_review import CONTRACT as VIEWER_REVIEW_CONTRACT, validate_viewer_pass
 
 
 RESEARCH_EDITORIAL_CONTRACT = (
@@ -140,7 +141,7 @@ def start(project, keywords, as_of_date, *, model_review=True, free_online=False
     config=read(root/'episode.json')
     for key in ('voice','rate','pitch','gap_seconds'):
         config.pop(key,None)
-    config.update(video_voice_config())
+    config.update(video_voice_config(),require_viewer_review=True)
     write_json(root/'episode.json',config)
     save(root,state,'started',input={'keywords':keywords,'as_of_date':as_of_date})
     return advance(root)
@@ -236,6 +237,8 @@ def submit(project, result):
         if review.get('sha256')!=digest(output):raise ValueError('Review is not bound to current output')
         if review.get('verdict') not in ('pass','revise'):raise ValueError('Review needs pass or revise')
         if review['verdict']=='pass':
+            if read(root/'episode.json').get('require_viewer_review'):
+                validate_viewer_pass(review)
             required=('claim_visual_match','source_labels','screenshots_readable','narrative_complete','no_padding')
             if not all(review.get(k) is True for k in required):raise ValueError('Review omits required visual/editorial checks')
             if read(root/'episode.json').get('require_narrative_review'):
@@ -589,10 +592,13 @@ def review_packet(root, output_dir=None):
         path=dest/'chapter-boundaries.json'
         write_json(path,dict(sha256=digest(out/'one-minute-final.mp4'),clips=clips,subjective_listening_verified=False))
         boundary_path=str(path.relative_to(root))
+    requires_viewer = (root/'episode.json').is_file() and read(root/'episode.json').get('require_viewer_review') is True
     return dict(sha256=digest(out/'one-minute-final.mp4'),frames=frames,contact_sheet=legacy_sheet,contact_sheets=contact_sheets,
+                output='rendered/one-minute-final.mp4',viewer_review_required=requires_viewer,
                 chapter_boundaries=boundary_path,
                 motion_audit=str((dest/'motion/audit.json').relative_to(root)),
-                contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Read docs/visual-copy.md. Check labels, readability, narrative, padding and transition continuity; identify duplicate text layers and competing reading targets, while preserving necessary captions and attribution. Pass needs motion_review=true for current output; when chapter_boundaries is present, review those clips and bind the JSON artifact with chapter_motion_review=true. Revise specific issues. Never invent listening approval.')
+                contract='Compare narration, originals and frames, plus same-screenshot cut frames and motion audit. Read docs/visual-copy.md. Check labels, readability, narrative, padding and transition continuity; identify duplicate text layers and competing reading targets, while preserving necessary captions and attribution. Pass needs motion_review=true for current output; when chapter_boundaries is present, review those clips and bind the JSON artifact with chapter_motion_review=true. Revise specific issues. Never invent listening approval.'
+                         + (' ' + VIEWER_REVIEW_CONTRACT if requires_viewer else ''))
 
 
 def _failed_source_selections(root):

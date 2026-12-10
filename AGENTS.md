@@ -100,6 +100,14 @@ If footage is insufficient, fulfill the supplement job; never loop footage or
 weaken the evidence checks. Correct reusable Agent modules when a generic defect
 is found, leaving episode-specific facts and scripts in episode input files.
 
+Before handing off any rendered film, use docs/final-viewer-review.md. Play the
+current export with its actual sound all the way through as a first-time viewer.
+Check the opening question, picture against narration and subtitles, the logic
+from evidence to conclusion, and the final spoken line. End on the takeaway
+without a scripted question. Record timestamped observations bound to the
+current export SHA-256. Fix blocking issues and review the re-export. If actual
+watching or listening is unavailable, identify the file as a pending review cut.
+
 Complete/review must refer to the current output SHA-256. Inspect every narrated
 claim transition; reject with actionable issues and fulfill the repair job when
 needed. Preserve earlier failed artifacts. Never invent listening verification.

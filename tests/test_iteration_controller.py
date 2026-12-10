@@ -27,7 +27,10 @@ def pending_review(root, *, flag=True):
     write_json(root/'revision.json',dict(parent_project=str(root.parent/'parent'),objectives=['Preserve complete original sound']))
     job=flow.request(root,state,'review',dict(sha256=sha,contract='Controller test fixture'))['pending']
     review=dict(sha256=sha,verdict='pass',claim_visual_match=True,source_labels=True,
-                screenshots_readable=True,narrative_complete=True,no_padding=True)
+                screenshots_readable=True,narrative_complete=True,no_padding=True,
+                viewer_review=dict(watched_with_sound=True, opening_observation='00:01 opening fixture',
+                    audiovisual_observation='00:02 audiovisual fixture',
+                    logic_observation='00:03 logic fixture', ending_observation='00:04 ending fixture'))
     result=dict(job_id=job['id'],status='done',worker='active_agent',summary='Protocol fixture, not a real quality assessment',
                 artifacts=['research/host-note.json'],review=review)
     return job,result
