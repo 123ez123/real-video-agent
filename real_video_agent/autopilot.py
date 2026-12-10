@@ -136,6 +136,12 @@ def start(project, keywords, as_of_date, *, model_review=True, free_online=False
     state=dict(schema='keyword-to-film/v1',stage='research',pending=None,history=[],rounds={},max_rounds=max_rounds,
                free_online=free_online,status='running',keywords=keywords,as_of_date=as_of_date,
                host_contract='Agent with search, browser screenshots and vision; no standalone LLM bundled')
+    from .channel_voice import video_voice_config
+    config=read(root/'episode.json')
+    for key in ('voice','rate','pitch','gap_seconds'):
+        config.pop(key,None)
+    config.update(video_voice_config())
+    write_json(root/'episode.json',config)
     save(root,state,'started',input={'keywords':keywords,'as_of_date':as_of_date})
     return advance(root)
 
@@ -789,10 +795,10 @@ def advance(project):
                          sha256=approved_audio['packet']['sha256'],
                          inputs=approved_audio['packet']['inputs'])
                 else:
-                    if not state['free_online']:
+                    if not state['free_online'] and read(root/'script.json').get('voice_provider')!='elevenlabs':
                         state.update(status='needs_attention',stage='stopped');save(root,state,'free_online_voice_not_selected');return state
                     with phase(root,'voice'):
-                        asyncio.run(prepare(root,allow_free_online=True))
+                        asyncio.run(prepare(root,allow_free_online=state['free_online']))
             except FishVoiceError as exc:
                 issue=dict(stage='voice',provider='fish',category=exc.category,
                            retryable=exc.retryable,message=str(exc))

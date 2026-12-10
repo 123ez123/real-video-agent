@@ -76,7 +76,7 @@ def preflight(project, *, require_remotion=False):
                             expected=[b.get('delivery','hook' if i==0 else 'verdict' if i==len(data['beats'])-1 else 'evidence') for i,b in enumerate(data['beats'])]
                             ok=ok and expected==compiled.get('prosody',expected)
                     else:
-                        keys=('voice_provider','fish_model','fish_voice_id','voice','rate','pitch')
+                        keys=('voice_provider','fish_model','fish_voice_id','elevenlabs_voice_id','elevenlabs_model','elevenlabs_tempo','voice','rate','pitch')
                         ok=all(data[k]==compiled.get(k) for k in keys if k in data)
                 except (OSError,ValueError,KeyError,TypeError,AttributeError):ok=False
                 checks.append({'name':label,'ok':ok})
@@ -85,6 +85,11 @@ def preflight(project, *, require_remotion=False):
         try:api_key();present=True
         except FishVoiceError:present=False
         checks.append({'name':'fish_credential_available','ok':present})
+    if plan and plan['needs_synthesis'] and plan['provider']=='elevenlabs':
+        from .elevenlabs_feature_voice import api_key
+        try:api_key();present=True
+        except ValueError:present=False
+        checks.append({'name':'elevenlabs_credential_available','ok':present})
     if require_remotion:
         ok=False
         if shutil.which('node'):

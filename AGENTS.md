@@ -129,14 +129,13 @@ Do not publish, enable a timer, or claim an in-progress handoff is a completed
 film. Human listening and final current-hash video/package acceptance remain
 required.
 
-For a new private Chinese source-feature using the approved cloned narrator, set
-`elevenlabs_model` to `eleven_v4` in the reviewed feature plan and follow
-`docs/private-source-feature.md`. The standalone Fish audio path has its own scope.
-For new narration tasks, the audio and natural-film entry points load
-`examples/voices/selected-narrator.json` and apply the selected Fish narrator unless
-the user requests another voice. This supersedes the earlier B-clone preference;
-historical episode inputs stay unchanged. Selection is not listening approval
-for newly generated audio. Do not automatically switch to a paid model.
+New EZ channel videos use ElevenLabs V4 with voice ID
+`13SIKAkwMEHYXyDYdGRl` and pitch-preserving 1.2× narration. Use this voice
+for single-topic productions and multi-item video briefings unless the owner
+specifies a different voice. Apply the tempo once to synthesis and its
+alignment. Keep source footage and original sound at their own speed. Use
+`ELEVENLABS_API_KEY` from the runner environment. Standalone audio-only jobs
+retain their separate voice profile. Preserve signed historical outputs.
 
 For requested iterations, use `editorial_workflow revise` with explicit goals and
 a completed parent. Preserve original-sound passages and verify current output

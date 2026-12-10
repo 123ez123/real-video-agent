@@ -17,7 +17,7 @@ from .fish_voice import _NoRedirect
 from .story_review import feature_inputs, validate
 
 
-CHANNEL_TEMPO = 1.2
+from .channel_voice import MODEL, TEMPO as CHANNEL_TEMPO, VOICE_ID
 
 
 def boundaries(text, alignment, tempo=1.0):
@@ -47,15 +47,41 @@ def request_payload(text, model, voice=None):
     raise ValueError('Unsupported ElevenLabs narration model: ' + str(model))
 
 
+def api_key():
+    key = os.environ.get('ELEVENLABS_API_KEY', '').strip()
+    if not key:
+        raise ValueError('Configure ELEVENLABS_API_KEY in the production environment')
+    return key
+
+
+def download_aligned(text, model, voice, tempo, key, output):
+    payload = json.dumps(request_payload(text, model, voice)).encode()
+    route = 'text-to-dialogue' if model == 'eleven_v4' else f'text-to-speech/{voice}'
+    req = Request(f'https://api.elevenlabs.io/v1/{route}/with-timestamps',
+                  data=payload, headers={'Content-Type':'application/json', 'xi-api-key':key})
+    with build_opener(_NoRedirect()).open(req, timeout=90) as result:
+        data = json.load(result)
+    words = boundaries(text, data['alignment'], tempo)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        target = Path(tmp)/'audio.wav'
+        filters = ['-af', f'atempo={tempo}'] if tempo != 1.0 else []
+        subprocess.run(['ffmpeg','-v','error','-i','pipe:0',*filters,'-ac','1','-ar','48000',str(target)],
+                       input=base64.b64decode(data['audio_base64'], validate=True), check=True)
+        target.replace(output)
+    return words
+
+
 def prepare(project):
     root = Path(project).resolve()
     plan = read(root/'feature.json')
     validate(plan, *feature_inputs(plan))
-    voice = os.environ['ELEVENLABS_VOICE_ID'].strip()
-    key = os.environ['ELEVENLABS_API_KEY'].strip()
-    if not re.fullmatch(r'[A-Za-z0-9_-]+', voice) or not key:
-        raise ValueError('Configure an ElevenLabs voice ID and API key')
     model = plan.get('elevenlabs_model', 'eleven_multilingual_v2')
+    voice = plan.get('elevenlabs_voice_id') or (
+        VOICE_ID if model == MODEL else os.environ.get('ELEVENLABS_VOICE_ID', '').strip()
+    )
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', voice):
+        raise ValueError('Configure a valid ElevenLabs voice ID')
+    key = api_key()
     for row in plan['shots']:
         if row['kind'] == 'native':
             continue
@@ -74,18 +100,7 @@ def prepare(project):
                 continue
         wav.parent.mkdir(parents=True, exist_ok=True)
         align.parent.mkdir(parents=True, exist_ok=True)
-        route = 'text-to-dialogue' if model == 'eleven_v4' else f'text-to-speech/{voice}'
-        req = Request(f'https://api.elevenlabs.io/v1/{route}/with-timestamps',
-                      data=payload, headers={'Content-Type':'application/json', 'xi-api-key':key})
-        with build_opener(_NoRedirect()).open(req, timeout=90) as result:
-            data = json.load(result)
-        words = boundaries(text, data['alignment'], tempo)
-        with tempfile.TemporaryDirectory(dir=wav.parent) as tmp:
-            target = Path(tmp)/'audio.wav'
-            filters = ['-af', f'atempo={tempo}'] if tempo != 1.0 else []
-            subprocess.run(['ffmpeg','-v','error','-i','pipe:0',*filters,'-ac','1','-ar','48000',str(target)],
-                           input=base64.b64decode(data['audio_base64'], validate=True), check=True)
-            target.replace(wav)
+        words = download_aligned(text, model, voice, tempo, key, wav)
         write(align, dict(text=text, words=words, provider='elevenlabs', model=model,
                           request_hash=identity, wav_sha256=sha(wav)))
         print(row['key'], flush=True)

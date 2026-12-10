@@ -12,7 +12,7 @@ from pathlib import Path
 from . import autopilot
 from .download_support import write_json
 from .iteration_archive import fork_revision, _public, _rewrite
-from .voice_selection import selected_voice_config
+from .channel_voice import video_voice_config as selected_voice_config
 
 
 def _date(value):
@@ -43,7 +43,7 @@ def _new_destination(root, *, allow_empty=False):
 
 
 def _apply_selected_voice(config, voice_config):
-    for key in ('voice', 'rate', 'pitch', 'gap_seconds'):
+    for key in ('voice', 'rate', 'pitch', 'gap_seconds', 'fish_model', 'fish_voice_id'):
         config.pop(key, None)
     config.update(voice_config)
 

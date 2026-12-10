@@ -39,6 +39,8 @@ def resolve_prosody(script):
     if not texts or any(not isinstance(t,str) or not t.strip() for t in texts):
         raise ValueError('Voice needs nonempty narration clauses')
     provider=script.get('voice_provider','edge-tts')
+    if provider=='elevenlabs':
+        return [dict(intent='channel',gap_seconds=.12) for _ in texts]
     if provider not in ('edge-tts','fish'):
         raise ValueError('Voice provider must be edge-tts or fish')
     fish=provider=='fish'
@@ -82,6 +84,9 @@ def resolve_prosody(script):
 
 def synthesis_config(script, text, delivery):
     """Only synthesis-affecting controls enter the audio cache identity."""
+    if script.get('voice_provider')=='elevenlabs':
+        from .channel_voice import synthesis_config as channel_synthesis_config
+        return channel_synthesis_config(script,text)
     if script.get('voice_provider')=='fish':
         return fish_voice.synthesis_config(script,text,delivery)
     return dict(text=text,voice=script['voice'],rate=delivery['rate'],pitch=delivery['pitch'],provider='edge-tts')
@@ -101,8 +106,8 @@ def cached_synthesis(project, index, config):
     """
     root=Path(project).resolve()
     out=root/'voice'
-    fish=config.get('provider')=='fish'
-    encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
+    provider=config.get('provider')
+    encoded=out/(f'{index:03}-{provider}.wav' if provider in ('fish','elevenlabs') else f'{index:03}.mp3')
     record=out/f'{index:03}.json'
     if any(not path.resolve().is_relative_to(root) for path in (out,encoded,record)):
         raise ValueError('Voice cache paths must stay inside the project')
@@ -110,7 +115,7 @@ def cached_synthesis(project, index, config):
         prior=json.loads(record.read_text(encoding='utf-8'))
         if not isinstance(prior,dict) or prior.get('identity')!=synthesis_identity(config):return None
         if not encoded.is_file() or prior.get('sha256')!=digest(encoded):return None
-        if fish and (not prior.get('boundaries') or prior.get('boundaries_sha256')!=synthesis_identity(prior['boundaries'])):return None
+        if provider in ('fish','elevenlabs') and (not prior.get('boundaries') or prior.get('boundaries_sha256')!=synthesis_identity(prior['boundaries'])):return None
         return prior
     except (OSError,ValueError,TypeError):
         return None
@@ -170,10 +175,10 @@ def retiming_plan(script, raw_seconds):
                     tail_padding_seconds=0,total_duration_seconds=total,
                     end_hold_seconds=total-.35-raw_seconds)
     target=58.6
-    if script.get('voice_provider')=='fish':
+    if script.get('voice_provider') in ('fish','elevenlabs'):
         ratio=1.0
         if not 56<=raw_seconds<=target:
-            raise ValueError(f'Fish narration at normal speed is {raw_seconds:.3f}s; revise the narration to fit 56.0..{target:.1f}s')
+            raise ValueError(f'Narration at its selected playback speed is {raw_seconds:.3f}s; revise the narration to fit 56.0..{target:.1f}s')
     elif script.get('voice_profile')=='expressive_natural':
         ratio=max(1.0,raw_seconds/target)
         if raw_seconds<56 or ratio>1.03:
@@ -301,12 +306,14 @@ async def _fish_clause(config, out, index, *, retry_alignment=True):
 
 
 async def prepare(project, *, allow_free_online=False, retry_complete_alignment=True):
-    if not allow_free_online: raise ValueError('This voice route requires explicit free-online selection')
     project=Path(project).resolve(); script=json.loads((project/'script.json').read_text(encoding='utf-8'))
+    eleven=script.get('voice_provider')=='elevenlabs'
+    if not allow_free_online and not eleven:
+        raise ValueError('This voice route requires explicit free-online selection')
     delivery=resolve_prosody(script);assembly=resolve_timing(script)
     fish=script.get('voice_provider')=='fish'
     configs=[synthesis_config(script,text,prosody) for text,prosody in zip(script['clauses'],delivery)]
-    if not fish:
+    if not (fish or eleven):
         import edge_tts
     out=project/'voice';out.mkdir(exist_ok=True)
     chunks=[];clauses=[];pause_windows=[];title_windows=[];position=0;title_alignment=0
@@ -323,7 +330,8 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
                                   'start':start_frame/30,'end':(start_frame+frames)/30})
         text=config['text'];prosody=delivery[index]
         identity=synthesis_identity(config)
-        encoded=out/(f'{index:03}-fish.wav' if fish else f'{index:03}.mp3')
+        provider=config['provider']
+        encoded=out/(f'{index:03}-{provider}.wav' if fish or eleven else f'{index:03}.mp3')
         wav=out/f'{index:03}.wav';record=out/f'{index:03}.json'
         prior=cached_synthesis(project,index,config)
         if prior is None:
@@ -331,6 +339,9 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
                 audio,boundaries=await _fish_clause(config,out,index,
                                                     retry_alignment=retry_complete_alignment)
                 write_audio(encoded,audio)
+            elif eleven:
+                from .channel_voice import synthesize
+                boundaries=await asyncio.to_thread(synthesize,config,encoded)
             else:
                 stream=edge_tts.Communicate(text,voice=config['voice'],rate=config['rate'],pitch=config['pitch'],boundary='WordBoundary')
                 boundaries=[]
@@ -339,7 +350,7 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
                         if chunk['type']=='audio':f.write(chunk['data'])
                         elif chunk['type']=='WordBoundary':boundaries.append(chunk)
             prior={'identity':identity,'config':config,'sha256':digest(encoded),'boundaries':boundaries}
-            if fish:
+            if fish or eleven:
                 prior['boundaries_sha256']=synthesis_identity(boundaries)
             write_json(record,prior)
         command(['ffmpeg','-v','error','-y','-i',encoded,'-ac','1','-ar','48000','-c:a','pcm_s16le',wav])
@@ -348,10 +359,10 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
         if not len(envelope):raise ValueError('TTS returned empty audio')
         active=np.where(envelope>max(.002,float(envelope.max())*.018))[0]
         if not len(active):raise ValueError('TTS returned silence')
-        natural=fish or script.get('voice_profile')=='expressive_natural'
+        natural=fish or eleven or script.get('voice_profile')=='expressive_natural'
         trim_start=max(0,(int(active[0])-(6 if natural else 4))*480)
         trim_end=(int(active[-1])+(9 if natural else 6))*480
-        if fish:
+        if fish or eleven:
             first,last=prior['boundaries'][0],prior['boundaries'][-1]
             trim_start=min(trim_start,math.floor(first['offset']*48000/1e7))
             trim_end=max(trim_end,math.ceil((last['offset']+last['duration'])*48000/1e7))
@@ -391,8 +402,10 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
         print(f'voice {index+1}/{len(script["clauses"])}: {length:.2f}s',flush=True)
     raw=out/'narration-raw.wav';write_wav(raw,np.concatenate(chunks))
     voice_info=(dict(provider='fish',model=configs[0]['model'],voice=configs[0]['voice'],rate=1.0) if fish else
-                dict(provider='edge-tts free online',voice=script['voice'],
-                     rate='per-clause' if script.get('voice_profile')=='expressive_natural' else script['rate']))
+                dict(provider='edge-tts free online',voice=script.get('voice'),
+                     rate='per-clause' if script.get('voice_profile')=='expressive_natural' else script.get('rate')))
+    if eleven:
+        voice_info=dict(provider='elevenlabs',model=configs[0]['model'],voice=configs[0]['voice'],rate=configs[0]['tempo'])
     write_json(out/'delivery-review.json',dict(voice_profile=script.get('voice_profile','legacy'),timing_mode=assembly['mode'],raw_seconds=position,
         clauses=[{k:c[k] for k in ('index','raw_seconds','delivery','applied_gap_seconds','inserted_pause_seconds','alignment_gap_seconds')} for c in clauses],
         pause_windows=pause_windows,**voice_info,
@@ -403,7 +416,7 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
         # Preserve exact PCM boundaries and genuinely silent original-audio
         # windows; even atempo=1 need not be applied to an unretimed track.
         shutil.copyfile(raw,final)
-    elif fish:
+    elif fish or eleven:
         padding=np.zeros(round(retiming['tail_padding_seconds']*48000),dtype=np.float32)
         write_wav(final,np.concatenate([*chunks,padding]))
     else:

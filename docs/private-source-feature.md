@@ -34,10 +34,10 @@ ranges. Inspect the current output at each comparison and listen through the
 final audio or report the available verification. A successful decode does not
 establish subjective listening quality or repeatable generation across topics.
 
-For an explicitly requested ElevenLabs clone, set `ELEVENLABS_API_KEY` and
-`ELEVENLABS_VOICE_ID` in the runner environment and add `--elevenlabs` to
+For the default EZ channel narrator, set `ELEVENLABS_API_KEY` in the runner
+environment and add `--elevenlabs` to
 the render command. It checks the signed plan, uses the returned character
-timestamps, and reuses verified recordings on later edits. New Chinese clone plans for this series specify `"elevenlabs_model": "eleven_v4"` before signing the plan. Generate natural Mandarin through the v4 dialogue endpoint. For future channel videos, play the narration at 1.2× with pitch preserved and scale character timestamps by the same factor. Keep source footage and music at original speed. Existing plans that omit the field retain their Multilingual v2 settings and cache identity. API keys belong in the environment.
+timestamps, and reuses verified recordings on later edits. New Chinese clone plans for this series specify `"elevenlabs_model": "eleven_v4"` before signing the plan. The V4 path selects voice ID `13SIKAkwMEHYXyDYdGRl` by default. Specify an explicit `elevenlabs_voice_id` in the plan only when the owner selects a different voice. Generate natural Mandarin through the v4 dialogue endpoint. For future channel videos, play the narration at 1.2× with pitch preserved and scale character timestamps by the same factor. Keep source footage and music at original speed. Existing plans that omit the field retain their Multilingual v2 settings and cache identity. API keys belong in the environment.
 
 For an original test animation, use `local_demo` with its project-relative
 `source`, source `sha256` and `description` plus the existing media hash and

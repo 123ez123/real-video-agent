@@ -294,12 +294,14 @@ def compile_brief(project):
     from .claim_attribution import validate_attribution
     write_json(root/'research/attribution-check.json',validate_attribution(root,brief,evidence,required=config.get('require_attribution_checks',False)))
     provider=config.get('voice_provider','edge-tts')
-    if provider not in ('edge-tts','fish'):
-        raise ValueError('Voice provider must be edge-tts or fish')
+    if provider not in ('edge-tts','fish','elevenlabs'):
+        raise ValueError('Unknown voice provider')
     if provider=='fish':
         from .fish_voice import voice_options
         model,voice_id=voice_options(config)
         script=dict(voice_provider=provider,fish_model=model,fish_voice_id=voice_id)
+    elif provider=='elevenlabs':
+        script={k:config[k] for k in ('voice_provider','elevenlabs_voice_id','elevenlabs_model','elevenlabs_tempo')}
     else:
         script={k:config[k] for k in ('voice','rate','pitch','gap_seconds')}
         if 'voice_provider' in config:script['voice_provider']=provider

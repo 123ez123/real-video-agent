@@ -40,9 +40,10 @@ def test_keyword_start_defaults_to_natural_clear_continuous_and_waits_for_real_h
     assert config['keywords']=='Fresh model X'
     assert config['timing_mode']=='natural' and config['max_duration_seconds']==91.5
     assert config['continuity_edit'] is True and config['evidence_design']=='clear'
-    assert config['voice_provider']=='fish'
-    assert config['fish_model']=='s2.1-pro-free'
-    assert config['fish_voice_id']=='41aafb356afe4d46925ab37fbb588c79'
+    assert config['voice_provider']=='elevenlabs'
+    assert config['elevenlabs_model']=='eleven_v4'
+    assert config['elevenlabs_voice_id']=='13SIKAkwMEHYXyDYdGRl'
+    assert config['elevenlabs_tempo']==1.2
     assert config['voice_profile']=='expressive_natural'
     assert not {'voice','rate','pitch','gap_seconds'} & set(config)
     assert state['status']=='awaiting_agent_tools' and state['pending']['kind']=='research'
@@ -163,9 +164,10 @@ def test_revision_forks_verified_inputs_and_requires_host_repair_submission(tmp_
     state=workflow.revise(source,root,round_number=4,objectives=objectives,as_of_date='2026-11-13')
     assert snapshot(source)==before
     next_config=autopilot.read(root/'episode.json')
-    assert next_config['voice_provider']=='fish'
-    assert next_config['fish_model']=='s2.1-pro-free'
-    assert next_config['fish_voice_id']=='41aafb356afe4d46925ab37fbb588c79'
+    assert next_config['voice_provider']=='elevenlabs'
+    assert next_config['elevenlabs_model']=='eleven_v4'
+    assert next_config['elevenlabs_voice_id']=='13SIKAkwMEHYXyDYdGRl'
+    assert next_config['elevenlabs_tempo']==1.2
     assert next_config['voice_profile']=='expressive_natural'
     assert not {'voice','rate','pitch','gap_seconds'} & set(next_config)
     assert state['stage']=='repair' and state['status']=='awaiting_agent_tools'

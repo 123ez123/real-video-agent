@@ -27,3 +27,30 @@ def test_clone_profiles_preserve_legacy_payload_and_channel_mandarin_settings():
     assert 'language_code' not in legacy and legacy['voice_settings']['speed'] == 1.0
     with pytest.raises(ValueError):
         request_payload('测试', 'unknown')
+
+
+def test_video_preparation_uses_channel_voice_and_reuses_aligned_cache(tmp_path, monkeypatch):
+    import asyncio
+    import json
+    import numpy as np
+    from real_video_agent import channel_voice, minute_voice
+
+    calls = []
+
+    def synthesize(config, output):
+        calls.append(config)
+        samples = .12 * np.sin(2 * np.pi * 170 * np.arange(48_000 * 6) / 48_000)
+        minute_voice.write_wav(output, samples)
+        return [{'text': '测', 'offset': 0, 'duration': 60_000_000}]
+
+    monkeypatch.setattr(channel_voice, 'synthesize', synthesize)
+    script = dict(channel_voice.video_voice_config(), clauses=['测'], timing_mode='natural')
+    (tmp_path / 'script.json').write_text(json.dumps(script))
+    asyncio.run(minute_voice.prepare(tmp_path))
+    asyncio.run(minute_voice.prepare(tmp_path))
+    assert len(calls) == 1
+    assert calls[0]['voice'] == '13SIKAkwMEHYXyDYdGRl'
+    assert calls[0]['model'] == 'eleven_v4'
+    assert calls[0]['tempo'] == 1.2
+    report = json.loads((tmp_path / 'voice' / 'delivery-review.json').read_text())
+    assert report['provider'] == 'elevenlabs' and report['rate'] == 1.2
