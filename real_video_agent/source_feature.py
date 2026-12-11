@@ -18,6 +18,9 @@ from .briefing_preview import ass_time, captions, escape, read, sha, write
 
 RATE = 48000
 SAMPLES_PER_FRAME = RATE // FPS
+SHOT_FADE_SAMPLES = RATE // 100
+NARRATION_LEAD_SAMPLES = 2 * SHOT_FADE_SAMPLES
+NARRATION_PADDING_SECONDS = .08
 HEADER = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1280
@@ -62,7 +65,7 @@ class Graphics:
                    f"m 0 0 l {width} 0 {width} {height} 0 {height}", start, end, layer=0)
 
 
-def bound_captions(voice, text, seconds):
+def bound_captions(voice, text, seconds, *, start_offset=0):
     if voice["text"] != text:
         raise ValueError("Narration text differs from the aligned recording")
     pos, words = 0, []
@@ -70,7 +73,7 @@ def bound_captions(voice, text, seconds):
         value = word["text"]
         a = text.index(value, pos)
         pos = a + len(value)
-        start = word["offset"] / 10_000_000
+        start = start_offset + word["offset"] / 10_000_000
         words.append(dict(text=value, char_start=a, char_end=pos, raw_start=start,
                           raw_end=start + word["duration"] / 10_000_000))
     return captions({"clauses": [dict(text=text, words=words)]}, seconds)
@@ -221,8 +224,9 @@ def render(project):
                     audio = np.frombuffer(reader.readframes(reader.getnframes()), dtype="<i2") / 32768.
                 if not len(audio) or np.max(np.abs(audio)) < .001:
                     raise ValueError("Missing narration signal")
-                seconds = len(audio)/RATE + row.get("native_tail", 0) + .08
-                subs = bound_captions(read(bind(row["alignment"])), row["text"], seconds)
+                seconds = len(audio)/RATE + row.get("native_tail", 0) + NARRATION_PADDING_SECONDS
+                subs = bound_captions(read(bind(row["alignment"])), row["text"], seconds,
+                                      start_offset=NARRATION_LEAD_SAMPLES/RATE)
             if not math.isfinite(seconds) or seconds <= 0:
                 raise ValueError("Invalid shot duration")
             frames = math.ceil(seconds * FPS - 1e-6)
@@ -268,7 +272,7 @@ def render(project):
                             gain = np.clip(fade, 0, 1)
                             if audio is not None:
                                 # Keep ambience behind the bed. Lift only an explicit solo tail.
-                                solo = np.clip((position-len(audio))/(RATE*.25), 0, 1) if row.get("native_tail") else 0
+                                solo = np.clip((position-NARRATION_LEAD_SAMPLES-len(audio))/(RATE*.25), 0, 1) if row.get("native_tail") else 0
                                 gain *= 10 ** ((-22 + 22*solo)/20)
                             pcm[:len(original)] += np.clip(level(original, -18)*gain[:, None], -.85, .85)
                     elif kind == "native" or row.get("native_tail"):
@@ -276,8 +280,10 @@ def render(project):
                 graph = (f"fps={FPS},scale=1280:604:force_original_aspect_ratio=decrease:"
                          "force_divisible_by=2,pad=1280:720:(ow-iw)/2:50+(604-ih)/2:color=0x101615,setsar=1")
             if audio is not None:
-                pcm[:len(audio)] += level(audio, -18)[:,None]
-            ramp = np.linspace(0, 1, min(len(pcm)//2, 480))
+                # Use the existing padding to keep the shot fade off both
+                # speech edges while preserving the approved shot duration.
+                pcm[NARRATION_LEAD_SAMPLES:NARRATION_LEAD_SAMPLES+len(audio)] += level(audio, -18)[:,None]
+            ramp = np.linspace(0, 1, min(len(pcm)//2, SHOT_FADE_SAMPLES))
             pcm[:len(ramp)] *= ramp[:,None]
             pcm[-len(ramp):] *= ramp[::-1,None]
             # Softly contain transient peaks without reducing the full shot to match one spike.

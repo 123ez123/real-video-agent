@@ -49,6 +49,12 @@ def test_source_cut_comparison_and_mono_downmix(tmp_path):
     assert report["output_sha256"]==sha(target)
     audio=subprocess.check_output(["ffmpeg","-v","error","-i",target,"-vn","-ac","1","-f","f32le","-"])
     assert np.mean(np.frombuffer(audio,dtype="<f4")**2) > .001
+    # The shot fade runs before the voice starts, without changing the cut length.
+    with wave.open(str(target.parent/"audio.wav"),"rb") as master:
+        master.setpos(round(.32 * 48_000))
+        beginning=np.frombuffer(master.readframes(1_200),dtype="<i2").reshape(-1,2) / 32768
+    assert np.max(np.abs(beginning[:960])) < .025
+    assert np.sqrt(np.mean(beginning[960:]**2)) > .08
 
 
 def test_packaging_warning_counts_adjacent_cards_and_resets_at_footage():

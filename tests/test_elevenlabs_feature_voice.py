@@ -40,13 +40,16 @@ def test_video_preparation_uses_channel_voice_and_reuses_aligned_cache(tmp_path,
     def synthesize(config, output):
         calls.append(config)
         samples = .12 * np.sin(2 * np.pi * 170 * np.arange(48_000 * 6) / 48_000)
+        # Quiet sound before and after the reported word boundary must survive.
+        samples[:9_600] *= .008
+        samples[-9_600:] *= .008
         minute_voice.write_wav(output, samples)
-        return [{'text': '测', 'offset': 0, 'duration': 60_000_000}]
+        return [{'text': '测', 'offset': 2_400_000, 'duration': 54_000_000}]
 
     monkeypatch.setattr(channel_voice, 'synthesize', synthesize)
     script = dict(channel_voice.video_voice_config(), clauses=['测'], timing_mode='natural')
     (tmp_path / 'script.json').write_text(json.dumps(script))
-    asyncio.run(minute_voice.prepare(tmp_path))
+    timing = asyncio.run(minute_voice.prepare(tmp_path))
     asyncio.run(minute_voice.prepare(tmp_path))
     assert len(calls) == 1
     assert calls[0]['voice'] == '13SIKAkwMEHYXyDYdGRl'
@@ -54,3 +57,10 @@ def test_video_preparation_uses_channel_voice_and_reuses_aligned_cache(tmp_path,
     assert calls[0]['tempo'] == 1.2
     report = json.loads((tmp_path / 'voice' / 'delivery-review.json').read_text())
     assert report['provider'] == 'elevenlabs' and report['rate'] == 1.2
+    narration = minute_voice.read_wav(tmp_path / 'voice' / 'narration.wav')
+    decoded = minute_voice.read_wav(tmp_path / 'voice' / '000.wav')
+    assert len(narration) == len(decoded) == 48_000 * 6
+    np.testing.assert_allclose(narration, decoded, atol=1 / 32768)
+    word = timing['clauses'][0]['words'][0]
+    assert word['raw_start'] == pytest.approx(.24)
+    assert word['raw_end'] == pytest.approx(5.64)

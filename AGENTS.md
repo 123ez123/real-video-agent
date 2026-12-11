@@ -102,10 +102,15 @@ is found, leaving episode-specific facts and scripts in episode input files.
 
 Before handing off any rendered film, use docs/final-viewer-review.md. Play the
 current export with its actual sound all the way through as a first-time viewer.
+Build the narration from complete takes and place audio fades in quiet margins.
+Keep narration separate from picture cuts and use word timings for alignment.
+When comparing models, lead with community-tested before/after visuals and keep
+each rival example tied to a question about the featured model.
 Check the opening question, picture against narration and subtitles, the logic
-from evidence to conclusion, and the final spoken line. End on the takeaway
-without a scripted question. Record timestamped observations bound to the
-current export SHA-256. Fix blocking issues and review the re-export. If actual
+from evidence to conclusion, and the final spoken line. End on a concrete effect
+on a production step and the human checks it still needs. Close without a
+scripted question. Record timestamped observations bound to the current export
+SHA-256. Fix blocking issues and review the re-export. If actual
 watching or listening is unavailable, identify the file as a pending review cut.
 
 Complete/review must refer to the current output SHA-256. Inspect every narrated

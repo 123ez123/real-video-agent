@@ -360,13 +360,17 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
         active=np.where(envelope>max(.002,float(envelope.max())*.018))[0]
         if not len(active):raise ValueError('TTS returned silence')
         natural=fish or eleven or script.get('voice_profile')=='expressive_natural'
-        trim_start=max(0,(int(active[0])-(6 if natural else 4))*480)
-        trim_end=(int(active[-1])+(9 if natural else 6))*480
-        if fish or eleven:
-            first,last=prior['boundaries'][0],prior['boundaries'][-1]
-            trim_start=min(trim_start,math.floor(first['offset']*48000/1e7))
-            trim_end=max(trim_end,math.ceil((last['offset']+last['duration'])*48000/1e7))
-        samples=samples[trim_start:min(len(samples),trim_end)]
+        trim_start=0
+        # V4 timestamps align pictures and subtitles. Quiet consonants and
+        # releases can extend beyond them, so assemble the intact PCM take.
+        if not eleven:
+            trim_start=max(0,(int(active[0])-(6 if natural else 4))*480)
+            trim_end=(int(active[-1])+(9 if natural else 6))*480
+            if fish:
+                first,last=prior['boundaries'][0],prior['boundaries'][-1]
+                trim_start=min(trim_start,math.floor(first['offset']*48000/1e7))
+                trim_end=max(trim_end,math.ceil((last['offset']+last['duration'])*48000/1e7))
+            samples=samples[trim_start:min(len(samples),trim_end)]
         length=len(samples)/48000
         words=[];cursor=0
         for word in prior['boundaries']:
@@ -441,7 +445,8 @@ async def prepare(project, *, allow_free_online=False, retry_complete_alignment=
             'chapter_alignment_gap_seconds':title_alignment,
             'speech_windows':[dict(clause_index=c['index'],start=c['start'],end=c['end']) for c in clauses],
             'total_duration_seconds':retiming['total_duration_seconds'],
-            'timing_method':('Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. '
+            'timing_method':('ElevenLabs alignment for captions and picture cuts; complete decoded takes are assembled with their pauses.' if eleven else
+                             'Fish Audio alignment from the same synthesis stream, adjusted for measured silence trim and assembly. '
                              'Contiguous segments with zero duration may share a measured group. Listening is required to verify the spoken text.' if fish else
                              'TTS WordBoundary metadata, adjusted for measured silence trim and global tempo; not human listening or independent forced alignment'),
             'subjective_listening_verified':False,'sha256':digest(final)}
